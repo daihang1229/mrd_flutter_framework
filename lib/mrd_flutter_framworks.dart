@@ -1,0 +1,32 @@
+library jd.mrd_flutter_frameworks;
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' as cupertino;
+import 'package:rxdart/rxdart.dart';
+import 'package:flutter/services.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
+import 'dart:async';
+import 'package:oktoast/oktoast.dart';
+import 'package:flutter/services.dart';
+//import 'package:flustars/flustars.dart';
+import 'package:jaguar_serializer/jaguar_serializer.dart';
+import 'dart:convert';
+/**bloc*/
+part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
+/**util*/
+part 'package:mrd_flutter_framworks/util/cache_util.dart';
+part 'package:mrd_flutter_framworks/util/navigator_util.dart';
+part 'package:mrd_flutter_framworks/util/ToastUtils.dart';
+part 'package:mrd_flutter_framworks/util/int_utils.dart';
+part 'package:mrd_flutter_framworks/util/string_utils.dart';
+/**common*/
+part 'package:mrd_flutter_framworks/common/channels.dart';
+part 'package:mrd_flutter_framworks/common/funcs.dart';
+/**widget*/
+part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
+part 'package:mrd_flutter_framworks/widget/common_widgets.dart';
+part 'package:mrd_flutter_framworks/widget/progress_view.dart';
+part 'package:mrd_flutter_framworks/widget/refresh_scaffold.dart';
+part 'package:mrd_flutter_framworks/widget/base_frame.dart';
+part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
+part 'package:mrd_flutter_framworks/widget/show_message_no_image_empty_widget.dart';
+part 'package:mrd_flutter_framworks/widget/jd_app_bar.dart';

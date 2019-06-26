@@ -1,0 +1,52 @@
+group 'com.jd.mrd.mrd_flutter_framworks'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    repositories {
+        google()
+        jcenter()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.1'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven {
+            url "http://artifactory.jd.com/libs-releases"
+        }
+        maven {
+            url "http://artifactory.jd.com/libs-snapshots"
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 28
+
+    defaultConfig {
+        minSdkVersion 16
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+    android {
+        compileOptions {
+            sourceCompatibility 1.8
+            targetCompatibility 1.8
+        }
+    }
+    dependencies {
+        compileOnly files('libs/flutter.jar')
+        implementation 'com.jd.mrd.android.logistics:jd_logistics_base:1.1.2-SNAPSHOT'
+    }
+
+}
+

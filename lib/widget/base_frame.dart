@@ -1,0 +1,94 @@
+part of jd.mrd_flutter_frameworks;
+
+
+
+enum UIState{
+  STATE_LOADING,
+  STATE_CONTENT,
+//  STATE_NET_ERROR,
+//  STATE_NO_DATE,
+//  STATE_SHOW_MESSAGE,
+  STATE_SHOW_MESSAGE_NO_IMAGE
+}
+
+typedef void RefreshOperationHandler();
+//typedef bool ContentMessageCallBack(JDRespone resp);
+typedef void LoadingCallBack();
+typedef void ErrorCallBack(var errorMessage);
+
+class JDBaseFrame {
+  UIState uiState;
+  State myState;
+  RefreshOperationHandler refreshOperationHandler;
+  String message = '';
+  bool showButton = true;
+  int requestMode;
+
+  JDBaseFrame(this.myState,this.refreshOperationHandler);
+
+  void showNoDateWidget(){
+    myState.setState((){
+//      uiState = UIState.STATE_NO_DATE;
+    });
+  }
+
+  void showNetErrorWidget(){
+    myState.setState((){
+//      uiState = UIState.STATE_NET_ERROR;
+    });
+  }
+
+  void showContentWidget(){
+    print("");
+    myState.setState((){
+      uiState = UIState.STATE_CONTENT;
+    });
+  }
+
+  void showLoadingWidget(){
+    myState.setState((){
+      uiState = UIState.STATE_LOADING;
+    });
+  }
+
+  void showMessageWidget(String message,bool showButton){
+    this.message = message;
+    this.showButton = showButton;
+    myState.setState((){
+//      uiState = UIState.STATE_SHOW_MESSAGE;
+    });
+  }
+
+  void showMessageNoImageWidget(String message,bool showButton){
+    this.message = message;
+    this.showButton = showButton;
+    myState.setState((){
+      uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
+    });
+  }
+
+  Widget buidStateWidget(Widget contentWidget){
+    switch(uiState){
+      case UIState.STATE_CONTENT:
+        return contentWidget;
+        break;
+//      case UIState.STATE_NO_DATE:
+//        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,);
+//        break;
+//      case UIState.STATE_NET_ERROR:
+//        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,);
+//        break;
+      case UIState.STATE_LOADING:
+        return new LoadingWidget();
+        break;
+//      case UIState.STATE_SHOW_MESSAGE:
+//        return new ShowMessageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
+//        break;
+      case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
+        return new ShowMessageNoImageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
+        break;
+    }
+    return null;
+  }
+}
+
