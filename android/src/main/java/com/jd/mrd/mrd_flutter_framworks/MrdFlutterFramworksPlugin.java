@@ -19,6 +19,8 @@ import io.flutter.plugin.common.PluginRegistry.Registrar;
 /** MrdFlutterFramworksPlugin */
 public class MrdFlutterFramworksPlugin implements MethodCallHandler {
 
+  //正式包要改成false
+  private static final boolean isTest = true;
   private static Registrar mRegistrar;
   /** Plugin registration. */
   public static void registerWith(Registrar registrar) {
@@ -33,29 +35,32 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     if (methodName.equals("getPlatformVersion")) {
       result.success("Android " + android.os.Build.VERSION.RELEASE);
     } else if (methodName.equals("getPin")) {
-      String pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
-//      if (TextUtils.isEmpty(pin)) {
-//        result.error("pin is empty or null!", null, null);
-//      }
-//      Log.v("qiao","===getPin===pin="+pin);
-//      pin = "jd010713";
+      String pin;
+      if (isTest) {
+        pin = "jd010713";
+      } else {
+        pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
+      }
       result.success(pin);
     } else if (methodName.equals("getA2")) {
-      String a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
-//      if (TextUtils.isEmpty(a2)) {
-//        result.error("a2 is empty or null!", null, null);
-//      }
-//      a2 = "AAFdCvduAEDCf0PC99RLR2g67YnCvWOZgpbEltorQxqGhpr_5JOc0SA80fy-9VYT3wPM9kV-GpKj8g0gWE30Lued8U84yXax";
-//      Log.v("qiao","===getA2===a2="+a2);
+      String a2;
+      if (isTest) {
+        a2 = "AAFdCvduAEDCf0PC99RLR2g67YnCvWOZgpbEltorQxqGhpr_5JOc0SA80fy-9VYT3wPM9kV-GpKj8g0gWE30Lued8U84yXax";
+      } else {
+        a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
+      }
       result.success(a2);
-
     } else if (methodName.equals("getLoginName")) {
       result.success(CommonBase.getLoginName());
     } else if (methodName.equals("showToast")) {
       String toastContent = call.argument("toastContent");
       Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
     } else if (methodName.equals("getAccount")){
-      result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+      if (isTest) {
+        result.success("jd010713");
+      } else {
+        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+      }
     } else {
       result.notImplemented();
     }
