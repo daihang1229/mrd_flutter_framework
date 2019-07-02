@@ -55,7 +55,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       String toastContent = call.argument("toastContent");
       Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
     } else if (methodName.equals("getAccount")){
-      result.success(CommonBase.getDriverCode());
+      result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
     } else {
       result.notImplemented();
     }
