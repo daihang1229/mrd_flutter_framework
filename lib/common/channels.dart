@@ -6,6 +6,7 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
   static String pin;
   static String a2;
   static String loginName;
+  static String account;
 
   static getCommonParams() async {
     try {
@@ -19,6 +20,12 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
       if (a2 == null || a2.isEmpty) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
         CacheUtil.instance.putA2(a2);
+      }
+
+      account = CacheUtil.instance.getAccount();
+      if (account == null || account.isEmpty) {
+        account = await COMMON_CHANNEL.invokeMethod("getAccount");
+        CacheUtil.instance.putAccount(account);
       }
 
 //      loginName = await COMMON_CHANNEL.invokeMethod("getLoginName");

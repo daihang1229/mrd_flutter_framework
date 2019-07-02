@@ -37,16 +37,16 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
 //      if (TextUtils.isEmpty(pin)) {
 //        result.error("pin is empty or null!", null, null);
 //      }
-      Log.v("qiao","===getPin===pin="+pin);
-      pin = "jd010713";
+//      Log.v("qiao","===getPin===pin="+pin);
+//      pin = "jd010713";
       result.success(pin);
     } else if (methodName.equals("getA2")) {
       String a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
 //      if (TextUtils.isEmpty(a2)) {
 //        result.error("a2 is empty or null!", null, null);
 //      }
-      a2 = "AAFdCvduAEDCf0PC99RLR2g67YnCvWOZgpbEltorQxqGhpr_5JOc0SA80fy-9VYT3wPM9kV-GpKj8g0gWE30Lued8U84yXax";
-      Log.v("qiao","===getA2===a2="+a2);
+//      a2 = "AAFdCvduAEDCf0PC99RLR2g67YnCvWOZgpbEltorQxqGhpr_5JOc0SA80fy-9VYT3wPM9kV-GpKj8g0gWE30Lued8U84yXax";
+//      Log.v("qiao","===getA2===a2="+a2);
       result.success(a2);
 
     } else if (methodName.equals("getLoginName")) {
@@ -54,8 +54,9 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     } else if (methodName.equals("showToast")) {
       String toastContent = call.argument("toastContent");
       Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
-    }
-    else {
+    } else if (methodName.equals("getAccount")){
+      result.success(CommonBase.getDriverCode());
+    } else {
       result.notImplemented();
     }
   }
