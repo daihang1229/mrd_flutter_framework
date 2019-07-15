@@ -21,7 +21,7 @@ class EmptyWidget extends StatelessWidget{
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             new Container(
-              child: new Image.asset('assets/images/no_date_icon.png',),
+              child: new Image.asset('images/no_date_icon.png',package: 'mrd_flutter_framworks'),
               margin: const EdgeInsets.only(bottom: 10.0),
             ),
             new Container(
