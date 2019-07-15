@@ -6,7 +6,7 @@ enum UIState{
   STATE_LOADING,
   STATE_CONTENT,
 //  STATE_NET_ERROR,
-//  STATE_NO_DATE,
+  STATE_NO_DATE,
 //  STATE_SHOW_MESSAGE,
   STATE_SHOW_MESSAGE_NO_IMAGE
 }
@@ -23,12 +23,14 @@ class JDBaseFrame {
   String message = '';
   bool showButton = true;
   int requestMode;
+  final String text;
+  final String buttonText;
 
-  JDBaseFrame(this.myState,this.refreshOperationHandler);
+  JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新'});
 
   void showNoDateWidget(){
     myState.setState((){
-//      uiState = UIState.STATE_NO_DATE;
+      uiState = UIState.STATE_NO_DATE;
     });
   }
 
@@ -72,9 +74,9 @@ class JDBaseFrame {
       case UIState.STATE_CONTENT:
         return contentWidget;
         break;
-//      case UIState.STATE_NO_DATE:
-//        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,);
-//        break;
+      case UIState.STATE_NO_DATE:
+        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,);
+        break;
 //      case UIState.STATE_NET_ERROR:
 //        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,);
 //        break;

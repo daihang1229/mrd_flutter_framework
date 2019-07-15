@@ -30,3 +30,5 @@ part 'package:mrd_flutter_framworks/widget/base_frame.dart';
 part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_no_image_empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/jd_app_bar.dart';
+part 'package:mrd_flutter_framworks/widget/empty_widget.dart';
+part 'package:mrd_flutter_framworks/widget/text_button.dart';
