@@ -18,6 +18,7 @@ part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 part 'package:mrd_flutter_framworks/util/ToastUtils.dart';
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
+part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
