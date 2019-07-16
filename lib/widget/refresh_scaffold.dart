@@ -2,7 +2,7 @@ part of jd.mrd_flutter_frameworks;
 
 
 
-typedef void OnLoadMore(bool up);
+typedef void OnLoadMore();
 
 class RefreshScaffold extends StatefulWidget {
   const RefreshScaffold(
