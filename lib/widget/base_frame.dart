@@ -8,7 +8,8 @@ enum UIState{
 //  STATE_NET_ERROR,
   STATE_NO_DATE,
 //  STATE_SHOW_MESSAGE,
-  STATE_SHOW_MESSAGE_NO_IMAGE
+  STATE_SHOW_MESSAGE_NO_IMAGE,
+  STATE_SHOW_TRANSLUCENCE_LOADING
 }
 
 typedef void RefreshOperationHandler();
@@ -69,6 +70,12 @@ class JDBaseFrame {
     });
   }
 
+  void showLoadingTranslucenceWidget(){
+    myState.setState((){
+      uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
+    });
+  }
+
   Widget buidStateWidget(Widget contentWidget){
     switch(uiState){
       case UIState.STATE_CONTENT:
@@ -88,6 +95,9 @@ class JDBaseFrame {
 //        break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return new ShowMessageNoImageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
+        break;
+      case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
+        return new LoadingTranslucenceWidget(contentWidget);
         break;
     }
     return null;
