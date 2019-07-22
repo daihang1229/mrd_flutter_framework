@@ -36,6 +36,7 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
 
           new Container(
             child: new Text(message,
+              maxLines: 10,
               style: new TextStyle(fontSize: 12.0, color: Colors.black45,),),
           ),
           new Container(
