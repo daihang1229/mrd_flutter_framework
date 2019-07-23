@@ -61,6 +61,12 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       } else {
         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
       }
+    } else if (methodName.equals("openWebViewActivity")) {
+      if (isTest) {
+        result.success("tms20181016");
+      } else {
+        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+      }
     } else {
       result.notImplemented();
     }
