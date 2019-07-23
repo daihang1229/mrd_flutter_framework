@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
@@ -62,11 +63,9 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
       }
     } else if (methodName.equals("openWebViewActivity")) {
-      if (isTest) {
-        result.success("tms20181016");
-      } else {
-        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-      }
+      Boolean isNeedLogin = call.argument("isNeedLogin");
+      CommonJDWebViewActivity.openJDWebView(mRegistrar.context(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
+      result.success("");
     } else {
       result.notImplemented();
     }
