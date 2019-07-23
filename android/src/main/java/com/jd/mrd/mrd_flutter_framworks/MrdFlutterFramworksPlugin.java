@@ -37,7 +37,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     } else if (methodName.equals("getPin")) {
       String pin;
       if (isTest) {
-        pin = "jd010713";
+        pin = "tms20181016";
       } else {
         pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
       }
@@ -45,7 +45,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     } else if (methodName.equals("getA2")) {
       String a2;
       if (isTest) {
-        a2 = "AAFdCvduAEDCf0PC99RLR2g67YnCvWOZgpbEltorQxqGhpr_5JOc0SA80fy-9VYT3wPM9kV-GpKj8g0gWE30Lued8U84yXax";
+        a2 = "AAFdLdYpAEB1TxoF4l1ycw_4nS4sqCEK_ypFiXYiZWdQB6YjsdkXfmcF8Hj6NF4rlTxyfL94Mn1KbXHIEkZNw7tjIZfVql66";
       } else {
         a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
       }
@@ -57,7 +57,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
     } else if (methodName.equals("getAccount")){
       if (isTest) {
-        result.success("jd010713");
+        result.success("tms20181016");
       } else {
         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
       }

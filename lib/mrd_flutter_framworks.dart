@@ -19,7 +19,8 @@ part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 part 'package:mrd_flutter_framworks/util/ToastUtils.dart';
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
-part 'package:mrd_flutter_framworks/util/event_bus.dart';
+part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
+part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
@@ -30,5 +31,7 @@ part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/refresh_scaffold.dart';
 part 'package:mrd_flutter_framworks/widget/base_frame.dart';
 part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
+part 'package:mrd_flutter_framworks/widget/loading_translucence_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_no_image_empty_widget.dart';
-part 'package:mrd_flutter_framworks/widget/jd_app_bar.dart';
+part 'package:mrd_flutter_framworks/widget/empty_widget.dart';
+part 'package:mrd_flutter_framworks/widget/text_button.dart';

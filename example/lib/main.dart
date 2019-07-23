@@ -14,11 +14,15 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   String _platformVersion = 'Unknown';
-
+  JDBaseFrame jdBaseFrame;
   @override
   void initState() {
     super.initState();
     initPlatformState();
+    jdBaseFrame = new JDBaseFrame(this,() {
+
+    });
+    jdBaseFrame.showLoadingTranslucenceWidget();
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
@@ -50,8 +54,13 @@ class _MyAppState extends State<MyApp> {
         appBar: AppBar(
           title: const Text('Plugin example app'),
         ),
-        body: Center(
-          child: new ProgressView(),
+//        body: Center(
+//          child: new ProgressView(),
+//        ),
+        body: jdBaseFrame.buidStateWidget(
+          new Container(
+            child: Text('dfasdfasdf'),
+          )
         ),
       ),
     );
