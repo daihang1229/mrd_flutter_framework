@@ -21,6 +21,7 @@ dependencies:
   event_bus: ^1.1.0
   # https://github.com/peng8350/flutter_pulltorefresh
   pull_to_refresh: ^1.4.4
+  url_launcher: 3.0.3
   # https://github.com/Sky24n/flustars
 #  flustars: ^0.2.6+1
 
