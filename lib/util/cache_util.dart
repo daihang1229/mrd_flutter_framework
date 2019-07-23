@@ -1,6 +1,9 @@
+
 part of jd.mrd_flutter_frameworks;
 
+
 class CacheUtil {
+
   factory CacheUtil() => _getInstance();
 
   static CacheUtil get instance => _getInstance();

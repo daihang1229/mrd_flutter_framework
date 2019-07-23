@@ -5,6 +5,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:flutter/services.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
 import 'dart:async';
+import 'package:event_bus/event_bus.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:flutter/services.dart';
 //import 'package:flustars/flustars.dart';
@@ -18,6 +19,7 @@ part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 part 'package:mrd_flutter_framworks/util/ToastUtils.dart';
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
+part 'package:mrd_flutter_framworks/util/event_bus.dart';
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
