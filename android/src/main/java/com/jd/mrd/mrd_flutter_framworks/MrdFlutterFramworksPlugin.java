@@ -64,7 +64,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       }
     } else if (methodName.equals("openWebViewActivity")) {
       Boolean isNeedLogin = call.argument("isNeedLogin");
-      CommonJDWebViewActivity.openJDWebView(mRegistrar.context(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
+      CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
       result.success("");
     } else {
       result.notImplemented();
