@@ -5,7 +5,6 @@ mixin CommonChannel {
 static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
   static String pin;
   static String a2;
-  static String loginName;
   static String account;
   static int  developModeType;
   static initCommonParams() async {
@@ -35,7 +34,6 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
         CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY,account);
       }
 
-//      loginName = await COMMON_CHANNEL.invokeMethod("getLoginName");
     } on PlatformException catch (e) {
       print(e.message);
     }
