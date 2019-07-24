@@ -71,34 +71,36 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
       result.success("");
     } else if (methodName.equals("router")) {
-      String actionKey = "router_action";
-      HashMap<String, Object> arguments = call.arguments();
+      try {
+        String actionKey = "router_action";
+        HashMap<String, Object> arguments = call.arguments();
 
-      Intent intent = new Intent((String) arguments.get(actionKey));
-      Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-      while (iter.hasNext()) {
-        Map.Entry<String, Object> entry = iter.next();
-        String key = entry.getKey();
-        if (!actionKey.equals(key)) {
-          Object value = entry.getValue();
-          if (value != null) {
-            if (value instanceof String) {
-              intent.putExtra(key, (String) value);
-            } else if (value instanceof Number) {
-              intent.putExtra(key, ((Number) value).longValue());
-            } else if(value instanceof Boolean){
-              intent.putExtra(key,((Boolean) value).booleanValue());
+        Intent intent = new Intent((String) arguments.get(actionKey));
+        Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
+        while (iter.hasNext()) {
+          Map.Entry<String, Object> entry = iter.next();
+          String key = entry.getKey();
+          if (!actionKey.equals(key)) {
+            Object value = entry.getValue();
+            if (value != null) {
+              if (value instanceof String) {
+                intent.putExtra(key, (String) value);
+              } else if (value instanceof Number) {
+                intent.putExtra(key, ((Number) value).longValue());
+              } else if(value instanceof Boolean){
+                intent.putExtra(key,((Boolean) value).booleanValue());
+              }
             }
           }
         }
-      }
-      try {
+        intent.addCategory(Intent.CATEGORY_DEFAULT);
         mRegistrar.activity().startActivity(intent);
       } catch (Exception e) {
         e.printStackTrace();
+        result.success(false);
+        return;
       }
-      result.success("");
-
+      result.success(true);
     } else {
       result.notImplemented();
     }
