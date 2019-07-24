@@ -11,6 +11,10 @@ import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
 
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
@@ -66,6 +70,35 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       Boolean isNeedLogin = call.argument("isNeedLogin");
       CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
       result.success("");
+    } else if (methodName.equals("router")) {
+      String actionKey = "router_action";
+      HashMap<String, Object> arguments = call.arguments();
+
+      Intent intent = new Intent((String) arguments.get(actionKey));
+      Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
+      while (iter.hasNext()) {
+        Map.Entry<String, Object> entry = iter.next();
+        String key = entry.getKey();
+        if (!actionKey.equals(key)) {
+          Object value = entry.getValue();
+          if (value != null) {
+            if (value instanceof String) {
+              intent.putExtra(key, (String) value);
+            } else if (value instanceof Number) {
+              intent.putExtra(key, ((Number) value).longValue());
+            } else if(value instanceof Boolean){
+              intent.putExtra(key,((Boolean) value).booleanValue());
+            }
+          }
+        }
+      }
+      try {
+        mRegistrar.activity().startActivity(intent);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+      result.success("");
+
     } else {
       result.notImplemented();
     }

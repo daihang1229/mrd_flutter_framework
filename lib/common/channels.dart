@@ -34,28 +34,26 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
     }
   }
 
-static openWebViewActivity(String url, {String title = "",bool isNeedLogin = false}) async {
+static openWebViewActivity(String url,
+    {String title = "", bool isNeedLogin = false}) async {
   try {
-      dynamic result = await COMMON_CHANNEL.invokeMethod("openWebViewActivity",{'url': url, 'title': title,"isNeedLogin":isNeedLogin});
+    dynamic result = await COMMON_CHANNEL.invokeMethod("openWebViewActivity",
+        {'url': url, 'title': title, "isNeedLogin": isNeedLogin});
   } on PlatformException catch (e) {
     print(e.message);
   }
 }
-//  static onBackPress() async {
-//    try {
-//      await COMMON_CHANNEL.invokeMethod("onBackPress");
-//    } on PlatformException catch (e) {
-//      print(e.message);
-//    }
-//  }
-//
-//  static Future<String> scan() async {
-//    String barcode = "";
-//    try {
-//      barcode = await COMMON_CHANNEL.invokeMethod("scanBarCode");
-//    } on PlatformException {
-//      barcode = "";
-//    }
-//    return barcode;
-//  }
+
+static router(String action, {Map<String, dynamic> args}) async {
+  try {
+    if (args == null) {
+      args = {};
+    }
+    args["router_action"] = action;
+    dynamic result = await COMMON_CHANNEL.invokeMethod(
+        "router", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
 }
