@@ -39,6 +39,9 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     String methodName = call.method;
     if (methodName.equals("getPlatformVersion")) {
       result.success("Android " + android.os.Build.VERSION.RELEASE);
+    } else if (methodName.equals("getDevelopModeType")) {
+      int tempDevelopModeType = 0;//0 测试  1 预发  2正式
+      result.success(isTest ? tempDevelopModeType : CommonBase.getDevelopModeType());
     } else if (methodName.equals("getPin")) {
       String pin;
       if (isTest) {
@@ -67,42 +70,50 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
       }
     } else if (methodName.equals("openWebViewActivity")) {
-      Boolean isNeedLogin = call.argument("isNeedLogin");
-      CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
-      result.success("");
+      openWebViewActivity(call, result);
     } else if (methodName.equals("router")) {
-      try {
-        String actionKey = "router_action";
-        HashMap<String, Object> arguments = call.arguments();
-
-        Intent intent = new Intent((String) arguments.get(actionKey));
-        Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-        while (iter.hasNext()) {
-          Map.Entry<String, Object> entry = iter.next();
-          String key = entry.getKey();
-          if (!actionKey.equals(key)) {
-            Object value = entry.getValue();
-            if (value != null) {
-              if (value instanceof String) {
-                intent.putExtra(key, (String) value);
-              } else if (value instanceof Number) {
-                intent.putExtra(key, ((Number) value).longValue());
-              } else if(value instanceof Boolean){
-                intent.putExtra(key,((Boolean) value).booleanValue());
-              }
-            }
-          }
-        }
-        intent.addCategory(Intent.CATEGORY_DEFAULT);
-        mRegistrar.activity().startActivity(intent);
-      } catch (Exception e) {
-        e.printStackTrace();
-        result.success(false);
-        return;
-      }
-      result.success(true);
+      router(call, result);
     } else {
       result.notImplemented();
     }
+  }
+
+  private void openWebViewActivity(MethodCall call, Result result) {
+    Boolean isNeedLogin = call.argument("isNeedLogin");
+    CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
+    result.success("");
+  }
+
+  private void router(MethodCall call, Result result) {
+    try {
+      String actionKey = "router_action";
+      HashMap<String, Object> arguments = call.arguments();
+
+      Intent intent = new Intent((String) arguments.get(actionKey));
+      Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
+      while (iter.hasNext()) {
+        Map.Entry<String, Object> entry = iter.next();
+        String key = entry.getKey();
+        if (!actionKey.equals(key)) {
+          Object value = entry.getValue();
+          if (value != null) {
+            if (value instanceof String) {
+              intent.putExtra(key, (String) value);
+            } else if (value instanceof Number) {
+              intent.putExtra(key, ((Number) value).longValue());
+            } else if(value instanceof Boolean){
+              intent.putExtra(key,((Boolean) value).booleanValue());
+            }
+          }
+        }
+      }
+      intent.addCategory(Intent.CATEGORY_DEFAULT);
+      mRegistrar.activity().startActivity(intent);
+    } catch (Exception e) {
+      e.printStackTrace();
+      result.success(false);
+      return;
+    }
+    result.success(true);
   }
 }

@@ -17,42 +17,43 @@ class CacheUtil {
     return _instance;
   }
 
-  static const String _PIN_KEY = "pin_key";
-  static const String _A2_KEY = "a2_key";
-  static const String _ACCOUNT_KEY = "account_key";
-  Map<String, String> _commonParamCache = <String, String>{};
+  static const String PIN_KEY = "pin_key";
+  static const String A2_KEY = "a2_key";
+  static const String ACCOUNT_KEY = "account_key";
+  static const String DEVELOP_MODE_TYPE = "developMode_type";
+  Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
   CacheUtil._internal();
 
-  void putPin(String pin) {
-    _commonParamCache[_PIN_KEY] = pin;
-  }
 
   String getPin() {
-    if (_commonParamCache.containsKey(_PIN_KEY)) {
-      return _commonParamCache[_PIN_KEY];
+    if (_commonParamCache.containsKey(PIN_KEY)) {
+      return _commonParamCache[PIN_KEY];
     }
     return null;
   }
 
-  void putA2(String a2) {
-    _commonParamCache[_A2_KEY] = a2;
+  int getDevelopModeType() {
+    if (_commonParamCache.containsKey(DEVELOP_MODE_TYPE)) {
+      return _commonParamCache[DEVELOP_MODE_TYPE];
+    }
+    return null;
   }
 
   String getA2() {
-    if (_commonParamCache.containsKey(_A2_KEY)) {
-      return _commonParamCache[_A2_KEY];
+    if (_commonParamCache.containsKey(A2_KEY)) {
+      return _commonParamCache[A2_KEY];
     }
     return null;
   }
 
-  void putAccount(String account) {
-    _commonParamCache[_ACCOUNT_KEY] = account;
+  void putCache(String key,dynamic value) {
+    _commonParamCache[key] = value;
   }
 
   String getAccount() {
-    if (_commonParamCache.containsKey(_ACCOUNT_KEY)) {
-      return _commonParamCache[_ACCOUNT_KEY];
+    if (_commonParamCache.containsKey(ACCOUNT_KEY)) {
+      return _commonParamCache[ACCOUNT_KEY];
     }
     return null;
   }

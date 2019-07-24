@@ -2,6 +2,13 @@ group 'com.jd.mrd.mrd_flutter_framworks'
 version '1.0-SNAPSHOT'
 
 buildscript {
+
+    configurations.all {
+        resolutionStrategy {
+            cacheChangingModulesFor 0, 'minutes'
+            cacheDynamicVersionsFor 0, 'minutes'
+        }
+    }
     repositories {
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
@@ -13,6 +20,13 @@ buildscript {
 }
 
 rootProject.allprojects {
+    configurations.all {
+        resolutionStrategy {
+            cacheChangingModulesFor 0, 'minutes'
+            cacheDynamicVersionsFor 0, 'minutes'
+        }
+    }
+
     repositories {
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }

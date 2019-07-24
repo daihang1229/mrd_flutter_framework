@@ -7,25 +7,32 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
   static String a2;
   static String loginName;
   static String account;
-
-  static getCommonParams() async {
+  static int  developModeType;
+  static initCommonParams() async {
     try {
+
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
         pin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putPin(pin);
+        CacheUtil.instance.putCache(CacheUtil.PIN_KEY,pin);
+      }
+
+      developModeType = CacheUtil.instance.getDevelopModeType();
+      if (developModeType == null) {
+        developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
+        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE,developModeType);
       }
 
       a2 = CacheUtil.instance.getA2();
       if (a2 == null || a2.isEmpty) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
-        CacheUtil.instance.putA2(a2);
+        CacheUtil.instance.putCache(CacheUtil.A2_KEY,a2);
       }
 
       account = CacheUtil.instance.getAccount();
       if (account == null || account.isEmpty) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
-        CacheUtil.instance.putAccount(account);
+        CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY,account);
       }
 
 //      loginName = await COMMON_CHANNEL.invokeMethod("getLoginName");
