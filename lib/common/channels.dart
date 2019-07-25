@@ -39,15 +39,17 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
     }
   }
 
-static openWebViewActivity(String url,
-    {String title = "", bool isNeedLogin = false}) async {
-  try {
-    dynamic result = await COMMON_CHANNEL.invokeMethod("router",
-        {'url': url, 'title': title, "isNeedLogin": isNeedLogin});
-  } on PlatformException catch (e) {
-    print(e.message);
+//await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin});
+
+  static openWebViewActivity(String url,
+      {String title = "", bool isNeedLogin = false}) async {
+    Map<String, dynamic> args = {
+      'url': url,
+      'title': title,
+      "isNeedLogin": isNeedLogin
+    };
+    await router("com.jd.mrd.driver.action.COMMON_JDWEBVIEW", args: args);
   }
-}
 
 static openFeedback() async {
   try {
