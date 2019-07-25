@@ -69,19 +69,11 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       } else {
         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
       }
-    } else if (methodName.equals("openWebViewActivity")) {
-      openWebViewActivity(call, result);
     } else if (methodName.equals("router")) {
       router(call, result);
     } else {
       result.notImplemented();
     }
-  }
-
-  private void openWebViewActivity(MethodCall call, Result result) {
-    Boolean isNeedLogin = call.argument("isNeedLogin");
-    CommonJDWebViewActivity.openJDWebView(mRegistrar.activity(),call.argument("url"),call.argument("title"),isNeedLogin != null ? isNeedLogin: false);
-    result.success("");
   }
 
   private void router(MethodCall call, Result result) {
