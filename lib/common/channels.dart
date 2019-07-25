@@ -42,7 +42,7 @@ static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_fra
 static openWebViewActivity(String url,
     {String title = "", bool isNeedLogin = false}) async {
   try {
-    dynamic result = await COMMON_CHANNEL.invokeMethod("openWebViewActivity",
+    dynamic result = await COMMON_CHANNEL.invokeMethod("router",
         {'url': url, 'title': title, "isNeedLogin": isNeedLogin});
   } on PlatformException catch (e) {
     print(e.message);
