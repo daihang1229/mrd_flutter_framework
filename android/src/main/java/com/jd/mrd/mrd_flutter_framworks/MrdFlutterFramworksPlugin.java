@@ -85,7 +85,8 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     }
   }
   private void logout(MethodCall call, Result result) {
-    boolean promptLoginStateInvalid = (Boolean)call.arguments().get("promptLoginStateInvalid");
+    HashMap<String, Object> arguments = call.arguments();
+    boolean promptLoginStateInvalid = (Boolean)arguments.get("promptLoginStateInvalid");
     UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
     result.success(true);
   }
