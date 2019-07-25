@@ -61,4 +61,14 @@ static router(String action, {Map<String, dynamic> args}) async {
     print(e.message);
   }
 }
+static Future logout({bool promptLoginStateInvalid = false}) async {
+  bool result = false;
+  try {
+    result =  await COMMON_CHANNEL.invokeMethod(
+        "logout", {"promptLoginStateInvalid":promptLoginStateInvalid});
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+  return result;
+}
 }

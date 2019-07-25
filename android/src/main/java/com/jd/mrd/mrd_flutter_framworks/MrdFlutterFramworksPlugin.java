@@ -7,6 +7,7 @@ import android.widget.Toast;
 
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
@@ -71,11 +72,17 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       }
     } else if (methodName.equals("router")) {
       router(call, result);
+    } else if (methodName.equals("logout")) {
+      logout(call, result);
     } else {
       result.notImplemented();
     }
   }
-
+  private void logout(MethodCall call, Result result) {
+    boolean promptLoginStateInvalid = call.arguments().get("promptLoginStateInvalid");
+    UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+    result.success(true);
+  }
   private void router(MethodCall call, Result result) {
     try {
       String actionKey = "router_action";
