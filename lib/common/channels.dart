@@ -49,6 +49,14 @@ static openWebViewActivity(String url,
   }
 }
 
+static openFeedback() async {
+  try {
+    dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
+
 static router(String action, {Map<String, dynamic> args}) async {
   try {
     if (args == null) {

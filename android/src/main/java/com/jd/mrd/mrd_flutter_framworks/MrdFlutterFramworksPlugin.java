@@ -21,6 +21,8 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
+import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
+import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 
 /** MrdFlutterFramworksPlugin */
 public class MrdFlutterFramworksPlugin implements MethodCallHandler {
@@ -74,17 +76,24 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       router(call, result);
     } else if (methodName.equals("logout")) {
       logout(call, result);
-    } else if(methodName.equals("gotoFeedback")){
-//      Intent intent = new Intent();
-//      PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", LoginUtils.getHelper(MrdApplication.getInstance()).getPin(), LoginUtils.getHelper(MrdApplication.getInstance()).getA2(), CommonBase.getLoginName());
-//      intent.putExtra("feedback_bean", passportLoginFeedbackBean);
-//      intent.setClass(this, FeedbackWebActivity.class);
-//      startActivity(intent);
+    } else if(methodName.equals("openFeedback")){
+      openFeedback(result);
     } else{
       result.notImplemented();
     }
   }
-  private void logout(MethodCall call, Result result) {
+
+    private void openFeedback(Result result) {
+        String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
+        Intent intent = new Intent();
+        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance()).getA2(),pin);
+        intent.putExtra("feedback_bean", passportLoginFeedbackBean);
+        intent.setClass(mRegistrar.activity(), FeedbackWebActivity.class);
+        mRegistrar.activity().startActivity(intent);
+        result.success(true);
+    }
+
+    private void logout(MethodCall call, Result result) {
     HashMap<String, Object> arguments = call.arguments();
     boolean promptLoginStateInvalid = (Boolean)arguments.get("promptLoginStateInvalid");
     UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
