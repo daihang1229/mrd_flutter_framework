@@ -74,12 +74,18 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
       router(call, result);
     } else if (methodName.equals("logout")) {
       logout(call, result);
-    } else {
+    } else if(methodName.equals("gotoFeedback")){
+//      Intent intent = new Intent();
+//      PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", LoginUtils.getHelper(MrdApplication.getInstance()).getPin(), LoginUtils.getHelper(MrdApplication.getInstance()).getA2(), CommonBase.getLoginName());
+//      intent.putExtra("feedback_bean", passportLoginFeedbackBean);
+//      intent.setClass(this, FeedbackWebActivity.class);
+//      startActivity(intent);
+    } else{
       result.notImplemented();
     }
   }
   private void logout(MethodCall call, Result result) {
-    boolean promptLoginStateInvalid = call.arguments().get("promptLoginStateInvalid");
+    boolean promptLoginStateInvalid = (Boolean)call.arguments().get("promptLoginStateInvalid");
     UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
     result.success(true);
   }
