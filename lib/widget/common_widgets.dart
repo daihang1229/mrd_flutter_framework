@@ -31,7 +31,7 @@ createCommonAppBar(String title,
       ],),), onTap: onBack ?? () => Navigator.of(context).pop());
     }),
     centerTitle: centerTitle,
-    backgroundColor: Color(0xffF9F9F9),
+    backgroundColor: Color(0xffffffff),
   );
 }
 
