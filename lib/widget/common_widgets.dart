@@ -1,7 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
 
-
 ///通用appBar
 createCommonAppBar(String title,
     {VoidCallback onBack,
@@ -14,21 +13,23 @@ createCommonAppBar(String title,
     actions: actions,
     titleSpacing: 0,
     elevation: 0.0,
-    title: InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 10,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
-      Image.asset(
-        'images/back_btn_icon.png',
-        package: 'individual_driver',
-        alignment: Alignment.centerLeft,
-      ),
-      SizedBox(width: 3,),
-      Text(
-        title,
-        style: TextStyle(
-          color: color,
-          fontSize: fontSize,
+    title: Builder(builder: (context){
+      return InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 10,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+        Image.asset(
+          'images/back_btn_icon.png',
+          package: 'individual_driver',
+          alignment: Alignment.centerLeft,
         ),
-      )
-    ],),), onTap: onBack ?? () => Navigator.of(context).pop()),
+        SizedBox(width: 3,),
+        Text(
+          title,
+          style: TextStyle(
+            color: color,
+            fontSize: fontSize,
+          ),
+        )
+      ],),), onTap: onBack ?? () => Navigator.of(context).pop());
+    }),
     centerTitle: centerTitle,
     backgroundColor: Color(0xffF9F9F9),
   );
