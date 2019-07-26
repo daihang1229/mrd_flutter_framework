@@ -30,12 +30,18 @@ class JDBaseFrame {
   JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新'});
 
   void showNoDateWidget(){
+    if(!myState.mounted){
+      return;
+    }
     myState.setState((){
       uiState = UIState.STATE_NO_DATE;
     });
   }
 
   void showNetErrorWidget(){
+    if(!myState.mounted){
+      return;
+    }
     myState.setState((){
 //      uiState = UIState.STATE_NET_ERROR;
     });
@@ -43,18 +49,28 @@ class JDBaseFrame {
 
   void showContentWidget(){
     print("");
+    if(!myState.mounted){
+      return;
+    }
     myState.setState((){
       uiState = UIState.STATE_CONTENT;
     });
   }
 
   void showLoadingWidget(){
+    if(!myState.mounted){
+      return;
+    }
     myState.setState((){
       uiState = UIState.STATE_LOADING;
     });
   }
 
   void showMessageWidget(String message,bool showButton){
+    if(!myState.mounted){
+      return;
+    }
+
     this.message = message;
     this.showButton = showButton;
     myState.setState((){
@@ -63,6 +79,10 @@ class JDBaseFrame {
   }
 
   void showMessageNoImageWidget(String message,bool showButton){
+    if(!myState.mounted){
+      return;
+    }
+
     this.message = message;
     this.showButton = showButton;
     myState.setState((){
@@ -71,6 +91,10 @@ class JDBaseFrame {
   }
 
   void showLoadingTranslucenceWidget(){
+    if(!myState.mounted){
+      return;
+    }
+
     myState.setState((){
       uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
     });
