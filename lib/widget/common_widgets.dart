@@ -5,34 +5,30 @@ part of jd.mrd_flutter_frameworks;
 ///通用appBar
 createCommonAppBar(String title,
     {VoidCallback onBack,
-    Color color = Colors.black,
-    double fontSize = 16.0,
-    bool centerTitle = false,
-    List<Widget> actions = const [],
-    bool showLeading = true}) {
+      Color color = const Color(0xff404040),
+      double fontSize = 16.0,
+      bool centerTitle = false,
+      List<Widget> actions = const []}) {
   return AppBar(
-    leading: showLeading
-        ? Builder(builder: (context) {
-            return IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios,
-                  color: Colors.black,
-                  size: 16.0,
-                ),
-                onPressed: onBack ?? () => Navigator.of(context).pop());
-          })
-        : null,
+    automaticallyImplyLeading: false,
     actions: actions,
-    titleSpacing: showLeading ? 0.0 : NavigationToolbar.kMiddleSpacing,
+    titleSpacing: 0,
     elevation: 0.0,
-    title: Text(
-      title,
-      style: TextStyle(
-        color: color,
-        fontSize: fontSize,
-        fontWeight: FontWeight.bold,
+    title: InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 10,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      Image.asset(
+        'images/back_btn_icon.png',
+        package: 'individual_driver',
+        alignment: Alignment.centerLeft,
       ),
-    ),
+      SizedBox(width: 3,),
+      Text(
+        title,
+        style: TextStyle(
+          color: color,
+          fontSize: fontSize,
+        ),
+      )
+    ],),), onTap: onBack ?? () => Navigator.of(context).pop()),
     centerTitle: centerTitle,
     backgroundColor: Color(0xffF9F9F9),
   );
