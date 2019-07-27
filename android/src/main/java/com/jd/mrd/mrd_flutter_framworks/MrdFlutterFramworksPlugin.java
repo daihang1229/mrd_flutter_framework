@@ -28,7 +28,7 @@ import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 public class MrdFlutterFramworksPlugin implements MethodCallHandler {
 
   //正式包要改成false
-  private static final boolean isTest = true;
+  private static final boolean isTest = false;
   private static Registrar mRegistrar;
   /** Plugin registration. */
   public static void registerWith(Registrar registrar) {
