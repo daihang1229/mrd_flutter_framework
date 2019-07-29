@@ -15,7 +15,7 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    if(message.length > 30) {
+    if(message.length > 50) {
       message = '接口返回异常';
     }
     Widget noButtonWidget = new Container(
