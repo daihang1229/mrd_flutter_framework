@@ -26,6 +26,7 @@ dependencies:
   url_launcher: 3.0.3
   # https://github.com/Sky24n/flustars
 #  flustars: ^0.2.6+1
+  flutter_lifecycle_state: 1.0.0
 
 dev_dependencies:
   flutter_test:
