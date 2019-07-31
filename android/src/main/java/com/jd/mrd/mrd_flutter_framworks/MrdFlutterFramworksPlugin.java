@@ -11,10 +11,12 @@ import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
+import com.tencent.stat.StatService;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Properties;
 
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
@@ -24,69 +26,90 @@ import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
 import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 
-/** MrdFlutterFramworksPlugin */
+/**
+ * MrdFlutterFramworksPlugin
+ */
 public class MrdFlutterFramworksPlugin implements MethodCallHandler {
 
-  //正式包要改成false
-  private static final boolean isTest = false;
-  private static Registrar mRegistrar;
-  /** Plugin registration. */
-  public static void registerWith(Registrar registrar) {
-    mRegistrar = registrar;
-    final MethodChannel channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
-    channel.setMethodCallHandler(new MrdFlutterFramworksPlugin());
-  }
+    //正式包要改成false
+    private static final boolean isTest = false;
+    private static Registrar mRegistrar;
 
-  @Override
-  public void onMethodCall(MethodCall call, Result result) {
-    String methodName = call.method;
-    if (methodName.equals("getPlatformVersion")) {
-      result.success("Android " + android.os.Build.VERSION.RELEASE);
-    } else if (methodName.equals("getDevelopModeType")) {
-      int tempDevelopModeType = 0;//0 测试  1 预发  2正式
-      result.success(isTest ? tempDevelopModeType : CommonBase.getDevelopModeType());
-    } else if (methodName.equals("getPin")) {
-      String pin;
-      if (isTest) {
-        pin = "tms20181016";
-      } else {
-        pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
-      }
-      result.success(pin);
-    } else if (methodName.equals("getA2")) {
-      String a2;
-      if (isTest) {
-        a2 = "AAFdLdYpAEB1TxoF4l1ycw_4nS4sqCEK_ypFiXYiZWdQB6YjsdkXfmcF8Hj6NF4rlTxyfL94Mn1KbXHIEkZNw7tjIZfVql66";
-      } else {
-        a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
-      }
-      result.success(a2);
-    } else if (methodName.equals("getLoginName")) {
-      result.success(CommonBase.getLoginName());
-    } else if (methodName.equals("showToast")) {
-      String toastContent = call.argument("toastContent");
-      Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
-    } else if (methodName.equals("getAccount")){
-      if (isTest) {
-        result.success("tms20181016");
-      } else {
-        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-      }
-    } else if (methodName.equals("router")) {
-      router(call, result);
-    } else if (methodName.equals("logout")) {
-      logout(call, result);
-    } else if(methodName.equals("openFeedback")){
-      openFeedback(result);
-    } else{
-      result.notImplemented();
+    /**
+     * Plugin registration.
+     */
+    public static void registerWith(Registrar registrar) {
+        mRegistrar = registrar;
+        final MethodChannel channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
+        channel.setMethodCallHandler(new MrdFlutterFramworksPlugin());
     }
-  }
+
+    @Override
+    public void onMethodCall(MethodCall call, Result result) {
+        String methodName = call.method;
+        if (methodName.startsWith("get")) {
+            if (methodName.equals("getPlatformVersion")) {
+                result.success("Android " + android.os.Build.VERSION.RELEASE);
+            } else if (methodName.equals("getDevelopModeType")) {
+                int tempDevelopModeType = 0;//0 测试  1 预发  2正式
+                result.success(isTest ? tempDevelopModeType : CommonBase.getDevelopModeType());
+            } else if (methodName.equals("getPin")) {
+                String pin;
+                if (isTest) {
+                    pin = "tms20181016";
+                } else {
+                    pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
+                }
+                result.success(pin);
+            } else if (methodName.equals("getA2")) {
+                String a2;
+                if (isTest) {
+                    a2 = "AAFdLdYpAEB1TxoF4l1ycw_4nS4sqCEK_ypFiXYiZWdQB6YjsdkXfmcF8Hj6NF4rlTxyfL94Mn1KbXHIEkZNw7tjIZfVql66";
+                } else {
+                    a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
+                }
+                result.success(a2);
+            } else if (methodName.equals("getLoginName")) {
+                result.success(CommonBase.getLoginName());
+            } else if (methodName.equals("getAccount")) {
+                if (isTest) {
+                    result.success("tms20181016");
+                } else {
+                    result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+                }
+            } else {
+                result.notImplemented();
+            }
+        } else if (methodName.startsWith("show")) {
+            if (methodName.equals("showToast")) {
+                String toastContent = call.argument("toastContent");
+                Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
+            } else
+                result.notImplemented();
+        } else if (methodName.startsWith("track")) {
+            if (methodName.equals("track")) {
+                track(call, result);
+            } else {
+                result.notImplemented();
+            }
+        } else {//不常用的放最后
+            if (methodName.equals("router")) {
+                router(call, result);
+            } else if (methodName.equals("logout")) {
+                logout(call, result);
+            } else if (methodName.equals("openFeedback")) {
+                openFeedback(result);
+            } else {
+                result.notImplemented();
+            }
+        }
+
+    }
 
     private void openFeedback(Result result) {
         String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
         Intent intent = new Intent();
-        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance()).getA2(),pin);
+        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance()).getA2(), pin);
         intent.putExtra("feedback_bean", passportLoginFeedbackBean);
         intent.setClass(mRegistrar.activity(), FeedbackWebActivity.class);
         mRegistrar.activity().startActivity(intent);
@@ -94,41 +117,65 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     }
 
     private void logout(MethodCall call, Result result) {
-    HashMap<String, Object> arguments = call.arguments();
-    boolean promptLoginStateInvalid = (Boolean)arguments.get("promptLoginStateInvalid");
-    UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
-    result.success(true);
-  }
-  private void router(MethodCall call, Result result) {
-    try {
-      String actionKey = "router_action";
-      HashMap<String, Object> arguments = call.arguments();
-
-      Intent intent = new Intent((String) arguments.get(actionKey));
-      Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-      while (iter.hasNext()) {
-        Map.Entry<String, Object> entry = iter.next();
-        String key = entry.getKey();
-        if (!actionKey.equals(key)) {
-          Object value = entry.getValue();
-          if (value != null) {
-            if (value instanceof String) {
-              intent.putExtra(key, (String) value);
-            } else if (value instanceof Number) {
-              intent.putExtra(key, ((Number) value).longValue());
-            } else if(value instanceof Boolean){
-              intent.putExtra(key,((Boolean) value).booleanValue());
-            }
-          }
-        }
-      }
-      intent.addCategory(Intent.CATEGORY_DEFAULT);
-      mRegistrar.activity().startActivity(intent);
-    } catch (Exception e) {
-      e.printStackTrace();
-      result.success(false);
-      return;
+        HashMap<String, Object> arguments = call.arguments();
+        boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
+        UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+        result.success(true);
     }
-    result.success(true);
-  }
+
+    private void track(MethodCall call, Result result) {
+        try {
+            String track_event_key = "track_event_key";
+            HashMap<String, Object> arguments = call.arguments();
+
+            Properties mProperties = new Properties();
+            Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
+            while (iter.hasNext()) {
+                Map.Entry<String, Object> entry = iter.next();
+                String key = entry.getKey();
+                if (!track_event_key.equals(key) && entry.getValue()!=null) {
+                    mProperties.put(key, entry.getValue());
+                }
+            }
+            StatService.trackCustomKVEvent(MrdApplication.getInstance(), (String) arguments.get(track_event_key), mProperties);
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
+    }
+
+    private void router(MethodCall call, Result result) {
+        try {
+            String actionKey = "router_action";
+            HashMap<String, Object> arguments = call.arguments();
+
+            Intent intent = new Intent((String) arguments.get(actionKey));
+            Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
+            while (iter.hasNext()) {
+                Map.Entry<String, Object> entry = iter.next();
+                String key = entry.getKey();
+                if (!actionKey.equals(key)) {
+                    Object value = entry.getValue();
+                    if (value != null) {
+                        if (value instanceof String) {
+                            intent.putExtra(key, (String) value);
+                        } else if (value instanceof Number) {
+                            intent.putExtra(key, ((Number) value).longValue());
+                        } else if (value instanceof Boolean) {
+                            intent.putExtra(key, ((Boolean) value).booleanValue());
+                        }
+                    }
+                }
+            }
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
+            mRegistrar.activity().startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
+    }
 }

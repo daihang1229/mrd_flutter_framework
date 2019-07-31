@@ -58,15 +58,26 @@ static openFeedback() async {
     print(e.message);
   }
 }
-
-static router(String action, {Map<String, dynamic> args}) async {
+  static router(String action, {Map<String, dynamic> args}) async {
+    try {
+      if (args == null) {
+        args = {};
+      }
+      args["router_action"] = action;
+      dynamic result = await COMMON_CHANNEL.invokeMethod(
+          "router", args);
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+static track(String trackEventKey, {Map<String, dynamic> args}) async {
   try {
     if (args == null) {
       args = {};
     }
-    args["router_action"] = action;
+    args["track_event_key"] = trackEventKey;
     dynamic result = await COMMON_CHANNEL.invokeMethod(
-        "router", args);
+        "track", args);
   } on PlatformException catch (e) {
     print(e.message);
   }
