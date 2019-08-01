@@ -84,6 +84,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
+                result.success(true);
             } else
                 result.notImplemented();
         } else if (methodName.startsWith("track")) {
