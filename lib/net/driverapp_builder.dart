@@ -4,9 +4,12 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
   DriverAppWLWgHttpBuilder() : super() {
     setGwCallBack(this);
     setAppId(BaseConfigArgs.APP_ID.toString())
+        .setCookie(
+        "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
+        .setShowLog(BaseConfigArgs.isTest())
         .setSuccessCode(1)
         .setIsPostJson(true);
   }
