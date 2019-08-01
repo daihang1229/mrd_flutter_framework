@@ -10,6 +10,7 @@ import 'package:package_info/package_info.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:flutter/services.dart';
 //import 'package:flustars/flustars.dart';
+import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
 import 'dart:convert';
 /**bloc*/
@@ -37,3 +38,4 @@ part 'package:mrd_flutter_framworks/widget/loading_translucence_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_no_image_empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
+part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
