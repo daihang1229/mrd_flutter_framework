@@ -1,13 +1,22 @@
 part of jd.mrd_flutter_frameworks;
 
-class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack{
+class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   DriverAppWLWgHttpBuilder():super(){
-    setGwCallBack(this);
+
   }
 
   @override
   void onGWErrorCallBack(int code, String msg) {
-    // TODO: implement onGWErrorCallBack
+//    setGwCallBack(new MyGWCallBack());
+  }
+
+
+
+}
+
+class MyGWCallBack implements GWCallBack{
+  @override
+  void onGWErrorCallBack(int code, String msg) {
     if (143 == code) {
       CommonChannel.logout(promptLoginStateInvalid:true);
     }
