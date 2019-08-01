@@ -12,6 +12,10 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder  implements GWCallBack{
     }
   }
 
-
+  @override
+  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setPath(String path) {
+    super.setPath(path);
+    return setTag(path);
+  }
 
 }
