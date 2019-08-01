@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
   DriverAppWLWgHttpBuilder() : super() {
     setGwCallBack(this);
-    setAppId(ConfigArgs.APP_ID.toString())
+    setAppId(BaseConfigArgs.APP_ID.toString())
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
