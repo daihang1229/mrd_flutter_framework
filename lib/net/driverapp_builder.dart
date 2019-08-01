@@ -1,14 +1,20 @@
 part of jd.mrd_flutter_frameworks;
 
-class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder  implements GWCallBack{
-  DriverAppWLWgHttpBuilder():super(){
+class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
+  DriverAppWLWgHttpBuilder() : super() {
     setGwCallBack(this);
+    setAppId(ConfigArgs.APP_ID.toString())
+        .setClient(Platform.isAndroid ? "android" : "ios")
+        .setTicketType('app')
+        .setNetworkType(CommonChannel.developModeType)
+        .setSuccessCode(1)
+        .setIsPostJson(true);
   }
 
   @override
   void onGWErrorCallBack(int code, String msg) {
     if (143 == code) {
-      CommonChannel.logout(promptLoginStateInvalid:true);
+      CommonChannel.logout(promptLoginStateInvalid: true);
     }
   }
 
@@ -17,5 +23,4 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder  implements GWCallBack{
     super.setPath(path);
     return setTag(path);
   }
-
 }
