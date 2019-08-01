@@ -35,6 +35,10 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     private static final boolean isTest = false;
     private static Registrar mRegistrar;
 
+    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
+    private String testPin = "fengtengxiao";
+    private String testA2  = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
+
     /**
      * Plugin registration.
      */
@@ -48,15 +52,12 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     public void onMethodCall(MethodCall call, Result result) {
         String methodName = call.method;
         if (methodName.startsWith("get")) {
-            if (methodName.equals("getPlatformVersion")) {
-                result.success("Android " + android.os.Build.VERSION.RELEASE);
-            } else if (methodName.equals("getDevelopModeType")) {
-                int tempDevelopModeType = 0;//0 测试  1 预发  2正式
-                result.success(isTest ? tempDevelopModeType : CommonBase.getDevelopModeType());
+            if (methodName.equals("getDevelopModeType")) {
+                result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
             } else if (methodName.equals("getPin")) {
                 String pin;
                 if (isTest) {
-                    pin = "tms20181016";
+                    pin = testPin;
                 } else {
                     pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
                 }
@@ -64,7 +65,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             } else if (methodName.equals("getA2")) {
                 String a2;
                 if (isTest) {
-                    a2 = "AAFdLdYpAEB1TxoF4l1ycw_4nS4sqCEK_ypFiXYiZWdQB6YjsdkXfmcF8Hj6NF4rlTxyfL94Mn1KbXHIEkZNw7tjIZfVql66";
+                    a2 = testA2;
                 } else {
                     a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
                 }
@@ -73,7 +74,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                 result.success(CommonBase.getLoginName());
             } else if (methodName.equals("getAccount")) {
                 if (isTest) {
-                    result.success("tms20181016");
+                    result.success(testPin);
                 } else {
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
