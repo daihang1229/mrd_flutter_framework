@@ -2,7 +2,7 @@ part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
   DriverAppWLWgHttpBuilder() : super() {
-//    setGwCallBack(this);
+    setGwCallBack(this);
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie(
         "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
