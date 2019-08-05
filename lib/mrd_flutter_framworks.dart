@@ -42,3 +42,4 @@ part 'package:mrd_flutter_framworks/widget/empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 part 'package:mrd_flutter_framworks/constant/base_config.dart';
+part 'package:mrd_flutter_framworks/widget/base_state.dart';

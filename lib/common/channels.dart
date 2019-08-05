@@ -82,6 +82,26 @@ static track(String trackEventKey, {Map<String, dynamic> args}) async {
     print(e.message);
   }
 }
+
+  static trackBeginPage(String pageName) async {
+    await _trackPage(pageName,1);
+  }
+
+  static trackEndPage(String pageName) async {
+    await _trackPage(pageName,2);
+  }
+
+  static _trackPage(String pageName,int startOrEnd) async {
+    try {
+      Map<String, dynamic> args = {};
+      args["page_name"] = pageName;
+      dynamic result = await COMMON_CHANNEL.invokeMethod(
+          startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+
 static Future logout({bool promptLoginStateInvalid = false}) async {
   bool result = false;
   try {

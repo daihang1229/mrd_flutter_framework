@@ -91,7 +91,11 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
         } else if (methodName.startsWith("track")) {
             if (methodName.equals("track")) {
                 track(call, result);
-            } else {
+            } else if (methodName.equals("trackBeginPage")) {
+                trackPage(call, result,1);
+            } else if (methodName.equals("trackEndPage")) {
+                trackPage(call, result,2);
+            } else{
                 result.notImplemented();
             }
         } else {//不常用的放最后
@@ -106,6 +110,24 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             }
         }
 
+    }
+
+    private void trackPage(MethodCall call, Result result, int startOrEnd) {
+        try {
+            String page_name_key = "page_name";
+            HashMap<String, Object> arguments = call.arguments();
+            String page_name = (String) arguments.get(page_name_key);
+            if (startOrEnd == 1) {
+                StatService.trackBeginPage(MrdApplication.getInstance(), page_name);
+            } else if (startOrEnd == 2) {
+                StatService.trackEndPage(MrdApplication.getInstance(), page_name);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
     }
 
     private void openFeedback(Result result) {
