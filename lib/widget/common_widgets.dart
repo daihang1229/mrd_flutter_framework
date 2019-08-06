@@ -14,7 +14,7 @@ createCommonAppBar(String title,
     titleSpacing: 0,
     elevation: 0.0,
     title: Builder(builder: (context){
-      return InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 10,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      return InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 5,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
         Image.asset(
           'images/back_btn_icon.png',
           package: 'individual_driver',
