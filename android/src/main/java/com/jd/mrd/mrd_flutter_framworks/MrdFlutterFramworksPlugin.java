@@ -35,6 +35,10 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     private static final boolean isTest = false;
     private static Registrar mRegistrar;
 
+    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
+    private String testPin = "fengtengxiao";
+    private String testA2  = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
+
     /**
      * Plugin registration.
      */
@@ -48,15 +52,12 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     public void onMethodCall(MethodCall call, Result result) {
         String methodName = call.method;
         if (methodName.startsWith("get")) {
-            if (methodName.equals("getPlatformVersion")) {
-                result.success("Android " + android.os.Build.VERSION.RELEASE);
-            } else if (methodName.equals("getDevelopModeType")) {
-                int tempDevelopModeType = 0;//0 测试  1 预发  2正式
-                result.success(isTest ? tempDevelopModeType : CommonBase.getDevelopModeType());
+            if (methodName.equals("getDevelopModeType")) {
+                result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
             } else if (methodName.equals("getPin")) {
                 String pin;
                 if (isTest) {
-                    pin = "tms20181016";
+                    pin = testPin;
                 } else {
                     pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
                 }
@@ -64,7 +65,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             } else if (methodName.equals("getA2")) {
                 String a2;
                 if (isTest) {
-                    a2 = "AAFdLdYpAEB1TxoF4l1ycw_4nS4sqCEK_ypFiXYiZWdQB6YjsdkXfmcF8Hj6NF4rlTxyfL94Mn1KbXHIEkZNw7tjIZfVql66";
+                    a2 = testA2;
                 } else {
                     a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
                 }
@@ -73,7 +74,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                 result.success(CommonBase.getLoginName());
             } else if (methodName.equals("getAccount")) {
                 if (isTest) {
-                    result.success("tms20181016");
+                    result.success(testPin);
                 } else {
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
@@ -84,12 +85,17 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
+                result.success(true);
             } else
                 result.notImplemented();
         } else if (methodName.startsWith("track")) {
             if (methodName.equals("track")) {
                 track(call, result);
-            } else {
+            } else if (methodName.equals("trackBeginPage")) {
+                trackPage(call, result,1);
+            } else if (methodName.equals("trackEndPage")) {
+                trackPage(call, result,2);
+            } else{
                 result.notImplemented();
             }
         } else {//不常用的放最后
@@ -104,6 +110,24 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             }
         }
 
+    }
+
+    private void trackPage(MethodCall call, Result result, int startOrEnd) {
+        try {
+            String page_name_key = "page_name";
+            HashMap<String, Object> arguments = call.arguments();
+            String page_name = (String) arguments.get(page_name_key);
+            if (startOrEnd == 1) {
+                StatService.trackBeginPage(MrdApplication.getInstance(), page_name);
+            } else if (startOrEnd == 2) {
+                StatService.trackEndPage(MrdApplication.getInstance(), page_name);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
     }
 
     private void openFeedback(Result result) {

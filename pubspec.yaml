@@ -14,7 +14,7 @@ dependencies:
   flutter_network:
         git:
           url: git@git.jd.com:jdwl-cx-mrd-android/flutter_net_util.git
-          ref: master
+          ref: tempdriverapp
 
   oktoast: ^2.1.5
   common_utils: ^1.1.3
