@@ -14,8 +14,9 @@ class _BaseStateFulWidgetState extends State<BaseStateFulWidget> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
     return new AnnotatedRegion<SystemUiOverlayStyle>(
         child: widget.child,
-        value: SystemUiOverlayStyle.light);
+        value: SystemUiOverlayStyle.dark);
   }
 }
