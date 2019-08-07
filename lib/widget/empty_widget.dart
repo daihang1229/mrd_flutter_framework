@@ -7,7 +7,10 @@ class EmptyWidget extends StatelessWidget{
   final OnTabReflashHandler onTabReflashHandler;
   final String text;
   final String buttonText;
-  const EmptyWidget({this.onTabReflashHandler,this.text = '当前无数据',this.buttonText = '点击刷新'});
+  final String imagePath;
+  final String imagePackage;
+  const EmptyWidget({this.onTabReflashHandler,this.text = '当前无数据',this.buttonText = '点击刷新',
+    this.imagePath = 'images/no_date_task_icon.png',this.imagePackage = 'mrd_flutter_framworks'});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class EmptyWidget extends StatelessWidget{
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             new Container(
-              child: new Image.asset('images/no_date_icon.png',package: 'mrd_flutter_framworks'),
+              child: new Image.asset(imagePath,package: imagePackage),
               margin: const EdgeInsets.only(bottom: 10.0),
             ),
             new Container(

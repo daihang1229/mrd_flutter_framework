@@ -26,8 +26,11 @@ class JDBaseFrame {
   int requestMode;
   final String text;
   final String buttonText;
+  final String noDataImagePath;
+  final String noDataImagePackage;
 
-  JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新'});
+  JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新',
+    this.noDataImagePath = 'images/no_date_task_icon.png',this.noDataImagePackage = 'mrd_flutter_framworks'});
 
   void showNoDateWidget(){
     if(!myState.mounted){
@@ -106,7 +109,7 @@ class JDBaseFrame {
         return contentWidget;
         break;
       case UIState.STATE_NO_DATE:
-        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,);
+        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: ,);
         break;
 //      case UIState.STATE_NET_ERROR:
 //        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,);
