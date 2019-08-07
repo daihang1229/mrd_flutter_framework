@@ -109,7 +109,7 @@ class JDBaseFrame {
         return contentWidget;
         break;
       case UIState.STATE_NO_DATE:
-        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: ,);
+        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,);
         break;
 //      case UIState.STATE_NET_ERROR:
 //        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,);
