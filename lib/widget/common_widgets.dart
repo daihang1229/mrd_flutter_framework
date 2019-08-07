@@ -11,7 +11,7 @@ createCommonAppBar(String title,
   return AppBar(
     automaticallyImplyLeading: false,
     actions: actions,
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     titleSpacing: 0,
     elevation: 0.0,
     title: Builder(builder: (context){
