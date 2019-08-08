@@ -11,12 +11,19 @@ class BaseStateFulWidget extends StatefulWidget {
 }
 
 class _BaseStateFulWidgetState extends State<BaseStateFulWidget> {
-
+  SystemUiOverlayStyle _systemUiOverlayStyle;
+  @override
+  void initState() {
+    super.initState();
+    _systemUiOverlayStyle = new SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarBrightness: Brightness.light,
+    );
+  }
   @override
   Widget build(BuildContext context) {
-//    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
     return new AnnotatedRegion<SystemUiOverlayStyle>(
         child: widget.child,
-        value: SystemUiOverlayStyle.light);
+        value: _systemUiOverlayStyle);
   }
 }
