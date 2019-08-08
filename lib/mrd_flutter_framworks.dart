@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
+import 'package:flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
