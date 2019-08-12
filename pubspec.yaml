@@ -27,6 +27,8 @@ dependencies:
   # https://github.com/Sky24n/flustars
 #  flustars: ^0.2.6+1
   flutter_lifecycle_state: 1.0.0
+  //https://github.com/yangxiaoweihn/BannerView
+  banner_view: "1.1.2"
 
 dev_dependencies:
   flutter_test:
