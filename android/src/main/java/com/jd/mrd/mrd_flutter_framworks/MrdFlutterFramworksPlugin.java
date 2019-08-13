@@ -11,6 +11,7 @@ import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
+import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.tencent.stat.StatService;
 
 import java.util.HashMap;
@@ -105,6 +106,8 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                 logout(call, result);
             } else if (methodName.equals("openFeedback")) {
                 openFeedback(result);
+            } else if(methodName.equals("checkAppVersions")){
+                JDUpgrade.check(true);
             } else {
                 result.notImplemented();
             }
