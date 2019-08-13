@@ -1,12 +1,9 @@
-// Copyright 2016 The Chromium Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+/**
+ * 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
+ * git地址:https://github.com/fluttercandies/extended_nested_scroll_view
+ * 使用的版本是0.3.6
+ */
 part of jd.mrd_flutter_frameworks;
-//import 'dart:async';
-//import 'dart:math' as math;
-//
-//import 'package:flutter/material.dart';
-//import 'package:flutter/widgets.dart';
 
 // The over-scroll distance that moves the indicator to its maximum
 // displacement, as a percentage of the scrollable's container extent.
