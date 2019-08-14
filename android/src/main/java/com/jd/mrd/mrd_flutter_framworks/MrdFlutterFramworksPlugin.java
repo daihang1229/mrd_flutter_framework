@@ -12,6 +12,7 @@ import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
+import com.jingdong.sdk.jdupgrade.UpgradeCallback;
 import com.tencent.stat.StatService;
 
 import java.util.HashMap;
@@ -107,7 +108,16 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             } else if (methodName.equals("openFeedback")) {
                 openFeedback(result);
             } else if(methodName.equals("checkAppVersions")){
-                JDUpgrade.check(true);
+                JDUpgrade.check(true, new UpgradeCallback() {
+                    @Override
+                    public void onChecked(boolean hasUpgrade, String s) {
+                        if(hasUpgrade) {
+                            JDUpgrade.tryInstall();
+                        } else {
+                            Toast.makeText(mRegistrar.context(), "当前已经是最新版本", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
                 result.success(true);
             } else {
                 result.notImplemented();
