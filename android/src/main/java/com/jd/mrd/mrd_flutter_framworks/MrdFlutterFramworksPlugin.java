@@ -108,6 +108,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                 openFeedback(result);
             } else if(methodName.equals("checkAppVersions")){
                 JDUpgrade.check(true);
+                result.success(true);
             } else {
                 result.notImplemented();
             }
