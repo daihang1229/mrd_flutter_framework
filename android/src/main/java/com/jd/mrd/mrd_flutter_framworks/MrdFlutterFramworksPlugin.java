@@ -7,6 +7,7 @@ import android.widget.Toast;
 
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
@@ -119,11 +120,22 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                     }
                 });
                 result.success(true);
-            } else {
+            } else if(methodName.equals("speak")){
+                speak(call, result);
+            } else{
                 result.notImplemented();
             }
         }
 
+    }
+
+    private void speak(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        String text = (String) arguments.get("text");
+        if(!TextUtils.isEmpty(text)){
+            TTSUtil.speak(text);
+        }
+        result.success(true);
     }
 
     private void trackPage(MethodCall call, Result result, int startOrEnd) {
