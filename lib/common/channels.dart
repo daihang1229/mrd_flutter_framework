@@ -128,4 +128,15 @@ static Future logout({bool promptLoginStateInvalid = false}) async {
   }
   return result;
 }
+
+  static StreamSubscription listenEvent(void onData(EventSinkBean event),
+      {Function onError, void onDone(), bool cancelOnError}) {
+    return COMMON_EVENT
+        .receiveBroadcastStream()
+        .listen((dynamic data) {
+      String origin = data as String;
+      Map map = json.decode(origin);
+      onData(EventSinkBean.fromJson(map));
+    }, onError: onError);
+  }
 }

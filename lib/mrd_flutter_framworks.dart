@@ -30,6 +30,7 @@ part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
+part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
