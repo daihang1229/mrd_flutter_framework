@@ -5,11 +5,13 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
+import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
@@ -21,6 +23,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
 
+import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
@@ -32,8 +35,9 @@ import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 /**
  * MrdFlutterFramworksPlugin
  */
-public class MrdFlutterFramworksPlugin implements MethodCallHandler {
-
+public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChannel.StreamHandler {
+    private static final String TAG = "MrdFlutterFramworksPlugin";
+    private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
     private static final boolean isTest = false;
     private static Registrar mRegistrar;
@@ -42,13 +46,21 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
     private String testPin = "fengtengxiao";
     private String testA2  = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
 
+    private static EventChannel.EventSink globalEventSink;
+    private static EventSinkBean eventCache;
     /**
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
         mRegistrar = registrar;
+
+        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         final MethodChannel channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
-        channel.setMethodCallHandler(new MrdFlutterFramworksPlugin());
+        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
+
+
+        new EventChannel(registrar.messenger(), EVENT_CHANNEL)
+                .setStreamHandler(mrdFlutterFramworksPlugin);
     }
 
     @Override
@@ -232,5 +244,29 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
             return;
         }
         result.success(true);
+    }
+
+    public static void sendEventToFlutter(EventSinkBean eventSinkBean){
+        if(eventSinkBean == null){
+            return;
+        }
+        if(globalEventSink != null){
+            globalEventSink.success(JSON.toJSONString(eventSinkBean));
+        }else{
+            eventCache = eventSinkBean;
+        }
+    }
+
+    @Override
+    public void onListen(Object o, EventChannel.EventSink eventSink) {
+        globalEventSink = eventSink;
+        if(eventCache != null){
+            globalEventSink.success(JSON.toJSONString(eventCache));
+        }
+    }
+
+    @Override
+    public void onCancel(Object o) {
+        globalEventSink = null;
     }
 }

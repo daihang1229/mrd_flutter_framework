@@ -3,6 +3,7 @@ part of jd.mrd_flutter_frameworks;
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
 static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
+static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
   static String a2;
   static String account;

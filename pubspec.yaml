@@ -8,11 +8,11 @@ environment:
   sdk: ">=2.1.0 <3.0.0"
 
 dependencies:
-  xservice_kit:
-    hosted:
-      name: xservice_kit
-      url: http://pub.jd.com #http://11.25.152.43 #http://localhost:8080
-      version: 0.0.2
+#  xservice_kit:
+#    hosted:
+#      name: xservice_kit
+#      url: http://pub.jd.com #http://11.25.152.43 #http://localhost:8080
+#      version: 0.0.2
   flutter:
     sdk: flutter
 
@@ -24,11 +24,11 @@ dependencies:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
       ref: master
-  flutter_hybrid_router:
-    hosted:
-      name: flutter_hybrid_router
-      url: http://pub.jd.com #http://localhost:8080 #http://pub.jd.com
-      version: 0.1.1
+#  flutter_hybrid_router:
+#    hosted:
+#      name: flutter_hybrid_router
+#      url: http://pub.jd.com #http://localhost:8080 #http://pub.jd.com
+#      version: 0.1.1
   oktoast: ^2.1.5
   common_utils: 1.1.3
   event_bus: ^1.1.0
