@@ -122,13 +122,18 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler {
                 result.success(true);
             } else if(methodName.equals("speak")){
                 speak(call, result);
+            } else if(methodName.equals("speakStop")){
+                speakStop(call, result);
             } else{
                 result.notImplemented();
             }
         }
 
     }
-
+    private void speakStop(MethodCall call, Result result) {
+        TTSUtil.stop();
+        result.success(true);
+    }
     private void speak(MethodCall call, Result result) {
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");

@@ -110,6 +110,13 @@ static track(String trackEventKey, {Map<String, dynamic> args}) async {
       print(e.message);
     }
   }
+  static speakStop() async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
 static Future logout({bool promptLoginStateInvalid = false}) async {
   bool result = false;
   try {
