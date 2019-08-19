@@ -41,7 +41,7 @@ class EmptyWidget extends StatelessWidget{
                     textContent: buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
-                  margin: const EdgeInsets.only(top: 20.0)
+                  margin: const EdgeInsets.only(top: 15.0)
               ),
             ],
           ),),
