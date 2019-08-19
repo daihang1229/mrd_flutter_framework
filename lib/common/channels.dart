@@ -3,6 +3,7 @@ part of jd.mrd_flutter_frameworks;
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
 static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
+static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
   static String a2;
   static String account;
@@ -110,6 +111,13 @@ static track(String trackEventKey, {Map<String, dynamic> args}) async {
       print(e.message);
     }
   }
+  static speakStop() async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
 static Future logout({bool promptLoginStateInvalid = false}) async {
   bool result = false;
   try {
@@ -120,4 +128,15 @@ static Future logout({bool promptLoginStateInvalid = false}) async {
   }
   return result;
 }
+
+  static StreamSubscription listenEvent(void onData(EventSinkBean event),
+      {Function onError, void onDone(), bool cancelOnError}) {
+    return COMMON_EVENT
+        .receiveBroadcastStream()
+        .listen((dynamic data) {
+      String origin = data as String;
+      Map map = json.decode(origin);
+      onData(EventSinkBean.fromJson(map));
+    }, onError: onError);
+  }
 }
