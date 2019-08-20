@@ -5,9 +5,9 @@ part of jd.mrd_flutter_frameworks;
 enum UIState{
   STATE_LOADING,
   STATE_CONTENT,
-//  STATE_NET_ERROR,
+  STATE_NET_ERROR,
   STATE_NO_DATE,
-//  STATE_SHOW_MESSAGE,
+  STATE_SHOW_MESSAGE,
   STATE_SHOW_MESSAGE_NO_IMAGE,
   STATE_SHOW_TRANSLUCENCE_LOADING
 }
@@ -28,6 +28,7 @@ class JDBaseFrame {
   final String buttonText;
   final String noDataImagePath;
   final String noDataImagePackage;
+  final String netErrorText = '世界上最遥远的距离是没有网！';
 
   JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新',
     this.noDataImagePath = 'images/no_date_task_icon.png',this.noDataImagePackage = 'mrd_flutter_framworks'});
@@ -46,7 +47,7 @@ class JDBaseFrame {
       return;
     }
     myState.setState((){
-//      uiState = UIState.STATE_NET_ERROR;
+      uiState = UIState.STATE_NET_ERROR;
     });
   }
 
@@ -69,15 +70,15 @@ class JDBaseFrame {
     });
   }
 
-  void showMessageWidget(String message,bool showButton){
+  void showMessageWidget(String message){
     if(!myState.mounted){
       return;
     }
 
     this.message = message;
-    this.showButton = showButton;
+//    this.showButton = showButton;
     myState.setState((){
-//      uiState = UIState.STATE_SHOW_MESSAGE;
+      uiState = UIState.STATE_SHOW_MESSAGE;
     });
   }
 
@@ -111,15 +112,15 @@ class JDBaseFrame {
       case UIState.STATE_NO_DATE:
         return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,);
         break;
-//      case UIState.STATE_NET_ERROR:
-//        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,);
-//        break;
+      case UIState.STATE_NET_ERROR:
+        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,text: netErrorText,);
+        break;
       case UIState.STATE_LOADING:
         return new LoadingWidget();
         break;
-//      case UIState.STATE_SHOW_MESSAGE:
-//        return new ShowMessageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
-//        break;
+      case UIState.STATE_SHOW_MESSAGE:
+        return new ShowMessageEmptyWidget(text:this.message,onTabReflashHandler:refreshOperationHandler);
+        break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return new ShowMessageNoImageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
         break;
