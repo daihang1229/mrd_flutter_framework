@@ -252,6 +252,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         }
         if(globalEventSink != null){
             globalEventSink.success(JSON.toJSONString(eventSinkBean));
+            eventCache = null;
         }else{
             eventCache = eventSinkBean;
         }
@@ -262,6 +263,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         globalEventSink = eventSink;
         if(eventCache != null){
             globalEventSink.success(JSON.toJSONString(eventCache));
+            eventCache = null;
         }
     }
 
