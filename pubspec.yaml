@@ -42,6 +42,8 @@ dependencies:
   flutter_lifecycle_state: 1.0.0
   #https://pub.dev/packages/flutter_swiper
   flutter_swiper: 1.1.6
+#  https://pub.dev/packages/cached_network_image#-installing-tab-
+  cached_network_image: 1.1.1
 
 dev_dependencies:
   flutter_test:
