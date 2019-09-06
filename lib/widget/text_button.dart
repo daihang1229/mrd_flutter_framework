@@ -53,6 +53,7 @@ class _TextButton extends State<TextButton> {
             ),
             width: 100.0,
             height: 30.0,
+          margin: const EdgeInsets.only(bottom: 1.0),
           decoration: BoxDecoration(
             shape: BoxShape.rectangle,
             gradient: const LinearGradient(
