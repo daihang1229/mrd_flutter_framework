@@ -18,7 +18,7 @@ createCommonAppBar(String title,
       return InkWell(child: Container(height: double.infinity, padding: EdgeInsets.only(left: 5,right: 5), child: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
         Image.asset(
           'images/back_btn_icon.png',
-          package: 'individual_driver',
+          package: 'mrd_flutter_framworks',
           alignment: Alignment.centerLeft,
         ),
         SizedBox(width: 3,),

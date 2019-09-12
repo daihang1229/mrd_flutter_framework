@@ -63,6 +63,13 @@ flutter:
     androidPackage: com.jd.mrd.mrd_flutter_framworks
     pluginClass: MrdFlutterFramworksPlugin
 
+  assets:
+    - packages/mrd_flutter_framworks/images/back_btn_icon.png
+    - packages/mrd_flutter_framworks/images/no_date_task_icon.png
+    - packages/mrd_flutter_framworks/images/no_date_nolist_icon.png
+    - packages/mrd_flutter_framworks/images/data_wrong.png
+    - packages/mrd_flutter_framworks/images/no_wifi.png
+
   # To add assets to your plugin package, add an assets section, like this:
   # assets:
   #  - images/a_dot_burr.jpeg
