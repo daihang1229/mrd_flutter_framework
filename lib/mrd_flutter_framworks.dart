@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:package_info/package_info.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info/package_info.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';

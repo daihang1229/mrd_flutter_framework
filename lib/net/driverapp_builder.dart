@@ -3,6 +3,7 @@ part of jd.mrd_flutter_frameworks;
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
   DriverAppWLWgHttpBuilder() : super() {
     setGwCallBack(this);
+
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie(
         "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
@@ -11,6 +12,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder implements GWCallBack {
         .setNetworkType(CommonChannel.developModeType)
         .setShowLog(BaseConfigArgs.isTest())
         .setSuccessCode(1)
+        .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true);
   }
 

@@ -8,6 +8,7 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
   static String a2;
   static String account;
   static int  developModeType;
+  static String clientVersion;
   static initCommonParams() async {
     try {
 
@@ -34,6 +35,9 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
         CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY,account);
       }
+
+      PackageInfo pi = await PackageInfo.fromPlatform();
+      clientVersion = pi?.version;
 
     } on PlatformException catch (e) {
       print(e.message);
