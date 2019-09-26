@@ -59,7 +59,7 @@ android {
     }
     dependencies {
         compileOnly files('libs/flutter.jar')
-        implementation 'com.jd.mrd.android.driver:driver_base:0.0.1-v1-SNAPSHOT'
+        compileOnly 'com.jd.mrd.android.driver:driver_base:0.0.1-v1-SNAPSHOT'
     }
 
 }
