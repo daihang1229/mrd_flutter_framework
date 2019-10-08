@@ -57,4 +57,9 @@ class CacheUtil {
     }
     return null;
   }
+  void cleanCache(){
+    if(_commonParamCache != null){
+      _commonParamCache.clear();
+    }
+  }
 }
