@@ -8,6 +8,7 @@ import android.widget.Toast;
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
@@ -121,16 +122,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
             } else if (methodName.equals("openFeedback")) {
                 openFeedback(result);
             } else if(methodName.equals("checkAppVersions")){
-                JDUpgrade.check(true, new UpgradeCallback() {
-                    @Override
-                    public void onChecked(boolean hasUpgrade, String s) {
-                        if(hasUpgrade) {
-                            JDUpgrade.tryInstall();
-                        } else {
-                            Toast.makeText(mRegistrar.context(), "当前已经是最新版本", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                });
+                JDUpgradeUtil.checkUpdate(true);
                 result.success(true);
             } else if(methodName.equals("speak")){
                 speak(call, result);
