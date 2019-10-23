@@ -22,7 +22,7 @@ dependencies:
       ref: tempdriverapp
   url_launcher:
     git:
-      url: git@coding.jd.com:flutter_mrd/url_launcher.git
+      url: https://coding.jd.com/flutter_mrd/url_launcher.git
       ref: master
 #  flutter_hybrid_router:
 #    hosted:
