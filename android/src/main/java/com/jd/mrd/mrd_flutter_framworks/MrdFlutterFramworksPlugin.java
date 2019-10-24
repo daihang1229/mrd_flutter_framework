@@ -7,16 +7,19 @@ import android.widget.Toast;
 
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
+import com.jd.mrd.jdhelp.base.util.BaseLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
+import com.jd.mrd.jdhelp.base.util.WrapTencentLocationUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.security.sdk.utils.ToastUtil;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.jdupgrade.UpgradeCallback;
+import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
 
 import java.util.HashMap;
@@ -94,6 +97,21 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 } else {
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
+            }  else if (methodName.equals("getLocationInfo")) {
+
+                BaseLocationUtils baseLocationUtils = new BaseLocationUtils(mRegistrar.activity());
+                baseLocationUtils.setShowLoading(false);
+                baseLocationUtils.location(new WrapTencentLocationUtils.MyLocationInter() {
+                    @Override
+                    public void locationSuccess(TencentLocation tencentLocation) {
+                        tencentLocationResult(call,result,tencentLocation);
+                    }
+
+                    @Override
+                    public void locationError() {
+                        tencentLocationResult(call,result,null);
+                    }
+                },0);
             } else {
                 result.notImplemented();
             }
@@ -262,5 +280,17 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
     @Override
     public void onCancel(Object o) {
         globalEventSink = null;
+    }
+
+    public void tencentLocationResult(MethodCall call, Result result,TencentLocation tencentLocation){
+        final HashMap<String,Object> hashMap = new HashMap<>();
+        if(tencentLocation != null){
+            hashMap.put("code",1);
+            hashMap.put("Lat",tencentLocation.getLatitude());
+            hashMap.put("Lng",tencentLocation.getLongitude());
+        }else{
+            hashMap.put("code",0);
+        }
+        result.success(hashMap);
     }
 }
