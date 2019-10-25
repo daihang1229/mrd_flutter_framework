@@ -98,20 +98,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
             }  else if (methodName.equals("getLocationInfo")) {
-
-                BaseLocationUtils baseLocationUtils = new BaseLocationUtils(mRegistrar.activity());
-                baseLocationUtils.setShowLoading(false);
-                baseLocationUtils.location(new WrapTencentLocationUtils.MyLocationInter() {
-                    @Override
-                    public void locationSuccess(TencentLocation tencentLocation) {
-                        tencentLocationResult(call,result,tencentLocation);
-                    }
-
-                    @Override
-                    public void locationError() {
-                        tencentLocationResult(call,result,null);
-                    }
-                },0);
+                requestLocation(call, result);
             } else {
                 result.notImplemented();
             }
@@ -152,6 +139,23 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         }
 
     }
+
+    private void requestLocation(MethodCall call, Result result) {
+        BaseLocationUtils baseLocationUtils = new BaseLocationUtils(mRegistrar.activity());
+        baseLocationUtils.setShowLoading(false);
+        baseLocationUtils.location(new WrapTencentLocationUtils.MyLocationInter() {
+            @Override
+            public void locationSuccess(TencentLocation tencentLocation) {
+                tencentLocationResult(call,result,tencentLocation);
+            }
+
+            @Override
+            public void locationError() {
+                tencentLocationResult(call,result,null);
+            }
+        },0);
+    }
+
     private void speakStop(MethodCall call, Result result) {
         TTSUtil.stop();
         result.success(true);
@@ -286,8 +290,8 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         final HashMap<String,Object> hashMap = new HashMap<>();
         if(tencentLocation != null){
             hashMap.put("code",1);
-            hashMap.put("Lat",tencentLocation.getLatitude());
-            hashMap.put("Lng",tencentLocation.getLongitude());
+            hashMap.put("lat",tencentLocation.getLatitude());
+            hashMap.put("lng",tencentLocation.getLongitude());
         }else{
             hashMap.put("code",0);
         }
