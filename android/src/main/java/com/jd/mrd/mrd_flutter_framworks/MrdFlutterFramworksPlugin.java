@@ -133,6 +133,16 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 speak(call, result);
             } else if(methodName.equals("speakStop")){
                 speakStop(call, result);
+            }else if(methodName.equals("getUserName")){
+                String account;
+                if (isTest) {
+                    account = testPin;
+                } else {
+                    account = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getUserAccount();
+                }
+                result.success(account);
+            }else if(methodName.equals("getPhoneType")){
+                result.success(android.os.Build.MODEL);
             } else{
                 result.notImplemented();
             }
