@@ -106,15 +106,6 @@ static track(String trackEventKey, {Map<String, dynamic> args}) async {
       print(e.message);
     }
   }
-  static speak(String text) async {
-    try {
-      Map<String, dynamic> args = {};
-      args["text"] = text;
-      dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
-    } on PlatformException catch (e) {
-      print(e.message);
-    }
-  }
 static speak(String text,String businessCode) async {
   try {
     Map<String, dynamic> args = {};
