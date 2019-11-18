@@ -46,6 +46,8 @@ dependencies:
   cached_network_image: 1.1.1
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
   gzx_dropdown_menu : 1.0.1
+  #https://pub.dev/packages/qr_flutter
+  qr_flutter: 3.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
