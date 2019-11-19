@@ -7,12 +7,12 @@ import android.widget.Toast;
 
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
-import com.jd.mrd.jdhelp.base.util.BaseLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
+import com.jd.mrd.jdhelp.base.util.LocationUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
+import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
-import com.jd.mrd.jdhelp.base.util.WrapTencentLocationUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrdframework.core.MrdApplication;
@@ -151,9 +151,9 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
     }
 
     private void requestLocation(MethodCall call, Result result) {
-        BaseLocationUtils baseLocationUtils = new BaseLocationUtils(mRegistrar.activity());
+        LocationUtils baseLocationUtils = new LocationUtils(mRegistrar.activity());
         baseLocationUtils.setShowLoading(false);
-        baseLocationUtils.location(new WrapTencentLocationUtils.MyLocationInter() {
+        baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
             @Override
             public void locationSuccess(TencentLocation tencentLocation) {
                 tencentLocationResult(call,result,tencentLocation);
