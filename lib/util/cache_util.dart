@@ -1,4 +1,3 @@
-
 part of jd.mrd_flutter_frameworks;
 
 
@@ -47,7 +46,7 @@ class CacheUtil {
     return null;
   }
 
-  void putCache(String key,dynamic value) {
+  void putCache(String key, dynamic value) {
     _commonParamCache[key] = value;
   }
 
@@ -57,8 +56,9 @@ class CacheUtil {
     }
     return null;
   }
-  void cleanCache(){
-    if(_commonParamCache != null){
+
+  void cleanCache() {
+    if (_commonParamCache != null) {
       _commonParamCache.clear();
     }
   }
