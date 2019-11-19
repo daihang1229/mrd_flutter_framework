@@ -67,7 +67,7 @@ class CacheUtil {
 
   void removeOilListSearchHistory() {
     if (_commonParamCache.containsKey(OIL_LIST_SEARCH_HISTORY_KEY)) {
-       _commonParamCache.remove(OIL_LIST_SEARCH_HISTORY_KEY)
+      _commonParamCache.remove(OIL_LIST_SEARCH_HISTORY_KEY);
     }
   }
 
