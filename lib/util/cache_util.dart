@@ -20,6 +20,7 @@ class CacheUtil {
   static const String A2_KEY = "a2_key";
   static const String ACCOUNT_KEY = "account_key";
   static const String DEVELOP_MODE_TYPE = "developMode_type";
+  static const String OIL_LIST_SEARCH_HISTORY_KEY = "oil_list_search_history_key";
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
   CacheUtil._internal();
@@ -55,6 +56,19 @@ class CacheUtil {
       return _commonParamCache[ACCOUNT_KEY];
     }
     return null;
+  }
+
+  String getOilListSearchHistory() {
+    if (_commonParamCache.containsKey(OIL_LIST_SEARCH_HISTORY_KEY)) {
+      return _commonParamCache[OIL_LIST_SEARCH_HISTORY_KEY];
+    }
+    return null;
+  }
+
+  void removeOilListSearchHistory() {
+    if (_commonParamCache.containsKey(OIL_LIST_SEARCH_HISTORY_KEY)) {
+       _commonParamCache.remove(OIL_LIST_SEARCH_HISTORY_KEY)
+    }
   }
 
   void cleanCache() {
