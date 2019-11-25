@@ -1,6 +1,6 @@
-import 'package:common_utils/common_utils.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+part of jd.mrd_flutter_frameworks;
+
+
 
 class DialogUtils {
   static void showDialog(BuildContext context, String content,
