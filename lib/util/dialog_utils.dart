@@ -1,15 +1,15 @@
-part of jd.mrd_flutter_frameworks;
-
-
+import 'package:common_utils/common_utils.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class DialogUtils {
   static void showDialog(BuildContext context, String content,
       {String title,
-      String btn1String = "取消",
-      String btn2String = "确定",
-      Function btn1Event,
-      Function btn2Event,
-      bool showBtn2 = true}) {
+        String btn1String = "取消",
+        String btn2String = "确定",
+        Function btn1Event,
+        Function btn2Event,
+        bool showBtn2 = true}) {
     showCupertinoDialog(
         context: context,
         builder: (context) {
@@ -28,14 +28,14 @@ class DialogUtils {
               ),
               showBtn2
                   ? new CupertinoDialogAction(
-                      child: new Text(btn2String,style: TextStyle(color: Color(0xff404040))),
-                      isDestructiveAction: true,
-                      onPressed: () {
-                        if (btn2Event != null) {
-                          btn2Event();
-                        }
-                      },
-                    )
+                child: new Text(btn2String,style: TextStyle(color: Color(0xffFF483D))),
+                isDestructiveAction: true,
+                onPressed: () {
+                  if (btn2Event != null) {
+                    btn2Event();
+                  }
+                },
+              )
                   : Container(),
             ],
           );
