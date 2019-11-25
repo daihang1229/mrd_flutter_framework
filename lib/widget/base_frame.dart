@@ -18,7 +18,7 @@ typedef void LoadingCallBack();
 typedef void ErrorCallBack(var errorMessage);
 
 class JDBaseFrame {
-  UIState uiState;
+  UIState uiState = UIState.STATE_LOADING;
   State myState;
   RefreshOperationHandler refreshOperationHandler;
   String message = '';
