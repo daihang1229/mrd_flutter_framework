@@ -14,7 +14,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
             success: success,
             failure: (BaseResponse response) {
               if(failure != null){
-                if(response.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "") ){
+                if(response.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "") ){//网关发生错误
                   response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
                 }
                 failure(response);
