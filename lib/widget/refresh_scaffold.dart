@@ -24,7 +24,7 @@ class RefreshScaffold extends StatefulWidget {
   final PullToRefresh.RefreshController controller;
   final bool enablePullUp;
   final bool enablePulldown;
-  final material.RefreshCallback onRefresh;
+  final RefreshCallback onRefresh;
   final OnLoadMore onLoadMore;
   final Widget child;
   final int itemCount;
