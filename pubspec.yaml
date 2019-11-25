@@ -48,6 +48,8 @@ dependencies:
   gzx_dropdown_menu: 1.0.1
   #https://github.com/lukef/qr.flutter
   qr_flutter: 2.1.0+55
+  #https://github.com/flutter/plugins/tree/master/packages/shared_preferences
+  shared_preferences: 0.5.3
 
 dev_dependencies:
   flutter_test:
