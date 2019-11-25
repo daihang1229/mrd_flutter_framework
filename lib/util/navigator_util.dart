@@ -25,7 +25,7 @@ class NavigatorUtil {
         new cupertino.CupertinoPageRoute<void>(
             settings: RouteSettings(name: routeSettingName),
             builder: (ctx) => page),
-        (Route<dynamic> route) => false);
+        (cupertino.Route<dynamic> route) => false);
   }
 
   ///从深层次界面再次回到指定的page

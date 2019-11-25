@@ -28,6 +28,8 @@ import 'package:jaguar_serializer/jaguar_serializer.dart';
 import 'package:flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'package:jaguar_retrofit/jaguar_retrofit.dart';
+import 'package:jaguar_serializer/jaguar_serializer.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 /**util*/

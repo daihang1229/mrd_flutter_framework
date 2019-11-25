@@ -10,7 +10,12 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }) : super(
             wlwgError: onGWErrorCallBack,
             start: start,
-            error: error,
+            error: (StringResponse response,String msg) {
+              if(error != null){
+                msg = NetWorkString.fixOverflowChar(msg);
+                error(response,msg);
+              }
+            },
             success: success,
             failure: (BaseResponse response) {
               if(failure != null){
