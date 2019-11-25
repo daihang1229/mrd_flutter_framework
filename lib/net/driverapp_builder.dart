@@ -10,17 +10,21 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }) : super(
             wlwgError: onGWErrorCallBack,
             start: start,
-            error: (StringResponse response,String msg) {
-              if(error != null){
+            error: (StringResponse response, String msg) {
+              if (error != null) {
                 msg = NetWorkString.fixOverflowChar(msg);
-                error(response,msg);
+                error(response, msg);
               }
             },
             success: success,
             failure: (BaseResponse response) {
-              if(failure != null){
-                if(response.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "") ){//网关发生错误
-                  response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
+              if (failure != null) {
+                if (response.getResponseCode() == null &&
+                    (response.getResponseMessage() == null ||
+                        response.getResponseMessage() == "")) {
+                  //网关发生错误
+                  response
+                      .setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
                 }
                 failure(response);
               }
