@@ -27,7 +27,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   static Failure wrapFailure(Failure failure) {
-    if(failure == null){
+    if(failure == null){//兼容之前使用callback的方式
       return null;
     }
     return (BaseResponse response) {
@@ -44,7 +44,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   static Error wrapError(Error error) {
-    if(error == null){
+    if(error == null){//兼容之前使用callback的方式
       return null;
     }
     return (StringResponse response, String msg) {
