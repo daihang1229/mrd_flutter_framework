@@ -1,34 +1,19 @@
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
-  DriverAppWLWgHttpBuilder({
-    StartCall start,
-    Error error,
-    Success success,
-    Failure failure,
-    Complete complete,
-  }) : super(
-            wlwgError: onGWErrorCallBack,
+  DriverAppWLWgHttpBuilder(
+      {StartCall start,
+      Error error,
+      Success success,
+      Failure failure,
+      Complete complete,
+      WLWGError wlwgError})
+      : super(
+            wlwgError: wrapWlwgError(wlwgError),
             start: start,
-            error: (StringResponse response, String msg) {
-              if (error != null) {
-                msg = NetWorkString.fixOverflowChar(msg);
-                error(response, msg);
-              }
-            },
+            error: wrapError(error),
             success: success,
-            failure: (BaseResponse response) {
-              if (failure != null) {
-                if (response.getResponseCode() == null &&
-                    (response.getResponseMessage() == null ||
-                        response.getResponseMessage() == "")) {
-                  //网关发生错误
-                  response
-                      .setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
-                }
-                failure(response);
-              }
-            }) {
+            failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie(
             "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
@@ -41,10 +26,44 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setIsPostJson(true);
   }
 
-  static void onGWErrorCallBack(WLWgErrorReponse wlWgErrorReponse) {
-    if (wlWgErrorReponse != null && 143 == wlWgErrorReponse.code) {
-      CommonChannel.logout(promptLoginStateInvalid: true);
+  static Failure wrapFailure(Failure failure) {
+    if(failure == null){
+      return null;
     }
+    return (BaseResponse response) {
+      if (failure != null) {
+        if (response.getResponseCode() == null &&
+            (response.getResponseMessage() == null ||
+                response.getResponseMessage() == "")) {
+          //网关发生错误
+          response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
+        }
+        failure(response);
+      }
+    };
+  }
+
+  static Error wrapError(Error error) {
+    if(error == null){
+      return null;
+    }
+    return (StringResponse response, String msg) {
+      if (error != null) {
+        msg = NetWorkString.fixOverflowChar(msg);
+        error(response, msg);
+      }
+    };
+  }
+
+  static WLWGError wrapWlwgError(WLWGError wlwgError) {
+    return (WLWgErrorReponse wlWgErrorReponse) {
+      if (wlWgErrorReponse != null && 143 == wlWgErrorReponse.code) {
+        CommonChannel.logout(promptLoginStateInvalid: true);
+      }
+      if (wlwgError != null) {
+        wlwgError(wlWgErrorReponse);
+      }
+    };
   }
 
   @override
