@@ -20,7 +20,7 @@ dependencies:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
-      version: 0.0.4
+      version: 0.0.4+1
   url_launcher:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
