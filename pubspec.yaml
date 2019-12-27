@@ -54,7 +54,10 @@ dependencies:
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
 #  #保存图片到相册 https://github.com/hui-z/image_gallery_saver
-  image_gallery_saver: 1.2.2
+  # image_gallery_saver: 1.2.2
+#  #保存图片到相册 https://github.com/hui-z/image_gallery_saver
+  image_picker_saver: 0.3.0
+
 #  #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler: 4.0.0
 
