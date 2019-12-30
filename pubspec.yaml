@@ -53,10 +53,10 @@ dependencies:
   flustars: 0.2.5
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
-#  #保存图片到相册 https://github.com/hui-z/image_gallery_saver
-#  image_gallery_saver: 1.2.2
-#  #申请权限 https://github.com/Baseflow/flutter-permission-handler
-#  permission_handler: 4.0.0
+  #保存图片到相册 https://github.com/hui-z/image_gallery_saver
+  image_gallery_saver: 1.2.2
+  #申请权限 https://github.com/Baseflow/flutter-permission-handler
+  permission_handler: 4.0.0
 
 dev_dependencies:
   flutter_test:
