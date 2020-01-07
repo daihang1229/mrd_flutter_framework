@@ -2,11 +2,9 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.content.Intent;
 import android.text.TextUtils;
-import android.util.Log;
 import android.widget.Toast;
 
 import com.alibaba.fastjson.JSON;
-import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
@@ -16,9 +14,6 @@ import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrdframework.core.MrdApplication;
-import com.jd.mrd.security.sdk.utils.ToastUtil;
-import com.jingdong.sdk.jdupgrade.JDUpgrade;
-import com.jingdong.sdk.jdupgrade.UpgradeCallback;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
 
@@ -48,10 +43,11 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
 
     private int testDevelopModeType = 0; //0 测试  1 预发  2正式
     private String testPin = "fengtengxiao";
-    private String testA2  = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
+    private String testA2 = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
 
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
+
     /**
      * Plugin registration.
      */
@@ -97,9 +93,9 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 } else {
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
-            }  else if (methodName.equals("getLocationInfo")) {
+            } else if (methodName.equals("getLocationInfo")) {
                 requestLocation(call, result);
-            } else if(methodName.equals("getUserName")){
+            } else if (methodName.equals("getUserName")) {
                 String account;
                 if (isTest) {
                     account = testPin;
@@ -107,7 +103,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                     account = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getUserAccount();
                 }
                 result.success(account);
-            } else if(methodName.equals("getPhoneType")){
+            } else if (methodName.equals("getPhoneType")) {
                 result.success(android.os.Build.MODEL);
             } else {
                 result.notImplemented();
@@ -123,10 +119,10 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
             if (methodName.equals("track")) {
                 track(call, result);
             } else if (methodName.equals("trackBeginPage")) {
-                trackPage(call, result,1);
+                trackPage(call, result, 1);
             } else if (methodName.equals("trackEndPage")) {
-                trackPage(call, result,2);
-            } else{
+                trackPage(call, result, 2);
+            } else {
                 result.notImplemented();
             }
         } else {//不常用的放最后
@@ -136,14 +132,14 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 logout(call, result);
             } else if (methodName.equals("openFeedback")) {
                 openFeedback(result);
-            } else if(methodName.equals("checkAppVersions")){
+            } else if (methodName.equals("checkAppVersions")) {
                 JDUpgradeUtil.checkUpdate(true);
                 result.success(true);
-            } else if(methodName.equals("speak")){
+            } else if (methodName.equals("speak")) {
                 speak(call, result);
-            } else if(methodName.equals("speakStop")){
+            } else if (methodName.equals("speakStop")) {
                 speakStop(call, result);
-            } else{
+            } else {
                 result.notImplemented();
             }
         }
@@ -156,24 +152,25 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
             @Override
             public void locationSuccess(TencentLocation tencentLocation) {
-                tencentLocationResult(call,result,tencentLocation);
+                tencentLocationResult(call, result, tencentLocation);
             }
 
             @Override
             public void locationError() {
-                tencentLocationResult(call,result,null);
+                tencentLocationResult(call, result, null);
             }
-        },0);
+        }, 0);
     }
 
     private void speakStop(MethodCall call, Result result) {
         TTSUtil.stop();
         result.success(true);
     }
+
     private void speak(MethodCall call, Result result) {
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
-        if(!TextUtils.isEmpty(text)){
+        if (!TextUtils.isEmpty(text)) {
             TTSUtil.speak(text);
         }
         result.success(true);
@@ -224,7 +221,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
             while (iter.hasNext()) {
                 Map.Entry<String, Object> entry = iter.next();
                 String key = entry.getKey();
-                if (!track_event_key.equals(key) && entry.getValue()!=null) {
+                if (!track_event_key.equals(key) && entry.getValue() != null) {
                     mProperties.put(key, entry.getValue());
                 }
             }
@@ -270,14 +267,14 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         result.success(true);
     }
 
-    public static void sendEventToFlutter(EventSinkBean eventSinkBean){
-        if(eventSinkBean == null){
+    public static void sendEventToFlutter(EventSinkBean eventSinkBean) {
+        if (eventSinkBean == null) {
             return;
         }
-        if(globalEventSink != null){
+        if (globalEventSink != null) {
             globalEventSink.success(JSON.toJSONString(eventSinkBean));
             eventCache = null;
-        }else{
+        } else {
             eventCache = eventSinkBean;
         }
     }
@@ -285,7 +282,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
     @Override
     public void onListen(Object o, EventChannel.EventSink eventSink) {
         globalEventSink = eventSink;
-        if(eventCache != null){
+        if (eventCache != null) {
             globalEventSink.success(JSON.toJSONString(eventCache));
             eventCache = null;
         }
@@ -296,14 +293,14 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         globalEventSink = null;
     }
 
-    public void tencentLocationResult(MethodCall call, Result result,TencentLocation tencentLocation){
-        final HashMap<String,Object> hashMap = new HashMap<>();
-        if(tencentLocation != null){
-            hashMap.put("code",1);
-            hashMap.put("lat",tencentLocation.getLatitude());
-            hashMap.put("lng",tencentLocation.getLongitude());
-        }else{
-            hashMap.put("code",0);
+    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
+        final HashMap<String, Object> hashMap = new HashMap<>();
+        if (tencentLocation != null) {
+            hashMap.put("code", 1);
+            hashMap.put("lat", tencentLocation.getLatitude());
+            hashMap.put("lng", tencentLocation.getLongitude());
+        } else {
+            hashMap.put("code", 0);
         }
         result.success(hashMap);
     }

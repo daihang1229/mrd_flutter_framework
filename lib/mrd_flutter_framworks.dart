@@ -1,6 +1,7 @@
 library jd.mrd_flutter_frameworks;
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/cupertino.dart' as cupertino;
+import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:flutter/services.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
@@ -25,7 +26,6 @@ import 'package:package_info/package_info.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
-import 'package:flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';

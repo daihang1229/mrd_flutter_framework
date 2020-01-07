@@ -12,10 +12,11 @@ buildscript {
     repositories {
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        google()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.0'
+        classpath 'com.android.tools.build:gradle:3.2.1'
     }
 }
 
@@ -36,6 +37,7 @@ rootProject.allprojects {
         maven {
             url "http://artifactory.jd.com/libs-snapshots"
         }
+        google()
     }
 }
 
@@ -46,7 +48,8 @@ android {
 
     defaultConfig {
         minSdkVersion 16
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     lintOptions {
         disable 'InvalidPackage'
@@ -59,8 +62,24 @@ android {
     }
     dependencies {
         compileOnly files('libs/flutter.jar')
-        compile 'com.jd.mrd.android.driver:driver_base:1.0.4-driverapp-SNAPSHOT'
+        compile 'com.jd.mrd.android.driver:driver_base:1.0.6-driverapp-SNAPSHOT'
+        implementation 'com.android.support:multidex:1.0.3'
     }
+}
 
+rootProject.allprojects {
+    project.configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'androidx.core') {
+                details.useVersion "1.0.1"
+            }
+            if (details.requested.group == 'androidx.lifecycle') {
+                details.useVersion "2.0.0"
+            }
+            if (details.requested.group == 'androidx.versionedparcelable') {
+                details.useVersion "1.0.0"
+            }
+        }
+    }
 }
 
