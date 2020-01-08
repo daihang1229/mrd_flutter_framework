@@ -32,6 +32,7 @@ dependencies:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
       ref: master
+
   #  flutter_hybrid_router:
   #    hosted:
   #      name: flutter_hybrid_router
