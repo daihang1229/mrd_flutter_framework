@@ -50,13 +50,15 @@ dependencies:
   #https://pub.dev/packages/flutter_swiper
   flutter_swiper: 1.1.6
   #https://pub.dev/packages/cached_network_image#-installing-tab-
+  # cached_network_image: 1.1.1
   cached_network_image: 1.1.1
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
   gzx_dropdown_menu: 1.0.1
   #https://github.com/lukef/qr.flutter
   qr_flutter: 2.1.0+55
   #https://github.com/Sky24n/flustars
-  flustars: 0.2.5
+  # flustars: 0.2.5
+  flustars: ^0.2.6+1
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
   #保存图片到相册 https://github.com/Samoy/image_save
