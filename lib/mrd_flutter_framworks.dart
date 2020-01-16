@@ -1,3 +1,10 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-01-16 18:43:24
+/// LastEditTime: 2020-01-16 18:51:49
+/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
+/// Description: 
+///
 library jd.mrd_flutter_frameworks;
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/cupertino.dart' as cupertino;
@@ -25,7 +32,7 @@ import 'package:package_info/package_info.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
-import 'package:flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
