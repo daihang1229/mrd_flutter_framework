@@ -51,7 +51,7 @@ dependencies:
   flutter_swiper: 1.1.6
   #https://pub.dev/packages/cached_network_image#-installing-tab-
   # cached_network_image: 1.1.1
-  cached_network_image: 1.1.1
+  cached_network_image: 2.0.0
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
   gzx_dropdown_menu: 1.0.1
   #https://github.com/lukef/qr.flutter
