@@ -1,8 +1,11 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.text.TextUtils;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
@@ -22,6 +25,10 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
 
+import io.flutter.Log;
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
+import io.flutter.embedding.engine.plugins.activity.ActivityAware;
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
 import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
@@ -34,12 +41,11 @@ import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 /**
  * MrdFlutterFramworksPlugin
  */
-public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChannel.StreamHandler {
+public class MrdFlutterFramworksPlugin implements FlutterPlugin,MethodCallHandler, EventChannel.StreamHandler , ActivityAware {
     private static final String TAG = "MrdFlutterFramworksPlugin";
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
     private static final boolean isTest = false;
-    private static Registrar mRegistrar;
 
     private int testDevelopModeType = 0; //0 测试  1 预发  2正式
     private String testPin = "fengtengxiao";
@@ -47,20 +53,61 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
 
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
+    private static MethodChannel channel;
+
+    private static Activity mActivity;
 
     /**
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
-        mRegistrar = registrar;
+        mActivity=registrar.activity();
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
-        final MethodChannel channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
+        channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
 
+        new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
+    }
 
-        new EventChannel(registrar.messenger(), EVENT_CHANNEL)
-                .setStreamHandler(mrdFlutterFramworksPlugin);
+    /// FlutterPlugin 的两个 方法
+    @Override
+    public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
+        Log.e("onAttachedToEngine", "onAttachedToEngine");
+        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
+        channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
+        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
+
+        new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
+    }
+
+    ///activity 生命周期
+    @Override
+    public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
+        mActivity=activityPluginBinding.getActivity();
+        Log.e("onAttachedToActivity", "onAttachedToActivity");
+
+    }
+
+    @Override
+    public void onDetachedFromActivityForConfigChanges() {
+        Log.e("onDetachedFromActivityForConfigChanges", "onDetachedFromActivityForConfigChanges");
+
+    }
+
+    @Override
+    public void onReattachedToActivityForConfigChanges(ActivityPluginBinding activityPluginBinding) {
+        Log.e("onReattachedToActivityForConfigChanges", "onReattachedToActivityForConfigChanges");
+    }
+
+    @Override
+    public void onDetachedFromActivity() {
+        Log.e("onDetachedFromActivity", "onDetachedFromActivity");
+    }
+
+    @Override
+    public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+        Log.e("onDetachedFromEngine", "onDetachedFromEngine");
     }
 
     @Override
@@ -74,7 +121,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 if (isTest) {
                     pin = testPin;
                 } else {
-                    pin = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getPin();
+                    pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
                 }
                 result.success(pin);
             } else if (methodName.equals("getA2")) {
@@ -82,7 +129,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 if (isTest) {
                     a2 = testA2;
                 } else {
-                    a2 = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getA2();
+                    a2 = LoginUtils.getHelper(mActivity.getApplication()).getA2();
                 }
                 result.success(a2);
             } else if (methodName.equals("getLoginName")) {
@@ -100,7 +147,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 if (isTest) {
                     account = testPin;
                 } else {
-                    account = LoginUtils.getHelper(mRegistrar.activity().getApplication()).getUserAccount();
+                    account = LoginUtils.getHelper(mActivity.getApplication()).getUserAccount();
                 }
                 result.success(account);
             } else if (methodName.equals("getPhoneType")) {
@@ -111,7 +158,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         } else if (methodName.startsWith("show")) {
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
-                Toast.makeText(mRegistrar.context(), toastContent, Toast.LENGTH_SHORT).show();
+                Toast.makeText(mActivity, toastContent, Toast.LENGTH_SHORT).show();
                 result.success(true);
             } else
                 result.notImplemented();
@@ -147,7 +194,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
     }
 
     private void requestLocation(MethodCall call, Result result) {
-        LocationUtils baseLocationUtils = new LocationUtils(mRegistrar.activity());
+        LocationUtils baseLocationUtils = new LocationUtils(mActivity);
         baseLocationUtils.setShowLoading(false);
         baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
             @Override
@@ -199,8 +246,8 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
         Intent intent = new Intent();
         PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance()).getA2(), pin);
         intent.putExtra("feedback_bean", passportLoginFeedbackBean);
-        intent.setClass(mRegistrar.activity(), FeedbackWebActivity.class);
-        mRegistrar.activity().startActivity(intent);
+        intent.setClass(mActivity, FeedbackWebActivity.class);
+        mActivity.startActivity(intent);
         result.success(true);
     }
 
@@ -258,7 +305,7 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 }
             }
             intent.addCategory(Intent.CATEGORY_DEFAULT);
-            mRegistrar.activity().startActivity(intent);
+            mActivity.startActivity(intent);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
