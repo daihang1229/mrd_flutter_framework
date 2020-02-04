@@ -5,8 +5,6 @@ import android.content.Intent;
 import android.text.TextUtils;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
@@ -25,10 +23,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
 
-import io.flutter.Log;
-import io.flutter.embedding.engine.plugins.FlutterPlugin;
-import io.flutter.embedding.engine.plugins.activity.ActivityAware;
-import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
 import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
@@ -41,7 +35,7 @@ import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 /**
  * MrdFlutterFramworksPlugin
  */
-public class MrdFlutterFramworksPlugin implements FlutterPlugin,MethodCallHandler, EventChannel.StreamHandler , ActivityAware {
+public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChannel.StreamHandler {
     private static final String TAG = "MrdFlutterFramworksPlugin";
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
@@ -61,53 +55,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin,MethodCallHandle
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
-        mActivity=registrar.activity();
+        mActivity = registrar.activity();
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
 
         new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
-    }
-
-    /// FlutterPlugin 的两个 方法
-    @Override
-    public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
-        Log.e("onAttachedToEngine", "onAttachedToEngine");
-        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
-        channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
-        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
-
-        new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
-    }
-
-    ///activity 生命周期
-    @Override
-    public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
-        mActivity=activityPluginBinding.getActivity();
-        Log.e("onAttachedToActivity", "onAttachedToActivity");
-
-    }
-
-    @Override
-    public void onDetachedFromActivityForConfigChanges() {
-        Log.e("onDetachedFromActivityForConfigChanges", "onDetachedFromActivityForConfigChanges");
-
-    }
-
-    @Override
-    public void onReattachedToActivityForConfigChanges(ActivityPluginBinding activityPluginBinding) {
-        Log.e("onReattachedToActivityForConfigChanges", "onReattachedToActivityForConfigChanges");
-    }
-
-    @Override
-    public void onDetachedFromActivity() {
-        Log.e("onDetachedFromActivity", "onDetachedFromActivity");
-    }
-
-    @Override
-    public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
-        Log.e("onDetachedFromEngine", "onDetachedFromEngine");
     }
 
     @Override
