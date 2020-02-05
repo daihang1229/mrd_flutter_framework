@@ -10,19 +10,16 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   flutter_network:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
       version: 0.0.4+2
-
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
   jd_flutter_lifecycle_state:
     git:
       url: git@git.jd.com:xufan65/jd_flutter_lifecycle_state.git
       ref: master
-
   url_launcher:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
