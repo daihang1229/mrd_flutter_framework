@@ -43,6 +43,7 @@ android {
                 MTA_APPKEY:"ARU11H9ABN9F",
                 MTA_CHANNEL:"jd_coo_mrd"
         ]
+        multiDexEnabled true
     }
 
     buildTypes {
