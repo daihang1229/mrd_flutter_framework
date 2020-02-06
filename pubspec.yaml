@@ -51,6 +51,8 @@ dependencies:
   image_save: 1.1.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler: 4.2.0+hotfix.2
+  # https://github.com/crazecoder/flutter_bugly
+  flutter_bugly: 0.2.8
 
 dev_dependencies:
   flutter_test:
