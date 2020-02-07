@@ -16,7 +16,6 @@ import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrdframework.core.MrdApplication;
-import com.jd.mrd.security.sdk.utils.ToastUtil;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.jdupgrade.UpgradeCallback;
 import com.tencent.map.geolocation.TencentLocation;
