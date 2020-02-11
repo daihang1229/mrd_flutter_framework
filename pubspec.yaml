@@ -10,19 +10,29 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   flutter_network:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
       version: 0.0.4+2
+
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
   jd_flutter_lifecycle_state:
     git:
       url: git@git.jd.com:xufan65/jd_flutter_lifecycle_state.git
       ref: master
+
   url_launcher:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
+      ref: master
+
+  # https://github.com/crazecoder/flutter_bugly
+  # 升级了flutter注册方式
+  jd_flutter_bugly:
+    git:
+      url: git@git.jd.com:xufan65/jd_flutter_bugly.git
       ref: master
 
   oktoast: 2.3.0
@@ -48,8 +58,6 @@ dependencies:
   image_save: 1.1.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler: 4.2.0+hotfix.2
-  # https://github.com/crazecoder/flutter_bugly
-  flutter_bugly: 0.2.8
 
 dev_dependencies:
   flutter_test:
