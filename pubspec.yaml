@@ -30,7 +30,7 @@ dependencies:
 
   # https://github.com/crazecoder/flutter_bugly
   # 升级了flutter注册方式
-  jd_flutter_bugly:
+  flutter_bugly:
     git:
       url: git@git.jd.com:xufan65/jd_flutter_bugly.git
       ref: master
