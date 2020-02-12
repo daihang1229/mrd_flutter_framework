@@ -112,19 +112,21 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
             } else if(methodName.equals("getpersoninfo")){
                 CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                 Map<String,String> map = new HashMap<>();
-                map.put("carrierCode",dto.carrierCode);
-                map.put("carrierType",dto.carrierType.toString());
-                map.put("personalName",dto.personalName);
-                map.put("personalIdCard",dto.personalIdCard);
-                map.put("personalMobile",dto.personalMobile);
-                map.put("vehicleNumber",dto.vehicleNumber);
-                map.put("vehicleNumberClear",dto.vehicleNumberClear);
-                map.put("headImg",dto.headImg);
-                map.put("verifyStatus",dto.verifyStatus.toString());
-                map.put("dataSource",dto.dataSource.toString());
-                map.put("personalRealName",dto.personalRealName);
-                map.put("personalRealMobile",dto.personalRealMobile);
-                map.put("phoneNumber",dto.phoneNumber);
+                if(dto != null) {
+                    map.put("carrierCode",dto.carrierCode);
+                    map.put("carrierType",dto.carrierType.toString());
+                    map.put("personalName",dto.personalName);
+                    map.put("personalIdCard",dto.personalIdCard);
+                    map.put("personalMobile",dto.personalMobile);
+                    map.put("vehicleNumber",dto.vehicleNumber);
+                    map.put("vehicleNumberClear",dto.vehicleNumberClear);
+                    map.put("headImg",dto.headImg);
+                    map.put("verifyStatus",dto.verifyStatus.toString());
+                    map.put("dataSource",dto.dataSource.toString());
+                    map.put("personalRealName",dto.personalRealName);
+                    map.put("personalRealMobile",dto.personalRealMobile);
+                    map.put("phoneNumber",dto.phoneNumber);
+                }
                 result.success(map);
             }else {
                 result.notImplemented();
