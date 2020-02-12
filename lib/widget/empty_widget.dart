@@ -17,36 +17,40 @@ class EmptyWidget extends StatelessWidget{
     Widget ratings = new Container(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height,
-//      padding: new EdgeInsets.all(20.0),
       color: Colors.white,
       alignment: Alignment.center,
-      padding: const EdgeInsets.only(top: 80.0),
-      child: new Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          new Expanded(child: new Container(
-            child: new Image.asset(imagePath,package: imagePackage),
-//              margin: const EdgeInsets.only(bottom: 10.0),
-          ),),
-          new Expanded(child: new Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              new Container(
-                child: new Text(text,style: new TextStyle(fontSize: 12.0,color: Colors.black45,),),
-              ),
-              new Container(
+      child: ListView.builder(
+          shrinkWrap:true,
+          itemCount:3,
+          physics:NeverScrollableScrollPhysics(),
+          itemBuilder: (BuildContext context, int index){
+            if(index == 0) {
+              return Container(
+                width: double.infinity,
+                height: 200.0,
+                child: new Image.asset(
+                  imagePath,package: imagePackage,
+                  height: 200.0,
+                ),
+              );
+            } else if(index == 1){
+              return new Container(
+                width: double.infinity,
+                alignment: Alignment.topCenter,
+                child: new Text(text,style: new TextStyle(fontSize: 12.0,color: Colors.black45,)),
+              );
+            } else if(index == 2) {
+              return new Container(
                   child: new TextButton(
                     textContent: buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
-                  margin: const EdgeInsets.only(top: 15.0)
-              ),
-            ],
-          ),),
-        ],
-      ),
+                  margin: const EdgeInsets.only(top: 15.0,left: 130.0,right: 130.0)
+              );
+            } else {
+              return Container();
+            }
+          }),
     );
 
     return ratings;
