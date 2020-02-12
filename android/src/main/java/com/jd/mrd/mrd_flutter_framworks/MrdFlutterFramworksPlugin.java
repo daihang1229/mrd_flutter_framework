@@ -7,6 +7,7 @@ import android.widget.Toast;
 
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
+import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
@@ -108,7 +109,24 @@ public class MrdFlutterFramworksPlugin implements MethodCallHandler, EventChanne
                 result.success(account);
             } else if(methodName.equals("getPhoneType")){
                 result.success(android.os.Build.MODEL);
-            } else {
+            } else if(methodName.equals("getpersoninfo")){
+                CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
+                Map<String,String> map = new HashMap<>();
+                map.put("carrierCode",dto.carrierCode);
+                map.put("carrierType",dto.carrierType.toString());
+                map.put("personalName",dto.personalName);
+                map.put("personalIdCard",dto.personalIdCard);
+                map.put("personalMobile",dto.personalMobile);
+                map.put("vehicleNumber",dto.vehicleNumber);
+                map.put("vehicleNumberClear",dto.vehicleNumberClear);
+                map.put("headImg",dto.headImg);
+                map.put("verifyStatus",dto.verifyStatus.toString());
+                map.put("dataSource",dto.dataSource.toString());
+                map.put("personalRealName",dto.personalRealName);
+                map.put("personalRealMobile",dto.personalRealMobile);
+                map.put("phoneNumber",dto.phoneNumber);
+                result.success(map);
+            }else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
