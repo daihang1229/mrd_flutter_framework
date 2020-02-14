@@ -70,3 +70,4 @@ part 'package:mrd_flutter_framworks/widget/base_stateful_widget.dart';
 part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.dart';
 part 'package:mrd_flutter_framworks/widget/net_error_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_empty_widget.dart';
+part 'package:mrd_flutter_framworks/widget/fixed_size_text.dart';
