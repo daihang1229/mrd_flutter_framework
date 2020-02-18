@@ -8,6 +8,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.alibaba.fastjson.JSON;
+
+import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
+import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
@@ -152,7 +155,59 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(account);
             } else if (methodName.equals("getPhoneType")) {
                 result.success(android.os.Build.MODEL);
-            } else {
+            } else if(methodName.equals("getpersoninfo")){
+//                {
+////                    balance = "0.4";
+////                    bankStatus = 2;
+////                    carrierCode = CR190927004861;
+////                    dataSource = 9;
+////                    headImg = "";
+////                    personalIdCard = "130821********0627";
+////                    personalMobile = "1368****362";
+////                    personalName = "\U7a0b\U6653*";
+////                    personalRealMobile = "NxEUM/kmk597M8B76OnzolAonkmQIjU34v5D5XuBl3/CkZsPfwNVSUrm4AYWEii5mNmbmCIlb2Uxj0qy45zRxYS/hhKsWjFWVCHPLnk9EXhIIeOt70/+tliXYC8DF9Mq34p87AXc3maswnWe5Hirdias+ZwB2to3VST7edvXAFo=";
+////                    personalRealName = "\U7a0b\U6653\U5170";
+////                    phoneNumber = 13681470362;
+////                    totalPayPrice = 0;
+////                    vehicleNumber = "\U8c6bD***011";
+////                    vehicleNumberClear = "\U8c6bDM2011";
+////                    verifyStatus = 30;
+////                }
+                Map<String,String> map = new HashMap<>();
+                if (isTest) {
+                    map.put("carrierCode","CR190927004861");
+                    map.put("carrierType","CR190927004861");
+                    map.put("personalName","fengtengxiao");
+                    map.put("personalIdCard","130821********0627");
+                    map.put("personalMobile","1368****362");
+                    map.put("vehicleNumber","京B1231");
+                    map.put("vehicleNumberClear","京B1231");
+                    map.put("headImg","");
+                    map.put("verifyStatus","30");
+                    map.put("dataSource","9");
+                    map.put("personalRealName","fengtengxiao");
+                    map.put("personalRealMobile","15117979742");
+                    map.put("phoneNumber","15117979742");
+                } else {
+                    CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
+                    if(dto != null) {
+                        map.put("carrierCode",dto.carrierCode);
+                        map.put("carrierType",dto.carrierType.toString());
+                        map.put("personalName",dto.personalName);
+                        map.put("personalIdCard",dto.personalIdCard);
+                        map.put("personalMobile",dto.personalMobile);
+                        map.put("vehicleNumber",dto.vehicleNumber);
+                        map.put("vehicleNumberClear",dto.vehicleNumberClear);
+                        map.put("headImg",dto.headImg);
+                        map.put("verifyStatus",dto.verifyStatus.toString());
+                        map.put("dataSource",dto.dataSource.toString());
+                        map.put("personalRealName",dto.personalRealName);
+                        map.put("personalRealMobile",dto.personalRealMobile);
+                        map.put("phoneNumber",dto.phoneNumber);
+                    }
+                }
+                result.success(map);
+            }else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
