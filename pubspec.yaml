@@ -35,6 +35,11 @@ dependencies:
       url: git@git.jd.com:xufan65/jd_flutter_bugly.git
       ref: master
 
+  #选择图片并上传的库
+  image_picker:
+    git:
+      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
+
   oktoast: 2.3.0
   common_utils: 1.1.3
   event_bus: 1.1.0
