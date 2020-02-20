@@ -36,6 +36,59 @@ createCommonAppBar(String title,
   );
 }
 
+///通用title居中显示的appBar
+createCommonTitleCenterAppBar(String title,
+    {VoidCallback onBack,
+      Color color = const Color(0xff404040),
+      double fontSize = 16.0,
+      bool centerTitle = false,
+      List<Widget> actions = const []}) {
+  return AppBar(
+    elevation: 0.0,
+    actions: actions,
+    title: Builder(builder: (context){
+      return new Text(
+        title,
+        style: new TextStyle(
+          fontSize: 18.0,
+          color: Color(0xff404040),
+          fontWeight: FontWeight.bold,
+        ),
+      );
+    }),
+    brightness: Brightness.dark,
+    backgroundColor: Color(0xffffffff),
+    centerTitle: true,
+    leading: Builder(builder: (context){
+      return new GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          Navigator.pop(context);
+        },
+        child: new Container(
+          height: double.infinity,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.only(left: 7.7),
+          child: new Row(
+            children: <Widget>[
+              Image.asset(
+                'images/back_btn_icon.png', package: 'individual_driver',),
+              new Text(
+                '返回',
+                style: new TextStyle(
+                  fontSize: 16.0,
+                  color: Color(0xff404040),
+                ),
+              )
+            ],
+          ),
+        ),
+      );
+    }),
+
+  );
+}
+
 ///分割线
 createDividerLine({
   double left = 0.0,
