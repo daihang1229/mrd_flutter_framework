@@ -39,7 +39,7 @@ createCommonAppBar(String title,
 ///通用title居中显示的appBar
 createCommonTitleCenterAppBar(String title,
     {VoidCallback onBack,
-      Color color = const Color(0xff404040),
+      Color cor = const Color(0xff404040),
       double fontSize = 16.0,
       bool centerTitle = false,
       List<Widget> actions = const []}) {
@@ -56,7 +56,7 @@ createCommonTitleCenterAppBar(String title,
         ),
       );
     }),
-    brightness: Brightness.dark,
+    brightness: Brightness.light,
     backgroundColor: Color(0xffffffff),
     centerTitle: true,
     leading: Builder(builder: (context){
