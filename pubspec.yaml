@@ -29,7 +29,7 @@ dependencies:
   url_launcher:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
-      ref: master
+      ref: driverapp_v1.0.8
 
   # https://github.com/crazecoder/flutter_bugly
   # 升级了flutter注册方式
