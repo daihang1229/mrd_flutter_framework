@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-    
+
   flutter_cupertino_date_picker: ^1.0.12
 
   flutter_network:
@@ -25,10 +25,11 @@ dependencies:
       url: git@git.jd.com:xufan65/jd_flutter_lifecycle_state.git
       ref: master
 
+  #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
     git:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
-      ref: master
+      ref: driverapp_v1.0.8
 
   # https://github.com/crazecoder/flutter_bugly
   # 升级了flutter注册方式
@@ -66,6 +67,7 @@ dependencies:
   image_save: 1.1.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler: 4.2.0+hotfix.2
+
 
 dev_dependencies:
   flutter_test:
