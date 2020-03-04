@@ -85,7 +85,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         Log.e("onAttachedToEngine", "onAttachedToEngine");
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
-        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
+        channel.setMethodCallHandler(this);
 
         new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
     }
