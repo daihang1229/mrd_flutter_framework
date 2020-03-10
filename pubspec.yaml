@@ -73,7 +73,7 @@ dependencies:
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  permission_handler: 4.3.0
+  permission_handler: 4.4.0
   # rsa和aes加密
   encrypt: 4.0.0
 
