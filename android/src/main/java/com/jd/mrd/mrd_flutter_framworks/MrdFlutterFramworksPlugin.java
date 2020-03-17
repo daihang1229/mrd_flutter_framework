@@ -22,8 +22,10 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
@@ -364,6 +366,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             intent.putExtra(key, ((Number) value).longValue());
                         } else if (value instanceof Boolean) {
                             intent.putExtra(key, ((Boolean) value).booleanValue());
+                        } else if (value instanceof List<?>){
+                            try {
+                                if(value != null && ((List<?>)value).size() > 0) {
+                                    if(((List<?>)value).get(0) instanceof String) {
+                                        intent.putStringArrayListExtra(key,((ArrayList<String>) value));
+                                    }
+                                }
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
                         }
                     }
                 }
