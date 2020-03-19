@@ -14,7 +14,6 @@ import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
-import com.jd.mrd.jdhelp.base.util.UplinkAsynBatchUtils;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -250,8 +249,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 speak(call, result);
             } else if (methodName.equals("speakStop")) {
                 speakStop(call, result);
-            } else if(methodName.equals("uplinkAsynBatch")){
-                UplinkAsynBatchUtils.uplinkAsynBatch(mActivity.getApplication());
             } else {
                 result.notImplemented();
             }
