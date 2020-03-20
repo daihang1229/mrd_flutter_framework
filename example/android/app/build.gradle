@@ -8,7 +8,7 @@ if (localPropertiesFile.exists()) {
 
 def flutterRoot = localProperties.getProperty('flutter.sdk')
 if (flutterRoot == null) {
-    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+    throw new Exception("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
 }
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
@@ -40,8 +40,8 @@ android {
         versionName flutterVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders = [
-                MTA_APPKEY:"ARU11H9ABN9F",
-                MTA_CHANNEL:"jd_coo_mrd"
+                MTA_APPKEY : "ARU11H9ABN9F",
+                MTA_CHANNEL: "jd_coo_mrd"
         ]
         multiDexEnabled true
     }
