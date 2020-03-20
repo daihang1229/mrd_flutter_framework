@@ -8,8 +8,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.alibaba.fastjson.JSON;
-
-import com.jd.mrd.jdhelp.base.activity.CommonJDWebViewActivity;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
@@ -23,8 +21,10 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
@@ -54,6 +54,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private String testPin = "fengtengxiao";
     private String testA2 = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
 
+//    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
+//    private String testPin = "app0228";
+//    private String testA2 = "AAJeXHdqAEBxUcFQnb-QNcda5q-cjTRcICw375tb7jcLLni9oz0IXFJOCR7ooH0QOEhw2fhjrnbP0h1W_Jo2DX-Xxy19xQde";
+
+//    private int testDevelopModeType = 1; //0 测试  1 预发  2正式
+//    private String testPin = "tkggjatuff1234";
+//    private String testA2 = "AAJeWL_PAEAbRb3JSEeCXqABanWBU5xOXXBFKZOW1--mLpvqeNfgxdMDJKdwJPFLD7G6Eft7k8L46xaPx3YPszkaTdOKS1yu";
+
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
     private static MethodChannel channel;
@@ -79,7 +87,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         Log.e("onAttachedToEngine", "onAttachedToEngine");
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
-        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
+        channel.setMethodCallHandler(this);
 
         new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
     }
@@ -155,7 +163,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(account);
             } else if (methodName.equals("getPhoneType")) {
                 result.success(android.os.Build.MODEL);
-            } else if(methodName.equals("getpersoninfo")){
+            } else if (methodName.equals("getpersoninfo")) {
 //                {
 ////                    balance = "0.4";
 ////                    bankStatus = 2;
@@ -173,41 +181,41 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 ////                    vehicleNumberClear = "\U8c6bDM2011";
 ////                    verifyStatus = 30;
 ////                }
-                Map<String,String> map = new HashMap<>();
+                Map<String, String> map = new HashMap<>();
                 if (isTest) {
-                    map.put("carrierCode","CR190927004861");
-                    map.put("carrierType","CR190927004861");
-                    map.put("personalName","fengtengxiao");
-                    map.put("personalIdCard","130821********0627");
-                    map.put("personalMobile","1368****362");
-                    map.put("vehicleNumber","京B1231");
-                    map.put("vehicleNumberClear","京B1231");
-                    map.put("headImg","");
-                    map.put("verifyStatus","30");
-                    map.put("dataSource","9");
-                    map.put("personalRealName","fengtengxiao");
-                    map.put("personalRealMobile","15117979742");
-                    map.put("phoneNumber","15117979742");
+                    map.put("carrierCode", "CR190927004861");
+                    map.put("carrierType", "CR190927004861");
+                    map.put("personalName", "fengtengxiao");
+                    map.put("personalIdCard", "130821********0627");
+                    map.put("personalMobile", "1368****362");
+                    map.put("vehicleNumber", "京B1231");
+                    map.put("vehicleNumberClear", "京B1231");
+                    map.put("headImg", "");
+                    map.put("verifyStatus", "30");
+                    map.put("dataSource", "9");
+                    map.put("personalRealName", "fengtengxiao");
+                    map.put("personalRealMobile", "15117979742");
+                    map.put("phoneNumber", "15117979742");
                 } else {
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
-                    if(dto != null) {
-                        map.put("carrierCode",dto.carrierCode);
-                        map.put("carrierType",dto.carrierType.toString());
-                        map.put("personalName",dto.personalName);
-                        map.put("personalIdCard",dto.personalIdCard);
-                        map.put("personalMobile",dto.personalMobile);
-                        map.put("vehicleNumber",dto.vehicleNumber);
-                        map.put("vehicleNumberClear",dto.vehicleNumberClear);
-                        map.put("headImg",dto.headImg);
-                        map.put("verifyStatus",dto.verifyStatus.toString());
-                        map.put("dataSource",dto.dataSource.toString());
-                        map.put("personalRealName",dto.personalRealName);
-                        map.put("personalRealMobile",dto.personalRealMobile);
-                        map.put("phoneNumber",dto.phoneNumber);
+                    if (dto != null) {
+                        map.put("carrierCode", dto.carrierCode);
+                        map.put("carrierType", dto.carrierType.toString());
+                        map.put("personalName", dto.personalName);
+                        map.put("personalIdCard", dto.personalIdCard);
+                        map.put("personalMobile", dto.personalMobile);
+                        map.put("vehicleNumber", dto.vehicleNumber);
+                        map.put("vehicleNumberClear", dto.vehicleNumberClear);
+                        map.put("headImg", dto.headImg);
+                        map.put("verifyStatus", dto.verifyStatus.toString());
+                        map.put("dataSource", dto.dataSource.toString());
+                        map.put("personalRealName", dto.personalRealName);
+                        map.put("personalRealMobile", dto.personalRealMobile);
+                        map.put("phoneNumber", dto.phoneNumber);
                     }
                 }
                 result.success(map);
-            }else {
+            } else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -355,6 +363,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             intent.putExtra(key, ((Number) value).longValue());
                         } else if (value instanceof Boolean) {
                             intent.putExtra(key, ((Boolean) value).booleanValue());
+                        } else if (value instanceof List<?>){
+                            try {
+                                if(value != null && ((List<?>)value).size() > 0) {
+                                    if(((List<?>)value).get(0) instanceof String) {
+                                        intent.putStringArrayListExtra(key,((ArrayList<String>) value));
+                                    }
+                                }
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
                         }
                     }
                 }
