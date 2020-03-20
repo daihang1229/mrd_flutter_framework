@@ -70,6 +70,9 @@ dependencies:
   # rsa和aes加密
   encrypt: ^4.0.0
 
+  ## 屏幕适配
+  flutter_screenutil: 1.0.2
+
 
 dev_dependencies:
   flutter_test:
