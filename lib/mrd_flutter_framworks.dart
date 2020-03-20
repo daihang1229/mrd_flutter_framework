@@ -37,6 +37,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
+import 'dart:ui' show ImageFilter;
+import 'package:flutter/rendering.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 /**util*/
@@ -49,7 +51,7 @@ part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_event.dart';
-part 'package:mrd_flutter_framworks/util/dialog_utils.dart';
+part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
 
@@ -78,3 +80,4 @@ part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.
 part 'package:mrd_flutter_framworks/widget/net_error_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/fixed_size_text.dart';
+part 'package:mrd_flutter_framworks/widget/jd_dialog_widget.dart';

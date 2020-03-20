@@ -2,23 +2,23 @@ part of jd.mrd_flutter_frameworks;
 
 
 
-class DialogUtils {
-  static void showDialog(BuildContext context, String content,
+class JDDialogCommonUtils {
+  static void showCommontDialog(BuildContext context, String content,
       {String title,
         String btn1String = "取消",
         String btn2String = "确定",
         Function btn1Event,
         Function btn2Event,
         bool showBtn2 = true}) {
-    showCupertinoDialog(
+    showDialog(
         context: context,
         builder: (context) {
-          return new CupertinoAlertDialog(
+          return new JDCupertinoAlertDialog(
             title: ObjectUtil.isEmpty(title) ? Container():new Text(title),
             content: new Text(content),
             actions: <Widget>[
               new CupertinoDialogAction(
-                child: new Text(btn1String,style: TextStyle(color: Color(0xff646464)),),
+                child: new Text(btn1String,style: TextStyle(color: Color(0xff404040),fontWeight: FontWeight.normal),),
                 isDefaultAction: true,
                 onPressed: () {
                   if (btn1Event != null) {
@@ -28,7 +28,7 @@ class DialogUtils {
               ),
               showBtn2
                   ? new CupertinoDialogAction(
-                child: new Text(btn2String,style: TextStyle(color: Color(0xffFF483D))),
+                child: new Text(btn2String,style: TextStyle(color: Color(0xffFF483D),fontWeight: FontWeight.bold)),
                 isDestructiveAction: true,
                 onPressed: () {
                   if (btn2Event != null) {
