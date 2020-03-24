@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-24 14:50:04
+/// LastEditTime: 2020-03-24 15:04:29
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
@@ -28,6 +28,10 @@ class DriverColours {
   /// description: 红色
   ///
   static const Color text_red = Color(0xffFF483D);
+   ///
+  /// description: 浅红色
+  ///
+  static const Color text_light_red = Color(0xffF9DBDA);
   ///
   /// description: 字体白色
   ///
