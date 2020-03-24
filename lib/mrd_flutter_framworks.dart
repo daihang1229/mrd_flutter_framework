@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-01-16 18:43:24
-/// LastEditTime: 2020-03-24 10:23:23
+/// LastEditTime: 2020-03-24 10:48:48
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
 /// Description: 
 ///
@@ -15,16 +15,13 @@ import 'dart:async';
 import 'package:common_utils/common_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:event_bus/event_bus.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:package_info/package_info.dart';
-import 'package:oktoast/oktoast.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
-import 'package:jaguar_serializer/jaguar_serializer.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
