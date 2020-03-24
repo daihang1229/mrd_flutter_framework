@@ -53,66 +53,77 @@ createCommonAppBar(String title,
   );
 }
 
-///通用title居中显示的appBar
-createCommonTitleCenterAppBar(String title,
-    {VoidCallback onBack,
-    Color cor,
-    double fontSize ,
-    bool centerTitle = false,
-    List<Widget> actions = const []}) {
-       if (cor == null) {
-    cor = Colours.text_black;
-  }
-  if (fontSize == null) {
-    fontSize = FontSize.font_ssp16;
-  }
 
-  return AppBar(
-    elevation: 0.0,
-    actions: actions,
-    title: Builder(builder: (context) {
-      return new Text(
-        title,
-        style: new TextStyle(
-          fontSize: FontSize.font_ssp18,
-          color: Colours.text_black,
-          fontWeight: FontWeight.bold,
-        ),
-      );
-    }),
-    brightness: Brightness.light,
-    backgroundColor: Colours.bg_white,
-    centerTitle: true,
-    leading: Builder(builder: (context) {
-      return new GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          Navigator.pop(context);
-        },
-        child: new Container(
-          height: double.infinity,
-          alignment: Alignment.center,
-          padding:  EdgeInsets.only(left: 7.7.w),
-          child: new Row(
+  ///通用title居中显示的appBar
+   Widget createCommonTitleCenterAppBar(String title,
+      {VoidCallback onBack,
+      Color cor,
+      double fontSize,
+      bool centerTitle = false,
+      List<Widget> actions = const []}) {
+    if (cor == null) {
+      cor = Colours.text_black;
+    }
+    if (fontSize == null) {
+      fontSize = FontSize.font_ssp16;
+    }
+    return AppBar(
+      elevation: 0.0,
+      actions: actions,
+      titleSpacing: 0.0,
+      title: Builder(builder: (context) {
+        return Container(
+          child: Stack(
             children: <Widget>[
-              Image.asset(
-                'images/back_btn_icon.png',
-                package: 'individual_driver',
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: new Container(
+                  // height: double.infinity,
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.only(left: 7.7.w),
+                  child: new Row(
+                    children: <Widget>[
+                      Image.asset(
+                        'images/back_btn_icon.png',
+                        package: 'individual_driver',
+                      ),
+                      new Text(
+                        '返回',
+                        style: new TextStyle(
+                          fontSize: FontSize.font_ssp16,
+                          color: Colours.text_black,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
               ),
-              new Text(
-                '返回',
-                style: new TextStyle(
-                  fontSize: FontSize.font_ssp16,
-                  color: Colours.text_black,
+              Positioned(
+                child: Center(
+                  child: Text(
+                    title,
+                    style: new TextStyle(
+                      fontSize: FontSize.font_ssp18,
+                      color: Colours.text_black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               )
             ],
           ),
-        ),
-      );
-    }),
-  );
-}
+        );
+      }),
+      brightness: Brightness.light,
+      backgroundColor: Colours.bg_white,
+      automaticallyImplyLeading: false,
+      centerTitle: true,
+    );
+  }
+
 
 ///分割线
 createDividerLine({
