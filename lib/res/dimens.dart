@@ -1,14 +1,17 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:36:07
-/// LastEditTime: 2020-03-24 14:56:35
+/// LastEditTime: 2020-03-24 15:35:49
 /// FilePath: /mrd_flutter_framworks/lib/res/dimens.dart
 /// Description: 字体大小的 
 ///
 part of  jd.mrd_flutter_frameworks;
 
 class Dimens {
-  //不会随着系统的文字缩放比例变化
+}
+
+class FontSize {
+    //不会随着系统的文字缩放比例变化
   static  double font_sp10 = 10.sp;
   static  double font_sp12 = 12.sp;
   static  double font_sp14 = 14.sp;
