@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-01-16 18:43:24
-/// LastEditTime: 2020-03-24 10:48:48
+/// LastEditTime: 2020-03-24 16:26:57
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
 /// Description: 
 ///
@@ -29,6 +29,10 @@ import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'dart:ui' show ImageFilter;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+
+part 'package:mrd_flutter_framworks/res/dimens.dart';
+part 'package:mrd_flutter_framworks/res/colors.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 /**util*/
@@ -72,5 +76,3 @@ part 'package:mrd_flutter_framworks/widget/show_message_empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/fixed_size_text.dart';
 part 'package:mrd_flutter_framworks/widget/jd_dialog_widget.dart';
 
-part 'package:mrd_flutter_framworks/res/dimens.dart';
-part 'package:mrd_flutter_framworks/res/colors.dart';
