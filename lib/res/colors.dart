@@ -1,11 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-23 18:23:07
-/// FilePath: /individual_driver/lib/utils/res/colors.dart
+/// LastEditTime: 2020-03-24 10:22:56
+/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
-import 'package:flutter/material.dart';
+part of  jd.mrd_flutter_frameworks;
 
 class _Colours {
   static const Color bg_color = Color(0xfff6f6f6);//背景色

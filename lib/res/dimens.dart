@@ -1,11 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:36:07
-/// LastEditTime: 2020-03-24 09:43:20
-/// FilePath: /individual_driver/lib/utils/res/dimens.dart
+/// LastEditTime: 2020-03-24 10:21:18
+/// FilePath: /mrd_flutter_framworks/lib/res/dimens.dart
 /// Description: 字体大小的 
 ///
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+part of  jd.mrd_flutter_frameworks;
 
 class Dimens {
   //不会随着系统的文字缩放比例变化
