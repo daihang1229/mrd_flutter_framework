@@ -1,13 +1,13 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-24 15:04:29
+/// LastEditTime: 2020-03-24 15:39:00
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
 part of jd.mrd_flutter_frameworks;
 
-class DriverColours {
+class Colours {
   ///
   /// description: 背景白色
   ///
