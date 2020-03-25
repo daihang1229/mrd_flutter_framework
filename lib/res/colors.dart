@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-24 15:39:00
+/// LastEditTime: 2020-03-25 14:10:30
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
@@ -24,6 +24,7 @@ class Colours {
   /// description: 背景浅红色
   ///
   static const Color bg_light_red = Color(0xffFFEEEC); //
+
   ///
   /// description: 红色
   ///
@@ -52,5 +53,10 @@ class Colours {
   /// description: 浅灰色 比如请输入
   ///
   static const Color text_light_gray = Color(0xffCCCCCC);
+
+  ///
+  /// description: 字体橘色
+  ///
+  static const Color text_orange = Color(0xff84460F);
   
 }
