@@ -1,16 +1,9 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 18:10:13
+/// LastEditTime: 2020-03-25 18:11:41
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 
-///
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 15:43:28
-/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// Description: 定义的颜色
 ///
 part of jd.mrd_flutter_frameworks;
 
@@ -26,15 +19,15 @@ class Colours {
   ///
   /// description: 深灰色，比如线条颜色
   ///
-  static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);//
+  static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);
   ///
   /// description: 背景浅红色
   ///
-  static const Color bg_ffffeeec = Color(0xffFFEEEC); //
+  static const Color bg_ffffeeec = Color(0xffffeeec);
     ///
   /// description: 背景粉色
   ///
-  static const Color bg_fffff1e4 = Color(0xFFFFF1E4); //
+  static const Color bg_fffff1e4 = Color(0xfffff1e4);
 
    ///
   /// description: 浅灰色线 
@@ -51,23 +44,23 @@ class Colours {
   ///
   /// description: 红色
   ///
-  static const Color text_ffff483d = Color(0xffFF483D);
+  static const Color text_ffff483d = Color(0xffff483d);
    ///
   /// description: 浅红色
   ///
-  static const Color text_fff9dbda = Color(0xffF9DBDA);
+  static const Color text_fff9dbda = Color(0xfff9dbda);
   ///
   /// description: 字体白色
   ///
-  static const Color text_white = Colors.white; //
+  static const Color text_white = Colors.white;
   ///
   /// description: 蓝色
   ///
-  static const Color text_ff4d88ff = Color(0xff4D88FF);
+  static const Color text_ff4d88ff = Color(0xff4d88ff);
   ///
   /// description: 黑色
   ///
-  static const Color text_ff404040 = Color(0xff404040); 
+  static const Color text_ff404040 = Color(0xff404040);
   ///
   /// description: //灰色
   ///
@@ -75,17 +68,17 @@ class Colours {
   ///
   /// description: 浅灰色 比如请输入
   ///
-  static const Color text_ffcccccc = Color(0xffCCCCCC);
+  static const Color text_ffcccccc = Color(0xffcccccc);
 
   ///
   /// description: 字体橘色
   ///
-  static const Color text_ff84460f = Color(0xff84460F);
+  static const Color text_ff84460f = Color(0xff84460f);
   
     ///
   /// description: 字体浅橘色 推广邀请页面
   ///
-  static const Color text_ff965e2c = Color(0xFF965E2C);
+  static const Color text_ff965e2c = Color(0xff965e2c);
 
   ///
   /// description: 浅蓝色 
