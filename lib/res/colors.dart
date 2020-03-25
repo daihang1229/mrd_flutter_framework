@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 17:47:45
+/// LastEditTime: 2020-03-25 18:10:13
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 
 ///
@@ -35,6 +35,18 @@ class Colours {
   /// description: 背景粉色
   ///
   static const Color bg_fffff1e4 = Color(0xFFFFF1E4); //
+
+   ///
+  /// description: 浅灰色线 
+  ///
+  static const Color bg_ffb5b5b5 = Color(0xFFB5B5B5);
+
+
+
+
+
+
+
 
   ///
   /// description: 红色
@@ -79,8 +91,10 @@ class Colours {
   /// description: 浅蓝色 
   ///
   static const Color text_ff448ee3 = Color(0xFF448EE3);
+ 
   ///
-  /// description: 浅灰色线 
+  /// description: 
   ///
-  static const Color bg_ffb5b5b5 = Color(0xFFB5B5B5);
+  static const Color text_ffffe787 = Color(0xffFFE787);
+  
 }
