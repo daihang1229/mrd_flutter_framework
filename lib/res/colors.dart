@@ -5,13 +5,6 @@
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 
 ///
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 15:43:28
-/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// Description: 定义的颜色
-///
 part of jd.mrd_flutter_frameworks;
 
 class Colours {
@@ -26,15 +19,15 @@ class Colours {
   ///
   /// description: 深灰色，比如线条颜色
   ///
-  static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);//
+  static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);
   ///
   /// description: 背景浅红色
   ///
-  static const Color bg_ffffeeec = Color(0xffFFEEEC); //
+  static const Color bg_ffffeeec = Color(0xffFFEEEC);
     ///
   /// description: 背景粉色
   ///
-  static const Color bg_fffff1e4 = Color(0xFFFFF1E4); //
+  static const Color bg_fffff1e4 = Color(0xFFFFF1E4);
 
   ///
   /// description: 红色
@@ -47,7 +40,7 @@ class Colours {
   ///
   /// description: 字体白色
   ///
-  static const Color text_white = Colors.white; //
+  static const Color text_white = Colors.white;
   ///
   /// description: 蓝色
   ///
