@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:36:07
-/// LastEditTime: 2020-03-24 15:35:49
+/// LastEditTime: 2020-03-25 11:40:24
 /// FilePath: /mrd_flutter_framworks/lib/res/dimens.dart
 /// Description: 字体大小的 
 ///
@@ -18,6 +18,7 @@ class FontSize {
   static  double font_sp15 = 15.sp;
   static  double font_sp16 = 16.sp;
   static  double font_sp18 = 18.sp;
+  static  double font_sp20 = 20.sp;
   static  double font_sp22 = 22.sp;
   static  double font_sp40 = 40.sp;
 
@@ -28,6 +29,7 @@ class FontSize {
   static  double font_ssp15 = 15.ssp;
   static  double font_ssp16 = 16.ssp;
   static  double font_ssp18 = 18.ssp;
+  static  double font_ssp20 = 20.ssp;
   static  double font_ssp22 = 22.ssp;
   static  double font_ssp40 = 40.ssp;
 }
