@@ -53,7 +53,7 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
       'title': title,
       "isNeedLogin": isNeedLogin
     };
-    await router("com.jd.mrd.driver.action.COMMON_JDWEBVIEW", args: args);
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
 static openFeedback() async {
