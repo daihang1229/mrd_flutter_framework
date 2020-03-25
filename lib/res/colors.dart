@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 14:10:30
+/// LastEditTime: 2020-03-25 14:14:18
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
@@ -24,6 +24,10 @@ class Colours {
   /// description: 背景浅红色
   ///
   static const Color bg_light_red = Color(0xffFFEEEC); //
+    ///
+  /// description: 背景粉色
+  ///
+  static const Color bg_pink = Color(0xFFFFF1E4); //
 
   ///
   /// description: 红色
