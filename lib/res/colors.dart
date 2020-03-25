@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 14:16:34
+/// LastEditTime: 2020-03-25 15:43:28
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description: 定义的颜色
 ///
@@ -67,4 +67,13 @@ class Colours {
   /// description: 字体浅橘色 推广邀请页面
   ///
   static const Color text_light_orange = Color(0xFF965E2C);
+
+  ///
+  /// description: 浅蓝色 
+  ///
+  static const Color text_light_blue = Color(0xFF448EE3);
+  ///
+  /// description: 浅灰色线 
+  ///
+  static const Color bg_line_gray = Color(0xFFB5B5B5);
 }
