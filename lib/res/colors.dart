@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-26 15:44:43
+/// LastEditTime: 2020-03-26 16:46:25
 /// FilePath: /individual_driver/Volumes/D/workspace/mrd_flutter_framworks/lib/res/colors.dart
 /// Description:
 ///
@@ -35,6 +35,10 @@ class Colours {
   static const Color bg_ffffa43b = Color(0xFFFFA43B);
   static const Color bg_ffeeeeee = Color(0xffEEEEEE);
   static const Color bg_ffe7ebef = Color(0xffE7EBEF);
+  static const Color bg_ffcccccc = Color(0xFFcccccc);
+  static const Color bg_66000000 = Color(0x66000000);
+  static const Color bg_ff404040 = Color(0xff404040);
+  static const Color bg_99000000 = Color(0x99000000);
 
   ///背景颜色end
 
