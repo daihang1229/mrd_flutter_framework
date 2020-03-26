@@ -1,6 +1,8 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
+/// LastEditTime: 2020-03-26 16:48:51
+/// FilePath: /individual_driver/Volumes/D/workspace/mrd_flutter_framworks/lib/res/colors.dart
 /// LastEditTime: 2020-03-26 16:14:57
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
 /// Description:
@@ -28,6 +30,17 @@ class Colours {
   static const Color bg_33000000 = Color(0x33000000);
   static const Color bg_ff000000 = Color(0xff000000);
   static const Color bg_ff51566e = Color(0xff51566e);
+  static const Color bg_ffFFF4DA = Color(0xffFFF4DA);
+  static const Color bg_ffffe7e5 = Color(0xffFFE7E5);
+  static const Color bg_fffff5e9 = Color(0xffFFF5E9);
+  static const Color bg_ffef9030 = Color(0xFFEF9030);
+  static const Color bg_ffffa43b = Color(0xFFFFA43B);
+  static const Color bg_ffeeeeee = Color(0xffEEEEEE);
+  static const Color bg_ffe7ebef = Color(0xffE7EBEF);
+  static const Color bg_ffcccccc = Color(0xFFcccccc);
+  static const Color bg_66000000 = Color(0x66000000);
+  static const Color bg_ff404040 = Color(0xff404040);
+  static const Color bg_99000000 = Color(0x99000000);
   static const Color bg_ffd8d8d8 = Color(0xffd8d8d8);
   static const Color bg_ffFFF4DA = Color(0xfffff4da);
   static const Color bg_ffffe7e5 = Color(0xffffe7e5);
