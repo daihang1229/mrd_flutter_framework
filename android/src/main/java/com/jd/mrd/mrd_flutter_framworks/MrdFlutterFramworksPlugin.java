@@ -2,6 +2,7 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -249,6 +250,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 speak(call, result);
             } else if (methodName.equals("speakStop")) {
                 speakStop(call, result);
+            } else if (methodName.equals("openPdf")) {
+                String url = call.argument("url");
+                openPdf(url,result);
             } else {
                 result.notImplemented();
             }
@@ -423,5 +427,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             hashMap.put("code", 0);
         }
         result.success(hashMap);
+    }
+
+    public void openPdf(String url,Result result){
+        try {
+            Uri uri = Uri.parse(url);
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            mActivity.startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(mActivity, "手机系统暂无不支持打开此文件", Toast.LENGTH_SHORT).show();
+        } finally {
+            result.success(true);
+        }
     }
 }

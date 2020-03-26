@@ -10,8 +10,8 @@ class LoadingTranslucenceWidget extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     Widget loading = new Container(
-      padding: new EdgeInsets.all(20.0),
-      color: Color(0x33000000),
+      padding: new EdgeInsets.all(20.0.w),
+      color: Colours.bg_33000000,
       child: new Center(
           child: new Stack(
               alignment: AlignmentDirectional.center,

@@ -1,3 +1,10 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2019-12-20 09:49:52
+/// LastEditTime: 2020-03-26 10:12:30
+/// FilePath: /mrd_flutter_framworks/lib/widget/text_button.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 
 
@@ -48,16 +55,16 @@ class _TextButton extends State<TextButton> {
             child: new Center(
                 child: new Text(
                   textContent,
-                  style: new TextStyle(fontSize: 14.0, color: Colors.white),
+                  style: new TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_white),
                 )
             ),
-            width: 100.0,
-            height: 30.0,
-          margin: const EdgeInsets.only(bottom: 1.0),
+            width: 100.0.w,
+            height: 30.0.w,
+          margin:  EdgeInsets.only(bottom: 1.0.w),
           decoration: BoxDecoration(
             shape: BoxShape.rectangle,
             gradient: const LinearGradient(
-                colors: [Color(0xFFE34D44), Color(0xFFFF643F)]),
+                colors: [Colours.bg_ffe34d44, Colours.bg_ffff643f]),
             borderRadius: BorderRadius.all(Radius.circular(25.0)),
           ),
         )

@@ -18,7 +18,7 @@ class NetErrorWidget extends StatelessWidget{
 //      padding: new EdgeInsets.all(20.0),
       color: Colors.white,
       alignment: Alignment.center,
-      padding: const EdgeInsets.only(top: 80.0),
+      padding:  EdgeInsets.only(top: 80.0.w),
       child: new Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -32,14 +32,14 @@ class NetErrorWidget extends StatelessWidget{
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               new Container(
-                child: new Text(text,style: new TextStyle(fontSize: 12.0,color: Colors.black45,),),
+                child: new Text(text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,),),
               ),
               new Container(
                   child: new TextButton(
                     textContent: buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
-                  margin: const EdgeInsets.only(top: 15.0)
+                  margin:  EdgeInsets.only(top: 15.w)
               ),
             ],
           ),),

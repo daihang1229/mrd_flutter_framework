@@ -9,9 +9,9 @@ Future<T> showSelectedDialogWithList<T>(BuildContext context,
       builder: (ctx) {
         return Dialog(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxHeight: 260,
-              maxWidth: 260,
+            constraints:  BoxConstraints(
+              maxHeight: 260.w,
+              maxWidth: 260.w,
             ),
             child: ListView(
               shrinkWrap: true,
