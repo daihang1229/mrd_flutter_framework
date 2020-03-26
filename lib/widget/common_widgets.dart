@@ -60,9 +60,14 @@ createCommonAppBar(String title,
       Color cor,
       double fontSize,
       bool centerTitle = false,
+      Brightness brightness = Brightness.light,
+      Color bgColor,
       List<Widget> actions = const []}) {
     if (cor == null) {
       cor = Colours.text_ff404040;
+    }
+     if (bgColor == null) {
+      bgColor = Colors.white;
     }
     if (fontSize == null) {
       fontSize = FontSize.font_ssp16;
@@ -117,8 +122,8 @@ createCommonAppBar(String title,
           ),
         );
       }),
-      brightness: Brightness.light,
-      backgroundColor: Colours.bg_white,
+      brightness: brightness,
+      backgroundColor: bgColor,
       automaticallyImplyLeading: false,
       centerTitle: true,
     );
