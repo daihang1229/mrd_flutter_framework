@@ -6,10 +6,10 @@ class ProgressView extends StatelessWidget {
   Widget build(BuildContext context) {
     return new Center(
       child: new SizedBox(
-        width: 24.0,
-        height: 24.0,
+        width: 24.0.w,
+        height: 24.0.w,
         child: new CircularProgressIndicator(
-          strokeWidth: 2.0,
+          strokeWidth: 2.0.w,
         ),
       ),
     );

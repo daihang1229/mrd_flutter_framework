@@ -19,20 +19,20 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
       message = '接口返回异常';
     }
     Widget noButtonWidget = new Container(
-      padding: new EdgeInsets.all(20.0),
+      padding:  EdgeInsets.all(20.0.w),
       color: Colors.white,
       child: new Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             new Container(
-              child: new Text(message,style: new TextStyle(fontSize: 12.0,color: Colors.black45,),maxLines: 10,),
+              child: new Text(message,style: new TextStyle(fontSize:  FontSize.font_ssp12,color: Colors.black45,),maxLines: 10,),
             ),
           ],
       ),
     );
 
     Widget showButtonWidget = new Container(
-      padding: new EdgeInsets.all(20.0),
+      padding:  EdgeInsets.all(20.0.w),
       child: new Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -40,14 +40,14 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
           new Container(
             child: new Text(message,
               maxLines: 10,
-              style: new TextStyle(fontSize: 12.0, color: Colors.black45,),),
+              style: new TextStyle(fontSize:  FontSize.font_ssp12, color: Colors.black45,),),
           ),
           new Container(
             child: new GestureDetector(
               onTap: onTabReflashHandler,
               child: new Text("点击刷新"),
             ),
-            margin: const EdgeInsets.all(30.0),
+            margin:  EdgeInsets.all(30.0.w),
           ),
         ],
       ),

@@ -1,3 +1,10 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-02-20 16:48:56
+/// LastEditTime: 2020-03-26 10:24:30
+/// FilePath: /mrd_flutter_framworks/lib/widget/empty_widget.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 
 typedef void OnTabReflashHandler();
@@ -27,17 +34,17 @@ class EmptyWidget extends StatelessWidget{
             if(index == 0) {
               return Container(
                 width: double.infinity,
-                height: 200.0,
+                height: 200.0.w,
                 child: new Image.asset(
                   imagePath,package: imagePackage,
-                  height: 200.0,
+                  height: 200.0.w,
                 ),
               );
             } else if(index == 1){
               return new Container(
                 width: double.infinity,
                 alignment: Alignment.topCenter,
-                child: new Text(text,style: new TextStyle(fontSize: 12.0,color: Colors.black45,)),
+                child: new Text(text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,)),
               );
             } else if(index == 2) {
               return new Container(
@@ -45,7 +52,7 @@ class EmptyWidget extends StatelessWidget{
                     textContent: buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
-                  margin: const EdgeInsets.only(top: 15.0,left: 130.0,right: 130.0)
+                  margin:  EdgeInsets.only(top: 15.0.w,left: 130.0.w,right: 130.0.w)
               );
             } else {
               return Container();
