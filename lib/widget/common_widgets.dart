@@ -61,6 +61,7 @@ createCommonAppBar(String title,
       double fontSize,
       bool centerTitle = false,
       Brightness brightness = Brightness.light,
+      String bgImage = 'images/back_btn_icon.png',
       Color bgColor,
       List<Widget> actions = const []}) {
     if (cor == null) {
@@ -70,7 +71,7 @@ createCommonAppBar(String title,
       bgColor = Colors.white;
     }
     if (fontSize == null) {
-      fontSize = FontSize.font_ssp16;
+      fontSize = FontSize.font_ssp18;
     }
     return AppBar(
       elevation: 0.0,
@@ -92,14 +93,14 @@ createCommonAppBar(String title,
                   child: new Row(
                     children: <Widget>[
                       Image.asset(
-                        'images/back_btn_icon.png',
+                        bgImage,
                         package: 'individual_driver',
                       ),
                       new Text(
                         '返回',
                         style: new TextStyle(
-                          fontSize: FontSize.font_ssp16,
-                          color: Colours.text_ff404040,
+                          fontSize: fontSize,
+                          color: cor,
                         ),
                       )
                     ],
@@ -111,8 +112,8 @@ createCommonAppBar(String title,
                   child: Text(
                     title,
                     style: new TextStyle(
-                      fontSize: FontSize.font_ssp18,
-                      color: Colours.text_ff404040,
+                      fontSize: fontSize,
+                      color: cor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
