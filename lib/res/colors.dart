@@ -1,8 +1,8 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-25 19:58:08
-/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
+/// LastEditTime: 2020-03-26 08:59:53
+/// FilePath: /individual_driver/Volumes/D/workspace/mrd_flutter_framworks/lib/res/colors.dart
 /// Description:
 ///
 part of jd.mrd_flutter_frameworks;
@@ -35,12 +35,12 @@ class Colours {
   static const Color bg_fffff1e4 = Color(0xfffff1e4);
 
   ///
-  static const Color bg_ffb5b5b5 = Color(0xFFB5B5B5);
+  static const Color text_ff888888 = Color(0xFFB5B5B5);
   static const Color bg_ff3c3c3c = Color(0xff3C3C3C);
   static const Color bg_ffe3eefb = Color(0xffE3EEFB);
   static const Color bg_ffe34d44 = Color(0xffe34d44);
   static const Color bg_ffff643f = Color(0xFFFF643F);
-
+  static const Color bg_ff888888 = Color(0xFF888888);
 
   ///
   /// description: 红色
