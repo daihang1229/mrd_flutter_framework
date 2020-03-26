@@ -1,3 +1,4 @@
+
 part of jd.mrd_flutter_frameworks;
 
 
@@ -18,7 +19,7 @@ class JDDialogCommonUtils {
             content: new Text(content),
             actions: <Widget>[
               new CupertinoDialogAction(
-                child: new Text(btn1String,style: TextStyle(color: Color(0xff404040),fontWeight: FontWeight.normal),),
+                child: new Text(btn1String,style: TextStyle(color: Colours.text_ffff483d,fontWeight: FontWeight.normal),),
                 isDefaultAction: true,
                 onPressed: () {
                   if (btn1Event != null) {
@@ -28,7 +29,7 @@ class JDDialogCommonUtils {
               ),
               showBtn2
                   ? new CupertinoDialogAction(
-                child: new Text(btn2String,style: TextStyle(color: Color(0xffFF483D),fontWeight: FontWeight.bold)),
+                child: new Text(btn2String,style: TextStyle(color: Colours.text_ffff483d,fontWeight: FontWeight.bold)),
                 isDestructiveAction: true,
                 onPressed: () {
                   if (btn2Event != null) {

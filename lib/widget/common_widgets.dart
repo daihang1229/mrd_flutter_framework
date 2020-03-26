@@ -8,7 +8,7 @@ createCommonAppBar(String title,
     bool centerTitle = false,
     List<Widget> actions = const []}) {
   if (color == null) {
-    color = Colours.text_black;
+    color = Colours.text_ff404040;
   }
   if (fontSize == null) {
     fontSize = FontSize.font_ssp16;
@@ -62,7 +62,7 @@ createCommonAppBar(String title,
       bool centerTitle = false,
       List<Widget> actions = const []}) {
     if (cor == null) {
-      cor = Colours.text_black;
+      cor = Colours.text_ff404040;
     }
     if (fontSize == null) {
       fontSize = FontSize.font_ssp16;
@@ -94,7 +94,7 @@ createCommonAppBar(String title,
                         '返回',
                         style: new TextStyle(
                           fontSize: FontSize.font_ssp16,
-                          color: Colours.text_black,
+                          color: Colours.text_ff404040,
                         ),
                       )
                     ],
@@ -107,7 +107,7 @@ createCommonAppBar(String title,
                     title,
                     style: new TextStyle(
                       fontSize: FontSize.font_ssp18,
-                      color: Colours.text_black,
+                      color: Colours.text_ff404040,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
