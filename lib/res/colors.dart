@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-03-26 10:00:26
+/// LastEditTime: 2020-03-26 13:40:32
 /// FilePath: /individual_driver/Volumes/D/workspace/mrd_flutter_framworks/lib/res/colors.dart
 /// Description:
 ///
@@ -20,12 +20,14 @@ class Colours {
   static const Color bg_ffe3eefb = Color(0xffe3eefb);
   static const Color bg_ffe34d44 = Color(0xffe34d44);
   static const Color bg_ffff643f = Color(0xffff643f);
+  static const Color bg_ffff483d = Color(0xffff483d);
   static const Color bg_fff4f4f4 = Color(0xfff4f4f4);
   static const Color bg_ff888888 = Color(0xff888888);
   static const Color bg_ff555555 = Color(0xff555555);
   static const Color bg_ffebf1ff = Color(0xffebf1ff);
   static const Color bg_33000000 = Color(0x33000000);
-  static const Color bg_ffff483d = Color(0xffff483d);
+  static const Color bg_ff000000 = Color(0xff000000);
+  static const Color bg_ff51566e = Color(0xff51566e);
 
   ///背景颜色end
 
@@ -46,10 +48,12 @@ class Colours {
   static const Color text_ffff9249 = Color(0xffff9249);
   static const Color text_ffb5b5b5 = Color(0xffb5b5b5);
   static const Color text_ffb69660 = Color(0xffb69660);
-  static const Color text_fffbefee = Color(0xffFBEFEE);
-  static const Color text_fff0250f = Color(0xffF0250F);
-  static const Color text_fffff4b6 = Color(0xFFFFF4B6);
-  static const Color text_ffffcbb5 = Color(0xFFFFCBB5);
+  static const Color text_fffbefee = Color(0xfffbefee);
+  static const Color text_fff0250f = Color(0xfff0250f);
+  static const Color text_fffff4b6 = Color(0xfffff4b6);
+  static const Color text_ffffcbb5 = Color(0xffffcbb5);
+  static const Color text_ffa38862 = Color(0xffa38862);
+  static const Color text_ff7d551e = Color(0xff7d551e);
 
   ///字体颜色end
 }
