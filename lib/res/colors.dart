@@ -44,6 +44,7 @@ class Colours {
   static const Color bg_ffd8d8d8 = Color(0xffd8d8d8);
   static const Color bg_99F6F6F6 = Color(0x99F6F6F6);
   static const Color bg_33404040 = Color(0x33404040);
+  static const Color bg_73000000 = Color(0x73000000);
 
   ///背景颜色end
 
@@ -76,6 +77,7 @@ class Colours {
   static const Color text_ffF9911B = Color(0xffF9911B);
   static const Color text_33404040 = Color(0x33404040);
   static const Color text_99000000 = Color(0x99000000);
+  static const Color text_73000000 = Color(0x73000000);
 
   ///字体颜色end
 }
