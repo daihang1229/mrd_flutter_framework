@@ -60,12 +60,18 @@ createCommonAppBar(String title,
       Color cor,
       double fontSize,
       bool centerTitle = false,
+      Brightness brightness = Brightness.light,
+      String bgImage = 'images/back_btn_icon.png',
+      Color bgColor,
       List<Widget> actions = const []}) {
     if (cor == null) {
       cor = Colours.text_ff404040;
     }
+     if (bgColor == null) {
+      bgColor = Colors.white;
+    }
     if (fontSize == null) {
-      fontSize = FontSize.font_ssp16;
+      fontSize = FontSize.font_ssp18;
     }
     return AppBar(
       elevation: 0.0,
@@ -87,14 +93,14 @@ createCommonAppBar(String title,
                   child: new Row(
                     children: <Widget>[
                       Image.asset(
-                        'images/back_btn_icon.png',
+                        bgImage,
                         package: 'individual_driver',
                       ),
                       new Text(
                         '返回',
                         style: new TextStyle(
-                          fontSize: FontSize.font_ssp16,
-                          color: Colours.text_ff404040,
+                          fontSize: fontSize,
+                          color: cor,
                         ),
                       )
                     ],
@@ -106,8 +112,8 @@ createCommonAppBar(String title,
                   child: Text(
                     title,
                     style: new TextStyle(
-                      fontSize: FontSize.font_ssp18,
-                      color: Colours.text_ff404040,
+                      fontSize: fontSize,
+                      color: cor,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -117,8 +123,8 @@ createCommonAppBar(String title,
           ),
         );
       }),
-      brightness: Brightness.light,
-      backgroundColor: Colours.bg_white,
+      brightness: brightness,
+      backgroundColor: bgColor,
       automaticallyImplyLeading: false,
       centerTitle: true,
     );
