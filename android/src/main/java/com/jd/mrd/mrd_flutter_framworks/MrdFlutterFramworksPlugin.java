@@ -56,8 +56,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private String testA2 = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
 
 //    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-//    private String testPin = "app0228";
-//    private String testA2 = "AAJeXHdqAEBxUcFQnb-QNcda5q-cjTRcICw375tb7jcLLni9oz0IXFJOCR7ooH0QOEhw2fhjrnbP0h1W_Jo2DX-Xxy19xQde";
+//    private String testPin = "hrrtest";
+//    private String testA2 = "AAJefeX2AEAleRzJwbx-n0AwMkAx0aGYKBncn9RPBR8TmoCsn5ZWdTR_8WZBBd1ci1KMY6ewpDHMu0OWthgk9K-G3lZXTjgd";
 
 //    private int testDevelopModeType = 1; //0 测试  1 预发  2正式
 //    private String testPin = "tkggjatuff1234";
