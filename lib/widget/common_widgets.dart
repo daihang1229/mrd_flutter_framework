@@ -63,6 +63,7 @@ createCommonAppBar(String title,
       Brightness brightness = Brightness.light,
       String bgImage = 'images/back_btn_icon.png',
       Color bgColor,
+      double titleLeft = 0.0,
       List<Widget> actions = const []}) {
     if (cor == null) {
       cor = Colours.text_ff404040;
@@ -72,6 +73,65 @@ createCommonAppBar(String title,
     }
     if (fontSize == null) {
       fontSize = FontSize.font_ssp18;
+    }
+    if (actions.length>0) {
+      return  AppBar(
+        elevation: 0.0,
+        actions:actions,
+        title: Builder(builder: (context) {
+          return  Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            new GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                Navigator.pop(context);
+              },
+              child: new Container(
+                // height: double.infinity,
+                alignment: Alignment.center,
+                padding: EdgeInsets.only(left: 7.7.w),
+                child: new Row(
+                  children: <Widget>[
+                    Image.asset(
+                     bgImage,
+                      package: 'individual_driver',
+                    ),
+                    new Text(
+                      '返回',
+                      style: new TextStyle(
+                        fontSize: FontSize.font_ssp16,
+                        color: Colours.text_white,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(left:titleLeft),
+                child: Text(
+                   title,
+                    style: new TextStyle(
+                      fontSize: fontSize,
+                      color: cor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  textAlign: TextAlign.center,
+                
+                ),
+              ),
+            )
+          ],
+        );}),
+        titleSpacing: 0.0,
+        automaticallyImplyLeading: false,
+        brightness: Brightness.dark,
+        backgroundColor: Colours.bg_ff3c3c3c,
+        centerTitle: true,
+      );
     }
     return AppBar(
       elevation: 0.0,
