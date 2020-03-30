@@ -62,6 +62,7 @@ createCommonAppBar(String title,
       bool centerTitle = false,
       Brightness brightness = Brightness.light,
       String bgImage = 'images/back_btn_icon.png',
+      double defalutTitleLeft = 0.0,
       Color bgColor,
       List<Widget> actions = const []}) {
     if (cor == null) {
@@ -107,8 +108,9 @@ createCommonAppBar(String title,
                   ),
                 ),
               ),
-              Positioned(
-                child: Center(
+             Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(left:defalutTitleLeft),
                   child: Text(
                     title,
                     style: new TextStyle(
