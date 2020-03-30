@@ -127,10 +127,10 @@ createCommonAppBar(String title,
           ],
         );}),
         titleSpacing: 0.0,
-        automaticallyImplyLeading: false,
-        brightness: Brightness.dark,
-        backgroundColor: Colours.bg_ff3c3c3c,
-        centerTitle: true,
+       brightness: brightness,
+      backgroundColor: bgColor,
+      automaticallyImplyLeading: false,
+      centerTitle: true,
       );
     }
     return AppBar(
