@@ -103,6 +103,7 @@ createCommonAppBar(String title,
                        style: new TextStyle(
                           fontSize: fontSize,
                           color: cor,
+                          
                         ),
                     )
                   ],
