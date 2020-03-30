@@ -100,10 +100,10 @@ createCommonAppBar(String title,
                     ),
                     new Text(
                       '返回',
-                      style: new TextStyle(
-                        fontSize: FontSize.font_ssp16,
-                        color: Colours.text_white,
-                      ),
+                       style: new TextStyle(
+                          fontSize: fontSize,
+                          color: cor,
+                        ),
                     )
                   ],
                 ),
