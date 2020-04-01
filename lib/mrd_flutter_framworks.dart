@@ -29,7 +29,7 @@ import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'dart:ui' show ImageFilter;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'dart:math';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 part 'package:mrd_flutter_framworks/res/colors.dart';
@@ -48,6 +48,7 @@ part 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
+part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
 
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
