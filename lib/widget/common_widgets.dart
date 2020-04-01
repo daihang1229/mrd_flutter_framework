@@ -64,7 +64,7 @@ createCommonAppBar(String title,
       String bgImage = 'images/back_btn_icon.png',
       Color bgColor,
       double titleLeft = 0.0,
-      List<Widget> actions = const []}) {
+      List<Widget> actions }) {
     if (cor == null) {
       cor = Colours.text_ff404040;
     }
