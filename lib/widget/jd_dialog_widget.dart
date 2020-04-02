@@ -42,14 +42,14 @@ const TextStyle _kCupertinoDialogActionStyle = TextStyle(
 // iOS dialogs have a normal display width and another display width that is
 // used when the device is in accessibility mode. Each of these widths are
 // listed below.
-const double _kCupertinoDialogWidth = 270.0;
-const double _kAccessibilityCupertinoDialogWidth = 310.0;
+ double _kCupertinoDialogWidth = 270.0.w;
+ double _kAccessibilityCupertinoDialogWidth = 310.0.w;
 
 const double _kBlurAmount = 20.0;
-const double _kEdgePadding = 20.0;
-const double _kMinButtonHeight = 45.0;
-const double _kMinButtonFontSize = 10.0;
-const double _kDialogCornerRadius = 14.0;
+ double _kEdgePadding = 20.0.w;
+ double _kMinButtonHeight = 45.0.w;
+ double _kMinButtonFontSize = 10.0.w;
+ double _kDialogCornerRadius = 14.0.w;
 const double _kDividerThickness = 0.5;
 
 // A translucent color that is painted on top of the blurred backdrop as the
@@ -231,7 +231,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
           builder: (BuildContext context, BoxConstraints constraints) {
             return AnimatedPadding(
               padding: MediaQuery.of(context).viewInsets +
-                  const EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
+                   EdgeInsets.symmetric(horizontal: 40.0.w, vertical: 24.0.w),
               duration: insetAnimationDuration,
               curve: insetAnimationCurve,
               child: MediaQuery.removeViewInsets(
@@ -242,7 +242,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin:  EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
@@ -1218,7 +1218,7 @@ class JDCupertinoDialogAction extends StatelessWidget {
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
+        constraints:  BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(
