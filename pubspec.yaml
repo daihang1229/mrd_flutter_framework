@@ -22,7 +22,7 @@ dependencies:
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
   jd_flutter_lifecycle_state:
     git:
-      url: http://git.jd.com/xufan65/jd_flutter_lifecycle_state.git
+      url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
       ref: master
 
   #参照url_launch，添加在弹框前的权限检测。
@@ -35,7 +35,7 @@ dependencies:
   # 升级了flutter注册方式
   flutter_bugly:
     git:
-      url: http://git.jd.com/xufan65/jd_flutter_bugly.git
+      url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
       ref: master
 
   #选择图片并上传的库
@@ -47,7 +47,7 @@ dependencies:
   #选择图片并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
     git:
-      url: http://git.jd.com/xufan65/flutter_image_save.git
+      url: https://coding.jd.com/xufan65/flutter_image_save.git
       ref: master
 
   # https://pub.flutter-io.cn/packages/oktoast#-installing-tab-
