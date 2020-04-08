@@ -379,7 +379,7 @@ class _CupertinoDialogRenderWidget extends RenderObjectWidget {
   @override
   RenderObject createRenderObject(BuildContext context) {
     return _RenderCupertinoDialog(
-      dividerThickness: _kDividerThickness / MediaQuery.of(context).devicePixelRatio,
+      dividerThickness: _kDividerThickness,
       isInAccessibilityMode: _isInAccessibilityMode(context),
 //      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
       dividerColor: Color(0xffD9D9D9),
@@ -961,7 +961,7 @@ class _CupertinoAlertActionSectionState extends State<_CupertinoAlertActionSecti
         controller: widget.scrollController,
         child: _CupertinoDialogActionsRenderWidget(
           actionButtons: interactiveButtons,
-          dividerThickness: _kDividerThickness / devicePixelRatio,
+          dividerThickness: _kDividerThickness,
         ),
       ),
     );
@@ -1257,7 +1257,8 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
       dividerThickness: _dividerThickness,
       dialogColor: CupertinoDynamicColor.resolve(_kDialogColor, context),
       dialogPressedColor: CupertinoDynamicColor.resolve(_kDialogPressedColor, context),
-      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+//      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+      dividerColor: Color(0xffD9D9D9),
     );
   }
 
