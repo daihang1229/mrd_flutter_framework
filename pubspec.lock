@@ -365,11 +365,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: cella_driver
-      resolved-ref: a044b656ee409316a3533e4b4bd3a25cf4d2ee9a
+      ref: "V0.1.0_1"
+      resolved-ref: e5d506a806843798db7819bae189c43e7c093418
       url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
     source: git
-    version: "0.0.21"
+    version: "0.1.0+1"
   image_save:
     dependency: "direct main"
     description:
