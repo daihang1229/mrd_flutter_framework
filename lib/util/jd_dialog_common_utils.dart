@@ -20,22 +20,22 @@ class JDDialogCommonUtils {
         context: context,
         builder: (context) {
           return JDCupertinoAlertDialog(
-            title: _title.isEmpty
-                ? Container()
-                : titleWidget == null
-                    ? Text(_title,
+            title: titleWidget == null
+                ? title.isEmpty
+                    ? Container()
+                    : Text(_title,
                         style:
                             TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold))
-                    : titleWidget,
+                : titleWidget,
             content: Padding(
               padding: EdgeInsets.only(top: 20.0.w),
-              child: _content.isEmpty
-                  ? Container()
-                  : contentWidget == null
-                      ? Text(_content,
+              child: contentWidget == null
+                  ? _content.isEmpty
+                      ? Container()
+                      : Text(_content,
                           style: TextStyle(
                               fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
-                      : contentWidget,
+                  : contentWidget,
             ),
             actions: <Widget>[
               CupertinoDialogAction(
