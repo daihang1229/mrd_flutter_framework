@@ -21,7 +21,7 @@ class JDDialogCommonUtils {
         builder: (context) {
           return JDCupertinoAlertDialog(
             title: titleWidget == null
-                ? title.isEmpty
+                ? _title.isEmpty
                     ? Container()
                     : Text(_title,
                         style:
