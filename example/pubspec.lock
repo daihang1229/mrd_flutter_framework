@@ -266,7 +266,7 @@ packages:
       name: flutter_network
       url: "http://pub.jd.com"
     source: hosted
-    version: "0.0.4+3"
+    version: "0.0.4+5"
   flutter_page_indicator:
     dependency: transitive
     description:
@@ -372,11 +372,11 @@ packages:
     dependency: transitive
     description:
       path: "."
-      ref: cella_driver
-      resolved-ref: a044b656ee409316a3533e4b4bd3a25cf4d2ee9a
+      ref: "V0.1.0_2"
+      resolved-ref: b513cde043058d5348f63446c744e5a02019ca14
       url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
     source: git
-    version: "0.0.21"
+    version: "0.1.0+1"
   image_save:
     dependency: transitive
     description:
@@ -440,7 +440,7 @@ packages:
     description:
       path: "."
       ref: master
-      resolved-ref: "88327e5a40b3fdb7a918ed03b057614c8fe53403"
+      resolved-ref: a81ba487f76325e124b7b0a6909cc417345aa9ee
       url: "https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git"
     source: git
     version: "0.0.3"

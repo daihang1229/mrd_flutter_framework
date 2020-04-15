@@ -1,25 +1,48 @@
-
 part of jd.mrd_flutter_frameworks;
 
-
-
+///公用的弹框
 class JDDialogCommonUtils {
-  static void showCommontDialog(BuildContext context, String content,
-      {String title,
-        String btn1String = "取消",
-        String btn2String = "确定",
-        Function btn1Event,
-        Function btn2Event,
-        bool showBtn2 = true}) {
+  static void showCommontDialog(
+    BuildContext context,
+    String content, {
+    String title,
+    String btn1String = "取消",
+    String btn2String = "确定",
+    Function btn1Event,
+    Function btn2Event,
+    bool showBtn2 = true,
+    Widget titleWidget,
+    Widget contentWidget,
+  }) {
+    String _title = StringUtils.checkStringEmpty(title);
+    String _content = StringUtils.checkStringEmpty(content);
     showDialog(
         context: context,
         builder: (context) {
-          return new JDCupertinoAlertDialog(
-            title: ObjectUtil.isEmpty(title) ? Container():new Text(title),
-            content: new Text(content),
+          return JDCupertinoAlertDialog(
+            title: titleWidget == null
+                ? _title.isEmpty
+                    ? Container()
+                    : Text(_title,
+                        style:
+                            TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold))
+                : titleWidget,
+            content: Padding(
+              padding: EdgeInsets.only(top: 20.0.w),
+              child: contentWidget == null
+                  ? _content.isEmpty
+                      ? Container()
+                      : Text(_content,
+                          style: TextStyle(
+                              fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
+                  : contentWidget,
+            ),
             actions: <Widget>[
-              new CupertinoDialogAction(
-                child: new Text(btn1String,style: TextStyle(color: Colours.text_ffff483d,fontWeight: FontWeight.normal),),
+              CupertinoDialogAction(
+                child: Text(
+                  btn1String,
+                  style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+                ),
                 isDefaultAction: true,
                 onPressed: () {
                   if (btn1Event != null) {
@@ -28,15 +51,17 @@ class JDDialogCommonUtils {
                 },
               ),
               showBtn2
-                  ? new CupertinoDialogAction(
-                child: new Text(btn2String,style: TextStyle(color: Colours.text_ffff483d,fontWeight: FontWeight.bold)),
-                isDestructiveAction: true,
-                onPressed: () {
-                  if (btn2Event != null) {
-                    btn2Event();
-                  }
-                },
-              )
+                  ? CupertinoDialogAction(
+                      child: Text(btn2String,
+                          style: TextStyle(
+                              fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                      isDestructiveAction: true,
+                      onPressed: () {
+                        if (btn2Event != null) {
+                          btn2Event();
+                        }
+                      },
+                    )
                   : Container(),
             ],
           );
