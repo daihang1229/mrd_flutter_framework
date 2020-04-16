@@ -259,7 +259,7 @@ packages:
       name: flutter_network
       url: "http://pub.jd.com"
     source: hosted
-    version: "0.0.4+5"
+    version: "0.0.4+6"
   flutter_page_indicator:
     dependency: transitive
     description:
@@ -365,8 +365,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "V0.1.0_2"
-      resolved-ref: b513cde043058d5348f63446c744e5a02019ca14
+      ref: master
+      resolved-ref: "9d9db3e3e293915f4d4223baab8705027b89670e"
       url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
     source: git
     version: "0.1.0+1"
