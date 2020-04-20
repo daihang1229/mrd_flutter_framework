@@ -82,9 +82,14 @@ dependencies:
   permission_handler: 4.4.0
   # rsa和aes加密
   encrypt: 4.0.0
-
-  ## 屏幕适配
+  #屏幕适配
   flutter_screenutil: 1.1.0
+
+  flutter_html: 0.11.1
+  # 条形码生成器
+  barcode_flutter: 1.1.2
+  #https://pub.flutter-io.cn/packages/scrollable_positioned_lis
+  scrollable_positioned_list: 0.1.3
 
 
 dev_dependencies:
