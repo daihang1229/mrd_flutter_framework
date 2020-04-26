@@ -35,21 +35,21 @@ class JDDialogCommonUtils {
                   : contentWidget,
             ),
             actions: <Widget>[
-              Offstage(
-                offstage: !showLeftBtn,
-                child: CupertinoDialogAction(
-                  child: Text(
-                    btn1String,
-                    style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
-                  ),
-                  isDefaultAction: true,
-                  onPressed: () {
-                    if (btn1Event != null) {
-                      btn1Event();
-                    }
-                  },
-                ),
-              ),
+//              Offstage(
+//                offstage: !showLeftBtn,
+//                child: CupertinoDialogAction(
+//                  child: Text(
+//                    btn1String,
+//                    style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+//                  ),
+//                  isDefaultAction: true,
+//                  onPressed: () {
+//                    if (btn1Event != null) {
+//                      btn1Event();
+//                    }
+//                  },
+//                ),
+//              ),
               Offstage(
                 offstage: !showRightBtn,
                 child: CupertinoDialogAction(
