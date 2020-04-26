@@ -10,7 +10,8 @@ class JDDialogCommonUtils {
     String btn2String = "确定",
     Function btn1Event,
     Function btn2Event,
-    bool showBtn2 = true,
+    bool showLeftBtn = true,
+    bool showRightBtn = true,
     Widget titleWidget,
     Widget contentWidget,
   }) {
@@ -23,46 +24,44 @@ class JDDialogCommonUtils {
             title: titleWidget == null
                 ? _title.isEmpty
                     ? Container()
-                    : Text(_title,
-                        style:
-                            TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold))
+                    : Text(_title, style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold))
                 : titleWidget,
             content: Padding(
               padding: EdgeInsets.only(top: 20.0.w),
               child: contentWidget == null
                   ? _content.isEmpty
                       ? Container()
-                      : Text(_content,
-                          style: TextStyle(
-                              fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
+                      : Text(_content, style: TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
                   : contentWidget,
             ),
             actions: <Widget>[
-              CupertinoDialogAction(
-                child: Text(
-                  btn1String,
-                  style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+              Offstage(
+                offstage: !showLeftBtn,
+                child: CupertinoDialogAction(
+                  child: Text(
+                    btn1String,
+                    style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+                  ),
+                  isDefaultAction: true,
+                  onPressed: () {
+                    if (btn1Event != null) {
+                      btn1Event();
+                    }
+                  },
                 ),
-                isDefaultAction: true,
-                onPressed: () {
-                  if (btn1Event != null) {
-                    btn1Event();
-                  }
-                },
               ),
-              showBtn2
-                  ? CupertinoDialogAction(
-                      child: Text(btn2String,
-                          style: TextStyle(
-                              fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
-                      isDestructiveAction: true,
-                      onPressed: () {
-                        if (btn2Event != null) {
-                          btn2Event();
-                        }
-                      },
-                    )
-                  : Container(),
+              Offstage(
+                offstage: !showRightBtn,
+                child: CupertinoDialogAction(
+                  child: Text(btn2String, style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                  isDestructiveAction: true,
+                  onPressed: () {
+                    if (btn2Event != null) {
+                      btn2Event();
+                    }
+                  },
+                ),
+              ),
             ],
           );
         });
