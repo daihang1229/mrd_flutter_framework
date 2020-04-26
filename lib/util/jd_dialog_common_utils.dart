@@ -35,33 +35,32 @@ class JDDialogCommonUtils {
                   : contentWidget,
             ),
             actions: <Widget>[
-//              Offstage(
-//                offstage: !showLeftBtn,
-//                child: CupertinoDialogAction(
-//                  child: Text(
-//                    btn1String,
-//                    style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
-//                  ),
-//                  isDefaultAction: true,
-//                  onPressed: () {
-//                    if (btn1Event != null) {
-//                      btn1Event();
-//                    }
-//                  },
-//                ),
-//              ),
-              Offstage(
-                offstage: !showRightBtn,
-                child: CupertinoDialogAction(
-                  child: Text(btn2String, style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
-                  isDestructiveAction: true,
-                  onPressed: () {
-                    if (btn2Event != null) {
-                      btn2Event();
-                    }
-                  },
-                ),
-              ),
+              showLeftBtn
+                  ? CupertinoDialogAction(
+                      child: Text(
+                        btn1String,
+                        style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+                      ),
+                      isDefaultAction: true,
+                      onPressed: () {
+                        if (btn1Event != null) {
+                          btn1Event();
+                        }
+                      },
+                    )
+                  : null,
+              showRightBtn
+                  ? CupertinoDialogAction(
+                      child: Text(btn2String,
+                          style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                      isDestructiveAction: true,
+                      onPressed: () {
+                        if (btn2Event != null) {
+                          btn2Event();
+                        }
+                      },
+                    )
+                  : null,
             ],
           );
         });
