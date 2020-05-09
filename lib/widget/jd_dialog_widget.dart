@@ -1011,21 +1011,7 @@ class _PressableActionButtonState extends State<_PressableActionButton> {
   }
 }
 
-// ParentDataWidget that updates _ActionButtonParentData for an action button.
-//
-// Each action button requires knowledge of whether or not it is pressed so that
-// the dialog can correctly render the button. The pressed state is held within
-// _ActionButtonParentData. _ActionButtonParentDataWidget is responsible for
-// updating the pressed state of an _ActionButtonParentData based on the
-// incoming [isPressed] property.
-// ParentDataWidget that updates _ActionButtonParentData for an action button.
-//
-// Each action button requires knowledge of whether or not it is pressed so that
-// the dialog can correctly render the button. The pressed state is held within
-// _ActionButtonParentData. _ActionButtonParentDataWidget is responsible for
-// updating the pressed state of an _ActionButtonParentData based on the
-// incoming [isPressed] property.
-class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogActionsRenderWidget> {
+class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParentData> {
   const _ActionButtonParentDataWidget({
     Key key,
     this.isPressed,
@@ -1036,22 +1022,22 @@ class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogAct
 
   @override
   void applyParentData(RenderObject renderObject) {
-    assert(renderObject.parentData is _ActionButtonParentData);
-    final _ActionButtonParentData parentData = renderObject.parentData;
+    _ActionButtonParentData parentData = renderObject.parentData;
     if (parentData.isPressed != isPressed) {
       parentData.isPressed = isPressed;
 
       // Force a repaint.
       final AbstractNode targetParent = renderObject.parent;
-      if (targetParent is RenderObject)
-        targetParent.markNeedsPaint();
+      if (targetParent is RenderObject) targetParent.markNeedsPaint();
     }
   }
+
+  @override
+  // TODO: implement debugTypicalAncestorWidgetClass
+  Type get debugTypicalAncestorWidgetClass => _CupertinoDialogActionsRenderWidget;
 }
 
-// ParentData applied to individual action buttons that report whether or not
-// that button is currently pressed by the user.
-class _ActionButtonParentData extends MultiChildLayoutParentData {
+class _ActionButtonParentData extends ParentData {
   _ActionButtonParentData({
     this.isPressed = false,
   });
