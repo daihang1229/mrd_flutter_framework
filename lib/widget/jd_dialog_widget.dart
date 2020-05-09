@@ -288,9 +288,9 @@ class JDCupertinoAlertDialog extends StatelessWidget {
     'Use CupertinoAlertDialog for alert dialogs. Use CupertinoPopupSurface for custom popups. '
         'This feature was deprecated after v0.2.3.'
 )
-class JDCupertinoDialog extends StatelessWidget {
+class CupertinoDialog extends StatelessWidget {
   /// Creates an iOS-style dialog.
-  const JDCupertinoDialog({
+  const CupertinoDialog({
     Key key,
     this.child,
   }) : super(key: key);
@@ -326,9 +326,9 @@ class JDCupertinoDialog extends StatelessWidget {
 ///  * [CupertinoAlertDialog], which is a dialog with a title, content, and
 ///    actions.
 ///  * <https://developer.apple.com/ios/human-interface-guidelines/views/alerts/>
-class JDCupertinoPopupSurface extends StatelessWidget {
+class CupertinoPopupSurface extends StatelessWidget {
   /// Creates an iOS-style rounded rectangle popup surface.
-  const JDCupertinoPopupSurface({
+  const CupertinoPopupSurface({
     Key key,
     this.isSurfacePainted = true,
     this.child,
@@ -1058,9 +1058,9 @@ class _ActionButtonParentData extends MultiChildLayoutParentData {
 ///
 ///  * [CupertinoAlertDialog], a dialog that informs the user about situations
 ///    that require acknowledgement.
-class JDCupertinoDialogAction extends StatelessWidget {
+class CupertinoDialogAction extends StatelessWidget {
   /// Creates an action for an iOS-style dialog.
-  const JDCupertinoDialogAction({
+  const CupertinoDialogAction({
     Key key,
     this.onPressed,
     this.isDefaultAction = false,
