@@ -1056,9 +1056,9 @@ class _ActionButtonParentData extends MultiChildLayoutParentData {
 ///
 ///  * [CupertinoAlertDialog], a dialog that informs the user about situations
 ///    that require acknowledgement.
-class CupertinoDialogAction extends StatelessWidget {
+class JDCupertinoDialogAction extends StatelessWidget {
   /// Creates an action for an iOS-style dialog.
-  const CupertinoDialogAction({
+  const JDCupertinoDialogAction({
     Key key,
     this.onPressed,
     this.isDefaultAction = false,
