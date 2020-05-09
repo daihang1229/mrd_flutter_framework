@@ -242,11 +242,11 @@ class JDCupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin:  EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin: EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
-                    child: JDCupertinoPopupSurface(
+                    child: CupertinoPopupSurface(
                       isSurfacePainted: false,
                       child: Semantics(
                         namesRoute: true,
@@ -303,7 +303,7 @@ class JDCupertinoDialog extends StatelessWidget {
     return Center(
       child: SizedBox(
         width: _kCupertinoDialogWidth,
-        child: JDCupertinoPopupSurface(
+        child: CupertinoPopupSurface(
           child: child,
         ),
       ),
@@ -1011,7 +1011,14 @@ class _PressableActionButtonState extends State<_PressableActionButton> {
   }
 }
 
-class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParentData> {
+// ParentDataWidget that updates _ActionButtonParentData for an action button.
+//
+// Each action button requires knowledge of whether or not it is pressed so that
+// the dialog can correctly render the button. The pressed state is held within
+// _ActionButtonParentData. _ActionButtonParentDataWidget is responsible for
+// updating the pressed state of an _ActionButtonParentData based on the
+// incoming [isPressed] property.
+class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogActionsRenderWidget> {
   const _ActionButtonParentDataWidget({
     Key key,
     this.isPressed,
@@ -1022,22 +1029,22 @@ class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParent
 
   @override
   void applyParentData(RenderObject renderObject) {
-    _ActionButtonParentData parentData = renderObject.parentData;
+    assert(renderObject.parentData is _ActionButtonParentData);
+    final _ActionButtonParentData parentData = renderObject.parentData;
     if (parentData.isPressed != isPressed) {
       parentData.isPressed = isPressed;
 
       // Force a repaint.
       final AbstractNode targetParent = renderObject.parent;
-      if (targetParent is RenderObject) targetParent.markNeedsPaint();
+      if (targetParent is RenderObject)
+        targetParent.markNeedsPaint();
     }
   }
-
-  @override
-  // TODO: implement debugTypicalAncestorWidgetClass
-  Type get debugTypicalAncestorWidgetClass => _CupertinoDialogActionsRenderWidget;
 }
 
-class _ActionButtonParentData extends ParentData {
+// ParentData applied to individual action buttons that report whether or not
+// that button is currently pressed by the user.
+class _ActionButtonParentData extends MultiChildLayoutParentData {
   _ActionButtonParentData({
     this.isPressed = false,
   });
@@ -1196,22 +1203,22 @@ class JDCupertinoDialogAction extends StatelessWidget {
     // wrap instead of ellipsizing. We are consciously not implementing that
     // now due to complexity.
     final Widget sizedContent = _isInAccessibilityMode(context)
-        ? _buildContentWithAccessibilitySizingPolicy(
-      textStyle: style,
-      content: child,
-    )
-        : _buildContentWithRegularSizingPolicy(
-      context: context,
-      textStyle: style,
-      content: child,
-    );
+      ? _buildContentWithAccessibilitySizingPolicy(
+          textStyle: style,
+          content: child,
+        )
+      : _buildContentWithRegularSizingPolicy(
+          context: context,
+          textStyle: style,
+          content: child,
+        );
 
     return GestureDetector(
       excludeFromSemantics: true,
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints:  BoxConstraints(
+        constraints: BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(
@@ -1237,7 +1244,7 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
     @required List<Widget> actionButtons,
     double dividerThickness = 0.0,
   }) : _dividerThickness = dividerThickness,
-        super(key: key, children: actionButtons);
+       super(key: key, children: actionButtons);
 
   final double _dividerThickness;
 
@@ -1245,8 +1252,8 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
   RenderObject createRenderObject(BuildContext context) {
     return _RenderCupertinoDialogActions(
       dialogWidth: _isInAccessibilityMode(context)
-          ? _kAccessibilityCupertinoDialogWidth
-          : _kCupertinoDialogWidth,
+        ? _kAccessibilityCupertinoDialogWidth
+        : _kCupertinoDialogWidth,
       dividerThickness: _dividerThickness,
       dialogColor: CupertinoDynamicColor.resolve(_kDialogColor, context),
       dialogPressedColor: CupertinoDynamicColor.resolve(_kDialogPressedColor, context),
@@ -1259,8 +1266,8 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
   void updateRenderObject(BuildContext context, _RenderCupertinoDialogActions renderObject) {
     renderObject
       ..dialogWidth = _isInAccessibilityMode(context)
-          ? _kAccessibilityCupertinoDialogWidth
-          : _kCupertinoDialogWidth
+        ? _kAccessibilityCupertinoDialogWidth
+        : _kCupertinoDialogWidth
       ..dividerThickness = _dividerThickness
       ..dialogColor = CupertinoDynamicColor.resolve(_kDialogColor, context)
       ..dialogPressedColor = CupertinoDynamicColor.resolve(_kDialogPressedColor, context)
@@ -1313,16 +1320,16 @@ class _RenderCupertinoDialogActions extends RenderBox
     @required Color dialogPressedColor,
     @required Color dividerColor,
   }) : _dialogWidth = dialogWidth,
-        _buttonBackgroundPaint = Paint()
-          ..color = dialogColor
-          ..style = PaintingStyle.fill,
+       _buttonBackgroundPaint = Paint()
+        ..color = dialogColor
+        ..style = PaintingStyle.fill,
         _pressedButtonBackgroundPaint = Paint()
           ..color = dialogPressedColor
           ..style = PaintingStyle.fill,
         _dividerPaint = Paint()
           ..color = dividerColor
           ..style = PaintingStyle.fill,
-        _dividerThickness = dividerThickness {
+       _dividerThickness = dividerThickness {
     addAll(children);
   }
 
@@ -1458,8 +1465,8 @@ class _RenderCupertinoDialogActions extends RenderBox
     assert(childCount >= 2);
 
     return firstChild.getMinIntrinsicHeight(width)
-        + dividerThickness
-        + (0.5 * childAfter(firstChild).getMinIntrinsicHeight(width));
+      + dividerThickness
+      + (0.5 * childAfter(firstChild).getMinIntrinsicHeight(width));
   }
 
   @override
@@ -1538,7 +1545,7 @@ class _RenderCupertinoDialogActions extends RenderBox
         );
 
         size = constraints.constrain(
-            Size(dialogWidth, firstChild.size.height)
+          Size(dialogWidth, firstChild.size.height)
         );
       } else {
         // Each button gets half the available width, minus a single divider.
@@ -1607,7 +1614,7 @@ class _RenderCupertinoDialogActions extends RenderBox
 
       // Our height is the accumulated height of all buttons and dividers.
       size = constraints.constrain(
-          Size(dialogWidth, verticalOffset)
+        Size(dialogWidth, verticalOffset)
       );
     }
   }
@@ -1630,16 +1637,16 @@ class _RenderCupertinoDialogActions extends RenderBox
     // the dialog has 2 buttons).  The vertical divider is hidden if either the
     // left or right button is pressed.
     final Rect verticalDivider = childCount == 2 && !_isButtonPressed
-        ? Rect.fromLTWH(
-      offset.dx + firstChild.size.width,
-      offset.dy,
-      dividerThickness,
-      math.max(
-        firstChild.size.height,
-        lastChild.size.height,
-      ),
-    )
-        : Rect.zero;
+      ? Rect.fromLTWH(
+          offset.dx + firstChild.size.width,
+          offset.dy,
+          dividerThickness,
+          math.max(
+            firstChild.size.height,
+            lastChild.size.height,
+          ),
+        )
+      : Rect.zero;
 
     final List<Rect> pressedButtonRects = _pressedButtons.map<Rect>((RenderBox pressedButton) {
       final MultiChildLayoutParentData buttonParentData = pressedButton.parentData;
