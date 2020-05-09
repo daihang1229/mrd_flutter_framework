@@ -42,21 +42,22 @@ const TextStyle _kCupertinoDialogActionStyle = TextStyle(
 // iOS dialogs have a normal display width and another display width that is
 // used when the device is in accessibility mode. Each of these widths are
 // listed below.
-const double _kCupertinoDialogWidth = 270.0;
-const double _kAccessibilityCupertinoDialogWidth = 310.0;
+double _kCupertinoDialogWidth = 270.0.w;
+double _kAccessibilityCupertinoDialogWidth = 310.0.w;
 
 const double _kBlurAmount = 20.0;
-const double _kEdgePadding = 20.0;
-const double _kMinButtonHeight = 45.0;
-const double _kMinButtonFontSize = 10.0;
-const double _kDialogCornerRadius = 14.0;
-const double _kDividerThickness = 1.0;
+double _kEdgePadding = 20.0.w;
+double _kMinButtonHeight = 45.0.w;
+double _kMinButtonFontSize = 10.0.w;
+double _kDialogCornerRadius = 14.0.w;
+const double _kDividerThickness = 0.5;
 
 // A translucent color that is painted on top of the blurred backdrop as the
 // dialog's background color
 // Extracted from https://developer.apple.com/design/resources/.
 const Color _kDialogColor = CupertinoDynamicColor.withBrightness(
-  color: Color(0xCCF2F2F2),
+//  color: Color(0xCCF2F2F2),
+  color: Colors.white,
   darkColor: Color(0xBF1E1E1E),
 );
 
@@ -114,11 +115,11 @@ bool _isInAccessibilityMode(BuildContext context) {
 ///  * [CupertinoDialogAction], which is an iOS-style dialog button.
 ///  * [AlertDialog], a Material Design alert dialog.
 ///  * <https://developer.apple.com/ios/human-interface-guidelines/views/alerts/>
-class CupertinoAlertDialog extends StatelessWidget {
+class JDCupertinoAlertDialog extends StatelessWidget {
   /// Creates an iOS-style alert dialog.
   ///
   /// The [actions] must not be null.
-  const CupertinoAlertDialog({
+  const JDCupertinoAlertDialog({
     Key key,
     this.title,
     this.content,
@@ -230,7 +231,7 @@ class CupertinoAlertDialog extends StatelessWidget {
           builder: (BuildContext context, BoxConstraints constraints) {
             return AnimatedPadding(
               padding: MediaQuery.of(context).viewInsets +
-                  const EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
+                  EdgeInsets.symmetric(horizontal: 40.0.w, vertical: 24.0.w),
               duration: insetAnimationDuration,
               curve: insetAnimationCurve,
               child: MediaQuery.removeViewInsets(
@@ -241,7 +242,7 @@ class CupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin: EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
@@ -287,9 +288,9 @@ class CupertinoAlertDialog extends StatelessWidget {
     'Use CupertinoAlertDialog for alert dialogs. Use CupertinoPopupSurface for custom popups. '
         'This feature was deprecated after v0.2.3.'
 )
-class CupertinoDialog extends StatelessWidget {
+class JDCupertinoDialog extends StatelessWidget {
   /// Creates an iOS-style dialog.
-  const CupertinoDialog({
+  const JDCupertinoDialog({
     Key key,
     this.child,
   }) : super(key: key);
@@ -325,9 +326,9 @@ class CupertinoDialog extends StatelessWidget {
 ///  * [CupertinoAlertDialog], which is a dialog with a title, content, and
 ///    actions.
 ///  * <https://developer.apple.com/ios/human-interface-guidelines/views/alerts/>
-class CupertinoPopupSurface extends StatelessWidget {
+class JDCupertinoPopupSurface extends StatelessWidget {
   /// Creates an iOS-style rounded rectangle popup surface.
-  const CupertinoPopupSurface({
+  const JDCupertinoPopupSurface({
     Key key,
     this.isSurfacePainted = true,
     this.child,
@@ -380,7 +381,8 @@ class _CupertinoDialogRenderWidget extends RenderObjectWidget {
     return _RenderCupertinoDialog(
       dividerThickness: _kDividerThickness / MediaQuery.of(context).devicePixelRatio,
       isInAccessibilityMode: _isInAccessibilityMode(context),
-      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+//      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+      dividerColor: Color(0xffD9D9D9),
     );
   }
 
@@ -1056,9 +1058,9 @@ class _ActionButtonParentData extends MultiChildLayoutParentData {
 ///
 ///  * [CupertinoAlertDialog], a dialog that informs the user about situations
 ///    that require acknowledgement.
-class CupertinoDialogAction extends StatelessWidget {
+class JDCupertinoDialogAction extends StatelessWidget {
   /// Creates an action for an iOS-style dialog.
-  const CupertinoDialogAction({
+  const JDCupertinoDialogAction({
     Key key,
     this.onPressed,
     this.isDefaultAction = false,
@@ -1216,7 +1218,7 @@ class CupertinoDialogAction extends StatelessWidget {
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(
+        constraints: BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(
@@ -1255,7 +1257,8 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
       dividerThickness: _dividerThickness,
       dialogColor: CupertinoDynamicColor.resolve(_kDialogColor, context),
       dialogPressedColor: CupertinoDynamicColor.resolve(_kDialogPressedColor, context),
-      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+//      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
+      dividerColor: Color(0xffD9D9D9),
     );
   }
 
