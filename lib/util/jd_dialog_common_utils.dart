@@ -19,7 +19,7 @@ class JDDialogCommonUtils {
     showDialog(
         context: context,
         builder: (context) {
-          return CupertinoAlertDialog(
+          return JDCupertinoAlertDialog(
               title: titleWidget == null
                   ? _title.isEmpty
                       ? Container()
