@@ -114,11 +114,11 @@ bool _isInAccessibilityMode(BuildContext context) {
 ///  * [CupertinoDialogAction], which is an iOS-style dialog button.
 ///  * [AlertDialog], a Material Design alert dialog.
 ///  * <https://developer.apple.com/ios/human-interface-guidelines/views/alerts/>
-class JDCupertinoAlertDialog extends StatelessWidget {
+class CupertinoAlertDialog extends StatelessWidget {
   /// Creates an iOS-style alert dialog.
   ///
   /// The [actions] must not be null.
-  const JDCupertinoAlertDialog({
+  const CupertinoAlertDialog({
     Key key,
     this.title,
     this.content,
@@ -1056,9 +1056,9 @@ class _ActionButtonParentData extends MultiChildLayoutParentData {
 ///
 ///  * [CupertinoAlertDialog], a dialog that informs the user about situations
 ///    that require acknowledgement.
-class JDCupertinoDialogAction extends StatelessWidget {
+class CupertinoDialogAction extends StatelessWidget {
   /// Creates an action for an iOS-style dialog.
-  const JDCupertinoDialogAction({
+  const CupertinoDialogAction({
     Key key,
     this.onPressed,
     this.isDefaultAction = false,
