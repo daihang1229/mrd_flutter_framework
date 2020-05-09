@@ -42,22 +42,21 @@ const TextStyle _kCupertinoDialogActionStyle = TextStyle(
 // iOS dialogs have a normal display width and another display width that is
 // used when the device is in accessibility mode. Each of these widths are
 // listed below.
- double _kCupertinoDialogWidth = 270.0.w;
- double _kAccessibilityCupertinoDialogWidth = 310.0.w;
+const double _kCupertinoDialogWidth = 270.0;
+const double _kAccessibilityCupertinoDialogWidth = 310.0;
 
 const double _kBlurAmount = 20.0;
- double _kEdgePadding = 20.0.w;
- double _kMinButtonHeight = 45.0.w;
- double _kMinButtonFontSize = 10.0.w;
- double _kDialogCornerRadius = 14.0.w;
-const double _kDividerThickness = 0.5;
+const double _kEdgePadding = 20.0;
+const double _kMinButtonHeight = 45.0;
+const double _kMinButtonFontSize = 10.0;
+const double _kDialogCornerRadius = 14.0;
+const double _kDividerThickness = 1.0;
 
 // A translucent color that is painted on top of the blurred backdrop as the
 // dialog's background color
 // Extracted from https://developer.apple.com/design/resources/.
 const Color _kDialogColor = CupertinoDynamicColor.withBrightness(
-//  color: Color(0xCCF2F2F2),
-  color: Colors.white,
+  color: Color(0xCCF2F2F2),
   darkColor: Color(0xBF1E1E1E),
 );
 
@@ -231,7 +230,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
           builder: (BuildContext context, BoxConstraints constraints) {
             return AnimatedPadding(
               padding: MediaQuery.of(context).viewInsets +
-                   EdgeInsets.symmetric(horizontal: 40.0.w, vertical: 24.0.w),
+                  const EdgeInsets.symmetric(horizontal: 40.0, vertical: 24.0),
               duration: insetAnimationDuration,
               curve: insetAnimationCurve,
               child: MediaQuery.removeViewInsets(
@@ -242,7 +241,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin: EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin: const EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
@@ -381,8 +380,7 @@ class _CupertinoDialogRenderWidget extends RenderObjectWidget {
     return _RenderCupertinoDialog(
       dividerThickness: _kDividerThickness / MediaQuery.of(context).devicePixelRatio,
       isInAccessibilityMode: _isInAccessibilityMode(context),
-//      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
-      dividerColor: Color(0xffD9D9D9),
+      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
     );
   }
 
@@ -1203,22 +1201,22 @@ class CupertinoDialogAction extends StatelessWidget {
     // wrap instead of ellipsizing. We are consciously not implementing that
     // now due to complexity.
     final Widget sizedContent = _isInAccessibilityMode(context)
-      ? _buildContentWithAccessibilitySizingPolicy(
-          textStyle: style,
-          content: child,
-        )
-      : _buildContentWithRegularSizingPolicy(
-          context: context,
-          textStyle: style,
-          content: child,
-        );
+        ? _buildContentWithAccessibilitySizingPolicy(
+      textStyle: style,
+      content: child,
+    )
+        : _buildContentWithRegularSizingPolicy(
+      context: context,
+      textStyle: style,
+      content: child,
+    );
 
     return GestureDetector(
       excludeFromSemantics: true,
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
+        constraints: const BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(
@@ -1244,7 +1242,7 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
     @required List<Widget> actionButtons,
     double dividerThickness = 0.0,
   }) : _dividerThickness = dividerThickness,
-       super(key: key, children: actionButtons);
+        super(key: key, children: actionButtons);
 
   final double _dividerThickness;
 
@@ -1252,13 +1250,12 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
   RenderObject createRenderObject(BuildContext context) {
     return _RenderCupertinoDialogActions(
       dialogWidth: _isInAccessibilityMode(context)
-        ? _kAccessibilityCupertinoDialogWidth
-        : _kCupertinoDialogWidth,
+          ? _kAccessibilityCupertinoDialogWidth
+          : _kCupertinoDialogWidth,
       dividerThickness: _dividerThickness,
       dialogColor: CupertinoDynamicColor.resolve(_kDialogColor, context),
       dialogPressedColor: CupertinoDynamicColor.resolve(_kDialogPressedColor, context),
-//      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
-      dividerColor: Color(0xffD9D9D9),
+      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
     );
   }
 
@@ -1266,8 +1263,8 @@ class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
   void updateRenderObject(BuildContext context, _RenderCupertinoDialogActions renderObject) {
     renderObject
       ..dialogWidth = _isInAccessibilityMode(context)
-        ? _kAccessibilityCupertinoDialogWidth
-        : _kCupertinoDialogWidth
+          ? _kAccessibilityCupertinoDialogWidth
+          : _kCupertinoDialogWidth
       ..dividerThickness = _dividerThickness
       ..dialogColor = CupertinoDynamicColor.resolve(_kDialogColor, context)
       ..dialogPressedColor = CupertinoDynamicColor.resolve(_kDialogPressedColor, context)
@@ -1320,16 +1317,16 @@ class _RenderCupertinoDialogActions extends RenderBox
     @required Color dialogPressedColor,
     @required Color dividerColor,
   }) : _dialogWidth = dialogWidth,
-       _buttonBackgroundPaint = Paint()
-        ..color = dialogColor
-        ..style = PaintingStyle.fill,
+        _buttonBackgroundPaint = Paint()
+          ..color = dialogColor
+          ..style = PaintingStyle.fill,
         _pressedButtonBackgroundPaint = Paint()
           ..color = dialogPressedColor
           ..style = PaintingStyle.fill,
         _dividerPaint = Paint()
           ..color = dividerColor
           ..style = PaintingStyle.fill,
-       _dividerThickness = dividerThickness {
+        _dividerThickness = dividerThickness {
     addAll(children);
   }
 
@@ -1465,8 +1462,8 @@ class _RenderCupertinoDialogActions extends RenderBox
     assert(childCount >= 2);
 
     return firstChild.getMinIntrinsicHeight(width)
-      + dividerThickness
-      + (0.5 * childAfter(firstChild).getMinIntrinsicHeight(width));
+        + dividerThickness
+        + (0.5 * childAfter(firstChild).getMinIntrinsicHeight(width));
   }
 
   @override
@@ -1545,7 +1542,7 @@ class _RenderCupertinoDialogActions extends RenderBox
         );
 
         size = constraints.constrain(
-          Size(dialogWidth, firstChild.size.height)
+            Size(dialogWidth, firstChild.size.height)
         );
       } else {
         // Each button gets half the available width, minus a single divider.
@@ -1614,7 +1611,7 @@ class _RenderCupertinoDialogActions extends RenderBox
 
       // Our height is the accumulated height of all buttons and dividers.
       size = constraints.constrain(
-        Size(dialogWidth, verticalOffset)
+          Size(dialogWidth, verticalOffset)
       );
     }
   }
@@ -1637,16 +1634,16 @@ class _RenderCupertinoDialogActions extends RenderBox
     // the dialog has 2 buttons).  The vertical divider is hidden if either the
     // left or right button is pressed.
     final Rect verticalDivider = childCount == 2 && !_isButtonPressed
-      ? Rect.fromLTWH(
-          offset.dx + firstChild.size.width,
-          offset.dy,
-          dividerThickness,
-          math.max(
-            firstChild.size.height,
-            lastChild.size.height,
-          ),
-        )
-      : Rect.zero;
+        ? Rect.fromLTWH(
+      offset.dx + firstChild.size.width,
+      offset.dy,
+      dividerThickness,
+      math.max(
+        firstChild.size.height,
+        lastChild.size.height,
+      ),
+    )
+        : Rect.zero;
 
     final List<Rect> pressedButtonRects = _pressedButtons.map<Rect>((RenderBox pressedButton) {
       final MultiChildLayoutParentData buttonParentData = pressedButton.parentData;
