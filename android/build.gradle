@@ -63,8 +63,6 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         compile 'com.jd.mrd.android.driver:driver_base:1.1.1.0-driverapp-SNAPSHOT'
-        compile "androidx.multidex:multidex:2.0.1"
-        compile "androidx.activity:activity:1.1.0"
     }
 }
 
