@@ -242,11 +242,11 @@ class JDCupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin:  EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin: EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
-                    child: JDCupertinoPopupSurface(
+                    child: CupertinoPopupSurface(
                       isSurfacePainted: false,
                       child: Semantics(
                         namesRoute: true,
@@ -303,7 +303,7 @@ class JDCupertinoDialog extends StatelessWidget {
     return Center(
       child: SizedBox(
         width: _kCupertinoDialogWidth,
-        child: JDCupertinoPopupSurface(
+        child: CupertinoPopupSurface(
           child: child,
         ),
       ),
@@ -1011,7 +1011,14 @@ class _PressableActionButtonState extends State<_PressableActionButton> {
   }
 }
 
-class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParentData> {
+// ParentDataWidget that updates _ActionButtonParentData for an action button.
+//
+// Each action button requires knowledge of whether or not it is pressed so that
+// the dialog can correctly render the button. The pressed state is held within
+// _ActionButtonParentData. _ActionButtonParentDataWidget is responsible for
+// updating the pressed state of an _ActionButtonParentData based on the
+// incoming [isPressed] property.
+class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogActionsRenderWidget> {
   const _ActionButtonParentDataWidget({
     Key key,
     this.isPressed,
@@ -1022,22 +1029,22 @@ class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParent
 
   @override
   void applyParentData(RenderObject renderObject) {
-    _ActionButtonParentData parentData = renderObject.parentData;
+    assert(renderObject.parentData is _ActionButtonParentData);
+    final _ActionButtonParentData parentData = renderObject.parentData;
     if (parentData.isPressed != isPressed) {
       parentData.isPressed = isPressed;
 
       // Force a repaint.
       final AbstractNode targetParent = renderObject.parent;
-      if (targetParent is RenderObject) targetParent.markNeedsPaint();
+      if (targetParent is RenderObject)
+        targetParent.markNeedsPaint();
     }
   }
-
-  @override
-  // TODO: implement debugTypicalAncestorWidgetClass
-  Type get debugTypicalAncestorWidgetClass => _CupertinoDialogActionsRenderWidget;
 }
 
-class _ActionButtonParentData extends ParentData {
+// ParentData applied to individual action buttons that report whether or not
+// that button is currently pressed by the user.
+class _ActionButtonParentData extends MultiChildLayoutParentData {
   _ActionButtonParentData({
     this.isPressed = false,
   });
@@ -1211,7 +1218,7 @@ class JDCupertinoDialogAction extends StatelessWidget {
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints:  BoxConstraints(
+        constraints: BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(
