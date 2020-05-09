@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-04-24 17:11:43
-/// LastEditTime: 2020-05-09 16:23:13
+/// LastEditTime: 2020-05-09 16:29:58
 /// FilePath: /mrd_flutter_framworks/example/lib/main.dart
 /// Description: 
 ///
@@ -101,9 +101,17 @@ class _MyHomePageState extends State<MyHomePage> {
 //        ),
         body: jdBaseFrame.buidStateWidget(
           new Container(
-            child: Text('dfasdfasdf'),
+            child: InkWell(
+              onTap: () => test(),
+              child: Text('点击测试'),
+            ),
           )
         ),
     );
+  }
+
+  test(){
+    print('12312');
+    JDDialogCommonUtils.showCommontDialog(context, 'test');
   }
 }
