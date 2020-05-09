@@ -1,18 +1,48 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-04-24 17:11:43
+/// LastEditTime: 2020-05-09 16:23:13
+/// FilePath: /mrd_flutter_framworks/example/lib/main.dart
+/// Description: 
+///
 import 'package:flutter/material.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
 
 void main() => runApp(MyApp());
-
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
+   JDBaseFrame jdBaseFrame;
   @override
-  _MyAppState createState() => _MyAppState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      supportedLocales: [
+        const Locale('zh', 'CN'),
+        const Locale('en', 'US'),
+      ],
+      home: MyHomePage(),
+      theme: ThemeData(
+        primaryColor: Colors.red[100],
+        accentColor: Colors.redAccent[100],
+      ),
+      // navigatorObservers: [routeObserver],
+    );
+  }
 }
 
-class _MyAppState extends State<MyApp> {
+class MyHomePage extends StatefulWidget {
+  MyHomePage({Key key}) : super(key: key);
+  static final String name = "/";
+
+  @override
+  _MyHomePageState createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+  StreamSubscription streamSubscription;
+
   String _platformVersion = 'Unknown';
   JDBaseFrame jdBaseFrame;
   @override
@@ -23,6 +53,7 @@ class _MyAppState extends State<MyApp> {
 
     });
     jdBaseFrame.showLoadingTranslucenceWidget();
+    jdBaseFrame.showContentWidget();
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
@@ -48,9 +79,20 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    if (streamSubscription != null) {
+      streamSubscription.cancel();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
+    ///初始化字体颜色适配 按照设计稿 375配置
+    FLUTTER_SCREENUTIL.ScreenUtil.init(context, width: 375);
+
+    return  Scaffold(
         appBar: AppBar(
           title: const Text('Plugin example app'),
         ),
@@ -62,7 +104,6 @@ class _MyAppState extends State<MyApp> {
             child: Text('dfasdfasdf'),
           )
         ),
-      ),
     );
   }
 }
