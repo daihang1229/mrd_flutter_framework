@@ -52,10 +52,10 @@ dependencies:
       ref: master
 
   #webView库  原git地址https://github.com/flutter/plugins/tree/master/packages/webview_flutter
-  # webview_flutter:
-  #   git:
-  #     url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
-  #     ref: master
+  webview_flutter:
+    git:
+      url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
+      ref: master
 
   # https://pub.flutter-io.cn/packages/oktoast#-installing-tab-
   oktoast: 2.3.1+1
