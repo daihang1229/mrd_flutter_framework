@@ -27,7 +27,7 @@ class EmptyWidget extends StatelessWidget{
       color: Colors.white,
       alignment: Alignment.center,
       child: ListView.builder(
-          shrinkWrap:false,
+          shrinkWrap:true,
           itemCount:3,
           physics:NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index){

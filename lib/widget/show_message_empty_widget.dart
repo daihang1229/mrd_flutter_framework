@@ -18,10 +18,9 @@ class ShowMessageEmptyWidget extends StatelessWidget{
 //      padding: new EdgeInsets.all(20.0),
       color: Colors.white,
       alignment: Alignment.center,
-      padding:  EdgeInsets.only(top: 80.0.w),
       child:
       ListView.builder(
-          shrinkWrap:false,
+          shrinkWrap:true,
           itemCount:3,
           physics:NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index){
