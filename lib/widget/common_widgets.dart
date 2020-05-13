@@ -85,9 +85,7 @@ createCommonAppBar(String title,
           children: <Widget>[
             new GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () {
-                Navigator.pop(context);
-              },
+              onTap: onBack ?? () => Navigator.of(context).pop(),
               child: new Container(
                 // height: double.infinity,
                 alignment: Alignment.center,
@@ -144,9 +142,7 @@ createCommonAppBar(String title,
             children: <Widget>[
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  Navigator.pop(context);
-                },
+                onTap: onBack ?? () => Navigator.of(context).pop(),
                 child: new Container(
                   // height: double.infinity,
                   alignment: Alignment.center,
