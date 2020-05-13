@@ -16,7 +16,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.0'
+        classpath 'com.android.tools.build:gradle:3.5.3'
     }
 }
 
@@ -62,7 +62,7 @@ android {
     }
     dependencies {
         compileOnly files('libs/flutter.jar')
-        compile 'com.jd.mrd.android.driver:driver_base:1.1.1.0-driverapp-SNAPSHOT'
+        compile 'com.jd.mrd.android.driver:driver_base:1.1.2.0-driverapp-SNAPSHOT'
         implementation "androidx.multidex:multidex:2.0.1"
     }
 }
