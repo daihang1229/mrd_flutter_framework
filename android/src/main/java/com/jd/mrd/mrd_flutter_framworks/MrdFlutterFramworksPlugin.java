@@ -201,15 +201,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                     if (dto != null) {
                         map.put("carrierCode", dto.carrierCode);
-                        map.put("carrierType", dto.carrierType.toString());
+                        if(dto.carrierType != null) {
+                            map.put("carrierType", dto.carrierType.toString());
+                        } else {
+                            map.put("carrierType", "");
+                        }
                         map.put("personalName", dto.personalName);
                         map.put("personalIdCard", dto.personalIdCard);
                         map.put("personalMobile", dto.personalMobile);
                         map.put("vehicleNumber", dto.vehicleNumber);
                         map.put("vehicleNumberClear", dto.vehicleNumberClear);
                         map.put("headImg", dto.headImg);
-                        map.put("verifyStatus", dto.verifyStatus.toString());
-                        map.put("dataSource", dto.dataSource.toString());
+                        if(dto.verifyStatus != null) {
+                            map.put("verifyStatus", dto.verifyStatus.toString());
+                        } else {
+                            map.put("verifyStatus", "");
+                        }
+                        if(dto.dataSource != null){
+                            map.put("dataSource", dto.dataSource.toString());
+                        } else {
+                            map.put("dataSource", "");
+                        }
                         map.put("personalRealName", dto.personalRealName);
                         map.put("personalRealMobile", dto.personalRealMobile);
                         map.put("phoneNumber", dto.phoneNumber);
