@@ -265,6 +265,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             } else if (methodName.equals("openPdf")) {
                 String url = call.argument("url");
                 openPdf(url,result);
+            } else if (methodName.equals("openOSSettingPage")) {
+                openOSSettingPage(result);
             } else {
                 result.notImplemented();
             }
@@ -448,6 +450,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             mActivity.startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(mActivity, "手机系统暂无不支持打开此文件", Toast.LENGTH_SHORT).show();
+        } finally {
+            result.success(true);
+        }
+    }
+
+    public void openOSSettingPage(Result result){
+        try {
+            Intent intent = new Intent()
+                    .setAction("android.settings.APPLICATION_DETAILS_SETTINGS")
+                    .setData(Uri.fromParts("package",
+                            mActivity.getPackageName(), null));
+            mActivity.startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(mActivity, "打开系统界面失败", Toast.LENGTH_SHORT).show();
         } finally {
             result.success(true);
         }
