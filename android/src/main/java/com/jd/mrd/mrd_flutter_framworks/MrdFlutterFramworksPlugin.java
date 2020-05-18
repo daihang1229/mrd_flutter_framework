@@ -201,15 +201,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                     if (dto != null) {
                         map.put("carrierCode", dto.carrierCode);
-                        map.put("carrierType", dto.carrierType.toString());
+                        if(dto.carrierType != null) {
+                            map.put("carrierType", dto.carrierType.toString());
+                        } else {
+                            map.put("carrierType", "");
+                        }
                         map.put("personalName", dto.personalName);
                         map.put("personalIdCard", dto.personalIdCard);
                         map.put("personalMobile", dto.personalMobile);
                         map.put("vehicleNumber", dto.vehicleNumber);
                         map.put("vehicleNumberClear", dto.vehicleNumberClear);
                         map.put("headImg", dto.headImg);
-                        map.put("verifyStatus", dto.verifyStatus.toString());
-                        map.put("dataSource", dto.dataSource.toString());
+                        if(dto.verifyStatus != null) {
+                            map.put("verifyStatus", dto.verifyStatus.toString());
+                        } else {
+                            map.put("verifyStatus", "");
+                        }
+                        if(dto.dataSource != null){
+                            map.put("dataSource", dto.dataSource.toString());
+                        } else {
+                            map.put("dataSource", "");
+                        }
                         map.put("personalRealName", dto.personalRealName);
                         map.put("personalRealMobile", dto.personalRealMobile);
                         map.put("phoneNumber", dto.phoneNumber);
@@ -253,6 +265,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             } else if (methodName.equals("openPdf")) {
                 String url = call.argument("url");
                 openPdf(url,result);
+            } else if (methodName.equals("openOSSettingPage")) {
+                openOSSettingPage(result);
             } else {
                 result.notImplemented();
             }
@@ -436,6 +450,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             mActivity.startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(mActivity, "手机系统暂无不支持打开此文件", Toast.LENGTH_SHORT).show();
+        } finally {
+            result.success(true);
+        }
+    }
+
+    public void openOSSettingPage(Result result){
+        try {
+            Intent intent = new Intent()
+                    .setAction("android.settings.APPLICATION_DETAILS_SETTINGS")
+                    .setData(Uri.fromParts("package",
+                            mActivity.getPackageName(), null));
+            mActivity.startActivity(intent);
+        } catch (Exception e) {
+            Toast.makeText(mActivity, "打开系统界面失败", Toast.LENGTH_SHORT).show();
         } finally {
             result.success(true);
         }
