@@ -15,8 +15,10 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
             success: success,
             failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
-        .setCookie(
-            "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
+     .setCookie(
+            "ws_key=${CommonChannel.a2}")
+        // .setCookie(
+            // "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
