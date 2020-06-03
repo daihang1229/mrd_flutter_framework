@@ -17,7 +17,7 @@ dependencies:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
-    version: 0.0.4+3
+    version: 0.0.4+11
 
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
   jd_flutter_lifecycle_state:
