@@ -2,6 +2,7 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.hardware.Camera;
@@ -12,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
@@ -76,9 +78,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private static Activity mActivity;
 
     //读写权限
-    private static String[] PERMISSIONS_STORAGE = {
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE};
+    private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
     /**
      * Plugin registration.
@@ -185,7 +185,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 ////                    personalIdCard = "130821********0627";
 ////                    personalMobile = "1368****362";
 ////                    personalName = "\U7a0b\U6653*";
-////                    personalRealMobile = "NxEUM/kmk597M8B76OnzolAonkmQIjU34v5D5XuBl3/CkZsPfwNVSUrm4AYWEii5mNmbmCIlb2Uxj0qy45zRxYS/hhKsWjFWVCHPLnk9EXhIIeOt70/+tliXYC8DF9Mq34p87AXc3maswnWe5Hirdias+ZwB2to3VST7edvXAFo=";
+////                    personalRealMobile = "NxEUM/kmk597M8B76OnzolAonkmQIjU34v5D5XuBl3/CkZsPfwNVSUrm4AYWEii5mNmbmCIlb2Uxj0qy45zRxYS/hhKsWjFWVCHPLnk9EXhIIeOt70
+// /+tliXYC8DF9Mq34p87AXc3maswnWe5Hirdias+ZwB2to3VST7edvXAFo=";
 ////                    personalRealName = "\U7a0b\U6653\U5170";
 ////                    phoneNumber = 13681470362;
 ////                    totalPayPrice = 0;
@@ -212,7 +213,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                     if (dto != null) {
                         map.put("carrierCode", dto.carrierCode);
-                        if(dto.carrierType != null) {
+                        if (dto.carrierType != null) {
                             map.put("carrierType", dto.carrierType.toString());
                         } else {
                             map.put("carrierType", "");
@@ -223,12 +224,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         map.put("vehicleNumber", dto.vehicleNumber);
                         map.put("vehicleNumberClear", dto.vehicleNumberClear);
                         map.put("headImg", dto.headImg);
-                        if(dto.verifyStatus != null) {
+                        if (dto.verifyStatus != null) {
                             map.put("verifyStatus", dto.verifyStatus.toString());
                         } else {
                             map.put("verifyStatus", "");
                         }
-                        if(dto.dataSource != null){
+                        if (dto.dataSource != null) {
                             map.put("dataSource", dto.dataSource.toString());
                         } else {
                             map.put("dataSource", "");
@@ -239,11 +240,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                 }
                 result.success(map);
-            } else if(methodName.equals("getOSPrivacySetting")){
+            } else if (methodName.equals("getOSPrivacySetting")) {
                 Map<String, Boolean> map = new HashMap<>();
-                map.put("location",getLocationJurisdictionIsOpen());
-                map.put("camera",getCameraJurisdictionIsOpen());
-                map.put("photo",getGalleryJurisdictionIsOpen());
+                map.put("location", getLocationJurisdictionIsOpen());
+                map.put("camera", getCameraJurisdictionIsOpen());
+                map.put("photo", getGalleryJurisdictionIsOpen());
+                map.put("notification", getNotificationIsOpen(mActivity));
                 result.success(map);
             } else {
                 result.notImplemented();
@@ -253,8 +255,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String toastContent = call.argument("toastContent");
                 Toast.makeText(mActivity, toastContent, Toast.LENGTH_SHORT).show();
                 result.success(true);
-            } else
-                result.notImplemented();
+            } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
             if (methodName.equals("track")) {
                 track(call, result);
@@ -281,7 +282,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 speakStop(call, result);
             } else if (methodName.equals("openPdf")) {
                 String url = call.argument("url");
-                openPdf(url,result);
+                openPdf(url, result);
             } else if (methodName.equals("openOSSettingPage")) {
                 openOSSettingPage(result);
             } else {
@@ -398,11 +399,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             intent.putExtra(key, ((Number) value).longValue());
                         } else if (value instanceof Boolean) {
                             intent.putExtra(key, ((Boolean) value).booleanValue());
-                        } else if (value instanceof List<?>){
+                        } else if (value instanceof List<?>) {
                             try {
-                                if(value != null && ((List<?>)value).size() > 0) {
-                                    if(((List<?>)value).get(0) instanceof String) {
-                                        intent.putStringArrayListExtra(key,((ArrayList<String>) value));
+                                if (value != null && ((List<?>) value).size() > 0) {
+                                    if (((List<?>) value).get(0) instanceof String) {
+                                        intent.putStringArrayListExtra(key, ((ArrayList<String>) value));
                                     }
                                 }
                             } catch (Exception e) {
@@ -460,7 +461,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(hashMap);
     }
 
-    public void openPdf(String url,Result result){
+    public void openPdf(String url, Result result) {
         try {
             Uri uri = Uri.parse(url);
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
@@ -472,12 +473,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    public void openOSSettingPage(Result result){
+    public void openOSSettingPage(Result result) {
         try {
-            Intent intent = new Intent()
-                    .setAction("android.settings.APPLICATION_DETAILS_SETTINGS")
-                    .setData(Uri.fromParts("package",
-                            mActivity.getPackageName(), null));
+            Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
             mActivity.startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(mActivity, "打开系统界面失败", Toast.LENGTH_SHORT).show();
@@ -486,17 +484,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private boolean getCameraJurisdictionIsOpen(){
-        if(android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+    private boolean getCameraJurisdictionIsOpen() {
+        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             PackageManager packageManager = mActivity.getPackageManager();
             int permission = packageManager.checkPermission("android.permission.CAMERA", mActivity.getPackageName());
-            if(PackageManager.PERMISSION_GRANTED == permission){
+            if (PackageManager.PERMISSION_GRANTED == permission) {
                 return true;
-            }else {
+            } else {
                 return false;
             }
         } else {
-            Camera mCamera = null;
+            Camera mCamera;
             try {
                 mCamera = Camera.open();
                 Camera.Parameters mParameters = mCamera.getParameters(); //针对魅族手机
@@ -506,32 +504,42 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return false;
             }
 
-            if (mCamera != null) {
-                try {
-                    mCamera.release();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return true;
-                }
+            try {
+                mCamera.release();
+            } catch (Exception e) {
+                e.printStackTrace();
+                return true;
             }
         }
         return true;
     }
 
-    private boolean getLocationJurisdictionIsOpen(){
-        if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                || ActivityCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+    private boolean getLocationJurisdictionIsOpen() {
+        if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(mActivity,
+                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return false;
         }
         return true;
     }
 
-    private boolean getGalleryJurisdictionIsOpen(){
+    private boolean getGalleryJurisdictionIsOpen() {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP) {
             if (ActivityCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 return false;
             }
         }
         return true;
+    }
+
+    //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
+    private boolean getNotificationIsOpen(Context context) {
+        boolean isOpened = false;
+        try {
+            isOpened = NotificationManagerCompat.from(context).areNotificationsEnabled();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return isOpened;
+
     }
 }
