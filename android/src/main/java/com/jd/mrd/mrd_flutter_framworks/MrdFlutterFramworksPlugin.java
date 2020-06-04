@@ -77,6 +77,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private static Activity mActivity;
 
+    private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
+    private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
+
     //读写权限
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
@@ -241,7 +244,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 result.success(map);
             } else if (methodName.equals("getOSPrivacySetting")) {
-                Map<String, Boolean> map = new HashMap<>();
+                Map<String, Integer> map = new HashMap<>();
                 map.put("location", getLocationJurisdictionIsOpen());
                 map.put("camera", getCameraJurisdictionIsOpen());
                 map.put("photo", getGalleryJurisdictionIsOpen());
@@ -484,62 +487,63 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private boolean getCameraJurisdictionIsOpen() {
+    private int getCameraJurisdictionIsOpen() {
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             PackageManager packageManager = mActivity.getPackageManager();
             int permission = packageManager.checkPermission("android.permission.CAMERA", mActivity.getPackageName());
             if (PackageManager.PERMISSION_GRANTED == permission) {
-                return true;
+                return SYSTEM_PERMISSION_IS_OPEN;
             } else {
-                return false;
+                return SYSTEM_PERMISSION_IS_CLOSE;
             }
         } else {
-            Camera mCamera;
+            Camera mCamera = null;
             try {
                 mCamera = Camera.open();
                 Camera.Parameters mParameters = mCamera.getParameters(); //针对魅族手机
                 mCamera.setParameters(mParameters);
             } catch (Exception e) {
                 e.printStackTrace();
-                return false;
-            }
-
-            try {
-                mCamera.release();
-            } catch (Exception e) {
-                e.printStackTrace();
-                return true;
+                return SYSTEM_PERMISSION_IS_CLOSE;
+            } finally {
+                if(mCamera != null) {
+                    mCamera.release();
+                }
             }
         }
-        return true;
+        return SYSTEM_PERMISSION_IS_OPEN;
     }
 
-    private boolean getLocationJurisdictionIsOpen() {
+    //0 询问 1 未开启 2已打开
+    private int getLocationJurisdictionIsOpen() {
         if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(mActivity,
                 Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            return false;
+            return SYSTEM_PERMISSION_IS_CLOSE;
         }
-        return true;
+        return SYSTEM_PERMISSION_IS_OPEN;
     }
 
-    private boolean getGalleryJurisdictionIsOpen() {
+    private int getGalleryJurisdictionIsOpen() {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP) {
             if (ActivityCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                return false;
+                return SYSTEM_PERMISSION_IS_CLOSE;
             }
         }
-        return true;
+        return SYSTEM_PERMISSION_IS_OPEN;
     }
 
     //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
-    private boolean getNotificationIsOpen(Context context) {
-        boolean isOpened = false;
+    private int getNotificationIsOpen(Context context) {
         try {
-            isOpened = NotificationManagerCompat.from(context).areNotificationsEnabled();
+            if(NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+                return SYSTEM_PERMISSION_IS_OPEN;
+            } else {
+                return SYSTEM_PERMISSION_IS_CLOSE;
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return isOpened;
+        return SYSTEM_PERMISSION_IS_CLOSE;
 
     }
 }
