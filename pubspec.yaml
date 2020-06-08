@@ -66,7 +66,7 @@ dependencies:
     hosted:
       name: jdf_cache_image_plugin
       url: http://pub.jd.com
-    version: 0.0.2       
+    version: 0.0.2+1       
 
   # https://pub.flutter-io.cn/packages/oktoast#-installing-tab-
   oktoast: 2.3.1+1
