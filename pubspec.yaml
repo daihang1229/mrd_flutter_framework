@@ -60,13 +60,13 @@ dependencies:
     hosted:
       name: jdf_container_plugin
       url: http://pub.jd.com
-    version: ^0.1.8
+    version: 0.1.8+13
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
     hosted:
       name: jdf_cache_image_plugin
       url: http://pub.jd.com
-    version: ^0.0.1       
+    version: 0.0.2       
 
   # https://pub.flutter-io.cn/packages/oktoast#-installing-tab-
   oktoast: 2.3.1+1
