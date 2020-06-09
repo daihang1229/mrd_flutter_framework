@@ -393,8 +393,8 @@ packages:
     dependency: transitive
     description:
       path: "."
-      ref: cella_driver_develop
-      resolved-ref: "0ef80af3e2806c6150b66172a5c0a40345f98a62"
+      ref: cella_driver
+      resolved-ref: "6eb9f5420d0b4be5310e76d9688dbc2940e933cd"
       url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
     source: git
     version: "0.1.0+1"
@@ -492,7 +492,7 @@ packages:
       name: js
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.6.1+1"
+    version: "0.6.2"
   json_annotation:
     dependency: transitive
     description:
