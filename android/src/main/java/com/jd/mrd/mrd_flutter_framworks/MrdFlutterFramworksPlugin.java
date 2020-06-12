@@ -150,6 +150,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
                 }
                 result.success(pin);
+            } else if (methodName.equals("getVirtualPin")) {
+                result.success("$12323$");
             } else if (methodName.equals("getA2")) {
                 String a2;
                 if (isTest) {
