@@ -72,4 +72,26 @@ class JDDialogCommonUtils {
                     ]);
         });
   }
+
+  static void showCommonThreeBtnDialog(BuildContext context,String title,String content,Function firstBtnCallBack,Function secondBtnCallBack,Function thirdBtnCallBack,{String firstBtnText = '批量',String secondBtnText = '仅此单',String thirdBtnText = '取消',Color firstBtnColor = Colours.text_ffff483d,Color secondBtnColor = Colours.text_ffff483d,Color thirdBtnColor = Colours.text_ff646464,bool clickBackGroundDismiss = true}){
+    showDialog<Null>(
+        context: context, //BuildContext对象
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return new JDCommonThreeBtnDialog(
+            title,
+            content,
+            firstBtnCallBack,
+            secondBtnCallBack,
+            thirdBtnCallBack,
+            firstBtnText: firstBtnText,
+            secondBtnText: secondBtnText,
+            thirdBtnText: thirdBtnText,
+            firstBtnColor: firstBtnColor,
+            secondBtnColor: secondBtnColor,
+            thirdBtnColor: thirdBtnColor,
+            clickBackGroundDismiss: clickBackGroundDismiss,
+          );
+        });
+  }
 }
