@@ -26,6 +26,7 @@ import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
+import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
@@ -252,6 +253,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("photo", getGalleryJurisdictionIsOpen());
                 map.put("notification", getNotificationIsOpen(mActivity));
                 result.success(map);
+            } else if (methodName.equals("getInstalledMap")) {
+                Map<String, Boolean> map = new HashMap<>();
+                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
+                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
+                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                result.success(map);
             } else {
                 result.notImplemented();
             }
@@ -290,6 +297,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openPdf(url, result);
             } else if (methodName.equals("openOSSettingPage")) {
                 openOSSettingPage(result);
+            } else if (methodName.equals("openMapPage")) {
+                openMapPage(call,result);
             } else {
                 result.notImplemented();
             }
@@ -547,5 +556,33 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         return SYSTEM_PERMISSION_IS_CLOSE;
 
+    }
+
+    private void openMapPage(MethodCall call,Result result){
+        //        {
+//            "mapKey":"baidu",
+//                "fromLat":120.23,
+//                "fromLng":120.23,
+//                "toLat":120.23,
+//                "toLng":120.23
+//        }
+        HashMap<String, Object> arguments = call.arguments();
+        String tag = (String)arguments.get("mapKey");
+        double fromLat = (double)arguments.get("fromLat");
+        double fromLng = (double)arguments.get("fromLng");
+        double toLat = (double)arguments.get("toLat");
+        double toLng = (double)arguments.get("toLng");
+        switch (tag){
+            case MapUtils.BAIDU_MAP_TAG:
+                MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng);
+                break;
+            case MapUtils.GAODE_MAP_TAG:
+                MapUtils.openGaoDeMap(mActivity,fromLat,fromLng,toLat,toLng);
+                break;
+            case MapUtils.TENCENT_MAP_TAG:
+                MapUtils.openTencentMap(mActivity,fromLat,fromLng,toLat,toLng);
+                break;
+        }
+        result.success(true);
     }
 }
