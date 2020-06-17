@@ -20,10 +20,10 @@ dependencies:
     version: 0.0.4+11
 
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
-  jd_flutter_lifecycle_state:
-    git:
-      url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
-      ref: develop
+  # jd_flutter_lifecycle_state:
+  #   git:
+  #     url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
+  #     ref: develop
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
