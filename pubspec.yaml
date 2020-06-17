@@ -23,7 +23,7 @@ dependencies:
   jd_flutter_lifecycle_state:
     git:
       url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
-      ref: master
+      ref: develop
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:

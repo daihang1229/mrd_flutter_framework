@@ -467,11 +467,11 @@ packages:
     dependency: transitive
     description:
       path: "."
-      ref: master
-      resolved-ref: a81ba487f76325e124b7b0a6909cc417345aa9ee
+      ref: develop
+      resolved-ref: f7f80a8aa7a2c4a7c2e6435a5a1c07de717dd437
       url: "https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git"
     source: git
-    version: "0.0.3"
+    version: "1.0.0"
   jdf_cache_image_plugin:
     dependency: transitive
     description:
