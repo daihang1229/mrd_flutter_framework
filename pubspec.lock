@@ -456,15 +456,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.2.8"
-  jd_flutter_lifecycle_state:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: master
-      resolved-ref: a81ba487f76325e124b7b0a6909cc417345aa9ee
-      url: "https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git"
-    source: git
-    version: "0.0.3"
   jdf_cache_image_plugin:
     dependency: "direct main"
     description:
