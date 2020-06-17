@@ -572,15 +572,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String fromLng = arguments.get("fromLng");
         String toLat = arguments.get("toLat");
         String toLng = arguments.get("toLng");
+        String from = arguments.get("from");
+        String to = arguments.get("to");
         switch (tag){
             case MapUtils.BAIDU_MAP_TAG:
-                MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng);
+                MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
                 break;
             case MapUtils.GAODE_MAP_TAG:
-                MapUtils.openGaoDeMap(mActivity,fromLat,fromLng,toLat,toLng);
+                MapUtils.openGaoDeMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
                 break;
             case MapUtils.TENCENT_MAP_TAG:
-                MapUtils.openTencentMap(mActivity,fromLat,fromLng,toLat,toLng);
+                MapUtils.openTencentMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
                 break;
         }
         result.success(true);
