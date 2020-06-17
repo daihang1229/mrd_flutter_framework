@@ -566,12 +566,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 //                "toLat":120.23,
 //                "toLng":120.23
 //        }
-        HashMap<String, Object> arguments = call.arguments();
-        String tag = (String)arguments.get("mapKey");
-        double fromLat = (double)arguments.get("fromLat");
-        double fromLng = (double)arguments.get("fromLng");
-        double toLat = (double)arguments.get("toLat");
-        double toLng = (double)arguments.get("toLng");
+        HashMap<String, String> arguments = call.arguments();
+        String tag = arguments.get("mapKey");
+        String fromLat = arguments.get("fromLat");
+        String fromLng = arguments.get("fromLng");
+        String toLat = arguments.get("toLat");
+        String toLng = arguments.get("toLng");
         switch (tag){
             case MapUtils.BAIDU_MAP_TAG:
                 MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng);
