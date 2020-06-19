@@ -2,6 +2,7 @@ part of jd.mrd_flutter_frameworks;
 
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
+static const int DEVELOP_MODE_TEST_TYPE = 0;
 static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
 static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
@@ -12,16 +13,19 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
   static initCommonParams() async {
     try {
 
-      pin = CacheUtil.instance.getPin();
-      if (pin == null || pin.isEmpty) {
-        pin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putCache(CacheUtil.PIN_KEY,pin);
-      }
-
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
         developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
         CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE,developModeType);
+      }
+      pin = CacheUtil.instance.getPin();
+      if (pin == null || pin.isEmpty) {
+        if(developModeType == DEVELOP_MODE_TEST_TYPE){
+          pin = await COMMON_CHANNEL.invokeMethod("getPin");
+        } else {
+          pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
+        }
+        CacheUtil.instance.putCache(CacheUtil.PIN_KEY,pin);
       }
 
       a2 = CacheUtil.instance.getA2();

@@ -20,10 +20,10 @@ dependencies:
     version: 0.0.4+11
 
   #参照Android端的Activity中的生命周期，在flutter中的State类中也实现了类似方法。
-  jd_flutter_lifecycle_state:
-    git:
-      url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
-      ref: master
+  # jd_flutter_lifecycle_state:
+  #   git:
+  #     url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
+  #     ref: develop
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
@@ -60,13 +60,13 @@ dependencies:
     hosted:
       name: jdf_container_plugin
       url: http://pub.jd.com
-    version: 0.1.8+13
+    version: 0.2.0
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
     hosted:
       name: jdf_cache_image_plugin
       url: http://pub.jd.com
-    version: 0.0.2+1       
+    version: 0.0.3       
 
   # https://pub.flutter-io.cn/packages/oktoast#-installing-tab-
   oktoast: 2.3.1+1

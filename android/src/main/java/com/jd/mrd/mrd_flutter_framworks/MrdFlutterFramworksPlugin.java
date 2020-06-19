@@ -26,6 +26,7 @@ import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
+import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.stat.StatService;
@@ -150,6 +151,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
                 }
                 result.success(pin);
+            } else if (methodName.equals("getVirtualPin")) {
+                result.success("$12323$");
             } else if (methodName.equals("getA2")) {
                 String a2;
                 if (isTest) {
@@ -250,6 +253,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("photo", getGalleryJurisdictionIsOpen());
                 map.put("notification", getNotificationIsOpen(mActivity));
                 result.success(map);
+            } else if (methodName.equals("getInstalledMap")) {
+                Map<String, Boolean> map = new HashMap<>();
+                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
+                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
+                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                result.success(map);
             } else {
                 result.notImplemented();
             }
@@ -288,6 +297,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openPdf(url, result);
             } else if (methodName.equals("openOSSettingPage")) {
                 openOSSettingPage(result);
+            } else if (methodName.equals("openMapPage")) {
+                openMapPage(call,result);
             } else {
                 result.notImplemented();
             }
@@ -545,5 +556,35 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         return SYSTEM_PERMISSION_IS_CLOSE;
 
+    }
+
+    private void openMapPage(MethodCall call,Result result){
+        //        {
+//            "mapKey":"baidu",
+//                "fromLat":120.23,
+//                "fromLng":120.23,
+//                "toLat":120.23,
+//                "toLng":120.23
+//        }
+        HashMap<String, String> arguments = call.arguments();
+        String tag = arguments.get("mapKey");
+        String fromLat = arguments.get("fromLat");
+        String fromLng = arguments.get("fromLng");
+        String toLat = arguments.get("toLat");
+        String toLng = arguments.get("toLng");
+        String from = arguments.get("from");
+        String to = arguments.get("to");
+        switch (tag){
+            case MapUtils.BAIDU_MAP_TAG:
+                MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                break;
+            case MapUtils.GAODE_MAP_TAG:
+                MapUtils.openGaoDeMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                break;
+            case MapUtils.TENCENT_MAP_TAG:
+                MapUtils.openTencentMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                break;
+        }
+        result.success(true);
     }
 }
