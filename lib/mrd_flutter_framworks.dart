@@ -76,4 +76,6 @@ part 'package:mrd_flutter_framworks/widget/net_error_widget.dart';
 part 'package:mrd_flutter_framworks/widget/show_message_empty_widget.dart';
 part 'package:mrd_flutter_framworks/widget/fixed_size_text.dart';
 part 'package:mrd_flutter_framworks/widget/jd_dialog_widget.dart';
+part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
+part 'package:mrd_flutter_framworks/common/extension_compat.dart';
 
