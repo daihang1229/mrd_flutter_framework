@@ -62,8 +62,7 @@ android {
     }
     dependencies {
         compileOnly files('libs/flutter.jar')
-        implementation 'com.jd.mrd.android.driver:driver_base:1.1.2.0-driverapp-SNAPSHOT'
-        implementation 'com.android.support:multidex:1.0.3'
+        implementation 'com.jd.mrd.android.driver:driver_base:1.1.2.2-driverapp-SNAPSHOT'
     }
 }
 
