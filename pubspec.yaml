@@ -86,7 +86,7 @@ dependencies:
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 4.0.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
-  flutter_screenutil: 2.1.0
+  flutter_screenutil: 1.1.0
   #https://pub.flutter-io.cn/packages/path_provider
   path_provider: ^1.6.11
   #https://pub.flutter-io.cn/packages/flutter_html
