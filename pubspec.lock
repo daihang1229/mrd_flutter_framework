@@ -387,7 +387,7 @@ packages:
     description:
       path: "."
       ref: cella_driver
-      resolved-ref: abd4c458940436af467bbdd0aaea6a35e70f77d6
+      resolved-ref: "7d82b7ae7e3d616893c11fee37cca029c54e0c72"
       url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
     source: git
     version: "0.1.0+1"
@@ -469,7 +469,7 @@ packages:
       name: jdf_container_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "0.2.0"
+    version: "0.2.0+2"
   js:
     dependency: transitive
     description:

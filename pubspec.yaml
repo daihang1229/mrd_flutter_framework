@@ -60,7 +60,7 @@ dependencies:
     hosted:
       name: jdf_container_plugin
       url: http://pub.jd.com
-    version: 0.2.0
+    version: 0.2.0+2
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
     hosted:
@@ -102,13 +102,14 @@ dependencies:
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_lis
   scrollable_positioned_list: 0.1.3
-
-# dependency_overrides:
-#   flutter_network:
-#     hosted:
-#       name: flutter_network
-#       url: http://pub.jd.com
-#     version: 0.0.4+11
+  
+  
+dependency_overrides:
+  jdf_container_plugin:
+    version: 0.2.0+2
+    hosted:
+        name: jdf_container_plugin
+        url: http://pub.jd.com
 
 dev_dependencies:
   flutter_test:
