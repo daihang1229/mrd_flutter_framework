@@ -60,7 +60,7 @@ dependencies:
     hosted:
       name: jdf_container_plugin
       url: http://pub.jd.com
-    version: 0.2.0+2
+    version: 0.2.0
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
     hosted:
