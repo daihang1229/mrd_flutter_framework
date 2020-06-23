@@ -90,6 +90,7 @@ class Colours {
   static const Color text_00000000 = Color(0x00000000);
   static const Color text_ff333333 = Color(0xFF333333);
   static const Color text_ff646464 = Color(0xFF646464);
+  static const Color text_ff1c1c1c = Color(0xff1c1c1c);
 
   ///字体颜色end
 }

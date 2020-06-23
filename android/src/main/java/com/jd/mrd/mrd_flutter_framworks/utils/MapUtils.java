@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.text.TextUtils;
+import android.widget.Toast;
 
 import java.util.List;
 
@@ -68,52 +70,111 @@ public class MapUtils {
         return false;
     }
 
-    public static void openGaoDeMap(Activity activity,double slat,double slon,double endlatitude,double endlongititude){
-        Uri uri;
-        if(slat > 0.0 && slon > 0.0){
-            uri = Uri.parse("amapuri://route/plan/?slat="+slat+"&slon="+slon+"&dlat="+endlatitude+"&dlon="+endlongititude+"&dname="+""+"&dev=0&t=0");
+    public static void openGaoDeMap(Activity activity,String slat,String slon,String endlatitude,String endlongititude,String from,String to){
+        if(!TextUtils.isEmpty(to)) {
+            Uri uri = null;
+            if(!TextUtils.isEmpty(from)) {
+                uri = Uri.parse("amapuri://route/plan/?sname="+from+"&dname="+to+"&dev=0&t=0");
+            } else {
+                uri = Uri.parse("amapuri://route/plan/?sname=我的位置&dname="+to+"&dev=0&t=0");
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+            activity.startActivity(intent);
         } else {
-            uri = Uri.parse("amapuri://route/plan/?dlat="+endlatitude+"&dlon="+endlongititude+"&dname="+""+"&dev=0&t=0");
+            Uri uri = null;
+            if(!TextUtils.isEmpty(slat) && !TextUtils.isEmpty(slon) && !TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
+                uri = Uri.parse("amapuri://route/plan/?slat="+slat+"&slon="+slon+"&dlat="+endlatitude+"&dlon="+endlongititude+"&dname="+""+"&dev=0&t=0");
+            } else if(!TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)){
+                uri = Uri.parse("amapuri://route/plan/?dlat="+endlatitude+"&dlon="+endlongititude+"&dname="+""+"&dev=0&t=0");
+            }
+            if(uri != null){
+                Intent intent=new Intent(Intent.ACTION_VIEW, uri);
+                activity.startActivity(intent);
+            } else {
+                Toast.makeText(activity,"经纬度为空",Toast.LENGTH_SHORT);
+            }
         }
-        Intent intent=new Intent(Intent.ACTION_VIEW, uri );
-        activity.startActivity(intent);
     }
 
-    public static void openBaiDuMap(Activity activity,double slat,double slon,double endlatitude,double endlongititude){
-        JZLocationConverter.LatLng startLatitude = null;
-        if(slat > 0.0 && slon > 0.0) {
-            startLatitude = new JZLocationConverter.LatLng();
-            startLatitude.latitude = slat;
-            startLatitude.longitude = slon;
-        }
-
-        JZLocationConverter.LatLng startLatLng = null;
-        if(startLatitude != null) {
-            startLatLng =  JZLocationConverter.gcj02ToBd09(startLatitude);
-        }
-
-        JZLocationConverter.LatLng endLatitude = new JZLocationConverter.LatLng();
-        endLatitude.latitude = endlatitude;
-        endLatitude.longitude = endlongititude;
-        JZLocationConverter.LatLng endLatLng =  JZLocationConverter.gcj02ToBd09(endLatitude);
-        Uri uri;
-        if(startLatLng != null){
-            uri = Uri.parse("baidumap://map/direction?origin=latlng:"+startLatLng.latitude+","+startLatLng.longitude+"&destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+    public static void openBaiDuMap(Activity activity,String slat,String slon,String endlatitude,String endlongititude,String from,String to){
+        if(!TextUtils.isEmpty(to)){
+            Uri uri = null;
+            if(!TextUtils.isEmpty(from)){
+                uri = Uri.parse("baidumap://map/direction?origin="+from+"&destination="+to+"&mode=driving");
+            } else {
+                uri = Uri.parse("baidumap://map/direction?origin=我的位置&destination="+to+"&mode=driving");
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+            activity.startActivity(intent);
         } else {
-            uri = Uri.parse("baidumap://map/direction?destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+            JZLocationConverter.LatLng startLatitude = null;
+            if(!TextUtils.isEmpty(slat) && !TextUtils.isEmpty(slon)) {
+                startLatitude = new JZLocationConverter.LatLng();
+                try{
+                    startLatitude.latitude = Double.valueOf(slat);
+                    startLatitude.longitude = Double.valueOf(slon);
+                } catch (NumberFormatException e) {
+                    e.printStackTrace();
+                    startLatitude.latitude = 0.0;
+                    startLatitude.longitude = 0.0;
+                }
+            }
+
+            JZLocationConverter.LatLng startLatLng = null;
+            if(startLatitude != null) {
+                startLatLng =  JZLocationConverter.gcj02ToBd09(startLatitude);
+            }
+
+            JZLocationConverter.LatLng endLatitude = new JZLocationConverter.LatLng();
+            if(!TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
+                try {
+                    endLatitude.latitude = Double.valueOf(endlatitude);
+                    endLatitude.longitude = Double.valueOf(endlongititude);
+                } catch (NumberFormatException e){
+                    e.printStackTrace();
+                    endLatitude.latitude = 0.0;
+                    endLatitude.longitude = 0.0;
+                }
+            }
+            JZLocationConverter.LatLng endLatLng =  JZLocationConverter.gcj02ToBd09(endLatitude);
+            Uri uri = null;
+            if(startLatLng != null && endLatLng != null){
+                uri = Uri.parse("baidumap://map/direction?origin=latlng:"+startLatLng.latitude+","+startLatLng.longitude+"&destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+            } else if(endLatLng != null){
+                uri = Uri.parse("baidumap://map/direction?destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+            }
+            if(uri != null) {
+                Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+                activity.startActivity(intent);
+            } else {
+                Toast.makeText(activity,"经纬度为空",Toast.LENGTH_SHORT);
+            }
         }
-        Intent intent=new Intent(Intent.ACTION_VIEW,uri);
-        activity.startActivity(intent);
     }
 
-    public static void openTencentMap(Activity activity,double slat,double slon,double endlatitude,double endlongititude){
-        Uri uri;
-        if(slat > 0.0 && slon > 0.0) {
-            uri=Uri.parse("qqmap://map/routeplan?type=drive&fromcoord="+slat+","+slon+"&tocoord="+endlatitude+","+endlongititude+"&to="+"");
+    public static void openTencentMap(Activity activity,String slat,String slon,String endlatitude,String endlongititude,String from,String to){
+        if(!TextUtils.isEmpty(to)) {
+            Uri uri = null;
+            if(!TextUtils.isEmpty(from)) {
+                uri=Uri.parse("qqmap://map/routeplan?type=drive&from="+from+"&to="+to);
+            } else {
+                uri=Uri.parse("qqmap://map/routeplan?type=drive&from=我的位置&to="+to);
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+            activity.startActivity(intent);
         } else {
-            uri=Uri.parse("qqmap://map/routeplan?type=drive&tocoord="+endlatitude+","+endlongititude+"&to="+"");
+            Uri uri = null;
+            if(!TextUtils.isEmpty(slat) && !TextUtils.isEmpty(slon) && !TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
+                uri=Uri.parse("qqmap://map/routeplan?type=drive&fromcoord="+slat+","+slon+"&tocoord="+endlatitude+","+endlongititude+"&to="+"");
+            } else if(!TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)){
+                uri=Uri.parse("qqmap://map/routeplan?type=drive&tocoord="+endlatitude+","+endlongititude+"&to="+"");
+            }
+            if(uri != null) {
+                Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+                activity.startActivity(intent);
+            } else {
+                Toast.makeText(activity,"经纬度为空",Toast.LENGTH_SHORT);
+            }
         }
-        Intent intent = new Intent(Intent.ACTION_VIEW,uri);
-        activity.startActivity(intent);
     }
 }

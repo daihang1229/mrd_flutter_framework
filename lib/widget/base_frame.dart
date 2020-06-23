@@ -130,5 +130,11 @@ class JDBaseFrame {
     }
     return null;
   }
+
+  void setupWithDto(JDBaseFrameDto dto){
+    uiState = dto.uiState;
+    message = dto.message;
+    showButton = dto.showButton;
+  }
 }
 
