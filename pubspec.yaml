@@ -51,11 +51,18 @@ dependencies:
       ref: master
 
   #图片显示 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
-  jdf_container_plugin:
+  # jdf_container_plugin:
+  #   hosted:
+  #     name: jdf_container_plugin
+  #     url: http://pub.jd.com
+  #   version: 1.0.0
+
+  flutter_boost:
     hosted:
-      name: jdf_container_plugin
+      name: flutter_boost
       url: http://pub.jd.com
-    version: 0.2.0
+    version: 3.1.2+1
+
 
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
@@ -95,10 +102,18 @@ dependencies:
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.1.6
 
+dependency_overrides:
+  jdf_container_plugin:
+    version: 1.0.0
+    hosted:
+      name: jdf_container_plugin
+      url: http://pub.jd.com
+      
 dev_dependencies:
   flutter_test:
     sdk: flutter
   build_runner: 1.9.0
+
 
 # The following section is specific to Flutter.
 flutter:
