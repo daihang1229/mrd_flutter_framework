@@ -15,6 +15,7 @@ class CacheUtil {
   }
 
   static const String PIN_KEY = "pin_key";
+  static const String TRUTH_PIN_KEY = "truth_pin_key";
   static const String A2_KEY = "a2_key";
   static const String ACCOUNT_KEY = "account_key";
   static const String DEVELOP_MODE_TYPE = "developMode_type";
@@ -58,5 +59,12 @@ class CacheUtil {
     if (_commonParamCache != null) {
       _commonParamCache.clear();
     }
+  }
+
+  String getTruthPin() {
+    if (_commonParamCache.containsKey(TRUTH_PIN_KEY)) {
+      return _commonParamCache[TRUTH_PIN_KEY];
+    }
+    return null;
   }
 }

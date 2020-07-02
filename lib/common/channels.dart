@@ -6,6 +6,7 @@ static const int DEVELOP_MODE_TEST_TYPE = 0;
 static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
 static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
+  static String truthPin;
   static String a2;
   static String account;
   static int  developModeType;
@@ -42,6 +43,12 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
 
       PackageInfo pi = await PackageInfo.fromPlatform();
       clientVersion = pi?.version;
+
+      truthPin = CacheUtil.instance.getTruthPin();
+      if (truthPin == null || truthPin.isEmpty) {
+        truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
+        CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY,truthPin);
+      }
 
     } on PlatformException catch (e) {
       print(e.message);
