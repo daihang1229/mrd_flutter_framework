@@ -104,7 +104,7 @@ dependencies:
 
 dependency_overrides:
   jdf_container_plugin:
-    version: 1.0.0
+    version: 1.0.0+1
     hosted:
       name: jdf_container_plugin
       url: http://pub.jd.com

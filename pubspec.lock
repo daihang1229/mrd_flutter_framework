@@ -434,7 +434,7 @@ packages:
       name: jaguar_resty
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.10.14"
+    version: "2.10.15"
   jaguar_retrofit:
     dependency: transitive
     description:
@@ -476,7 +476,7 @@ packages:
       name: jdf_container_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "1.0.0"
+    version: "1.0.0+1"
   js:
     dependency: transitive
     description:
@@ -588,7 +588,7 @@ packages:
       name: path_provider_linux
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.0.1+1"
+    version: "0.0.1+2"
   path_provider_macos:
     dependency: transitive
     description:
@@ -910,7 +910,7 @@ packages:
       name: url_launcher_web
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.1.1+6"
+    version: "0.1.2"
   uuid:
     dependency: transitive
     description:
