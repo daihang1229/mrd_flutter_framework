@@ -139,6 +139,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     @Override
     public void onMethodCall(MethodCall call, Result result) {
+        if (result == null) {
+            return;
+        }
         String methodName = call.method;
         if (methodName.startsWith("get")) {
             if (methodName.equals("getDevelopModeType")) {
@@ -298,7 +301,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             } else if (methodName.equals("openOSSettingPage")) {
                 openOSSettingPage(result);
             } else if (methodName.equals("openMapPage")) {
-                openMapPage(call,result);
+                openMapPage(call, result);
             } else {
                 result.notImplemented();
             }
@@ -517,7 +520,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 e.printStackTrace();
                 return SYSTEM_PERMISSION_IS_CLOSE;
             } finally {
-                if(mCamera != null) {
+                if (mCamera != null) {
                     mCamera.release();
                 }
             }
@@ -546,7 +549,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
     private int getNotificationIsOpen(Context context) {
         try {
-            if(NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
                 return SYSTEM_PERMISSION_IS_OPEN;
             } else {
                 return SYSTEM_PERMISSION_IS_CLOSE;
@@ -558,7 +561,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     }
 
-    private void openMapPage(MethodCall call,Result result){
+    private void openMapPage(MethodCall call, Result result) {
         //        {
 //            "mapKey":"baidu",
 //                "fromLat":120.23,
@@ -574,15 +577,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String toLng = arguments.get("toLng");
         String from = arguments.get("from");
         String to = arguments.get("to");
-        switch (tag){
+        switch (tag) {
             case MapUtils.BAIDU_MAP_TAG:
-                MapUtils.openBaiDuMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                MapUtils.openBaiDuMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
                 break;
             case MapUtils.GAODE_MAP_TAG:
-                MapUtils.openGaoDeMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                MapUtils.openGaoDeMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
                 break;
             case MapUtils.TENCENT_MAP_TAG:
-                MapUtils.openTencentMap(mActivity,fromLat,fromLng,toLat,toLng,from,to);
+                MapUtils.openTencentMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
                 break;
         }
         result.success(true);
