@@ -471,12 +471,12 @@ packages:
     source: hosted
     version: "0.0.3"
   jdf_container_plugin:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: jdf_container_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "1.0.0+1"
+    version: "0.2.0"
   js:
     dependency: transitive
     description:

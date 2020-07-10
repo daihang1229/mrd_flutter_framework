@@ -57,11 +57,11 @@ dependencies:
   #     url: http://pub.jd.com
   #   version: 1.0.0
 
-  flutter_boost:
-    hosted:
-      name: flutter_boost
-      url: http://pub.jd.com
-    version: 3.1.2+1
+  # flutter_boost:
+  #   hosted:
+  #     name: flutter_boost
+  #     url: http://pub.jd.com
+  #   version: 3.1.2+1
 
 
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
@@ -102,12 +102,12 @@ dependencies:
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.1.6
 
-dependency_overrides:
-  jdf_container_plugin:
-    version: 1.0.0+1
-    hosted:
-      name: jdf_container_plugin
-      url: http://pub.jd.com
+# dependency_overrides:
+#   jdf_container_plugin:
+#     version: 1.0.0+1
+#     hosted:
+#       name: jdf_container_plugin
+#       url: http://pub.jd.com
       
 dev_dependencies:
   flutter_test:
