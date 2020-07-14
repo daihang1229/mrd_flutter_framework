@@ -69,7 +69,7 @@ dependencies:
     hosted:
       name: jdf_cache_image_plugin
       url: http://pub.jd.com
-    version: 0.0.3
+    version: 1.0.0
 
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: ^1.1.1
