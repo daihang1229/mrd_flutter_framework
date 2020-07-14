@@ -462,7 +462,7 @@ packages:
       name: jdf_cache_image_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "1.0.0"
+    version: "1.0.0+1"
   jdf_container_plugin:
     dependency: transitive
     description:
