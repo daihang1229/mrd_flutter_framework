@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Looper;
 import android.text.TextUtils;
 
 import android.widget.Toast;
@@ -36,6 +37,8 @@ import com.tencent.lbssearch.object.Location;
 import com.tencent.lbssearch.object.param.Geo2AddressParam;
 import com.tencent.lbssearch.object.result.Geo2AddressResultObject;
 import com.tencent.map.geolocation.TencentLocation;
+import com.tencent.map.geolocation.TencentLocationListener;
+import com.tencent.map.geolocation.TencentLocationManager;
 import com.tencent.mapsdk.raster.model.LatLng;
 import com.tencent.stat.StatService;
 
@@ -325,12 +328,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
             @Override
             public void locationSuccess(TencentLocation tencentLocation) {
-                tencentLocationResult(call, result, tencentLocation,false);
+                tencentLocationResult(call, result, tencentLocation);
             }
 
             @Override
             public void locationError() {
-                tencentLocationResult(call, result, null,false);
+                tencentLocationResult(call, result, null);
             }
         }, 0);
     }
@@ -476,20 +479,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         globalEventSink = null;
     }
 
-    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation,boolean isGetAddress) {
-        if(isGetAddress) {
-            geo2Address(tencentLocation,result);
+    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
+        final HashMap<String, Object> hashMap = new HashMap<>();
+        if (tencentLocation != null) {
+            hashMap.put("code", 1);
+            hashMap.put("lat", tencentLocation.getLatitude());
+            hashMap.put("lng", tencentLocation.getLongitude());
         } else {
-            final HashMap<String, Object> hashMap = new HashMap<>();
-            if (tencentLocation != null) {
-                hashMap.put("code", 1);
-                hashMap.put("lat", tencentLocation.getLatitude());
-                hashMap.put("lng", tencentLocation.getLongitude());
-            } else {
-                hashMap.put("code", 0);
-            }
-            result.success(hashMap);
+            hashMap.put("code", 0);
         }
+        result.success(hashMap);
     }
 
     public void openPdf(String url, Result result) {
@@ -633,18 +632,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void requestAddress(MethodCall call, Result result) {
-        LocationUtils baseLocationUtils = new LocationUtils(mActivity);
-        baseLocationUtils.setShowLoading(false);
-        baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
+        final HashMap<String, Object> hashMap = new HashMap<>();
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity);
+        mLocationManager.requestSingleFreshLocation(null, new TencentLocationListener() {
             @Override
-            public void locationSuccess(TencentLocation tencentLocation) {
-                tencentLocationResult(call, result, tencentLocation,true);
+            public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
+                hashMap.put("code", 1);
+                hashMap.put("address", tencentLocation.getName());
+                result.success(hashMap);
             }
 
             @Override
-            public void locationError() {
-                tencentLocationResult(call, result, null,true);
+            public void onStatusUpdate(String s, int i, String s1) {
+
             }
-        }, 0);
+        }, Looper.getMainLooper());
     }
 }
