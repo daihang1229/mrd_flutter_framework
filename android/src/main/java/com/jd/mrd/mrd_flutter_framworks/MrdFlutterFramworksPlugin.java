@@ -262,6 +262,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
+            } else if (methodName.equals("getAddressInfo")) {
+                requestLocation(call, result);
             } else {
                 result.notImplemented();
             }
@@ -472,6 +474,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             hashMap.put("code", 1);
             hashMap.put("lat", tencentLocation.getLatitude());
             hashMap.put("lng", tencentLocation.getLongitude());
+            hashMap.put("address", tencentLocation.getAddress());
         } else {
             hashMap.put("code", 0);
         }
