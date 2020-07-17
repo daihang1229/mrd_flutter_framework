@@ -19,6 +19,7 @@ class CacheUtil {
   static const String A2_KEY = "a2_key";
   static const String ACCOUNT_KEY = "account_key";
   static const String DEVELOP_MODE_TYPE = "developMode_type";
+  static const String PERSONINFO = "person_info";
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
   CacheUtil._internal();
@@ -64,6 +65,14 @@ class CacheUtil {
   String getTruthPin() {
     if (_commonParamCache.containsKey(TRUTH_PIN_KEY)) {
       return _commonParamCache[TRUTH_PIN_KEY];
+    }
+    return null;
+  }
+
+
+  Map<dynamic, dynamic> getPersoninfo(){
+     if (_commonParamCache.containsKey(PERSONINFO)) {
+      return _commonParamCache[PERSONINFO];
     }
     return null;
   }

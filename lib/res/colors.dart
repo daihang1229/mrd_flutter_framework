@@ -1,11 +1,8 @@
 ///
 /// Author: liyanjun43@jd.com
-/// Date: 2020-03-23 18:02:33
-/// LastEditTime: 2020-07-15 15:50:27
+/// Date: 2020-07-06 11:33:48
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// LastEditTime: 2020-03-26 16:14:57
-/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// Description:
+/// Description: 
 ///
 part of jd.mrd_flutter_frameworks;
 
