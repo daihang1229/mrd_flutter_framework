@@ -11,6 +11,7 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
   static String account;
   static int  developModeType;
   static String clientVersion;
+  static Map<dynamic, dynamic> personinfo;
   static initCommonParams() async {
     try {
 
@@ -49,7 +50,13 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
         CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY,truthPin);
       }
-
+      
+       personinfo = CacheUtil.instance.getPersoninfo();
+      if (personinfo == null || personinfo.isEmpty) {
+        personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
+        CacheUtil.instance.putCache(CacheUtil.PERSONINFO,personinfo);
+      }
+      
     } on PlatformException catch (e) {
       print(e.message);
     }
