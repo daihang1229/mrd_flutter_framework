@@ -214,7 +214,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 ////                    vehicleNumberClear = "\U8c6bDM2011";
 ////                    verifyStatus = 30;
 ////                }
-                Map<String, String> map = new HashMap<>();
+                Map<String, Object> map = new HashMap<>();
                 if (isTest) {
                     map.put("carrierCode", "CR190927004861");
                     map.put("carrierType", "CR190927004861");
@@ -224,11 +224,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     map.put("vehicleNumber", "京B1231");
                     map.put("vehicleNumberClear", "京B1231");
                     map.put("headImg", "");
-                    map.put("verifyStatus", "30");
-                    map.put("dataSource", "9");
+                    map.put("verifyStatus", 30);
+                    map.put("dataSource", 9);
                     map.put("personalRealName", "fengtengxiao");
                     map.put("personalRealMobile", "15117979742");
                     map.put("phoneNumber", "15117979742");
+                    map.put("bankStatus", 1);
                 } else {
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                     if (dto != null) {
@@ -245,14 +246,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         map.put("vehicleNumberClear", dto.vehicleNumberClear);
                         map.put("headImg", dto.headImg);
                         if (dto.verifyStatus != null) {
-                            map.put("verifyStatus", dto.verifyStatus.toString());
+                            map.put("verifyStatus", dto.verifyStatus);
                         } else {
-                            map.put("verifyStatus", "");
+                            map.put("verifyStatus", -1);
                         }
                         if (dto.dataSource != null) {
-                            map.put("dataSource", dto.dataSource.toString());
+                            map.put("dataSource", dto.dataSource);
                         } else {
-                            map.put("dataSource", "");
+                            map.put("dataSource", -1);
+                        }
+                        if (dto.bankStatus != null) {
+                            map.put("bankStatus", dto.bankStatus);
+                        } else {
+                            map.put("bankStatus", -1);
                         }
                         map.put("personalRealName", dto.personalRealName);
                         map.put("personalRealMobile", dto.personalRealMobile);
