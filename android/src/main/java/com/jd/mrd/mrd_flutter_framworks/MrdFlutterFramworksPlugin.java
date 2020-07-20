@@ -610,33 +610,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private void geo2Address(TencentLocation tencentLocation,Result result){
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        if (tencentLocation != null) {
-            Location location = new Location((float) tencentLocation.getLatitude(),(float)tencentLocation.getLongitude());
-            Geo2AddressParam geo2AddressParam = new Geo2AddressParam();
-            geo2AddressParam.location(location);
-            new TencentSearch(mActivity).geo2address(geo2AddressParam, new HttpResponseListener() {
-                @Override
-                public void onSuccess(int i, BaseObject baseObject) {
-                    Geo2AddressResultObject obj = (Geo2AddressResultObject)baseObject;
-                    hashMap.put("code", 1);
-                    hashMap.put("address", obj.result.address);
-                    result.success(hashMap);
-                }
-
-                @Override
-                public void onFailure(int i, String s, Throwable throwable) {
-                    hashMap.put("code", 0);
-                    result.success(hashMap);
-                }
-            });
-        } else {
-            hashMap.put("code", 0);
-            result.success(hashMap);
-        }
-    }
-
     private void requestAddress(MethodCall call, Result result) {
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity);
@@ -645,6 +618,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
                 hashMap.put("code", 1);
                 hashMap.put("address", tencentLocation.getName());
+                hashMap.put("latitude", tencentLocation.getLatitude());
+                hashMap.put("longitude", tencentLocation.getLongitude());
                 result.success(hashMap);
             }
 
