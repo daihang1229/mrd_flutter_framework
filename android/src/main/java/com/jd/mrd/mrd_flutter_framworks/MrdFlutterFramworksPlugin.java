@@ -39,6 +39,7 @@ import com.tencent.lbssearch.object.result.Geo2AddressResultObject;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.tencent.map.geolocation.TencentLocationRequest;
 import com.tencent.mapsdk.raster.model.LatLng;
 import com.tencent.stat.StatService;
 
@@ -612,14 +613,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private void requestAddress(MethodCall call, Result result) {
         final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity);
-        mLocationManager.requestSingleFreshLocation(null, new TencentLocationListener() {
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity.getApplication());
+        TencentLocationRequest tencentLocationRequest = TencentLocationRequest.create();
+        tencentLocationRequest.setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME);
+        tencentLocationRequest.setAllowGPS(true);
+        tencentLocationRequest.setIndoorLocationMode(true);
+        mLocationManager.requestLocationUpdates(tencentLocationRequest, new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
                 hashMap.put("code", 1);
                 hashMap.put("address", tencentLocation.getName());
                 hashMap.put("latitude", tencentLocation.getLatitude());
                 hashMap.put("longitude", tencentLocation.getLongitude());
+                mLocationManager.stopIndoorLocation();
                 result.success(hashMap);
             }
 
