@@ -93,6 +93,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
     private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
 
+    private final static int UPLOAD_ADDRESS_OPEN = 1;
+    private final static int UPLOAD_ADDRESS_CLOSE = 2;
+
     //读写权限
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
@@ -322,6 +325,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openOSSettingPage(result);
             } else if (methodName.equals("openMapPage")) {
                 openMapPage(call, result);
+            } else if(methodName.equals("uploadAddress")) {
+                uploadAddress(call, result);
             } else {
                 result.notImplemented();
             }
@@ -625,7 +630,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 hashMap.put("address", tencentLocation.getName());
                 hashMap.put("latitude", tencentLocation.getLatitude());
                 hashMap.put("longitude", tencentLocation.getLongitude());
-                mLocationManager.stopIndoorLocation();
+                mLocationManager.removeUpdates(this);
                 result.success(hashMap);
             }
 
@@ -634,5 +639,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             }
         }, Looper.getMainLooper());
+    }
+
+    private void uploadAddress(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        int isOpen = (int)arguments.get("isOpen");
+        if(isOpen == UPLOAD_ADDRESS_OPEN) {//打开上传定位
+
+        } else if (isOpen == UPLOAD_ADDRESS_CLOSE) {
+
+        }
+        result.success(true);
     }
 }
