@@ -63,6 +63,7 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         implementation 'com.jd.mrd.android.driver:driver_base:2.1.0.0-driverapp-SNAPSHOT'
+        implementation 'pub.devrel:easypermissions:3.0.0'
     }
 }
 

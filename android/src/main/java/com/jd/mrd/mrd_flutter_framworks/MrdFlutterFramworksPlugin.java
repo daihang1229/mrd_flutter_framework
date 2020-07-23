@@ -9,6 +9,7 @@ import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -54,6 +55,8 @@ import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
 import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
+import pub.devrel.easypermissions.AfterPermissionGranted;
+import pub.devrel.easypermissions.EasyPermissions;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -611,34 +614,52 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void requestAddress(MethodCall call, Result result) {
         Log.d("requestAddress", "=================requestAddress===============");
         final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity.getApplication());
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance());
         InnerLocationListener mLocationListener = new InnerLocationListener();
+        if (Build.VERSION.SDK_INT >= 23) {
+            requirePermission();
+        }
+
+        if (!judgeLocationServerState()) {
+            //没有打开位置服务开关，这里设计交互逻辑引导用户打开位置服务开关
+        }
 
         if (mLocationManager != null) {
             //也可以使用子线程，但是必须包含Looper
             int re = mLocationManager.requestSingleFreshLocation(null, mLocationListener, Looper.getMainLooper());
         }
+    }
 
-//        TencentLocationRequest tencentLocationRequest = TencentLocationRequest.create();
-//        tencentLocationRequest.setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME);
-//        tencentLocationRequest.setAllowGPS(true);
-//        tencentLocationRequest.setIndoorLocationMode(true);
-//        mLocationManager.requestLocationUpdates(tencentLocationRequest, new TencentLocationListener() {
-//            @Override
-//            public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
-//                hashMap.put("code", 1);
-//                hashMap.put("address", tencentLocation.getName());
-//                hashMap.put("latitude", tencentLocation.getLatitude());
-//                hashMap.put("longitude", tencentLocation.getLongitude());
-//                mLocationManager.removeUpdates(this);
-//                result.success(hashMap);
-//            }
-//
-//            @Override
-//            public void onStatusUpdate(String s, int i, String s1) {
-//
-//            }
-//        }, Looper.getMainLooper());
+    @AfterPermissionGranted(1)
+    private void requirePermission() {
+        String[] permissions = {
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.READ_PHONE_STATE,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+        };
+        String[] permissionsForQ = {
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.READ_PHONE_STATE,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+        };
+        if (Build.VERSION.SDK_INT >= 29 ? EasyPermissions.hasPermissions(MrdApplication.getInstance(), permissionsForQ) :
+                EasyPermissions.hasPermissions(MrdApplication.getInstance(), permissions)) {
+            Toast.makeText(MrdApplication.getInstance(), "权限OK", Toast.LENGTH_LONG).show();
+        } else {
+            EasyPermissions.requestPermissions(mActivity, "需要权限",
+                    1, Build.VERSION.SDK_INT >= 29 ? permissionsForQ : permissions);
+        }
+    }
+
+    private boolean judgeLocationServerState() {
+        try {
+            return Settings.Secure.getInt(MrdApplication.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) > 1;
+        } catch (Settings.SettingNotFoundException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     private static class InnerLocationListener implements TencentLocationListener {
@@ -653,7 +674,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
         @Override
         public void onStatusUpdate(String name, int status, String desc) {
-            Log.i(TAG, "name: " + name + "status: " + status + "desc: " + desc);
+            Log.i("onStatusUpdate", "name: " + name + "status: " + status + "desc: " + desc);
         }
     }
 
