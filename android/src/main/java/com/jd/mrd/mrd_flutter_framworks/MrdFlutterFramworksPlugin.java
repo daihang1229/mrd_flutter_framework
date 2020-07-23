@@ -615,7 +615,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         Log.d("requestAddress", "=================requestAddress===============");
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance());
-        InnerLocationListener mLocationListener = new InnerLocationListener();
+//        InnerLocationListener mLocationListener = new InnerLocationListener();
         if (Build.VERSION.SDK_INT >= 23) {
             requirePermission();
         }
@@ -626,7 +626,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
         if (mLocationManager != null) {
             //也可以使用子线程，但是必须包含Looper
-            int re = mLocationManager.requestSingleFreshLocation(null, mLocationListener, Looper.getMainLooper());
+            int re = mLocationManager.requestSingleFreshLocation(null, new TencentLocationListener() {
+                @Override
+                public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
+                    Log.v("location", tencentLocation.toString());
+                    hashMap.put("code", 1);
+                    hashMap.put("address", tencentLocation.getName());
+                    hashMap.put("latitude", tencentLocation.getLatitude());
+                    hashMap.put("longitude", tencentLocation.getLongitude());
+                    result.success(hashMap);
+                }
+
+                @Override
+                public void onStatusUpdate(String s, int i, String s1) {
+
+                }
+            }, Looper.getMainLooper());
         }
     }
 
@@ -665,8 +680,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private static class InnerLocationListener implements TencentLocationListener {
 
         @Override
-        public void onLocationChanged(TencentLocation location, int error,
-                                      String reason) {
+        public void onLocationChanged(TencentLocation location, int error,String reason) {
             Log.v("location", location.toString());
             Log.v("error", error + "");
             Log.v("reason", reason);
