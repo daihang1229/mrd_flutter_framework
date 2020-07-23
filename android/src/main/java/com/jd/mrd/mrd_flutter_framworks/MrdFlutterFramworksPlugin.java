@@ -10,7 +10,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
 import android.text.TextUtils;
-
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -31,17 +30,9 @@ import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
-import com.tencent.lbssearch.TencentSearch;
-import com.tencent.lbssearch.httpresponse.BaseObject;
-import com.tencent.lbssearch.httpresponse.HttpResponseListener;
-import com.tencent.lbssearch.object.Location;
-import com.tencent.lbssearch.object.param.Geo2AddressParam;
-import com.tencent.lbssearch.object.result.Geo2AddressResultObject;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
-import com.tencent.map.geolocation.TencentLocationRequest;
-import com.tencent.mapsdk.raster.model.LatLng;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -326,7 +317,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openOSSettingPage(result);
             } else if (methodName.equals("openMapPage")) {
                 openMapPage(call, result);
-            } else if(methodName.equals("uploadAddress")) {
+            } else if (methodName.equals("uploadAddress")) {
                 uploadAddress(call, result);
             } else {
                 result.notImplemented();
@@ -618,34 +609,58 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void requestAddress(MethodCall call, Result result) {
+        Log.d("requestAddress", "=================requestAddress===============");
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity.getApplication());
-        TencentLocationRequest tencentLocationRequest = TencentLocationRequest.create();
-        tencentLocationRequest.setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME);
-        tencentLocationRequest.setAllowGPS(true);
-        tencentLocationRequest.setIndoorLocationMode(true);
-        mLocationManager.requestLocationUpdates(tencentLocationRequest, new TencentLocationListener() {
-            @Override
-            public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
-                hashMap.put("code", 1);
-                hashMap.put("address", tencentLocation.getName());
-                hashMap.put("latitude", tencentLocation.getLatitude());
-                hashMap.put("longitude", tencentLocation.getLongitude());
-                mLocationManager.removeUpdates(this);
-                result.success(hashMap);
-            }
+        InnerLocationListener mLocationListener = new InnerLocationListener();
 
-            @Override
-            public void onStatusUpdate(String s, int i, String s1) {
+        if (mLocationManager != null) {
+            //也可以使用子线程，但是必须包含Looper
+            int re = mLocationManager.requestSingleFreshLocation(null, mLocationListener, Looper.getMainLooper());
+        }
 
-            }
-        }, Looper.getMainLooper());
+//        TencentLocationRequest tencentLocationRequest = TencentLocationRequest.create();
+//        tencentLocationRequest.setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME);
+//        tencentLocationRequest.setAllowGPS(true);
+//        tencentLocationRequest.setIndoorLocationMode(true);
+//        mLocationManager.requestLocationUpdates(tencentLocationRequest, new TencentLocationListener() {
+//            @Override
+//            public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
+//                hashMap.put("code", 1);
+//                hashMap.put("address", tencentLocation.getName());
+//                hashMap.put("latitude", tencentLocation.getLatitude());
+//                hashMap.put("longitude", tencentLocation.getLongitude());
+//                mLocationManager.removeUpdates(this);
+//                result.success(hashMap);
+//            }
+//
+//            @Override
+//            public void onStatusUpdate(String s, int i, String s1) {
+//
+//            }
+//        }, Looper.getMainLooper());
+    }
+
+    private static class InnerLocationListener implements TencentLocationListener {
+
+        @Override
+        public void onLocationChanged(TencentLocation location, int error,
+                                      String reason) {
+            Log.v("location", location.toString());
+            Log.v("error", error + "");
+            Log.v("reason", reason);
+        }
+
+        @Override
+        public void onStatusUpdate(String name, int status, String desc) {
+            Log.i(TAG, "name: " + name + "status: " + status + "desc: " + desc);
+        }
     }
 
     private void uploadAddress(MethodCall call, Result result) {
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
-        if(UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
+        if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
             UpLoadLocationUtils.startService(true);
         } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
             UpLoadLocationUtils.startService(false);
