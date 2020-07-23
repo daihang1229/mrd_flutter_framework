@@ -279,7 +279,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
             } else if (methodName.equals("getAddressInfo")) {
-                requestAddress(call, result);
+//                requestAddress(call, result);
+                UpLoadLocationUtils.requestAddress(mActivity);
             } else {
                 result.notImplemented();
             }
