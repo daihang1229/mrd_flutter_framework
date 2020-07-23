@@ -20,6 +20,7 @@ import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
@@ -93,8 +94,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
     private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
 
-    private final static int UPLOAD_ADDRESS_OPEN = 1;
-    private final static int UPLOAD_ADDRESS_CLOSE = 2;
+    private final static String UPLOAD_ADDRESS_OPEN = "1";
+    private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
     //读写权限
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
@@ -642,12 +643,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void uploadAddress(MethodCall call, Result result) {
-        HashMap<String, Object> arguments = call.arguments();
-        int isOpen = (int)arguments.get("isOpen");
-        if(isOpen == UPLOAD_ADDRESS_OPEN) {//打开上传定位
-
-        } else if (isOpen == UPLOAD_ADDRESS_CLOSE) {
-
+        HashMap<String, String> arguments = call.arguments();
+        String isOpen = arguments.get("isOpen");
+        if(UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
+            UpLoadLocationUtils.startService(true);
+        } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
+            UpLoadLocationUtils.startService(false);
         }
         result.success(true);
     }
