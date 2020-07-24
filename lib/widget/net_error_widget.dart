@@ -45,7 +45,8 @@ class NetErrorWidget extends StatelessWidget{
                     textContent: buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
-                  margin:  EdgeInsets.only(top: 15.0.w,left: 130.0.w,right: 130.0.w)
+                  margin:  EdgeInsets.only(top: 15.0.w,left: 130.0.w,right: 130.0.w),
+                  padding: EdgeInsets.only(bottom: 2.0.w),
               );
             } else {
               return Container();

@@ -40,12 +40,14 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
           new Container(
             child: new Text(message,
               maxLines: 10,
-              style: new TextStyle(fontSize:  FontSize.font_ssp12, color: Colors.black45,),),
+              style: new TextStyle(fontSize:  FontSize.font_sp12, color: Colors.black45,),),
           ),
           new Container(
             child: new GestureDetector(
               onTap: onTabReflashHandler,
-              child: new Text("点击刷新"),
+              child: new Text(
+                "点击刷新",
+                style:new TextStyle(fontSize:  FontSize.font_sp12, color: Colors.black45,),),
             ),
             margin:  EdgeInsets.all(30.0.w),
           ),
