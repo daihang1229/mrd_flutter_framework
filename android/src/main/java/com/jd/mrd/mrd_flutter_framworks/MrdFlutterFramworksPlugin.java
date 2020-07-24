@@ -625,7 +625,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public static void requestAddress(MethodCall call, Result result) {
         Log.d("requestAddress", "=================requestAddress===============");
         final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance());
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity.getApplication());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
         mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
         mLocationManager.triggerCodeGuarder(true);
