@@ -34,6 +34,7 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.tencent.map.geolocation.TencentLocationRequest;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -93,6 +94,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //读写权限
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+
+    /**
+     * 周期列表, 这些周期仅用于演示, 除此之外您还可以按自己需要设置其他值.
+     */
+    private static final long[] INTERVALS = new long[]{2 * 1000, 3 * 1000,
+            5 * 1000, 10 * 1000};
+    private static final int DEFAULT = 2;
+
+    private static long mInterval = INTERVALS[DEFAULT];
 
     /**
      * Plugin registration.
@@ -279,8 +290,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
             } else if (methodName.equals("getAddressInfo")) {
-//                requestAddress(call, result);
-                UpLoadLocationUtils.requestAddress(mActivity);
+                requestAddress(call, result);
             } else {
                 result.notImplemented();
             }
@@ -612,84 +622,74 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private void requestAddress(MethodCall call, Result result) {
+    public static void requestAddress(MethodCall call, Result result) {
         Log.d("requestAddress", "=================requestAddress===============");
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance());
-//        InnerLocationListener mLocationListener = new InnerLocationListener();
-        if (Build.VERSION.SDK_INT >= 23) {
-            requirePermission();
-        }
+        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
+        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
+        mLocationManager.triggerCodeGuarder(true);
 
-        if (!judgeLocationServerState()) {
-            //没有打开位置服务开关，这里设计交互逻辑引导用户打开位置服务开关
-        }
+        // 创建定位请求
+        TencentLocationRequest request = TencentLocationRequest
+                .create()
+                .setRequestLevel(
+                        TencentLocationRequest.REQUEST_LEVEL_POI)
+                .setInterval(mInterval); // 设置定位周期, 建议值为 1s-20s
 
-        if (mLocationManager != null) {
-            //也可以使用子线程，但是必须包含Looper
-            int re = mLocationManager.requestSingleFreshLocation(null, new TencentLocationListener() {
-                @Override
-                public void onLocationChanged(TencentLocation tencentLocation, int i, String s) {
-                    Log.v("location", tencentLocation.toString());
-                    hashMap.put("code", 1);
-                    hashMap.put("address", tencentLocation.getName());
-                    hashMap.put("latitude", tencentLocation.getLatitude());
-                    hashMap.put("longitude", tencentLocation.getLongitude());
-                    result.success(hashMap);
+        // 开始定位
+//        mLocationManager.enableForegroundLocation(LOC_NOTIFICATIONID, buildNotification());
+        mLocationManager.requestLocationUpdates(request, new TencentLocationListener() {
+            @Override
+            public void onLocationChanged(TencentLocation location, int error, String s) {
+                String msg = null;
+                if (error == TencentLocation.ERROR_OK) {
+                    // 定位成功
+                    StringBuilder sb = new StringBuilder();
+                    sb.append("(纬度=").append(location.getLatitude()).append(",经度=")
+                            .append(location.getLongitude()).append(",精度=")
+                            .append(location.getAccuracy()).append("), 来源=")
+                            .append(location.getProvider()).append(", 城市=")
+                            .append(location.getCity()).append(", citycode=")
+                            .append(location.getCityCode()).append(", name=")
+                            .append(location.getName()).append(", getPoiList=")
+                            .append(location.getPoiList().toString());
+                    msg = sb.toString();
+                } else {
+                    // 定位失败
+                    msg = "定位失败: " + s;
                 }
-
-                @Override
-                public void onStatusUpdate(String s, int i, String s1) {
-
+                Log.e("location", msg);
+                hashMap.put("code", 1);
+                if(location != null && location.getPoiList() != null && location.getPoiList().size() > 0) {
+                    hashMap.put("address", location.getPoiList().get(0).getName());
+                } else {
+                    hashMap.put("address", "");
                 }
-            }, Looper.getMainLooper());
-        }
+                mLocationManager.removeUpdates(this);
+                result.success(hashMap);
+            }
+
+            @Override
+            public void onStatusUpdate(String s, int i, String s1) {
+
+            }
+        }, Looper.getMainLooper());
+
+        Log.e("location", "开始定位: " + request + "+坐标系="
+                + toString(mLocationManager.getCoordinateType()));
     }
 
-    @AfterPermissionGranted(1)
-    private void requirePermission() {
-        String[] permissions = {
-                Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.READ_PHONE_STATE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
-        };
-        String[] permissionsForQ = {
-                Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.READ_PHONE_STATE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
-        };
-        if (Build.VERSION.SDK_INT >= 29 ? EasyPermissions.hasPermissions(MrdApplication.getInstance(), permissionsForQ) :
-                EasyPermissions.hasPermissions(MrdApplication.getInstance(), permissions)) {
-            Toast.makeText(MrdApplication.getInstance(), "权限OK", Toast.LENGTH_LONG).show();
+    /**
+     * 返回坐标系名称
+     */
+    public static String toString(int coordinateType) {
+        if (coordinateType == TencentLocationManager.COORDINATE_TYPE_GCJ02) {
+            return "国测局坐标(火星坐标)";
+        } else if (coordinateType == TencentLocationManager.COORDINATE_TYPE_WGS84) {
+            return "WGS84坐标(GPS坐标, 地球坐标)";
         } else {
-            EasyPermissions.requestPermissions(mActivity, "需要权限",
-                    1, Build.VERSION.SDK_INT >= 29 ? permissionsForQ : permissions);
-        }
-    }
-
-    private boolean judgeLocationServerState() {
-        try {
-            return Settings.Secure.getInt(MrdApplication.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) > 1;
-        } catch (Settings.SettingNotFoundException e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
-
-    private static class InnerLocationListener implements TencentLocationListener {
-
-        @Override
-        public void onLocationChanged(TencentLocation location, int error,String reason) {
-            Log.v("location", location.toString());
-            Log.v("error", error + "");
-            Log.v("reason", reason);
-        }
-
-        @Override
-        public void onStatusUpdate(String name, int status, String desc) {
-            Log.i("onStatusUpdate", "name: " + name + "status: " + status + "desc: " + desc);
+            return "非法坐标";
         }
     }
 
