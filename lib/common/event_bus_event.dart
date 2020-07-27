@@ -1,0 +1,83 @@
+///
+/// Author: caoyipeng@jd.com
+/// Date: 2020-05-20 18:24:56
+/// LastEditTime: 2020-05-21 18:41:29
+/// FilePath: /individual_driver/lib/model/event_bus_event.dart
+/// Description: 
+///
+class EventBusEvent<T> {
+  String id;
+  T data;
+
+  EventBusEvent(this.id, this.data);
+}
+
+///找货任务的报价或抢单或价格或议价状态发生变更
+class QuoteStateOrDisucussStateChangeEvent extends EventBusEvent<dynamic> {
+  QuoteStateOrDisucussStateChangeEvent({String id, dynamic data}) : super(id, data);
+}
+
+///找货标题显示与隐藏
+class HangeFindGoodsTitleShowStateEvent extends EventBusEvent<dynamic> {
+  static bool titleOffStage = false;
+
+  HangeFindGoodsTitleShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+///结算标题显示与隐藏
+class SettleAccountTitleShowStateEvent extends EventBusEvent<dynamic> {
+  static bool titleOffStage = false;
+
+  SettleAccountTitleShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+///点击去找货切换到找货列表页
+class GoToFindGoodsListEvent extends EventBusEvent<dynamic> {
+  GoToFindGoodsListEvent({String id, dynamic data}) : super(id, data);
+}
+
+///刷新首页任务列表
+class RefreshHomeTaskListEvent extends EventBusEvent<dynamic> {
+  RefreshHomeTaskListEvent({String id, dynamic data}) : super(id, data);
+}
+
+///刷新首页
+class RefreshFirstPageListEvent extends EventBusEvent<dynamic> {
+  RefreshFirstPageListEvent({String id, dynamic data}) : super(id, data);
+}
+
+///招投记录三个子tab更新未读数
+class UpdateOfferRecordUnreadCountEvent extends EventBusEvent<dynamic> {
+  UpdateOfferRecordUnreadCountEvent({String id, dynamic data}) : super(id, data);
+}
+
+///我的订阅更新订阅列表
+class UpdateMySubscriptionPathListEvent extends EventBusEvent<dynamic> {
+  UpdateMySubscriptionPathListEvent({String id, dynamic data}) : super(id, data);
+}
+
+///修改筛选头部文字颜色变红
+class DropDownHeaderTitleColorChangeEvent extends EventBusEvent<dynamic> {
+  DropDownHeaderTitleColorChangeEvent({String id, dynamic data}) : super(id, data);
+}
+
+///app底部tabBar更新红点气泡
+class UpdateTabBarRedDotEvent extends EventBusEvent<dynamic> {
+  UpdateTabBarRedDotEvent({String id, int data}) : super(id, data);
+}
+
+///刷新我的界页
+class RefreshMinePageListEvent extends EventBusEvent<dynamic> {
+  RefreshMinePageListEvent({String id, dynamic data}) : super(id, data);
+}
+
+
+///更新银行卡后 刷新页面
+class UpdateBankInfoListEvent extends EventBusEvent<dynamic> {
+  UpdateBankInfoListEvent({String id, dynamic data}) : super(id, data);
+}
+
+/// 上传图片库里使用，如果上传图片报登录态失效则通知individual_driver退出登录
+class LoginOutEvent extends EventBusEvent<dynamic> {
+  LoginOutEvent({String id, dynamic data}) : super(id, data);
+}
