@@ -697,9 +697,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
         if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-            UpLoadLocationUtils.startService(true);
+            UpLoadLocationUtils.startLocationAndUpload(true);
         } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-            UpLoadLocationUtils.startService(false);
+            UpLoadLocationUtils.startLocationAndUpload(false);
         }
         result.success(true);
     }
