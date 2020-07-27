@@ -55,7 +55,7 @@ class _TextButton extends State<TextButton> {
             child: new Center(
                 child: new Text(
                   textContent,
-                  style: new TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_white),
+                  style: new TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
                 )
             ),
             width: 100.0.w,
