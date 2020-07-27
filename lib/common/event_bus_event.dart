@@ -1,3 +1,4 @@
+part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56

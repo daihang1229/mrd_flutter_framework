@@ -45,7 +45,6 @@ part 'package:mrd_flutter_framworks/util/double_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
-part 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
@@ -55,6 +54,8 @@ part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
 part 'package:mrd_flutter_framworks/common/channels.dart';
 part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
+part 'package:mrd_flutter_framworks/common/event_bus_event.dart';
+part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
 part 'package:mrd_flutter_framworks/widget/common_widgets.dart';

@@ -1,0 +1,54 @@
+part of jd.mrd_flutter_frameworks;
+///
+/// Author: xufan65@jd.com
+/// Date: 2019-11-29 18:20:46
+/// LastEditTime: 2020-05-29 17:08:28
+/// FilePath: /individual_driver/lib/common/event_bus_key.dart
+/// Description:
+///
+///存放所有的eventBus的key值，防止重复注册
+class EventBusKey {
+  //跳转到找货tab界面
+  static final String goToFindGoodsListTab = 'goToFindGoodsListTab';
+
+  //刷新任务列表
+  static final String refreshTaskListTab = 'refreshTaskListTab';
+
+  //找货标题显示与隐藏
+  static final String changeFindGoodsTitleShowState = 'changeFindGoodsTitleShowState';
+
+  //结算标题显示与隐藏
+  static final String changeSettleAccountsTitleShowState = 'changeSettleAccountsTitleShowState';
+
+  //点击去找货切换到找货列表页
+  static final String goToFindGoodsListKey = 'goToFindGoodsListKey';
+
+
+  //切换到任务列表页
+  static final String goToTaskListKey = 'goToTaskListKey';
+
+  //切换到结算列表页
+  static final String goToSettleListKey = 'goToSettleListKey';
+
+  //刷新首页
+  static final String refreshFirstPage = 'refreshFirstPage';
+
+  //刷新首页吸顶title文字
+  static final String refreshFirstPageTitleTextStyle = 'refreshFirstPageTitleTextStyle';
+
+  //刷新首页新手引导按钮的显示与否
+  static final String refreshSimulateStatus= 'refreshSimulateStatus';
+
+  //更新任务tabBar红点数
+  static final String updateTaskTabRedCounttKey = 'updateTaskTabRedCounttKey';
+  //更新结算tabBar红点数
+  static final String updateSettleTabRedCounttKey = 'updateSettleTabRedCounttKey';
+  //更新我的tabBar红点数
+  static final String updateMineTabRedCounttKey = 'updateMineTabRedCounttKey';
+
+  //更换银行卡后刷新页面 
+  static final String updateBankInfo = 'updateBankInfo';
+
+  //登录态失效退出登录
+  static final String outLogin = 'outLogin';
+}
