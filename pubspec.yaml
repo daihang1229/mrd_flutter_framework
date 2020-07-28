@@ -33,10 +33,10 @@ dependencies:
       ref: master
 
   #选择图片并上传的库 cella_driver里面有安全图片的上传
-  image_picker:
-    git:
-      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-      ref: cella_driver
+#  image_picker:
+#    git:
+#      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
+#      ref: cella_driver
 
   #选择图片并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
