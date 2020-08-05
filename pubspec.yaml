@@ -71,6 +71,19 @@ dependencies:
       url: http://pub.jd.com
     version: 1.0.0+1
 
+  #https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
+  stone_flutter_code_scanner:
+    hosted:
+      name: stone_flutter_code_scanner
+      url: http://pub.jd.com
+    version: 1.0.1+7
+
+#  stone_flutter_kit:
+#    hosted:
+#      name: stone_flutter_kit
+#      url: http://pub.jd.com
+#    version: ^0.3.0+1
+
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: ^1.1.1
   # https://pub.flutter-io.cn/packages/package_info
