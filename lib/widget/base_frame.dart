@@ -7,6 +7,7 @@ enum UIState{
   STATE_CONTENT,
   STATE_NET_ERROR,
   STATE_NO_DATE,
+  STATE_NO_DATA_BUTTON,
   STATE_SHOW_MESSAGE,
   STATE_SHOW_MESSAGE_NO_IMAGE,
   STATE_SHOW_TRANSLUCENCE_LOADING
@@ -112,6 +113,9 @@ class JDBaseFrame {
       case UIState.STATE_NO_DATE:
         return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,);
         break;
+      case UIState.STATE_NO_DATA_BUTTON:
+        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,isNoButton: true,);
+        break;  
       case UIState.STATE_NET_ERROR:
         return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,text: netErrorText,);
         break;

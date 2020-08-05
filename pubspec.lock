@@ -809,6 +809,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.9.3"
+  stone_flutter_code_scanner:
+    dependency: "direct main"
+    description:
+      name: stone_flutter_code_scanner
+      url: "http://pub.jd.com"
+    source: hosted
+    version: "1.0.1+7"
   stream_channel:
     dependency: transitive
     description:

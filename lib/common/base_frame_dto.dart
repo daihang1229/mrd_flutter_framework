@@ -32,6 +32,11 @@ class JDBaseFrameDto<T> {
     _uiState = UIState.STATE_NO_DATE;
   }
 
+  void showNoDateAndBtnWidget() {
+    _uiState = UIState.STATE_NO_DATA_BUTTON;
+  }
+
+
   void showNetErrorWidget() {
     _uiState = UIState.STATE_NET_ERROR;
   }
