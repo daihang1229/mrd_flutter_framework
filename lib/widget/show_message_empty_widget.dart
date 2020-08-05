@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-08-05 17:48:01
+/// FilePath: /mrd_flutter_framworks/lib/widget/show_message_empty_widget.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 
 class ShowMessageEmptyWidget extends StatelessWidget{
@@ -7,8 +13,9 @@ class ShowMessageEmptyWidget extends StatelessWidget{
   final String buttonText;
   final String imagePath;
   final String imagePackage;
+  final bool isNoButton;//是否不需要按钮
   const ShowMessageEmptyWidget({this.onTabReflashHandler,this.text = '接口报错，稍后重试',this.buttonText = '点击刷新',
-    this.imagePath = 'images/data_wrong.png',this.imagePackage = 'mrd_flutter_framworks'});
+    this.imagePath = 'images/data_wrong.png',this.imagePackage = 'mrd_flutter_framworks',this.isNoButton = false});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +28,7 @@ class ShowMessageEmptyWidget extends StatelessWidget{
       child:
       ListView.builder(
           shrinkWrap:true,
-          itemCount:3,
+          itemCount:isNoButton == true?2:3,
           physics:NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index){
             if(index == 0) {

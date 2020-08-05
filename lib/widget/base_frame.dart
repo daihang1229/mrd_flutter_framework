@@ -9,6 +9,7 @@ enum UIState{
   STATE_NO_DATE,
   STATE_NO_DATA_BUTTON,
   STATE_SHOW_MESSAGE,
+  STATE_SHOW_MESSAGE_NO_BUTTON,
   STATE_SHOW_MESSAGE_NO_IMAGE,
   STATE_SHOW_TRANSLUCENCE_LOADING
 }
@@ -125,6 +126,9 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE:
         return new ShowMessageEmptyWidget(text:this.message,onTabReflashHandler:refreshOperationHandler);
         break;
+       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
+        return new ShowMessageEmptyWidget(text:this.message,onTabReflashHandler:refreshOperationHandler);
+        break;  
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return new ShowMessageNoImageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
         break;

@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-07-06 11:33:48
+/// FilePath: /mrd_flutter_framworks/lib/common/base_frame_dto.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 
 /// Author: hele40
@@ -49,10 +55,15 @@ class JDBaseFrameDto<T> {
     _uiState = UIState.STATE_LOADING;
   }
 
-  void showMessageWidget(String message) {
+  void showMessageWidget(String message,{bool isNoButton = false}) {
     this.message = message;
-    _uiState = UIState.STATE_SHOW_MESSAGE;
+    if (isNoButton == true) {
+      _uiState = UIState.STATE_SHOW_MESSAGE_NO_BUTTON;
+    }else{
+      _uiState = UIState.STATE_SHOW_MESSAGE;
+    }
   }
+  
 
   void showMessageNoImageWidget({@required String message, bool showButton = true}) {
     this.message = message;
