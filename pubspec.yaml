@@ -83,7 +83,8 @@ dependencies:
     git:
       url: https://coding.jd.com/qiaojiuyuan/assets_audio_player_flutter.git
       ref: master
-
+  #https://pub.flutter-io.cn/packages/vibration
+  vibration: 1.4.0
 #  stone_flutter_kit:
 #    hosted:
 #      name: stone_flutter_kit
