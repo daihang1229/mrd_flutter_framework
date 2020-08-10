@@ -51,4 +51,7 @@ class EventBusKey {
 
   //登录态失效退出登录
   static final String outLogin = 'outLogin';
+
+  //路线选择切换的event_key
+  static final String selectPathListChange = 'selectPathListChange';
 }
