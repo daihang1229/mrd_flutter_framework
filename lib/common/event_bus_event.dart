@@ -72,7 +72,6 @@ class RefreshMinePageListEvent extends EventBusEvent<dynamic> {
   RefreshMinePageListEvent({String id, dynamic data}) : super(id, data);
 }
 
-
 ///更新银行卡后 刷新页面
 class UpdateBankInfoListEvent extends EventBusEvent<dynamic> {
   UpdateBankInfoListEvent({String id, dynamic data}) : super(id, data);
@@ -81,4 +80,9 @@ class UpdateBankInfoListEvent extends EventBusEvent<dynamic> {
 /// 上传图片库里使用，如果上传图片报登录态失效则通知individual_driver退出登录
 class LoginOutEvent extends EventBusEvent<dynamic> {
   LoginOutEvent({String id, dynamic data}) : super(id, data);
+}
+
+///选择路线的三个tab切换时 数据的通知
+class UpdateSelectPathListEvent extends EventBusEvent<dynamic> {
+  UpdateSelectPathListEvent({String id, dynamic data}) : super(id, data);
 }
