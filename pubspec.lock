@@ -154,7 +154,7 @@ packages:
       name: code_builder
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "3.3.0"
+    version: "3.4.0"
   collection:
     dependency: transitive
     description:
@@ -189,7 +189,7 @@ packages:
       name: csslib
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.16.1"
+    version: "0.16.2"
   dart_style:
     dependency: transitive
     description:
@@ -360,7 +360,7 @@ packages:
       name: http
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.12.1"
+    version: "0.12.2"
   http_multi_server:
     dependency: transitive
     description:
@@ -382,15 +382,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.1.4"
-  image_picker:
-    dependency: "direct main"
-    description:
-      path: "."
-      ref: cella_driver
-      resolved-ref: "964ffde304b9761e91aecaf64b4cc8ad10991e70"
-      url: "https://coding.jd.com/flutter_mrd/flutter_image_pick.git"
-    source: git
-    version: "0.1.0+1"
   image_save:
     dependency: "direct main"
     description:
@@ -469,7 +460,7 @@ packages:
       name: jdf_container_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "1.0.0+6"
+    version: "1.1.0+13"
   js:
     dependency: transitive
     description:
@@ -735,7 +726,14 @@ packages:
       name: shared_preferences
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.5.7+3"
+    version: "0.5.8"
+  shared_preferences_linux:
+    dependency: transitive
+    description:
+      name: shared_preferences_linux
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.0.2+1"
   shared_preferences_macos:
     dependency: transitive
     description:
