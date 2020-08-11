@@ -1,8 +1,8 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-07-06 11:33:48
-/// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// Description: 
+/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd_flutter_framworks/lib/res/colors.dart
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
 
@@ -50,8 +50,7 @@ class Colours {
   static const Color bg_ffE6E6E6 = Color(0xffE6E6E6);
   static const Color bg_ff75cb6a = Color(0xff75cb6a);
   static const Color bg_fff9dbda = Color(0xffF9DBDA);
-
-
+  static const Color bg_fff2f2f2 = Color(0xfff2f2f2);
 
   ///背景颜色end
 
