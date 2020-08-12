@@ -39,6 +39,7 @@ import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
 import com.tencent.map.geolocation.TencentLocationRequest;
+import com.tencent.map.geolocation.TencentPoi;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -674,17 +675,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onLocationChanged(TencentLocation location, int error, String s) {
                 final HashMap<String, Object> hashMap = new HashMap<>();
                 if (error == TencentLocation.ERROR_OK) {
-                    double latitude = location.getLatitude();
-                    double longitude = location.getLongitude();
                     JDLog.d("location", location.getPoiList().toString());
-                    // 定位成功
-                    if (latitude == 0 || longitude == 0) {
-                        hashMap.put("code", 0);
+                    if (location.getPoiList().size() > 0) {
+                        TencentPoi tencentPoi = location.getPoiList().get(0);
+                        double latitude = tencentPoi.getLatitude();
+                        double longitude = tencentPoi.getLongitude();
+                        // 定位成功
+                        if (latitude == 0 || longitude == 0) {
+                            hashMap.put("code", 0);
+                        } else {
+                            hashMap.put("code", 1);
+                            hashMap.put("lat", latitude);
+                            hashMap.put("lng", longitude);
+                            hashMap.put("address", tencentPoi.getAddress());
+                        }
                     } else {
-                        hashMap.put("code", 1);
-                        hashMap.put("lat", latitude);
-                        hashMap.put("lng", longitude);
-                        hashMap.put("address", location.getPoiList().size() > 0 ? location.getPoiList().get(0).getAddress() : "");
+                        hashMap.put("code", 0);
                     }
                 } else {
                     hashMap.put("code", 0);
