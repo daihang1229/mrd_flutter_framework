@@ -2,14 +2,18 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
-import android.provider.Settings;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -19,8 +23,10 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
+import com.jd.mrd.common.util.JDLog;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
+import com.jd.mrd.jdhelp.base.uploadLocation.UplocationService;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LocationUtils;
@@ -43,6 +49,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -56,8 +63,6 @@ import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
 import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
-import pub.devrel.easypermissions.AfterPermissionGranted;
-import pub.devrel.easypermissions.EasyPermissions;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -94,16 +99,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //读写权限
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
-
-
-    /**
-     * 周期列表, 这些周期仅用于演示, 除此之外您还可以按自己需要设置其他值.
-     */
-    private static final long[] INTERVALS = new long[]{2 * 1000, 3 * 1000,
-            5 * 1000, 10 * 1000};
-    private static final int DEFAULT = 2;
-
-    private static long mInterval = INTERVALS[DEFAULT];
 
     /**
      * Plugin registration.
@@ -194,7 +189,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
             } else if (methodName.equals("getLocationInfo")) {
-                requestLocation(call, result);
+//                requestLocation(call, result);
+                requestAddress(call, result);
             } else if (methodName.equals("getUserName")) {
                 String account;
                 if (isTest) {
@@ -622,64 +618,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    public static void requestAddress(MethodCall call, Result result) {
-        Log.d("requestAddress", "=================requestAddress===============");
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity.getApplication());
-        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
-        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
-        mLocationManager.triggerCodeGuarder(true);
-
-        // 创建定位请求
-        TencentLocationRequest request = TencentLocationRequest
-                .create()
-                .setRequestLevel(
-                        TencentLocationRequest.REQUEST_LEVEL_POI)
-                .setInterval(mInterval); // 设置定位周期, 建议值为 1s-20s
-
-        // 开始定位
-//        mLocationManager.enableForegroundLocation(LOC_NOTIFICATIONID, buildNotification());
-        mLocationManager.requestLocationUpdates(request, new TencentLocationListener() {
-            @Override
-            public void onLocationChanged(TencentLocation location, int error, String s) {
-                String msg = null;
-                if (error == TencentLocation.ERROR_OK) {
-                    // 定位成功
-                    StringBuilder sb = new StringBuilder();
-                    sb.append("(纬度=").append(location.getLatitude()).append(",经度=")
-                            .append(location.getLongitude()).append(",精度=")
-                            .append(location.getAccuracy()).append("), 来源=")
-                            .append(location.getProvider()).append(", 城市=")
-                            .append(location.getCity()).append(", citycode=")
-                            .append(location.getCityCode()).append(", name=")
-                            .append(location.getName()).append(", getPoiList=")
-                            .append(location.getPoiList().toString());
-                    msg = sb.toString();
-                } else {
-                    // 定位失败
-                    msg = "定位失败: " + s;
-                }
-                Log.e("location", msg);
-                hashMap.put("code", 1);
-                if(location != null && location.getPoiList() != null && location.getPoiList().size() > 0) {
-                    hashMap.put("address", location.getPoiList().get(0).getName());
-                } else {
-                    hashMap.put("address", "");
-                }
-                mLocationManager.removeUpdates(this);
-                result.success(hashMap);
-            }
-
-            @Override
-            public void onStatusUpdate(String s, int i, String s1) {
-
-            }
-        }, Looper.getMainLooper());
-
-        Log.e("location", "开始定位: " + request + "+坐标系="
-                + toString(mLocationManager.getCoordinateType()));
-    }
-
     /**
      * 返回坐标系名称
      */
@@ -702,5 +640,91 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             UpLoadLocationUtils.startLocationAndUpload(false);
         }
         result.success(true);
+    }
+
+    private static final int LOC_NOTIFICATIONID = 100;
+    private static NotificationManager notificationManager;
+
+    private static boolean isCreateChannel;
+
+    //获取定位
+    public static void requestAddress(MethodCall call, Result result) {
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity);
+        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
+        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
+        mLocationManager.triggerCodeGuarder(true);
+
+        // 创建定位请求
+        TencentLocationRequest request = TencentLocationRequest
+                .create()
+                .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_POI)
+                .setInterval(TimeUnit.SECONDS.toMillis(1)); // 设置定位周期, 建议值为 1s-20s
+
+        // 开始定位
+        mLocationManager.enableForegroundLocation(LOC_NOTIFICATIONID, buildNotification());
+        TencentLocationListener tencentLocationListener = new TencentLocationListener() {
+            @Override
+            public void onLocationChanged(TencentLocation location, int error, String s) {
+                final HashMap<String, Object> hashMap = new HashMap<>();
+                if (error == TencentLocation.ERROR_OK) {
+                    mLocationManager.removeUpdates(this);
+                    double latitude = location.getLatitude();
+                    double longitude = location.getLongitude();
+                    JDLog.d("location", location.getPoiList().toString());
+                    // 定位成功
+                    if (latitude == 0 || longitude == 0) {
+                        hashMap.put("code", 0);
+                    } else {
+                        hashMap.put("code", 1);
+                        hashMap.put("lat", latitude);
+                        hashMap.put("lng", longitude);
+                    }
+                } else {
+                    hashMap.put("code", 0);
+                }
+                result.success(hashMap);
+            }
+
+            @Override
+            public void onStatusUpdate(String s, int i, String s1) {
+
+            }
+        };
+        mLocationManager.requestLocationUpdates(request, tencentLocationListener, Looper.getMainLooper());
+    }
+
+    private static Notification buildNotification() {
+        Notification.Builder builder;
+        Notification notification;
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            //Android O上对Notification进行了修改，如果设置的targetSDKVersion>=26建议使用此种方式创建通知栏
+            if (notificationManager == null) {
+                notificationManager = (NotificationManager) mActivity.getSystemService(Context.NOTIFICATION_SERVICE);
+            }
+            String channelId = mActivity.getPackageName();
+            if (!isCreateChannel) {
+                NotificationChannel notificationChannel = new NotificationChannel(channelId, UplocationService.CHANNEL_ID_STRING, NotificationManager.IMPORTANCE_DEFAULT);
+                notificationChannel.enableLights(true);//是否在桌面icon右上角展示小圆点
+                notificationChannel.setLightColor(Color.BLUE); //小圆点颜色
+                notificationChannel.setShowBadge(true); //是否在久按桌面图标时显示此渠道的通知
+                notificationManager.createNotificationChannel(notificationChannel);
+                isCreateChannel = true;
+            }
+            builder = new Notification.Builder(mActivity.getApplicationContext(), channelId);
+        } else {
+            builder = new Notification.Builder(mActivity.getApplicationContext());
+        }
+        builder.setSmallIcon(com.jd.mrd.jdhelp.base.R.drawable.ic_launcher)
+                .setContentTitle("LocationDemo")
+                .setContentText("正在后台运行")
+                .setLargeIcon(BitmapFactory.decodeResource(mActivity.getResources(), com.jd.mrd.jdhelp.base.R.drawable.ic_launcher))
+                .setWhen(System.currentTimeMillis());
+
+        if (android.os.Build.VERSION.SDK_INT >= 16) {
+            notification = builder.build();
+        } else {
+            notification = builder.getNotification();
+        }
+        return notification;
     }
 }
