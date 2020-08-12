@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -32,10 +31,7 @@ import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
-import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
-import com.tencent.map.geolocation.TencentLocationRequest;
-import com.tencent.map.geolocation.TencentPoi;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -618,9 +614,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取定位-单次定位
     private void requestLocation(MethodCall call, Result result) {
-        LocationUtils baseLocationUtils = new LocationUtils(mActivity);
-        baseLocationUtils.setShowLoading(false);
-        baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
+        new LocationUtils(mActivity).setShowLoading(false).location(new TencentLocationUtils.MyLocationInter() {
             @Override
             public void locationSuccess(TencentLocation tencentLocation) {
                 tencentLocationResult(call, result, tencentLocation);
@@ -630,7 +624,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void locationError() {
                 tencentLocationResult(call, result, null);
             }
-        }, 0);
+        });
     }
 
     public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
