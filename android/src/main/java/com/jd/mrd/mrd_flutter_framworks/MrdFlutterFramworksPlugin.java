@@ -674,7 +674,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onLocationChanged(TencentLocation location, int error, String s) {
                 final HashMap<String, Object> hashMap = new HashMap<>();
                 if (error == TencentLocation.ERROR_OK) {
-                    mLocationManager.removeUpdates(this);
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
                     JDLog.d("location", location.getPoiList().toString());
@@ -690,6 +689,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 } else {
                     hashMap.put("code", 0);
                 }
+                mLocationManager.removeUpdates(this);
                 result.success(hashMap);
             }
 
