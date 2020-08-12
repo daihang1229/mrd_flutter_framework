@@ -199,8 +199,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
             } else if (methodName.equals("getLocationInfo")) {
-//                requestLocation(call, result);
-                requestAddress(call, result);
+                requestLocation(call, result);
             } else if (methodName.equals("getUserName")) {
                 String account;
                 if (isTest) {
@@ -295,9 +294,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
-            } else if (methodName.equals("getAddressInfo")) {
-                requestAddress(call, result);
-            } else {
+            }else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -344,22 +341,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         }
 
-    }
-
-    private void requestLocation(MethodCall call, Result result) {
-        LocationUtils baseLocationUtils = new LocationUtils(mActivity);
-        baseLocationUtils.setShowLoading(false);
-        baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
-            @Override
-            public void locationSuccess(TencentLocation tencentLocation) {
-                tencentLocationResult(call, result, tencentLocation);
-            }
-
-            @Override
-            public void locationError() {
-                tencentLocationResult(call, result, null);
-            }
-        }, 0);
     }
 
     private void speakStop(MethodCall call, Result result) {
@@ -503,18 +484,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         globalEventSink = null;
     }
 
-    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        if (tencentLocation != null) {
-            hashMap.put("code", 1);
-            hashMap.put("lat", tencentLocation.getLatitude());
-            hashMap.put("lng", tencentLocation.getLongitude());
-        } else {
-            hashMap.put("code", 0);
-        }
-        result.success(hashMap);
-    }
-
     public void openPdf(String url, Result result) {
         try {
             Uri uri = Uri.parse(url);
@@ -652,13 +621,43 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
+
+    //获取定位-单次定位
+//    private void requestLocation(MethodCall call, Result result) {
+//        LocationUtils baseLocationUtils = new LocationUtils(mActivity);
+//        baseLocationUtils.setShowLoading(false);
+//        baseLocationUtils.location(new TencentLocationUtils.MyLocationInter() {
+//            @Override
+//            public void locationSuccess(TencentLocation tencentLocation) {
+//                tencentLocationResult(call, result, tencentLocation);
+//            }
+//
+//            @Override
+//            public void locationError() {
+//                tencentLocationResult(call, result, null);
+//            }
+//        }, 0);
+//    }
+//
+//    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
+//        final HashMap<String, Object> hashMap = new HashMap<>();
+//        if (tencentLocation != null) {
+//            hashMap.put("code", 1);
+//            hashMap.put("lat", tencentLocation.getLatitude());
+//            hashMap.put("lng", tencentLocation.getLongitude());
+//        } else {
+//            hashMap.put("code", 0);
+//        }
+//        result.success(hashMap);
+//    }
+
     private static final int LOC_NOTIFICATIONID = 100;
     private static NotificationManager notificationManager;
 
     private static boolean isCreateChannel;
 
-    //获取定位
-    public static void requestAddress(MethodCall call, Result result) {
+    //获取定位--连续定位
+    public static void requestLocation(MethodCall call, Result result) {
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(mActivity);
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
         mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
