@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -31,7 +32,9 @@ import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
+import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.tencent.map.geolocation.TencentLocationRequest;
 import com.tencent.map.geolocation.TencentPoi;
 import com.tencent.stat.StatService;
 
@@ -41,6 +44,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -613,108 +617,89 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
 
-    //获取定位-单次定位
-    private void requestLocation(MethodCall call, Result result) {
-        new LocationUtils(mActivity).setShowLoading(false).location(new TencentLocationUtils.MyLocationInter() {
-            @Override
-            public void locationSuccess(TencentLocation tencentLocation) {
-                tencentLocationResult(call, result, tencentLocation);
-            }
-
-            @Override
-            public void locationError() {
-                tencentLocationResult(call, result, null);
-            }
-        });
-    }
-
-    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        if (tencentLocation != null) {
-            JDLog.d("location", tencentLocation.toString());
-            if (tencentLocation.getPoiList().size() > 0) {
-                TencentPoi tencentPoi = tencentLocation.getPoiList().get(0);
-                double latitude = tencentPoi.getLatitude();
-                double longitude = tencentPoi.getLongitude();
-                // 定位成功
-                if (latitude == 0 || longitude == 0) {
-                    hashMap.put("code", 0);
-                } else {
-                    hashMap.put("code", 1);
-                    hashMap.put("lat", latitude);
-                    hashMap.put("lng", longitude);
-                    hashMap.put("address", tencentPoi.getAddress());
-                }
-            } else {
-                hashMap.put("code", 0);
-            }
-        } else {
-            hashMap.put("code", 0);
-        }
-        result.success(hashMap);
-    }
+//    //获取定位-单次定位
+//    private void requestLocation(MethodCall call, Result result) {
+//        new LocationUtils(mActivity).setShowLoading(false).location(new TencentLocationUtils.MyLocationInter() {
+//            @Override
+//            public void locationSuccess(TencentLocation tencentLocation) {
+//                tencentLocationResult(call, result, tencentLocation);
+//            }
 //
-//    public static TencentLocationManager mLocationManager;
-//    public static TencentLocationRequest tencentLocationRequest;
-//    public static TencentLocationListener tencentLocationListener;
-//
-//    //获取定位--连续定位
-//    public static void requestLocation(MethodCall call, Result result) {
-//        if (mLocationManager == null) {
-//            mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance());
-//            // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
-//            mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
-//            mLocationManager.triggerCodeGuarder(true);
-//        }
-//        if (tencentLocationRequest == null) {
-//            // 创建定位请求
-//            tencentLocationRequest = TencentLocationRequest.create();
-//            tencentLocationRequest.setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_POI);
-//            //是否允许使用GPS
-//            tencentLocationRequest.setAllowGPS(true);
-//            //是否需要获取传感器方向
-//            tencentLocationRequest.setAllowDirection(true);
-//            //是否需要开启室内定位
-//            tencentLocationRequest.setIndoorLocationMode(true);
-//            //用户可以自定义定位间隔，时间单位为毫秒，不得小于1000毫秒:
-//            tencentLocationRequest.setInterval(1000);
-//        }
-//        if (tencentLocationListener == null) {
-//            tencentLocationListener = new TencentLocationListener() {
-//                @Override
-//                public void onLocationChanged(TencentLocation location, int error, String s) {
-//                    final HashMap<String, Object> hashMap = new HashMap<>();
-//                    if (error == TencentLocation.ERROR_OK) {
-//                        JDLog.d("location", location.getPoiList().toString());
-//                        if (location.getPoiList().size() > 0) {
-//                            TencentPoi tencentPoi = location.getPoiList().get(0);
-//                            double latitude = tencentPoi.getLatitude();
-//                            double longitude = tencentPoi.getLongitude();
-//                            // 定位成功
-//                            if (latitude == 0 || longitude == 0) {
-//                                hashMap.put("code", 0);
-//                            } else {
-//                                hashMap.put("code", 1);
-//                                hashMap.put("lat", latitude);
-//                                hashMap.put("lng", longitude);
-//                                hashMap.put("address", tencentPoi.getAddress());
-//                            }
-//                        } else {
-//                            hashMap.put("code", 0);
-//                        }
-//                    } else {
-//                        hashMap.put("code", 0);
-//                    }
-//                    mLocationManager.removeUpdates(this);
-//                    result.success(hashMap);
-//                }
-//
-//                @Override
-//                public void onStatusUpdate(String s, int i, String s1) {
-//
-//                }
-//            };
-//        }
-//        mLocationManager.requestLocationUpdates(tencentLocationRequest, tencentLocationListener, Looper.getMainLooper());
+//            @Override
+//            public void locationError() {
+//                tencentLocationResult(call, result, null);
+//            }
+//        });
 //    }
+//
+//    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
+//        final HashMap<String, Object> hashMap = new HashMap<>();
+//        if (tencentLocation != null) {
+//            JDLog.d("location", tencentLocation.toString());
+//            if (tencentLocation.getPoiList().size() > 0) {
+//                TencentPoi tencentPoi = tencentLocation.getPoiList().get(0);
+//                double latitude = tencentPoi.getLatitude();
+//                double longitude = tencentPoi.getLongitude();
+//                // 定位成功
+//                if (latitude == 0 || longitude == 0) {
+//                    hashMap.put("code", 0);
+//                } else {
+//                    hashMap.put("code", 1);
+//                    hashMap.put("lat", latitude);
+//                    hashMap.put("lng", longitude);
+//                    hashMap.put("address", tencentPoi.getAddress());
+//                }
+//            } else {
+//                hashMap.put("code", 0);
+//            }
+//        } else {
+//            hashMap.put("code", 0);
+//        }
+//        result.success(hashMap);
+//    }
+
+
+    //获取定位--连续定位
+    public static void requestLocation(MethodCall call, Result result) {
+        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
+        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
+        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
+        mLocationManager.triggerCodeGuarder(true);
+
+        // 创建定位请求
+        TencentLocationRequest request = TencentLocationRequest
+                .create()
+                .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME)
+                .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
+
+        mLocationManager.requestLocationUpdates(request, new TencentLocationListener() {
+            @Override
+            public void onLocationChanged(TencentLocation location, int error, String s) {
+                final HashMap<String, Object> hashMap = new HashMap<>();
+                if (error == TencentLocation.ERROR_OK) {
+                    Log.e("不是上传定位的连续定位", location.toString());
+                    double latitude = location.getLatitude();
+                    double longitude = location.getLongitude();
+                    // 定位成功
+                    if (latitude == 0 || longitude == 0) {
+                        hashMap.put("code", 0);
+                    } else {
+                        hashMap.put("code", 1);
+                        hashMap.put("lat", latitude);
+                        hashMap.put("lng", longitude);
+                        hashMap.put("address", location.getAddress());
+                    }
+                } else {
+                    hashMap.put("code", 0);
+                }
+                mLocationManager.removeUpdates(this);
+                result.success(hashMap);
+            }
+
+            @Override
+            public void onStatusUpdate(String s, int i, String s1) {
+
+            }
+        }, Looper.getMainLooper());
+    }
 }
