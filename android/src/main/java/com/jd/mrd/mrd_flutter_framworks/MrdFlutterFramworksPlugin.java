@@ -2,14 +2,9 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
@@ -26,7 +21,6 @@ import com.alibaba.fastjson.JSON;
 import com.jd.mrd.common.util.JDLog;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
-import com.jd.mrd.jdhelp.base.uploadLocation.UplocationService;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
@@ -48,7 +42,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -649,11 +642,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 //        }
 //        result.success(hashMap);
 //    }
-
-    private static final int LOC_NOTIFICATIONID = 100;
-    private static NotificationManager notificationManager;
-
-    private static boolean isCreateChannel;
 
     //获取定位--连续定位
     public static void requestLocation(MethodCall call, Result result) {
