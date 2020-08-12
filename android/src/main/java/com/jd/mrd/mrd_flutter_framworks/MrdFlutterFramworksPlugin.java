@@ -32,6 +32,7 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.tencent.map.geolocation.TencentPoi;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -631,10 +632,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         final HashMap<String, Object> hashMap = new HashMap<>();
         if (tencentLocation != null) {
             JDLog.d("location", tencentLocation.toString());
-            hashMap.put("code", 1);
-            hashMap.put("lat", tencentLocation.getLatitude());
-            hashMap.put("lng", tencentLocation.getLongitude());
-            hashMap.put("address", tencentLocation.getAddress());
+            if (tencentLocation.getPoiList().size() > 0) {
+                TencentPoi tencentPoi = tencentLocation.getPoiList().get(0);
+                double latitude = tencentPoi.getLatitude();
+                double longitude = tencentPoi.getLongitude();
+                // 定位成功
+                if (latitude == 0 || longitude == 0) {
+                    hashMap.put("code", 0);
+                } else {
+                    hashMap.put("code", 1);
+                    hashMap.put("lat", latitude);
+                    hashMap.put("lng", longitude);
+                    hashMap.put("address", tencentPoi.getAddress());
+                }
+            } else {
+                hashMap.put("code", 0);
+            }
         } else {
             hashMap.put("code", 0);
         }
