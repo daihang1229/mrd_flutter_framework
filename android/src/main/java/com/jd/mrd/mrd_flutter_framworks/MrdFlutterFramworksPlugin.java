@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -18,24 +17,23 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
-import com.jd.mrd.common.util.JDLog;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-import com.jd.mrd.jdhelp.base.util.LocationUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
-import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
+import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jd.mrd.permission.JDPermissionInfos;
+import com.jd.mrd.permission.JDPermissionRequest;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
 import com.tencent.map.geolocation.TencentLocationRequest;
-import com.tencent.map.geolocation.TencentPoi;
 import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
@@ -672,7 +670,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME)
                 .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
 
-        mLocationManager.requestLocationUpdates(request, new TencentLocationListener() {
+        TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
                 final HashMap<String, Object> hashMap = new HashMap<>();
@@ -687,7 +685,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         hashMap.put("code", 1);
                         hashMap.put("lat", latitude);
                         hashMap.put("lng", longitude);
-                        hashMap.put("address", location.getAddress());
+                        hashMap.put("address", location.getAddress().isEmpty() ? location.getName() : location.getAddress());
                     }
                 } else {
                     hashMap.put("code", 0);
@@ -700,6 +698,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onStatusUpdate(String s, int i, String s1) {
 
             }
-        }, Looper.getMainLooper());
+        };
+
+        JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
+                .setDeniedAction(o -> ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT))
+                .setGrantedAction(o -> mLocationManager.requestLocationUpdates(request, tencentLocationListener)).start();
     }
 }
