@@ -29,9 +29,7 @@ import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.uploadLocation.UplocationService;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-import com.jd.mrd.jdhelp.base.util.LocationUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
-import com.jd.mrd.jdhelp.base.util.TencentLocationUtils;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -294,7 +292,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
-            }else {
+            } else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -687,6 +685,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         hashMap.put("code", 1);
                         hashMap.put("lat", latitude);
                         hashMap.put("lng", longitude);
+                        hashMap.put("address", location.getName());
                     }
                 } else {
                     hashMap.put("code", 0);
