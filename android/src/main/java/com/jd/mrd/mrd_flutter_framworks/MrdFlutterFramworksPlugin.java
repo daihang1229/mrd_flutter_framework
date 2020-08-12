@@ -666,10 +666,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         TencentLocationRequest request = TencentLocationRequest
                 .create()
                 .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_POI)
-                .setInterval(TimeUnit.SECONDS.toMillis(1)); // 设置定位周期, 建议值为 1s-20s
+                .setInterval(1000); // 设置定位周期, 建议值为 1s-20s
 
-        // 开始定位
-        mLocationManager.enableForegroundLocation(LOC_NOTIFICATIONID, buildNotification());
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
@@ -705,40 +703,5 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         };
         mLocationManager.requestLocationUpdates(request, tencentLocationListener, Looper.getMainLooper());
-    }
-
-    private static Notification buildNotification() {
-        Notification.Builder builder;
-        Notification notification;
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
-            //Android O上对Notification进行了修改，如果设置的targetSDKVersion>=26建议使用此种方式创建通知栏
-            if (notificationManager == null) {
-                notificationManager = (NotificationManager) mActivity.getSystemService(Context.NOTIFICATION_SERVICE);
-            }
-            String channelId = mActivity.getPackageName();
-            if (!isCreateChannel) {
-                NotificationChannel notificationChannel = new NotificationChannel(channelId, UplocationService.CHANNEL_ID_STRING, NotificationManager.IMPORTANCE_DEFAULT);
-                notificationChannel.enableLights(true);//是否在桌面icon右上角展示小圆点
-                notificationChannel.setLightColor(Color.BLUE); //小圆点颜色
-                notificationChannel.setShowBadge(true); //是否在久按桌面图标时显示此渠道的通知
-                notificationManager.createNotificationChannel(notificationChannel);
-                isCreateChannel = true;
-            }
-            builder = new Notification.Builder(mActivity.getApplicationContext(), channelId);
-        } else {
-            builder = new Notification.Builder(mActivity.getApplicationContext());
-        }
-        builder.setSmallIcon(com.jd.mrd.jdhelp.base.R.drawable.ic_launcher)
-                .setContentTitle("LocationDemo")
-                .setContentText("正在后台运行")
-                .setLargeIcon(BitmapFactory.decodeResource(mActivity.getResources(), com.jd.mrd.jdhelp.base.R.drawable.ic_launcher))
-                .setWhen(System.currentTimeMillis());
-
-        if (android.os.Build.VERSION.SDK_INT >= 16) {
-            notification = builder.build();
-        } else {
-            notification = builder.getNotification();
-        }
-        return notification;
     }
 }
