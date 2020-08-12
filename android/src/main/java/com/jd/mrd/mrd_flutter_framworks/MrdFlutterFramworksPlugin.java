@@ -675,7 +675,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onLocationChanged(TencentLocation location, int error, String s) {
                 final HashMap<String, Object> hashMap = new HashMap<>();
                 if (error == TencentLocation.ERROR_OK) {
-                    Log.e("不是上传定位的连续定位", location.toString());
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
                     // 定位成功
