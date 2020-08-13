@@ -684,7 +684,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         hashMap.put("code", 1);
                         hashMap.put("lat", latitude);
                         hashMap.put("lng", longitude);
-                        hashMap.put("address", location.getAddress().isEmpty() ? location.getName() : location.getAddress());
+                        hashMap.put("address", location.getAddress());
                     }
                 } else {
                     hashMap.put("code", 0);
