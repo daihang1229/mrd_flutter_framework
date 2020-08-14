@@ -32,12 +32,6 @@ dependencies:
       url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
       ref: master
 
-  #选择图片并上传的库 cella_driver里面有安全图片的上传
-#  image_picker:
-#    git:
-#      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-#      ref: cella_driver
-
   #选择图片并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
     git:
@@ -49,20 +43,6 @@ dependencies:
     git:
       url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
       ref: master
-
-  #图片显示 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
-  # jdf_container_plugin:
-  #   hosted:
-  #     name: jdf_container_plugin
-  #     url: http://pub.jd.com
-  #   version: 1.0.0
-
-  # flutter_boost:
-  #   hosted:
-  #     name: flutter_boost
-  #     url: http://pub.jd.com
-  #   version: 3.1.2+1
-
 
   #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
   jdf_cache_image_plugin:
@@ -83,13 +63,9 @@ dependencies:
     git:
       url: https://coding.jd.com/qiaojiuyuan/assets_audio_player_flutter.git
       ref: master
+
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.4.0
-#  stone_flutter_kit:
-#    hosted:
-#      name: stone_flutter_kit
-#      url: http://pub.jd.com
-#    version: ^0.3.0+1
 
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: ^1.1.1
@@ -121,13 +97,6 @@ dependencies:
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.1.6
-
-# dependency_overrides:
-#   jdf_container_plugin:
-#     version: 1.0.0+1
-#     hosted:
-#       name: jdf_container_plugin
-#       url: http://pub.jd.com
       
 dev_dependencies:
   flutter_test:

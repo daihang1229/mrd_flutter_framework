@@ -483,7 +483,21 @@ packages:
       name: jdf_container_plugin
       url: "http://pub.jd.com"
     source: hosted
-    version: "1.1.0+13"
+    version: "1.1.0+17"
+  jdf_gateway_signer:
+    dependency: transitive
+    description:
+      name: jdf_gateway_signer
+      url: "http://pub.jd.com"
+    source: hosted
+    version: "0.0.2"
+  jdf_platform_plugin:
+    dependency: transitive
+    description:
+      name: jdf_platform_plugin
+      url: "http://pub.jd.com"
+    source: hosted
+    version: "0.0.3+4"
   js:
     dependency: transitive
     description:
@@ -539,7 +553,7 @@ packages:
       name: mime
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.9.6+3"
+    version: "0.9.7"
   mrd_flutter_framworks:
     dependency: "direct dev"
     description:
@@ -791,7 +805,7 @@ packages:
       name: shelf
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.7.7"
+    version: "0.7.9"
   shelf_web_socket:
     dependency: transitive
     description:
