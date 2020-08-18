@@ -37,12 +37,12 @@ class NetErrorWidget extends StatelessWidget{
               return new Container(
                 width: double.infinity,
                 alignment: Alignment.topCenter,
-                child: new Text(text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,)),
+                child: new Text(text == null ? '接口返回异常' : text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,)),
               );
             } else if(index == 2) {
               return new Container(
                   child: new TextButton(
-                    textContent: buttonText,
+                    textContent: buttonText == null ? '' : buttonText,
                     onTapHandler: onTabReflashHandler,
                   ),
                   margin:  EdgeInsets.only(top: 15.0.w,left: 130.0.w,right: 130.0.w),

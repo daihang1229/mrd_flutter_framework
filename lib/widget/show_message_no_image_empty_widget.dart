@@ -25,7 +25,7 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
           mainAxisSize: MainAxisSize.min,
           children: [
             new Container(
-              child: new Text(message,style: new TextStyle(fontSize:  FontSize.font_ssp12,color: Colors.black45,),maxLines: 10,),
+              child: new Text(message == null ? '接口返回异常' : message,style: new TextStyle(fontSize:  FontSize.font_ssp12,color: Colors.black45,),maxLines: 10,),
             ),
           ],
       ),
@@ -38,7 +38,7 @@ class ShowMessageNoImageEmptyWidget extends StatelessWidget{
         children: [
 
           new Container(
-            child: new Text(message,
+            child: new Text(message == null ? '接口返回异常' : message,
               maxLines: 10,
               style: new TextStyle(fontSize:  FontSize.font_sp12, color: Colors.black45,),),
           ),

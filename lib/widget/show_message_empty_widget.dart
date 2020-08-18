@@ -37,7 +37,7 @@ class ShowMessageEmptyWidget extends StatelessWidget{
               return new Container(
                 width: double.infinity,
                 alignment: Alignment.topCenter,
-                child: new Text(text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,)),
+                child: new Text(text == null ? '接口返回异常' : text,style: new TextStyle(fontSize: FontSize.font_ssp12,color: Colors.black45,)),
               );
             } else if(index == 2) {
               return new Container(
