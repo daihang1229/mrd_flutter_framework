@@ -705,6 +705,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener(){
             @Override
             public void onSuccess(String s) {
+                android.util.Log("qiao","==onSuccess===qiao==s="+s);
                 Map<String,Object> mapResult = new HashMap<>();
                 mapResult.put("code",1);
                 mapResult.put("unreadReplyCount",s);
@@ -713,6 +714,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onFailure(Throwable throwable) {
+                android.util.Log("qiao","==onFailure===qiao===");
                 Map<String,Object> mapResult = new HashMap<>();
                 mapResult.put("code",0);
                 mapResult.put("unreadReplyCount","");
