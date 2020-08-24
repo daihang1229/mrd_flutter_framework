@@ -10,9 +10,12 @@ buildscript {
         }
     }
     repositories {
+        maven { url "https://jitpack.io" }
+        maven { url 'http://artifactory.jd.com/libs-releases-local/' }
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
         google()
+        mavenCentral()
     }
 
     dependencies {
@@ -29,6 +32,7 @@ rootProject.allprojects {
     }
 
     repositories {
+        maven { url "https://jitpack.io" }
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
         maven {
@@ -62,7 +66,7 @@ android {
     }
     dependencies {
         compileOnly files('libs/flutter.jar')
-        implementation 'com.jd.mrd.android.driver:driver_base:2.1.0.0-driverapp-SNAPSHOT'
+        implementation 'com.jd.mrd.android.driver:driver_base:2.3.0.0-driverapp-SNAPSHOT'
         implementation 'pub.devrel:easypermissions:3.0.0'
     }
 }

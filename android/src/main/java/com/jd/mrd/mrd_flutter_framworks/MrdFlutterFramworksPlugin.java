@@ -17,6 +17,8 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
+import com.jd.feedback.FeedbackActivity;
+import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
@@ -302,7 +304,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             } else if (methodName.equals("logout")) {
                 logout(call, result);
             } else if (methodName.equals("openFeedback")) {
-                openFeedback(result);
+//                openFeedback(result);
+                openFeedbackPage(result);
             } else if (methodName.equals("checkAppVersions")) {
                 JDUpgradeUtil.checkUpdate(true);
                 result.success(true);
@@ -319,6 +322,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openMapPage(call, result);
             } else if (methodName.equals("uploadAddress")) {
                 uploadAddress(call, result);
+            } else if (methodName.equals("getFeedbackCount")) {
+                getFeedbackStatistics(result);
             } else {
                 result.notImplemented();
             }
@@ -689,5 +694,30 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
                 .setDeniedAction(o -> ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT))
                 .setGrantedAction(o -> mLocationManager.requestLocationUpdates(request, tencentLocationListener)).start();
+    }
+
+    private void openFeedbackPage(Result result){
+        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
+        result.success(true);
+    }
+
+    private void getFeedbackStatistics(Result result){
+        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener(){
+            @Override
+            public void onSuccess(String s) {
+                Map<String,Object> mapResult = new HashMap<>();
+                mapResult.put("code",1);
+                mapResult.put("unreadReplyCount",s);
+                result.success(mapResult);
+            }
+
+            @Override
+            public void onFailure(Throwable throwable) {
+                Map<String,Object> mapResult = new HashMap<>();
+                mapResult.put("code",0);
+                mapResult.put("unreadReplyCount","");
+                result.success(mapResult);
+            }
+        });
     }
 }
