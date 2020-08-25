@@ -728,7 +728,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     
     private void getDeviceInfo(Result result){
         Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", CommonBase.getDeviceId());
+        map.put("deviceId", TextUtils.isEmpty(CommonBase.getRsn()) ? CommonBase.getPhoneNumber() : CommonBase.getRsn());
         result.success(map);
     }
 }
