@@ -277,7 +277,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
-            } else {
+            } else if (methodName.equals("getDeviceInfo")) {
+                getDeviceInfo(result);
+            }  else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -689,5 +691,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
                 .setDeniedAction(o -> ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT))
                 .setGrantedAction(o -> mLocationManager.requestLocationUpdates(request, tencentLocationListener)).start();
+    }
+
+    private void getDeviceInfo(Result result){
+        Map<String, Object> map = new HashMap<>();
+        map.put("deviceId", CommonBase.getDeviceId());
+        result.success(map);
     }
 }
