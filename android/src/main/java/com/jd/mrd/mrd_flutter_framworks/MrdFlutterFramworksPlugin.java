@@ -279,7 +279,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
                 map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
                 result.success(map);
-            } else {
+            } else if (methodName.equals("getDeviceInfo")) {
+                getDeviceInfo(result);
+            }  else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -696,30 +698,37 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .setGrantedAction(o -> mLocationManager.requestLocationUpdates(request, tencentLocationListener)).start();
     }
 
+
     private void openFeedbackPage(Result result){
         mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
         result.success(true);
     }
 
-    private void getFeedbackStatistics(Result result){
-        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener(){
+    private void getFeedbackStatistics(Result result) {
+        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
             @Override
             public void onSuccess(String s) {
-                android.util.Log.v("qiao","==onSuccess===qiao==s="+s);
-                Map<String,Object> mapResult = new HashMap<>();
-                mapResult.put("code",1);
-                mapResult.put("unreadReplyCount",s);
+                android.util.Log.v("qiao", "==onSuccess===qiao==s=" + s);
+                Map<String, Object> mapResult = new HashMap<>();
+                mapResult.put("code", 1);
+                mapResult.put("unreadReplyCount", s);
                 result.success(mapResult);
             }
 
             @Override
             public void onFailure(Throwable throwable) {
-                android.util.Log.v("qiao","==onFailure===qiao===");
-                Map<String,Object> mapResult = new HashMap<>();
-                mapResult.put("code",0);
-                mapResult.put("unreadReplyCount","");
+                android.util.Log.v("qiao", "==onFailure===qiao===");
+                Map<String, Object> mapResult = new HashMap<>();
+                mapResult.put("code", 0);
+                mapResult.put("unreadReplyCount", "");
                 result.success(mapResult);
             }
         });
+    }
+    
+    private void getDeviceInfo(Result result){
+        Map<String, Object> map = new HashMap<>();
+        map.put("deviceId", CommonBase.getDeviceId());
+        result.success(map);
     }
 }
