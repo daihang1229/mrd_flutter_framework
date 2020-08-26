@@ -17,6 +17,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
+import com.google.gson.Gson;
 import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
@@ -709,9 +710,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             @Override
             public void onSuccess(String s) {
                 android.util.Log.v("qiao", "==onSuccess===qiao==s=" + s);
+                Gson gson = new Gson();
+                HashMap<String,Object> map = gson.fromJson(s,HashMap.class);
+                HashMap<String,Object> datamap = (HashMap)map.get("data");
+                String unreadReplyCount = "0";
+                if(datamap.containsKey("unreadReplyCount")) {
+                    unreadReplyCount = datamap.get("unreadReplyCount").toString();
+                }
+                android.util.Log.v("qiao", "==onSuccess===qiao==unreadReplyCount=" + unreadReplyCount);
                 Map<String, Object> mapResult = new HashMap<>();
                 mapResult.put("code", 1);
-                mapResult.put("unreadReplyCount", s);
+                mapResult.put("unreadReplyCount", unreadReplyCount);
                 result.success(mapResult);
             }
 
