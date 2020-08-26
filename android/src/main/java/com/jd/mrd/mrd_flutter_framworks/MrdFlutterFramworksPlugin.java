@@ -715,7 +715,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 Map<String,Object> datamap = (Map)map.get("data");
                 String unreadReplyCount = "0";
                 if(datamap.containsKey("unreadReplyCount")) {
-                    unreadReplyCount = datamap.get("unreadReplyCount").toString();
+                    try {
+                        unreadReplyCount = (int)datamap.get("unreadReplyCount") +"";
+                    } catch (Exception e) {
+                        unreadReplyCount = "0";
+                        e.printStackTrace();
+                    }
                 }
                 android.util.Log.v("qiao", "==onSuccess===qiao==unreadReplyCount=" + unreadReplyCount);
                 Map<String, Object> mapResult = new HashMap<>();
