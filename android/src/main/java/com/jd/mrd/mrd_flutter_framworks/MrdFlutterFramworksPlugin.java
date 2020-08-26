@@ -715,8 +715,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 Map<String,Object> datamap = (Map)map.get("data");
                 String unreadReplyCount = "0";
                 if(datamap.containsKey("unreadReplyCount")) {
+                    Integer integer = new Integer(0);
                     try {
-                        unreadReplyCount = (int)datamap.get("unreadReplyCount") +"";
+                        unreadReplyCount = ((Double)datamap.get("unreadReplyCount")).intValue() +"";
                     } catch (Exception e) {
                         unreadReplyCount = "0";
                         e.printStackTrace();
