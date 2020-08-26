@@ -711,8 +711,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onSuccess(String s) {
                 android.util.Log.v("qiao", "==onSuccess===qiao==s=" + s);
                 Gson gson = new Gson();
-                HashMap<String,Object> map = gson.fromJson(s,HashMap.class);
-                HashMap<String,Object> datamap = (HashMap)map.get("data");
+                Map<String,Object> map = gson.fromJson(s,Map.class);
+                Map<String,Object> datamap = (Map)map.get("data");
                 String unreadReplyCount = "0";
                 if(datamap.containsKey("unreadReplyCount")) {
                     unreadReplyCount = datamap.get("unreadReplyCount").toString();
