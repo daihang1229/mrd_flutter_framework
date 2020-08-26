@@ -281,6 +281,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(map);
             } else if (methodName.equals("getDeviceInfo")) {
                 getDeviceInfo(result);
+            } else if (methodName.equals("getFeedbackCount")) {
+                getFeedbackStatistics(result);
             }  else {
                 result.notImplemented();
             }
@@ -324,8 +326,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 openMapPage(call, result);
             } else if (methodName.equals("uploadAddress")) {
                 uploadAddress(call, result);
-            } else if (methodName.equals("getFeedbackCount")) {
-                getFeedbackStatistics(result);
             } else {
                 result.notImplemented();
             }
