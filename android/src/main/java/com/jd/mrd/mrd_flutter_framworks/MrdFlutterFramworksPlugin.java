@@ -665,6 +665,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
                 final HashMap<String, Object> hashMap = new HashMap<>();
+                android.util.Log.v("qiao","========qiao===onLocationChanged==error="+error);
                 if (error == TencentLocation.ERROR_OK) {
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
@@ -685,7 +686,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-
+                android.util.Log.v("qiao","========qiao===onStatusUpdate==error=");
             }
         };
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
