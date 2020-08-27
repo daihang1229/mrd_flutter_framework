@@ -684,8 +684,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-                hashMap.put("code", 0);
-                result.success(hashMap);
+                android.util.Log.v("qiao","========qiao===onStatusUpdate==s="+s+"===i="+i+"===s1="+s1);
+//                hashMap.put("code", 0);
+//                result.success(hashMap);
             }
         };
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
