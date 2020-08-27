@@ -660,12 +660,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .create()
                 .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME)
                 .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
-
+        final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
-                final HashMap<String, Object> hashMap = new HashMap<>();
-                android.util.Log.v("qiao","========qiao===onLocationChanged==error="+error);
                 if (error == TencentLocation.ERROR_OK) {
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
@@ -686,7 +684,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-                android.util.Log.v("qiao","========qiao===onStatusUpdate==error=");
+                hashMap.put("code", 0);
+                result.success(hashMap);
             }
         };
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
