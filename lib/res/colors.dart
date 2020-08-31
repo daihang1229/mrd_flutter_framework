@@ -53,6 +53,7 @@ class Colours {
   static const Color bg_fff2f2f2 = Color(0xfff2f2f2);
   static const Color bg_ff707084 = Color(0xff707084);
   static const Color bg_fffff4db = Color(0xffFFF4DB);
+  static const Color bg_ffffe6d5 = Color(0xffFFE6D5);
 
   ///背景颜色end
 
