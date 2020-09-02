@@ -659,8 +659,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if(isTest) {
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
-            hashMap.put("lat", "39.90");
-            hashMap.put("lng", "116.38");
+            hashMap.put("lat", 39.90);
+            hashMap.put("lng", 116.38);
             hashMap.put("address", "北京天安门");
             result.success(hashMap);
             return;
