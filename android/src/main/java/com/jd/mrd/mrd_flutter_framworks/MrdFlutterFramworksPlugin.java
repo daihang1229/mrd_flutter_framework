@@ -656,6 +656,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取定位--连续定位
     public static void requestLocation(MethodCall call, Result result) {
+        if(isTest) {
+            HashMap<String, Object> hashMap = new HashMap<>();
+            hashMap.put("code", 1);
+            hashMap.put("lat", "39.90");
+            hashMap.put("lng", "116.38");
+            hashMap.put("address", "北京天安门");
+            result.success(hashMap);
+            return;
+        }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
         mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
@@ -726,6 +735,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void getFeedbackStatistics(Result result) {
+        if(isTest) {
+            Map<String, Object> mapResult = new HashMap<>();
+            mapResult.put("code", 1);
+            mapResult.put("unreadReplyCount", "0");
+            result.success(mapResult);
+            return;
+        }
         FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
             @Override
             public void onSuccess(String s) {
