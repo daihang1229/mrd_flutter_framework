@@ -666,11 +666,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .create()
                 .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME)
                 .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
-
+        final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
-                final HashMap<String, Object> hashMap = new HashMap<>();
+                android.util.Log.v("qiao","========qiao===onLocationChanged==s="+s+"===error="+error);
                 if (error == TencentLocation.ERROR_OK) {
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
@@ -686,17 +686,37 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 } else {
                     hashMap.put("code", 0);
                 }
+                mLocationManager.removeUpdates(this);
                 result.success(hashMap);
             }
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-
+                android.util.Log.v("qiao","========qiao===onStatusUpdate==s="+s+"===i="+i+"===s1="+s1);
+//                if (TencentLocationListener.CELL.equals(s)) {
+//
+//                } else if (TencentLocationListener.GPS.equals(s)) {
+//
+//                } else if (TencentLocationListener.WIFI.equals(s)) {
+//
+//                } else {
+//                   hashMap.put("code", 0);
+//                   result.success(hashMap);
+//                }
+//                hashMap.put("code", 0);
+//                result.success(hashMap);
             }
         };
         JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
                 .setDeniedAction(o -> ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT))
-                .setGrantedAction(o -> mLocationManager.requestLocationUpdates(request, tencentLocationListener)).start();
+                .setGrantedAction(o -> {
+                    int code = mLocationManager.requestLocationUpdates(request, tencentLocationListener);
+                    android.util.Log.v("qiao","========qiao==huidiao===code="+code);
+                    if (code != 0) {
+                        hashMap.put("code", 0);
+                        result.success(hashMap);
+                    }
+                }).start();
     }
 
 
