@@ -97,6 +97,10 @@ dependencies:
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.1.6
+  #https://pub.flutter-io.cn/packages/city_pickers
+  city_pickers: 0.1.30
+  #https://pub.flutter-io.cn/packages/load
+  load: 0.1.6
       
 dev_dependencies:
   flutter_test:
