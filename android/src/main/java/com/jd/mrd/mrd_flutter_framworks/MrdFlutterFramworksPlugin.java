@@ -668,7 +668,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         HashMap<String, Object> arguments = call.arguments();
-        if(arguments.containsKey("openDialog")) {
+        if(arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
             IS_FIRST_HINT_LOCATION_DIALOG = (boolean)arguments.get("openDialog");
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
