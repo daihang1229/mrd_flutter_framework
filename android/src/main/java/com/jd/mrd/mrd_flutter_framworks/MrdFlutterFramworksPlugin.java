@@ -714,6 +714,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(hashMap);
                     }
                 } else if (TencentLocationListener.WIFI.equals(s)) {
+                    if (i == TencentLocationListener.STATUS_LOCATION_SWITCH_OFF) {
+                        mLocationManager.removeUpdates(this);
+                        hashMap.put("code", 0);
+                        result.success(hashMap);
+                    }
                 } else {
                     mLocationManager.removeUpdates(this);
                    hashMap.put("code", 0);
