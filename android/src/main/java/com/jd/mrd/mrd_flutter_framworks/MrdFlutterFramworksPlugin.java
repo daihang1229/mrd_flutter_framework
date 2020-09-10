@@ -667,6 +667,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(hashMap);
             return;
         }
+        HashMap<String, Object> arguments = call.arguments();
+        if(arguments.containsKey("openDialog")) {
+            IS_FIRST_HINT_LOCATION_DIALOG = (boolean)arguments.get("openDialog");
+        }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
         mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
