@@ -710,7 +710,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onStatusUpdate(String s, int i, String s1) {
                 android.util.Log.v("qiao","========qiao===onStatusUpdate==s="+s+"===i="+i+"===s1="+s1);
                 if (TencentLocationListener.CELL.equals(s)) {
-
+                    if (i == TencentLocationListener.STATUS_DENIED) {
+                        mLocationManager.removeUpdates(this);
+                        hashMap.put("code", 0);
+                        result.success(hashMap);
+                    }
                 } else if (TencentLocationListener.GPS.equals(s)) {
                     if (i == TencentLocationListener.STATUS_DISABLED) {
                         mLocationManager.removeUpdates(this);
