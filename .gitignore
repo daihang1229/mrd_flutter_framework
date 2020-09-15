@@ -70,3 +70,8 @@ build/
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 /pubspec.lock
+/example/pubspec.lock
+/example/.flutter-plugins
+/example/.flutter-plugins-dependencies
+/example/.flutter-plugins-dependencies~origin_master
+/pubspec.lock~origin_master
