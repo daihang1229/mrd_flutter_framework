@@ -35,7 +35,7 @@ class JDDialogCommonUtils {
               ),
               actions: showLeftBtn
                   ? <Widget>[
-                      CupertinoDialogAction(
+                      JDCupertinoDialogAction(
                         child: Text(
                           btn1String,
                           style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
@@ -47,7 +47,7 @@ class JDDialogCommonUtils {
                           }
                         },
                       ),
-                      CupertinoDialogAction(
+                      JDCupertinoDialogAction(
                         child: Text(btn2String,
                             style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,
@@ -59,7 +59,7 @@ class JDDialogCommonUtils {
                       )
                     ]
                   : <Widget>[
-                      CupertinoDialogAction(
+                      JDCupertinoDialogAction(
                         child: Text(btn2String,
                             style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,

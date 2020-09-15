@@ -1,14 +1,21 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-05-09 17:37:46
+/// LastEditTime: 2020-05-09 17:43:05
+/// FilePath: /mrd_flutter_framworks/lib/widget/jd_dialog_widget.dart
+/// Description: 
+///
 // Copyright 2017 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-part of jd.mrd_flutter_frameworks;
+
 //import 'dart:math' as math;
 //import 'dart:ui' show ImageFilter;
 //
-//import 'package:flutter/cupertino.dart';
 //import 'package:flutter/foundation.dart';
 //import 'package:flutter/rendering.dart';
 //import 'package:flutter/widgets.dart';
+part of jd.mrd_flutter_frameworks;
 
 // TODO(abarth): These constants probably belong somewhere more general.
 
@@ -42,14 +49,14 @@ const TextStyle _kCupertinoDialogActionStyle = TextStyle(
 // iOS dialogs have a normal display width and another display width that is
 // used when the device is in accessibility mode. Each of these widths are
 // listed below.
- double _kCupertinoDialogWidth = 270.0.w;
- double _kAccessibilityCupertinoDialogWidth = 310.0.w;
+double _kCupertinoDialogWidth = 270.0.w;
+double _kAccessibilityCupertinoDialogWidth = 310.0.w;
 
 const double _kBlurAmount = 20.0;
- double _kEdgePadding = 20.0.w;
- double _kMinButtonHeight = 45.0.w;
- double _kMinButtonFontSize = 10.0.w;
- double _kDialogCornerRadius = 14.0.w;
+double _kEdgePadding = 20.0.w;
+double _kMinButtonHeight = 45.0.w;
+double _kMinButtonFontSize = 10.0.w;
+double _kDialogCornerRadius = 14.0.w;
 const double _kDividerThickness = 0.5;
 
 // A translucent color that is painted on top of the blurred backdrop as the
@@ -231,7 +238,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
           builder: (BuildContext context, BoxConstraints constraints) {
             return AnimatedPadding(
               padding: MediaQuery.of(context).viewInsets +
-                   EdgeInsets.symmetric(horizontal: 40.0.w, vertical: 24.0.w),
+                  EdgeInsets.symmetric(horizontal: 40.0.w, vertical: 24.0.w),
               duration: insetAnimationDuration,
               curve: insetAnimationCurve,
               child: MediaQuery.removeViewInsets(
@@ -242,7 +249,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
                 context: context,
                 child: Center(
                   child: Container(
-                    margin:  EdgeInsets.symmetric(vertical: _kEdgePadding),
+                    margin: EdgeInsets.symmetric(vertical: _kEdgePadding),
                     width: isInAccessibilityMode
                         ? _kAccessibilityCupertinoDialogWidth
                         : _kCupertinoDialogWidth,
@@ -379,7 +386,7 @@ class _CupertinoDialogRenderWidget extends RenderObjectWidget {
   @override
   RenderObject createRenderObject(BuildContext context) {
     return _RenderCupertinoDialog(
-      dividerThickness: _kDividerThickness,
+      dividerThickness: _kDividerThickness / MediaQuery.of(context).devicePixelRatio,
       isInAccessibilityMode: _isInAccessibilityMode(context),
 //      dividerColor: CupertinoDynamicColor.resolve(CupertinoColors.separator, context),
       dividerColor: Color(0xffD9D9D9),
@@ -961,7 +968,7 @@ class _CupertinoAlertActionSectionState extends State<_CupertinoAlertActionSecti
         controller: widget.scrollController,
         child: _CupertinoDialogActionsRenderWidget(
           actionButtons: interactiveButtons,
-          dividerThickness: _kDividerThickness,
+          dividerThickness: _kDividerThickness / devicePixelRatio,
         ),
       ),
     );
@@ -1018,7 +1025,7 @@ class _PressableActionButtonState extends State<_PressableActionButton> {
 // _ActionButtonParentData. _ActionButtonParentDataWidget is responsible for
 // updating the pressed state of an _ActionButtonParentData based on the
 // incoming [isPressed] property.
-class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogActionsRenderWidget> {
+class _ActionButtonParentDataWidget extends ParentDataWidget<_ActionButtonParentData> {
   const _ActionButtonParentDataWidget({
     Key key,
     this.isPressed,
@@ -1040,6 +1047,9 @@ class _ActionButtonParentDataWidget extends ParentDataWidget<_CupertinoDialogAct
         targetParent.markNeedsPaint();
     }
   }
+
+  @override
+  Type get debugTypicalAncestorWidgetClass => _CupertinoDialogActionsRenderWidget;
 }
 
 // ParentData applied to individual action buttons that report whether or not
@@ -1218,7 +1228,7 @@ class JDCupertinoDialogAction extends StatelessWidget {
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: ConstrainedBox(
-        constraints:  BoxConstraints(
+        constraints: BoxConstraints(
           minHeight: _kMinButtonHeight,
         ),
         child: Container(

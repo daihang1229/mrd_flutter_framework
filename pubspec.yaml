@@ -11,7 +11,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  flutter_cupertino_date_picker: 1.0.12
+  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
+  flutter_cupertino_date_picker: 1.0.24
 
   flutter_network:
     hosted:
