@@ -719,7 +719,7 @@ packages:
       name: pull_to_refresh
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.5.7"
+    version: "1.6.1"
   qr:
     dependency: transitive
     description:
