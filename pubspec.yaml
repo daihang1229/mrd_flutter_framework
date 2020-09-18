@@ -5,20 +5,20 @@ author:
 homepage: http://coding.jd.com/xufan65/mrd_flutter_framworks/
 
 environment:
-  sdk: ">=2.6.0 <3.0.0"
+  sdk: ">=2.8.0 <3.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-  flutter_cupertino_date_picker: 1.0.24
+  flutter_cupertino_date_picker: 1.0.26+2
 
   flutter_network:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
-    version: 0.0.4+11
+    version: 0.0.4+18
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
@@ -57,10 +57,10 @@ dependencies:
     hosted:
       name: stone_flutter_code_scanner
       url: http://pub.jd.com
-    version: 1.0.1+7
+    version: 2.0.0+4
 
   #https://pub.flutter-io.cn/packages/vibration
-  vibration: 1.4.0
+  vibration: 1.5.0
 
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: 1.1.1
@@ -71,29 +71,29 @@ dependencies:
   #https://pub.flutter-io.cn/packages/flutter_swiper
   flutter_swiper: 1.1.6
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
-  gzx_dropdown_menu: 1.0.3
+  gzx_dropdown_menu: 2.1.0
   #https://github.com/lukef/qr.flutter
   qr_flutter: 3.2.0
   # 工具类 https://github.com/Sky24n/common_utils
   common_utils: 1.2.1
   # 工具类 https://github.com/Sky24n/flustars
-  flustars: 0.3.2
+  flustars: 0.3.3
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  permission_handler: 4.4.0
+  permission_handler: 5.0.1+1
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
-  encrypt: 4.0.0
+  encrypt: 4.0.3
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
-  flutter_screenutil: 1.1.0
+  flutter_screenutil: 2.3.1
   #https://pub.flutter-io.cn/packages/flutter_html
   flutter_html: 0.11.1
   #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
-  scrollable_positioned_list: 0.1.6
+  scrollable_positioned_list: 0.1.7
   #https://pub.flutter-io.cn/packages/city_pickers
-  city_pickers: 0.1.30
+  city_pickers: 0.2.0
   #https://pub.flutter-io.cn/packages/load
   load: 0.1.6
       
