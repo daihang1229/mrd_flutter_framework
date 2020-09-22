@@ -24,7 +24,7 @@ import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-import com.jd.mrd.jdhelp.base.util.TTSUtil;
+import com.jd.mrd.jdhelp.base.util.SystemTTS;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
@@ -97,6 +97,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
     //是否是第一次弹出提示申请定位权限框
     private static boolean IS_FIRST_HINT_LOCATION_DIALOG = true;
+
     /**
      * Plugin registration.
      */
@@ -286,7 +287,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 getDeviceInfo(result);
             } else if (methodName.equals("getFeedbackCount")) {
                 getFeedbackStatistics(result);
-            }  else {
+            } else {
                 result.notImplemented();
             }
         } else if (methodName.startsWith("show")) {
@@ -337,7 +338,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void speakStop(MethodCall call, Result result) {
-        TTSUtil.stop();
+        SystemTTS.stop();
         result.success(true);
     }
 
@@ -345,7 +346,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
         if (!TextUtils.isEmpty(text)) {
-            TTSUtil.speak(text);
+            SystemTTS.speak(text);
         }
         result.success(true);
     }
@@ -658,7 +659,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取定位--连续定位
     public static void requestLocation(MethodCall call, Result result) {
-        if(isTest) {
+        if (isTest) {
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
             hashMap.put("lat", 39.90);
@@ -668,8 +669,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         HashMap<String, Object> arguments = call.arguments();
-        if(arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
-            IS_FIRST_HINT_LOCATION_DIALOG = (boolean)arguments.get("openDialog");
+        if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
+            IS_FIRST_HINT_LOCATION_DIALOG = (boolean) arguments.get("openDialog");
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
@@ -686,7 +687,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
-                android.util.Log.v("qiao","========qiao===onLocationChanged==s="+s+"===error="+error);
+                android.util.Log.v("qiao", "========qiao===onLocationChanged==s=" + s + "===error=" + error);
                 if (error == TencentLocation.ERROR_OK) {
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
@@ -708,7 +709,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-                android.util.Log.v("qiao","========qiao===onStatusUpdate==s="+s+"===i="+i+"===s1="+s1);
+                android.util.Log.v("qiao", "========qiao===onStatusUpdate==s=" + s + "===i=" + i + "===s1=" + s1);
                 if (TencentLocationListener.CELL.equals(s)) {
                     if (i == TencentLocationListener.STATUS_DENIED) {
                         mLocationManager.removeUpdates(this);
@@ -729,8 +730,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                 } else {
                     mLocationManager.removeUpdates(this);
-                   hashMap.put("code", 0);
-                   result.success(hashMap);
+                    hashMap.put("code", 0);
+                    result.success(hashMap);
                 }
             }
         };
@@ -751,13 +752,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
 
-    private void openFeedbackPage(Result result){
+    private void openFeedbackPage(Result result) {
         mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
         result.success(true);
     }
 
     private void getFeedbackStatistics(Result result) {
-        if(isTest) {
+        if (isTest) {
             Map<String, Object> mapResult = new HashMap<>();
             mapResult.put("code", 1);
             mapResult.put("unreadReplyCount", "0");
@@ -768,13 +769,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             @Override
             public void onSuccess(String s) {
                 Gson gson = new Gson();
-                Map<String,Object> map = gson.fromJson(s,Map.class);
-                Map<String,Object> datamap = (Map)map.get("data");
+                Map<String, Object> map = gson.fromJson(s, Map.class);
+                Map<String, Object> datamap = (Map) map.get("data");
                 String unreadReplyCount = "0";
-                if(datamap.containsKey("unreadReplyCount")) {
+                if (datamap.containsKey("unreadReplyCount")) {
                     Integer integer = new Integer(0);
                     try {
-                        unreadReplyCount = ((Double)datamap.get("unreadReplyCount")).intValue() +"";
+                        unreadReplyCount = ((Double) datamap.get("unreadReplyCount")).intValue() + "";
                     } catch (Exception e) {
                         unreadReplyCount = "0";
                         e.printStackTrace();
@@ -795,8 +796,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         });
     }
-    
-    private void getDeviceInfo(Result result){
+
+    private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
         map.put("deviceId", TextUtils.isEmpty(CommonBase.getRsn()) ? CommonBase.getPhoneNumber() : CommonBase.getRsn());
         result.success(map);
