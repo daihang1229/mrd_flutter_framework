@@ -58,12 +58,6 @@ dependencies:
       url: http://pub.jd.com
     version: 1.0.1+7
 
-  #https://coding.jd.com/qiaojiuyuan/assets_audio_player_flutter/
-  assets_audio_player:
-    git:
-      url: https://coding.jd.com/qiaojiuyuan/assets_audio_player_flutter.git
-      ref: master
-
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.4.0
 
