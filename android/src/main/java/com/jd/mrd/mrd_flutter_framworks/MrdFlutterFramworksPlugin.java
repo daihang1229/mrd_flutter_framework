@@ -24,7 +24,7 @@ import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-import com.jd.mrd.jdhelp.base.util.SystemTTS;
+import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
@@ -338,7 +338,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void speakStop(MethodCall call, Result result) {
-        SystemTTS.stop();
+        TTSUtil.stop();
         result.success(true);
     }
 
@@ -346,7 +346,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
         if (!TextUtils.isEmpty(text)) {
-            SystemTTS.speak(text);
+            TTSUtil.speak(text);
         }
         result.success(true);
     }
