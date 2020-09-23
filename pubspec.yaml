@@ -52,12 +52,19 @@ dependencies:
       url: http://pub.jd.com
     version: 1.0.0+1
 
-  #https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
+  # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
     hosted:
       name: stone_flutter_code_scanner
       url: http://pub.jd.com
     version: 2.0.0+4
+
+  #分享 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/share.html
+  jdf_share_plugin:
+    hosted:
+      name: jdf_share_plugin
+      url: http://pub.jd.com
+    version: ^1.0.0
 
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.5.0
@@ -96,7 +103,7 @@ dependencies:
   city_pickers: 0.2.0
   #https://pub.flutter-io.cn/packages/load
   load: 0.1.6
-      
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
