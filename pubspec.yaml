@@ -59,12 +59,12 @@ dependencies:
       url: http://pub.jd.com
     version: 2.0.0+4
 
-  #分享 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/share.html
-  jdf_share_plugin:
-    hosted:
-      name: jdf_share_plugin
-      url: http://pub.jd.com
-    version: ^1.0.0
+#  #分享 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/share.html
+#  jdf_share_plugin:
+#    hosted:
+#      name: jdf_share_plugin
+#      url: http://pub.jd.com
+#    version: ^1.0.0
 
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.5.0
