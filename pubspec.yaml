@@ -59,13 +59,6 @@ dependencies:
       url: http://pub.jd.com
     version: 2.0.0+4
 
-#  #分享 http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/share.html
-  jdf_share_plugin:
-    hosted:
-      name: jdf_share_plugin
-      url: http://pub.jd.com
-    version: ^1.0.0
-
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.5.0
 
@@ -103,6 +96,8 @@ dependencies:
   city_pickers: 0.2.0
   #https://pub.flutter-io.cn/packages/load
   load: 0.1.6
+  #分享https://pub.flutter-io.cn/packages/wechat_kit
+  wechat_kit: 1.1.2
 
 dev_dependencies:
   flutter_test:
