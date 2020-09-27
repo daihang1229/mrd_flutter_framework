@@ -5,6 +5,7 @@ class JDDialogCommonUtils {
   static void showCommontDialog(
     BuildContext context,
     String content, {
+    RichText contentRichWidget,  
     String title,
     String btn1String = "取消",
     String btn2String = "确定",
@@ -30,7 +31,7 @@ class JDDialogCommonUtils {
                 child: contentWidget == null
                     ? _content.isEmpty
                         ? Container()
-                        : Text(_content, style: TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
+                        : contentRichWidget!=null? contentRichWidget: Text(_content, style: TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
                     : contentWidget,
               ),
               actions: showLeftBtn
