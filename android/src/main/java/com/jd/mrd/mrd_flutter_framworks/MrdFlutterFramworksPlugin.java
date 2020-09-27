@@ -687,7 +687,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
             public void onLocationChanged(TencentLocation location, int error, String s) {
-                android.util.Log.v("qiao", "========qiao===onLocationChanged==s=" + s + "===error=" + error);
                 if (error == TencentLocation.ERROR_OK) {
                     double latitude = location.getLatitude();
                     double longitude = location.getLongitude();
@@ -709,7 +708,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
             @Override
             public void onStatusUpdate(String s, int i, String s1) {
-                android.util.Log.v("qiao", "========qiao===onStatusUpdate==s=" + s + "===i=" + i + "===s1=" + s1);
                 if (TencentLocationListener.CELL.equals(s)) {
                     if (i == TencentLocationListener.STATUS_DENIED) {
                         mLocationManager.removeUpdates(this);
