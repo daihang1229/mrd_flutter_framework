@@ -96,8 +96,8 @@ dependencies:
   city_pickers: 0.2.0
   #https://pub.flutter-io.cn/packages/load
   load: 0.1.6
-  #分享https://pub.flutter-io.cn/packages/wechat_kit
-  wechat_kit: 1.1.2
+  #分享 https://github.com/OpenFlutter/fluwx
+  fluwx: 2.3.0
 
 dev_dependencies:
   flutter_test:
