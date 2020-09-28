@@ -11,6 +11,7 @@ class Colours {
   ///背景颜色start
   static const Color bg_white = Colors.white;
   static const Color bg_fff6f6f6 = Color(0xfff6f6f6);
+  static const Color bg_fff9f9f9 = Color(0xfff9f9f9);
   static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);
   static const Color bg_ffffeeec = Color(0xffffeeec);
   static const Color bg_fffff1e4 = Color(0xfffff1e4);
