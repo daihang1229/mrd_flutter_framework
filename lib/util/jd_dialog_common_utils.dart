@@ -37,11 +37,14 @@ class JDDialogCommonUtils {
                         ? Container()
                         : contentRichWidget != null
                             ? contentRichWidget
-                            : Text(_content,
+                            : Text(
+                                _content,
                                 style: TextStyle(
                                     fontSize: FontSize.font_ssp14,
                                     color: Colours.text_ff404040,
-                                    fontWeight: FontWeight.normal))
+                                    fontWeight: FontWeight.normal,
+                                    height: 1.5.w),
+                              )
                     : contentWidget,
               ),
               actions: showLeftBtn
