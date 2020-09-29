@@ -24,14 +24,11 @@ class JDDialogCommonUtils {
               title: titleWidget == null
                   ? _title.isEmpty
                       ? Container()
-                      : Text(
-                          _title,
+                      : Text(_title,
                           style: TextStyle(
-                            fontSize: FontSize.font_ssp16,
-                            color: Colours.text_ff404040,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
+                              fontSize: FontSize.font_ssp16,
+                              color: Colours.text_ff404040,
+                              fontWeight: FontWeight.bold))
                   : titleWidget,
               content: Padding(
                 padding: EdgeInsets.only(top: 20.0.w),
@@ -40,14 +37,11 @@ class JDDialogCommonUtils {
                         ? Container()
                         : contentRichWidget != null
                             ? contentRichWidget
-                            : Text(
-                                _content,
+                            : Text(_content,
                                 style: TextStyle(
-                                    fontSize: FontSize.font_ssp16,
+                                    fontSize: FontSize.font_ssp14,
                                     color: Colours.text_ff404040,
-                                    fontWeight: FontWeight.w400,
-                                    height: 1.5.w),
-                              )
+                                    fontWeight: FontWeight.normal))
                     : contentWidget,
               ),
               actions: showLeftBtn
