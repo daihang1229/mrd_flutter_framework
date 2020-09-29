@@ -5,7 +5,7 @@ class JDDialogCommonUtils {
   static void showCommontDialog(
     BuildContext context,
     String content, {
-    RichText contentRichWidget,  
+    RichText contentRichWidget,
     String title,
     String btn1String = "取消",
     String btn2String = "确定",
@@ -24,14 +24,30 @@ class JDDialogCommonUtils {
               title: titleWidget == null
                   ? _title.isEmpty
                       ? Container()
-                      : Text(_title, style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold))
+                      : Text(
+                          _title,
+                          style: TextStyle(
+                            fontSize: FontSize.font_ssp16,
+                            color: Colours.text_ff404040,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
                   : titleWidget,
               content: Padding(
                 padding: EdgeInsets.only(top: 20.0.w),
                 child: contentWidget == null
                     ? _content.isEmpty
                         ? Container()
-                        : contentRichWidget!=null? contentRichWidget: Text(_content, style: TextStyle(fontSize: FontSize.font_ssp14, color: Colours.text_ff404040, fontWeight: FontWeight.normal))
+                        : contentRichWidget != null
+                            ? contentRichWidget
+                            : Text(
+                                _content,
+                                style: TextStyle(
+                                    fontSize: FontSize.font_ssp16,
+                                    color: Colours.text_ff404040,
+                                    fontWeight: FontWeight.w400,
+                                    height: 1.5.w),
+                              )
                     : contentWidget,
               ),
               actions: showLeftBtn
@@ -39,7 +55,10 @@ class JDDialogCommonUtils {
                       JDCupertinoDialogAction(
                         child: Text(
                           btn1String,
-                          style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: FontSize.font_ssp16,
+                              color: Colours.text_ff404040,
+                              fontWeight: FontWeight.bold),
                         ),
                         isDefaultAction: true,
                         onPressed: () {
@@ -50,7 +69,10 @@ class JDDialogCommonUtils {
                       ),
                       JDCupertinoDialogAction(
                         child: Text(btn2String,
-                            style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                            style: TextStyle(
+                                fontSize: FontSize.font_ssp16,
+                                color: Colours.text_ffff483d,
+                                fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
@@ -62,7 +84,10 @@ class JDDialogCommonUtils {
                   : <Widget>[
                       JDCupertinoDialogAction(
                         child: Text(btn2String,
-                            style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                            style: TextStyle(
+                                fontSize: FontSize.font_ssp16,
+                                color: Colours.text_ffff483d,
+                                fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
@@ -74,7 +99,15 @@ class JDDialogCommonUtils {
         });
   }
 
-  static void showCommonThreeBtnDialog(BuildContext context,String title,String content,Function firstBtnCallBack,Function secondBtnCallBack,Function thirdBtnCallBack,{String firstBtnText = '批量',String secondBtnText = '仅此单',String thirdBtnText = '取消',Color firstBtnColor = Colours.text_ffff483d,Color secondBtnColor = Colours.text_ffff483d,Color thirdBtnColor = Colours.text_ff646464,bool clickBackGroundDismiss = true}){
+  static void showCommonThreeBtnDialog(BuildContext context, String title, String content,
+      Function firstBtnCallBack, Function secondBtnCallBack, Function thirdBtnCallBack,
+      {String firstBtnText = '批量',
+      String secondBtnText = '仅此单',
+      String thirdBtnText = '取消',
+      Color firstBtnColor = Colours.text_ffff483d,
+      Color secondBtnColor = Colours.text_ffff483d,
+      Color thirdBtnColor = Colours.text_ff646464,
+      bool clickBackGroundDismiss = true}) {
     showDialog<Null>(
         context: context, //BuildContext对象
         barrierDismissible: false,
