@@ -1,5 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
+/// Date: 2020-08-05 17:48:01
+/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
+/// Description: 
+///
+///
+/// Author: liyanjun43@jd.com
 /// Date: 2020-01-16 18:43:24
 /// LastEditTime: 2020-03-24 16:26:57
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
@@ -23,7 +29,7 @@ import 'package:package_info/package_info.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jdf_container_plugin/container/jdf_container.dart';
-// import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
