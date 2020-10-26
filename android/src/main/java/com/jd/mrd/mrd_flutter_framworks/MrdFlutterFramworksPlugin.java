@@ -317,6 +317,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             } else if (methodName.equals("checkAppVersions")) {
                 JDUpgradeUtil.checkUpdate(mActivity);
                 result.success(true);
+            } else if (methodName.equals("checkAppVersionsWithoutToast")) {
+                JDUpgradeUtil.checkUpdate(null);
+                result.success(true);
             } else if (methodName.equals("speak")) {
                 speak(call, result);
             } else if (methodName.equals("speakStop")) {
