@@ -19,7 +19,12 @@ dependencies:
       name: flutter_network
       url: http://pub.jd.com
     version: 0.0.4+18
-
+    
+  #jdflutter不维护 换自己的
+  jd_flutter_lifecycle_state:
+    git:
+      url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
+      ref: optv117
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
     git:
