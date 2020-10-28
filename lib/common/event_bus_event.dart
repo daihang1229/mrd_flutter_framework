@@ -1,10 +1,11 @@
 part of jd.mrd_flutter_frameworks;
+
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// LastEditTime: 2020-05-21 18:41:29
-/// FilePath: /individual_driver/lib/model/event_bus_event.dart
-/// Description: 
+/// LastEditTime: 2020-10-28 15:28:39
+/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
+/// Description:
 ///
 class EventBusEvent<T> {
   String id;
@@ -30,6 +31,13 @@ class SettleAccountTitleShowStateEvent extends EventBusEvent<dynamic> {
   static bool titleOffStage = false;
 
   SettleAccountTitleShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+/// 消息标题显示与隐藏
+class MessageListTitleShowStateEvent extends EventBusEvent<dynamic> {
+  static bool titleOffStage = false;
+
+  MessageListTitleShowStateEvent({String id, dynamic data}) : super(id, data);
 }
 
 ///点击去找货切换到找货列表页
