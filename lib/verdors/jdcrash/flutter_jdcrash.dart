@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:isolate';
 
@@ -6,10 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 class FlutterJDCrash {
-   FlutterJDCrash._();
+  FlutterJDCrash._();
 
-  static const MethodChannel _channel =
-      const MethodChannel('mrd_flutter_framworks');
+  static const MethodChannel _channel = const MethodChannel('mrd_flutter_framworks');
 
   ///异常上报
   static void postCatchedException<T>(
@@ -42,9 +40,9 @@ class FlutterJDCrash {
     // - https://api.dartlang.org/stable/1.24.2/dart-async/Zone-class.html
     // - https://www.dartlang.org/articles/libraries/zones
     // runZonedGuarded(body, onError);
-    runZoned<Future<Null>>(() async {
+     runZonedGuarded<Future<Null>>(() async {
       callback();
-    }, onError: (error, stackTrace) {
+    },  (error, stackTrace) {
       _filterAndUploadException(
         debugUpload,
         _isDebug,
@@ -53,6 +51,17 @@ class FlutterJDCrash {
         FlutterErrorDetails(exception: error, stack: stackTrace),
       );
     });
+    // runZoned<Future<Null>>(() async {
+    //   callback();
+    // }, onError: (error, stackTrace) {
+    //   _filterAndUploadException(
+    //     debugUpload,
+    //     _isDebug,
+    //     handler,
+    //     filterRegExp,
+    //     FlutterErrorDetails(exception: error, stack: stackTrace),
+    //   );
+    // });
   }
 
   static void _filterAndUploadException(
@@ -69,23 +78,15 @@ class FlutterJDCrash {
       filterRegExp,
       details,
     )) {
-      uploadException(
-          message: details.exception.toString(),
-          detail: details.stack.toString());
+      uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
 
-  static bool _filterException(
-      bool debugUpload,
-      bool _isDebug,
-      FlutterExceptionHandler handler,
-      String filterRegExp,
-      FlutterErrorDetails details) {
+  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler handler,
+      String filterRegExp, FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
     if (!debugUpload && _isDebug) {
-      handler == null
-          ? FlutterError.dumpErrorToConsole(details)
-          : handler(details);
+      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
     //异常过滤
@@ -110,5 +111,4 @@ class FlutterJDCrash {
     if (data != null) map.putIfAbsent("crash_data", () => data);
     await _channel.invokeMethod('postCatchedException', map);
   }
-
 }
