@@ -1,3 +1,10 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-10-30 18:11:05
+/// FilePath: /mrd_flutter_framworks/lib/verdors/jdcrash/flutter_jdcrash.dart
+/// Description: jdcrash
+///
+
 import 'dart:async';
 import 'dart:isolate';
 
