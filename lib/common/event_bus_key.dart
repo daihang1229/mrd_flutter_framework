@@ -1,9 +1,10 @@
 part of jd.mrd_flutter_frameworks;
+
 ///
 /// Author: xufan65@jd.com
 /// Date: 2019-11-29 18:20:46
-/// LastEditTime: 2020-05-29 17:08:28
-/// FilePath: /individual_driver/lib/common/event_bus_key.dart
+/// LastEditTime: 2020-10-30 16:22:51
+/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_key.dart
 /// Description:
 ///
 ///存放所有的eventBus的key值，防止重复注册
@@ -23,7 +24,6 @@ class EventBusKey {
   //点击去找货切换到找货列表页
   static final String goToFindGoodsListKey = 'goToFindGoodsListKey';
 
-
   //切换到任务列表页
   static final String goToTaskListKey = 'goToTaskListKey';
 
@@ -37,7 +37,7 @@ class EventBusKey {
   static final String refreshFirstPageTitleTextStyle = 'refreshFirstPageTitleTextStyle';
 
   //刷新首页新手引导按钮的显示与否
-  static final String refreshSimulateStatus= 'refreshSimulateStatus';
+  static final String refreshSimulateStatus = 'refreshSimulateStatus';
 
   //更新任务tabBar红点数
   static final String updateTaskTabRedCounttKey = 'updateTaskTabRedCounttKey';
@@ -46,7 +46,7 @@ class EventBusKey {
   //更新我的tabBar红点数
   static final String updateMineTabRedCounttKey = 'updateMineTabRedCounttKey';
 
-  //更换银行卡后刷新页面 
+  //更换银行卡后刷新页面
   static final String updateBankInfo = 'updateBankInfo';
 
   //登录态失效退出登录
@@ -54,4 +54,7 @@ class EventBusKey {
 
   //路线选择切换的event_key
   static final String selectPathListChange = 'selectPathListChange';
+
+  //消息全部已读
+  static final String messageChangetoAllReaded = 'messageChangetoAllReaded';
 }
