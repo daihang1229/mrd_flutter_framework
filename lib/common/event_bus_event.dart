@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// LastEditTime: 2020-10-28 15:28:39
+/// LastEditTime: 2020-10-29 18:22:47
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
 /// Description:
 ///
@@ -38,6 +38,13 @@ class MessageListTitleShowStateEvent extends EventBusEvent<dynamic> {
   static bool titleOffStage = false;
 
   MessageListTitleShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+/// 消息全部已读
+class MessageAllReadShowStateEvent extends EventBusEvent<dynamic> {
+  static bool titleOffStage = false;
+
+  MessageAllReadShowStateEvent({String id, dynamic data}) : super(id, data);
 }
 
 ///点击去找货切换到找货列表页
