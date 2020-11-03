@@ -16,10 +16,10 @@ class TextButton extends StatefulWidget {
   TextButton({this.textContent, this.onTapHandler, Key key}) : super(key: key);
 
   @override
-  _TextButton createState() => new _TextButton();
+  TextButtonState createState() => new TextButtonState();
 }
 
-class _TextButton extends State<TextButton> {
+class TextButtonState extends State<TextButton> {
   void _handleTap() {
     widget.onTapHandler();
   }
