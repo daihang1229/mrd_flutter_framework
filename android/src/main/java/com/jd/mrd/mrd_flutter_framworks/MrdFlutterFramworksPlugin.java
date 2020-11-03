@@ -297,41 +297,58 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
-            if (methodName.equals("track")) {
-                track(call, result);
-            } else if (methodName.equals("trackBeginPage")) {
-                trackPage(call, result, 1);
-            } else if (methodName.equals("trackEndPage")) {
-                trackPage(call, result, 2);
-            } else {
-                result.notImplemented();
+            switch (methodName) {
+                case "track":
+                    track(call, result);
+                    break;
+                case "trackBeginPage":
+                    trackPage(call, result, 1);
+                    break;
+                case "trackEndPage":
+                    trackPage(call, result, 2);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
             }
         } else {//不常用的放最后
-            if (methodName.equals("router")) {
-                router(call, result);
-            } else if (methodName.equals("logout")) {
-                logout(call, result);
-            } else if (methodName.equals("openFeedback")) {
+            switch (methodName) {
+                case "router":
+                    router(call, result);
+                    break;
+                case "logout":
+                    logout(call, result);
+                    break;
+                case "openFeedback":
 //                openFeedback(result);
-                openFeedbackPage(result);
-            } else if (methodName.equals("checkAppVersions")) {
-                JDUpgradeUtil.checkUpdate(true);
-                result.success(true);
-            } else if (methodName.equals("speak")) {
-                speak(call, result);
-            } else if (methodName.equals("speakStop")) {
-                speakStop(call, result);
-            } else if (methodName.equals("openPdf")) {
-                String url = call.argument("url");
-                openPdf(url, result);
-            } else if (methodName.equals("openOSSettingPage")) {
-                openOSSettingPage(result);
-            } else if (methodName.equals("openMapPage")) {
-                openMapPage(call, result);
-            } else if (methodName.equals("uploadAddress")) {
-                uploadAddress(call, result);
-            } else {
-                result.notImplemented();
+                    openFeedbackPage(result);
+                    break;
+                case "checkAppVersions":
+                    JDUpgradeUtil.checkUpdate(mActivity);
+                    result.success(true);
+                    break;
+                case "speak":
+                    speak(call, result);
+                    break;
+                case "speakStop":
+                    speakStop(call, result);
+                    break;
+                case "openPdf":
+                    String url = call.argument("url");
+                    openPdf(url, result);
+                    break;
+                case "openOSSettingPage":
+                    openOSSettingPage(result);
+                    break;
+                case "openMapPage":
+                    openMapPage(call, result);
+                    break;
+                case "uploadAddress":
+                    uploadAddress(call, result);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
             }
         }
 
@@ -392,9 +409,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
 
             Properties mProperties = new Properties();
-            Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-            while (iter.hasNext()) {
-                Map.Entry<String, Object> entry = iter.next();
+            for (Map.Entry<String, Object> entry : arguments.entrySet()) {
                 String key = entry.getKey();
                 if (!track_event_key.equals(key) && entry.getValue() != null) {
                     mProperties.put(key, entry.getValue());
