@@ -25,6 +25,7 @@ dependencies:
     git:
       url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
       ref: optv117
+
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
     git:
@@ -50,12 +51,12 @@ dependencies:
       url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
       ref: master
 
-  #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
-  jdf_cache_image_plugin:
-    hosted:
-      name: jdf_cache_image_plugin
-      url: http://pub.jd.com
-    version: 1.0.0+1
+#  #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
+#  jdf_cache_image_plugin:
+#    hosted:
+#      name: jdf_cache_image_plugin
+#      url: http://pub.jd.com
+#    version: 1.0.0+1
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
@@ -103,6 +104,8 @@ dependencies:
   fluwx: 2.3.0
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
   photo_view: 0.10.2
+  #图片加载
+  cached_network_image: 2.3.3
 
 dev_dependencies:
   flutter_test:
