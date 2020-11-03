@@ -15,8 +15,8 @@ dependencies:
     hosted:
       name: flutter_network
       url: http://pub.jd.com
-    version: 0.0.4+18
-    
+    version: 0.0.4+19
+
   #jdflutter不维护 换自己的
   jd_flutter_lifecycle_state:
     git:
@@ -36,7 +36,7 @@ dependencies:
       url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
       ref: master
 
- #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
+  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
   flutter_cupertino_date_picker:
     git:
       url: https://coding.jd.com/driverapp_project/flutter-cupertino-date-picker.git
@@ -54,22 +54,15 @@ dependencies:
       url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
       ref: master
 
-#  #图片  http://doc.jd.com/jd_flutter/incompany/JDFlutter/JDF_Container/image.html
-#  jdf_cache_image_plugin:
-#    hosted:
-#      name: jdf_cache_image_plugin
-#      url: http://pub.jd.com
-#    version: 1.0.0+1
-
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
     hosted:
       name: stone_flutter_code_scanner
       url: http://pub.jd.com
-    version: 2.0.0+4
+    version: 2.0.0+5
 
   #https://pub.flutter-io.cn/packages/vibration
-  vibration: 1.5.0
+  vibration: 1.7.1
 
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: 1.1.1
@@ -92,24 +85,22 @@ dependencies:
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler: 5.0.1+1
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
-  encrypt: 4.0.3
+  encrypt: 4.1.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
-  flutter_screenutil: 2.3.1
+  flutter_screenutil: 3.2.0
   #https://pub.flutter-io.cn/packages/flutter_html
   flutter_html: 0.11.1
   #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
-  scrollable_positioned_list: 0.1.7
+  scrollable_positioned_list: 0.1.8
   #https://pub.flutter-io.cn/packages/city_pickers
   city_pickers: 0.2.0
   #分享 https://github.com/OpenFlutter/fluwx
-  fluwx: 2.3.0
+  fluwx: 2.4.0
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
   photo_view: 0.10.2
-  # #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-  # flutter_cupertino_date_picker: 1.0.26+2
-  #图片加载
+  #图片加载 https://pub.flutter-io.cn/packages/cached_network_image
   cached_network_image: 2.3.3
 
 dev_dependencies:

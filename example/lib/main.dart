@@ -3,18 +3,20 @@
 /// Date: 2020-04-24 17:11:43
 /// LastEditTime: 2020-05-09 16:29:58
 /// FilePath: /mrd_flutter_framworks/example/lib/main.dart
-/// Description: 
+/// Description:
 ///
-import 'package:flutter/material.dart';
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 void main() => runApp(MyApp());
+
 class MyApp extends StatelessWidget {
-   JDBaseFrame jdBaseFrame;
+  JDBaseFrame jdBaseFrame;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -45,13 +47,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
   String _platformVersion = 'Unknown';
   JDBaseFrame jdBaseFrame;
+
   @override
   void initState() {
     super.initState();
     initPlatformState();
-    jdBaseFrame = new JDBaseFrame(this,() {
-
-    });
+    jdBaseFrame = new JDBaseFrame(this, () {});
     jdBaseFrame.showLoadingTranslucenceWidget();
     jdBaseFrame.showContentWidget();
   }
@@ -62,8 +63,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
 //      platformVersion = await MrdFlutterFramworks.platformVersion;
-    print('====qiao===${CommonChannel.pin}===');
-
+      print('====qiao===${CommonChannel.pin}===');
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -90,27 +90,25 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     ///初始化字体颜色适配 按照设计稿 375配置
-    FLUTTER_SCREENUTIL.ScreenUtil.init(context, width: 375);
+    FLUTTER_SCREENUTIL.ScreenUtil.init(context, designSize: Size(750, 1334));
 
-    return  Scaffold(
-        appBar: AppBar(
-          title: const Text('Plugin example app'),
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Plugin example app'),
+      ),
 //        body: Center(
 //          child: new ProgressView(),
 //        ),
-        body: jdBaseFrame.buidStateWidget(
-          new Container(
-            child: InkWell(
-              onTap: () => test(),
-              child: Text('点击测试'),
-            ),
-          )
+      body: jdBaseFrame.buidStateWidget(new Container(
+        child: InkWell(
+          onTap: () => test(),
+          child: Text('点击测试'),
         ),
+      )),
     );
   }
 
-  test(){
+  test() {
     print('12312');
     JDDialogCommonUtils.showCommontDialog(context, 'test');
   }
