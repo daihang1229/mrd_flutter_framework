@@ -11,9 +11,6 @@ dependencies:
   flutter:
     sdk: flutter
 
-  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-  flutter_cupertino_date_picker: 1.0.26+2
-
   flutter_network:
     hosted:
       name: flutter_network
@@ -104,6 +101,8 @@ dependencies:
   fluwx: 2.3.0
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
   photo_view: 0.10.2
+  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
+  flutter_cupertino_date_picker: 1.0.26+2
   #图片加载
   cached_network_image: 2.3.3
 
