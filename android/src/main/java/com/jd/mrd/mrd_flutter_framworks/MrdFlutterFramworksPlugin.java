@@ -22,7 +22,9 @@ import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
+import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
@@ -33,18 +35,20 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
+import com.jingdong.jdma.JDMaInterface;
+import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.jdma.minterface.MaInitCommonInfo;
+import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
 import com.tencent.map.geolocation.TencentLocationRequest;
-import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
@@ -368,16 +372,47 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
+    //页面埋点
     private void trackPage(MethodCall call, Result result, int startOrEnd) {
         try {
-            String page_name_key = "page_name";
             HashMap<String, Object> arguments = call.arguments();
-            String page_name = (String) arguments.get(page_name_key);
-            if (startOrEnd == 1) {
-                StatService.trackBeginPage(MrdApplication.getInstance(), page_name);
-            } else if (startOrEnd == 2) {
-                StatService.trackEndPage(MrdApplication.getInstance(), page_name);
-            }
+            String page_name = (String) arguments.get("page_name");
+
+            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
+            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
+            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
+            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
+            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
+            maInitCommonInfo.guid = CommonUtil.getRsn();
+            PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
+            pvInterfaceParam.page_id = page_name;
+            pvInterfaceParam.page_name = page_name;
+            pvInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
+            JDMaInterface.sendPvData(MrdApplication.getInstance(), maInitCommonInfo, pvInterfaceParam);
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
+    }
+
+    //事件埋点
+    private void track(MethodCall call, Result result) {
+        try {
+            HashMap<String, Object> arguments = call.arguments();
+            String track_event_key = (String) arguments.get("track_event_key");
+
+            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
+            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
+            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
+            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
+            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
+            maInitCommonInfo.guid = CommonUtil.getRsn();
+            ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
+            clickInterfaceParam.event_id = track_event_key;
+            clickInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
+            JDMaInterface.sendClickData(MrdApplication.getInstance(), maInitCommonInfo, clickInterfaceParam);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -400,27 +435,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
         UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
-        result.success(true);
-    }
-
-    private void track(MethodCall call, Result result) {
-        try {
-            String track_event_key = "track_event_key";
-            HashMap<String, Object> arguments = call.arguments();
-
-            Properties mProperties = new Properties();
-            for (Map.Entry<String, Object> entry : arguments.entrySet()) {
-                String key = entry.getKey();
-                if (!track_event_key.equals(key) && entry.getValue() != null) {
-                    mProperties.put(key, entry.getValue());
-                }
-            }
-            StatService.trackCustomKVEvent(MrdApplication.getInstance(), (String) arguments.get(track_event_key), mProperties);
-        } catch (Exception e) {
-            e.printStackTrace();
-            result.success(false);
-            return;
-        }
         result.success(true);
     }
 
