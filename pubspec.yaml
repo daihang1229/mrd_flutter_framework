@@ -101,6 +101,8 @@ dependencies:
   photo_view: 0.10.2
   #图片加载 https://pub.flutter-io.cn/packages/cached_network_image
   cached_network_image: 2.3.3
+  #图片合并 https://pub.flutter-io.cn/packages/merge_images
+  merge_images: 1.0.3
 
 dev_dependencies:
   flutter_test:
