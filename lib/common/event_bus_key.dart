@@ -3,8 +3,8 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: xufan65@jd.com
 /// Date: 2019-11-29 18:20:46
-/// LastEditTime: 2020-10-30 16:22:51
-/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_key.dart
+/// LastEditTime: 2020-11-05 17:55:22
+/// FilePath: /mrd_flutter_framworks/lib/common/event_bus_key.dart
 /// Description:
 ///
 ///存放所有的eventBus的key值，防止重复注册
@@ -57,4 +57,8 @@ class EventBusKey {
 
   //消息全部已读
   static final String messageChangetoAllReaded = 'messageChangetoAllReaded';
+
+      //原生给flutter发消息接收后中转的key
+  static final String driverappNativeToFlutter = 'driverappNativeToFlutter';
+
 }
