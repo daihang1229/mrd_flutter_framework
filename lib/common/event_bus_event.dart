@@ -86,3 +86,8 @@ class LoginOutEvent extends EventBusEvent<dynamic> {
 class UpdateSelectPathListEvent extends EventBusEvent<dynamic> {
   UpdateSelectPathListEvent({String id, dynamic data}) : super(id, data);
 }
+
+//原生给flutter发消息接收后中 转发的通知
+class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
+  DriverAppNativeToFlutterEvent({String id, EventSinkBean data}) : super(id, data);
+}

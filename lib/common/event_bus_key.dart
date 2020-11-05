@@ -54,4 +54,8 @@ class EventBusKey {
 
   //路线选择切换的event_key
   static final String selectPathListChange = 'selectPathListChange';
+
+      //原生给flutter发消息接收后中转的key
+  static final String driverappNativeToFlutter = 'driverappNativeToFlutter';
+
 }
