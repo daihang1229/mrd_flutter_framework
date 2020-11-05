@@ -55,6 +55,7 @@ part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
+part 'package:mrd_flutter_framworks/util/map_utils.dart';
 
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
