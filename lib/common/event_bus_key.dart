@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: xufan65@jd.com
 /// Date: 2019-11-29 18:20:46
-/// LastEditTime: 2020-11-10 18:32:23
+/// LastEditTime: 2020-11-10 18:33:38
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_key.dart
 /// Description:
 ///
@@ -60,4 +60,7 @@ class EventBusKey {
 
   //单个类型消息已读
   static final String messageChangetoTypeReaded = 'messageChangetoTypeReaded';
+
+  //原生给flutter发消息接收后中转的key
+  static final String driverappNativeToFlutter = 'driverappNativeToFlutter';
 }

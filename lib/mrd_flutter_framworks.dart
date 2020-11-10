@@ -7,7 +7,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-01-16 18:43:24
-/// LastEditTime: 2020-03-24 16:26:57
+/// LastEditTime: 2020-10-30 18:33:21
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
 /// Description: 
 ///
@@ -28,7 +28,6 @@ import 'package:flutter/foundation.dart';
 import 'package:package_info/package_info.dart';
 //import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
-import 'package:jdf_container_plugin/container/jdf_container.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -55,6 +54,7 @@ part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
+part 'package:mrd_flutter_framworks/util/map_utils.dart';
 
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
@@ -89,4 +89,3 @@ part 'package:mrd_flutter_framworks/widget/common_divider.dart';
 part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
 part 'package:mrd_flutter_framworks/common/extension_compat.dart';
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
-

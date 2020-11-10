@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// LastEditTime: 2020-11-10 18:31:35
+/// LastEditTime: 2020-11-10 18:34:02
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
 /// Description:
 ///
@@ -103,4 +103,9 @@ class LoginOutEvent extends EventBusEvent<dynamic> {
 ///选择路线的三个tab切换时 数据的通知
 class UpdateSelectPathListEvent extends EventBusEvent<dynamic> {
   UpdateSelectPathListEvent({String id, dynamic data}) : super(id, data);
+}
+
+//原生给flutter发消息接收后中 转发的通知
+class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
+  DriverAppNativeToFlutterEvent({String id, EventSinkBean data}) : super(id, data);
 }

@@ -22,7 +22,9 @@ import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
+import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
@@ -33,18 +35,20 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
+import com.jingdong.jdma.JDMaInterface;
+import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.jdma.minterface.MaInitCommonInfo;
+import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
 import com.tencent.map.geolocation.TencentLocationRequest;
-import com.tencent.stat.StatService;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
@@ -159,47 +163,57 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         String methodName = call.method;
         if (methodName.startsWith("get")) {
-            if (methodName.equals("getDevelopModeType")) {
-                result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
-            } else if (methodName.equals("getPin")) {
-                String pin;
-                if (isTest) {
-                    pin = testPin;
-                } else {
-                    pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-                }
-                result.success(pin);
-            } else if (methodName.equals("getVirtualPin")) {
-                result.success("$12323$");
-            } else if (methodName.equals("getA2")) {
-                String a2;
-                if (isTest) {
-                    a2 = testA2;
-                } else {
-                    a2 = LoginUtils.getHelper(mActivity.getApplication()).getA2();
-                }
-                result.success(a2);
-            } else if (methodName.equals("getLoginName")) {
-                result.success(CommonBase.getLoginName());
-            } else if (methodName.equals("getAccount")) {
-                if (isTest) {
-                    result.success(testPin);
-                } else {
-                    result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-                }
-            } else if (methodName.equals("getLocationInfo")) {
-                requestLocation(call, result);
-            } else if (methodName.equals("getUserName")) {
-                String account;
-                if (isTest) {
-                    account = testPin;
-                } else {
-                    account = LoginUtils.getHelper(mActivity.getApplication()).getUserAccount();
-                }
-                result.success(account);
-            } else if (methodName.equals("getPhoneType")) {
-                result.success(android.os.Build.MODEL);
-            } else if (methodName.equals("getpersoninfo")) {
+            switch (methodName) {
+                case "getDevelopModeType":
+                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
+                    break;
+                case "getPin":
+                    String pin;
+                    if (isTest) {
+                        pin = testPin;
+                    } else {
+                        pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
+                    }
+                    result.success(pin);
+                    break;
+                case "getVirtualPin":
+                    result.success("$12323$");
+                    break;
+                case "getA2":
+                    String a2;
+                    if (isTest) {
+                        a2 = testA2;
+                    } else {
+                        a2 = LoginUtils.getHelper(mActivity.getApplication()).getA2();
+                    }
+                    result.success(a2);
+                    break;
+                case "getLoginName":
+                    result.success(CommonBase.getLoginName());
+                    break;
+                case "getAccount":
+                    if (isTest) {
+                        result.success(testPin);
+                    } else {
+                        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+                    }
+                    break;
+                case "getLocationInfo":
+                    requestLocation(call, result);
+                    break;
+                case "getUserName":
+                    String account;
+                    if (isTest) {
+                        account = testPin;
+                    } else {
+                        account = LoginUtils.getHelper(mActivity.getApplication()).getUserAccount();
+                    }
+                    result.success(account);
+                    break;
+                case "getPhoneType":
+                    result.success(Build.MODEL);
+                    break;
+                case "getpersoninfo": {
 //                {
 ////                    balance = "0.4";
 ////                    bankStatus = 2;
@@ -218,77 +232,86 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 ////                    vehicleNumberClear = "\U8c6bDM2011";
 ////                    verifyStatus = 30;
 ////                }
-                Map<String, Object> map = new HashMap<>();
-                if (isTest) {
-                    map.put("carrierCode", "CR190927004861");
-                    map.put("carrierType", "CR190927004861");
-                    map.put("personalName", "fengtengxiao");
-                    map.put("personalIdCard", "130821********0627");
-                    map.put("personalMobile", "1368****362");
-                    map.put("vehicleNumber", "京B1231");
-                    map.put("vehicleNumberClear", "京B1231");
-                    map.put("headImg", "");
-                    map.put("verifyStatus", 30);
-                    map.put("dataSource", 9);
-                    map.put("personalRealName", "fengtengxiao");
-                    map.put("personalRealMobile", "15117979742");
-                    map.put("phoneNumber", "15117979742");
-                    map.put("bankStatus", 1);
-                } else {
-                    CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
-                    if (dto != null) {
-                        map.put("carrierCode", dto.carrierCode);
-                        if (dto.carrierType != null) {
-                            map.put("carrierType", dto.carrierType.toString());
-                        } else {
-                            map.put("carrierType", "");
+                    Map<String, Object> map = new HashMap<>();
+                    if (isTest) {
+                        map.put("carrierCode", "CR190927004861");
+                        map.put("carrierType", "CR190927004861");
+                        map.put("personalName", "fengtengxiao");
+                        map.put("personalIdCard", "130821********0627");
+                        map.put("personalMobile", "1368****362");
+                        map.put("vehicleNumber", "京B1231");
+                        map.put("vehicleNumberClear", "京B1231");
+                        map.put("headImg", "");
+                        map.put("verifyStatus", 30);
+                        map.put("dataSource", 9);
+                        map.put("personalRealName", "fengtengxiao");
+                        map.put("personalRealMobile", "15117979742");
+                        map.put("phoneNumber", "15117979742");
+                        map.put("bankStatus", 1);
+                    } else {
+                        CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
+                        if (dto != null) {
+                            map.put("carrierCode", dto.carrierCode);
+                            if (dto.carrierType != null) {
+                                map.put("carrierType", dto.carrierType.toString());
+                            } else {
+                                map.put("carrierType", "");
+                            }
+                            map.put("personalName", dto.personalName);
+                            map.put("personalIdCard", dto.personalIdCard);
+                            map.put("personalMobile", dto.personalMobile);
+                            map.put("vehicleNumber", dto.vehicleNumber);
+                            map.put("vehicleNumberClear", dto.vehicleNumberClear);
+                            map.put("headImg", dto.headImg);
+                            if (dto.verifyStatus != null) {
+                                map.put("verifyStatus", dto.verifyStatus);
+                            } else {
+                                map.put("verifyStatus", -1);
+                            }
+                            if (dto.dataSource != null) {
+                                map.put("dataSource", dto.dataSource);
+                            } else {
+                                map.put("dataSource", -1);
+                            }
+                            if (dto.bankStatus != null) {
+                                map.put("bankStatus", dto.bankStatus);
+                            } else {
+                                map.put("bankStatus", -1);
+                            }
+                            map.put("personalRealName", dto.personalRealName);
+                            map.put("personalRealMobile", dto.personalRealMobile);
+                            map.put("phoneNumber", dto.phoneNumber);
                         }
-                        map.put("personalName", dto.personalName);
-                        map.put("personalIdCard", dto.personalIdCard);
-                        map.put("personalMobile", dto.personalMobile);
-                        map.put("vehicleNumber", dto.vehicleNumber);
-                        map.put("vehicleNumberClear", dto.vehicleNumberClear);
-                        map.put("headImg", dto.headImg);
-                        if (dto.verifyStatus != null) {
-                            map.put("verifyStatus", dto.verifyStatus);
-                        } else {
-                            map.put("verifyStatus", -1);
-                        }
-                        if (dto.dataSource != null) {
-                            map.put("dataSource", dto.dataSource);
-                        } else {
-                            map.put("dataSource", -1);
-                        }
-                        if (dto.bankStatus != null) {
-                            map.put("bankStatus", dto.bankStatus);
-                        } else {
-                            map.put("bankStatus", -1);
-                        }
-                        map.put("personalRealName", dto.personalRealName);
-                        map.put("personalRealMobile", dto.personalRealMobile);
-                        map.put("phoneNumber", dto.phoneNumber);
                     }
+                    result.success(map);
+                    break;
                 }
-                result.success(map);
-            } else if (methodName.equals("getOSPrivacySetting")) {
-                Map<String, Integer> map = new HashMap<>();
-                map.put("location", getLocationJurisdictionIsOpen());
-                map.put("camera", getCameraJurisdictionIsOpen());
-                map.put("photo", getGalleryJurisdictionIsOpen());
-                map.put("notification", getNotificationIsOpen(mActivity));
-                result.success(map);
-            } else if (methodName.equals("getInstalledMap")) {
-                Map<String, Boolean> map = new HashMap<>();
-                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
-                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
-                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
-                result.success(map);
-            } else if (methodName.equals("getDeviceInfo")) {
-                getDeviceInfo(result);
-            } else if (methodName.equals("getFeedbackCount")) {
-                getFeedbackStatistics(result);
-            } else {
-                result.notImplemented();
+                case "getOSPrivacySetting": {
+                    Map<String, Integer> map = new HashMap<>();
+                    map.put("location", getLocationJurisdictionIsOpen());
+                    map.put("camera", getCameraJurisdictionIsOpen());
+                    map.put("photo", getGalleryJurisdictionIsOpen());
+                    map.put("notification", getNotificationIsOpen(mActivity));
+                    result.success(map);
+                    break;
+                }
+                case "getInstalledMap": {
+                    Map<String, Boolean> map = new HashMap<>();
+                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
+                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
+                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                    result.success(map);
+                    break;
+                }
+                case "getDeviceInfo":
+                    getDeviceInfo(result);
+                    break;
+                case "getFeedbackCount":
+                    getFeedbackStatistics(result);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
             }
         } else if (methodName.startsWith("show")) {
             if (methodName.equals("showToast")) {
@@ -297,41 +320,58 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
-            if (methodName.equals("track")) {
-                track(call, result);
-            } else if (methodName.equals("trackBeginPage")) {
-                trackPage(call, result, 1);
-            } else if (methodName.equals("trackEndPage")) {
-                trackPage(call, result, 2);
-            } else {
-                result.notImplemented();
+            switch (methodName) {
+                case "track":
+                    track(call, result);
+                    break;
+                case "trackBeginPage":
+                    trackPage(call, result, 1);
+                    break;
+                case "trackEndPage":
+                    trackPage(call, result, 2);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
             }
         } else {//不常用的放最后
-            if (methodName.equals("router")) {
-                router(call, result);
-            } else if (methodName.equals("logout")) {
-                logout(call, result);
-            } else if (methodName.equals("openFeedback")) {
+            switch (methodName) {
+                case "router":
+                    router(call, result);
+                    break;
+                case "logout":
+                    logout(call, result);
+                    break;
+                case "openFeedback":
 //                openFeedback(result);
-                openFeedbackPage(result);
-            } else if (methodName.equals("checkAppVersions")) {
-                JDUpgradeUtil.checkUpdate(true);
-                result.success(true);
-            } else if (methodName.equals("speak")) {
-                speak(call, result);
-            } else if (methodName.equals("speakStop")) {
-                speakStop(call, result);
-            } else if (methodName.equals("openPdf")) {
-                String url = call.argument("url");
-                openPdf(url, result);
-            } else if (methodName.equals("openOSSettingPage")) {
-                openOSSettingPage(result);
-            } else if (methodName.equals("openMapPage")) {
-                openMapPage(call, result);
-            } else if (methodName.equals("uploadAddress")) {
-                uploadAddress(call, result);
-            } else {
-                result.notImplemented();
+                    openFeedbackPage(result);
+                    break;
+                case "checkAppVersions":
+                    JDUpgradeUtil.checkUpdate(mActivity);
+                    result.success(true);
+                    break;
+                case "speak":
+                    speak(call, result);
+                    break;
+                case "speakStop":
+                    speakStop(call, result);
+                    break;
+                case "openPdf":
+                    String url = call.argument("url");
+                    openPdf(url, result);
+                    break;
+                case "openOSSettingPage":
+                    openOSSettingPage(result);
+                    break;
+                case "openMapPage":
+                    openMapPage(call, result);
+                    break;
+                case "uploadAddress":
+                    uploadAddress(call, result);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
             }
         }
 
@@ -351,16 +391,47 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
+    //页面埋点
     private void trackPage(MethodCall call, Result result, int startOrEnd) {
         try {
-            String page_name_key = "page_name";
             HashMap<String, Object> arguments = call.arguments();
-            String page_name = (String) arguments.get(page_name_key);
-            if (startOrEnd == 1) {
-                StatService.trackBeginPage(MrdApplication.getInstance(), page_name);
-            } else if (startOrEnd == 2) {
-                StatService.trackEndPage(MrdApplication.getInstance(), page_name);
-            }
+            String page_name = (String) arguments.get("page_name");
+
+            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
+            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
+            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
+            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
+            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
+            maInitCommonInfo.guid = CommonUtil.getRsn();
+            PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
+            pvInterfaceParam.page_id = page_name;
+            pvInterfaceParam.page_name = page_name;
+            pvInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
+            JDMaInterface.sendPvData(MrdApplication.getInstance(), maInitCommonInfo, pvInterfaceParam);
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
+    }
+
+    //事件埋点
+    private void track(MethodCall call, Result result) {
+        try {
+            HashMap<String, Object> arguments = call.arguments();
+            String track_event_key = (String) arguments.get("track_event_key");
+
+            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
+            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
+            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
+            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
+            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
+            maInitCommonInfo.guid = CommonUtil.getRsn();
+            ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
+            clickInterfaceParam.event_id = track_event_key;
+            clickInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
+            JDMaInterface.sendClickData(MrdApplication.getInstance(), maInitCommonInfo, clickInterfaceParam);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -386,38 +457,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private void track(MethodCall call, Result result) {
-        try {
-            String track_event_key = "track_event_key";
-            HashMap<String, Object> arguments = call.arguments();
-
-            Properties mProperties = new Properties();
-            Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-            while (iter.hasNext()) {
-                Map.Entry<String, Object> entry = iter.next();
-                String key = entry.getKey();
-                if (!track_event_key.equals(key) && entry.getValue() != null) {
-                    mProperties.put(key, entry.getValue());
-                }
-            }
-            StatService.trackCustomKVEvent(MrdApplication.getInstance(), (String) arguments.get(track_event_key), mProperties);
-        } catch (Exception e) {
-            e.printStackTrace();
-            result.success(false);
-            return;
-        }
-        result.success(true);
-    }
-
     private void router(MethodCall call, Result result) {
         try {
             String actionKey = "router_action";
             HashMap<String, Object> arguments = call.arguments();
 
             Intent intent = new Intent((String) arguments.get(actionKey));
-            Iterator<Map.Entry<String, Object>> iter = arguments.entrySet().iterator();
-            while (iter.hasNext()) {
-                Map.Entry<String, Object> entry = iter.next();
+            for (Map.Entry<String, Object> entry : arguments.entrySet()) {
                 String key = entry.getKey();
                 if (!actionKey.equals(key)) {
                     Object value = entry.getValue();
@@ -430,7 +476,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             intent.putExtra(key, ((Boolean) value).booleanValue());
                         } else if (value instanceof List<?>) {
                             try {
-                                if (value != null && ((List<?>) value).size() > 0) {
+                                if (((List<?>) value).size() > 0) {
                                     if (((List<?>) value).get(0) instanceof String) {
                                         intent.putStringArrayListExtra(key, ((ArrayList<String>) value));
                                     }
@@ -577,30 +623,21 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String toLng = arguments.get("toLng");
         String from = arguments.get("from");
         String to = arguments.get("to");
-        switch (tag) {
-            case MapUtils.BAIDU_MAP_TAG:
-                MapUtils.openBaiDuMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
-                break;
-            case MapUtils.GAODE_MAP_TAG:
-                MapUtils.openGaoDeMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
-                break;
-            case MapUtils.TENCENT_MAP_TAG:
-                MapUtils.openTencentMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
-                break;
-        }
-        result.success(true);
-    }
-
-    /**
-     * 返回坐标系名称
-     */
-    public static String toString(int coordinateType) {
-        if (coordinateType == TencentLocationManager.COORDINATE_TYPE_GCJ02) {
-            return "国测局坐标(火星坐标)";
-        } else if (coordinateType == TencentLocationManager.COORDINATE_TYPE_WGS84) {
-            return "WGS84坐标(GPS坐标, 地球坐标)";
-        } else {
-            return "非法坐标";
+        if(tag!=null){
+            switch (tag) {
+                case MapUtils.BAIDU_MAP_TAG:
+                    MapUtils.openBaiDuMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
+                    break;
+                case MapUtils.GAODE_MAP_TAG:
+                    MapUtils.openGaoDeMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
+                    break;
+                case MapUtils.TENCENT_MAP_TAG:
+                    MapUtils.openTencentMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
+                    break;
+            }
+            result.success(true);
+        }else{
+            result.success(false);
         }
     }
 
@@ -614,48 +651,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
-
-//    //获取定位-单次定位
-//    private void requestLocation(MethodCall call, Result result) {
-//        new LocationUtils(mActivity).setShowLoading(false).location(new TencentLocationUtils.MyLocationInter() {
-//            @Override
-//            public void locationSuccess(TencentLocation tencentLocation) {
-//                tencentLocationResult(call, result, tencentLocation);
-//            }
-//
-//            @Override
-//            public void locationError() {
-//                tencentLocationResult(call, result, null);
-//            }
-//        });
-//    }
-//
-//    public void tencentLocationResult(MethodCall call, Result result, TencentLocation tencentLocation) {
-//        final HashMap<String, Object> hashMap = new HashMap<>();
-//        if (tencentLocation != null) {
-//            JDLog.d("location", tencentLocation.toString());
-//            if (tencentLocation.getPoiList().size() > 0) {
-//                TencentPoi tencentPoi = tencentLocation.getPoiList().get(0);
-//                double latitude = tencentPoi.getLatitude();
-//                double longitude = tencentPoi.getLongitude();
-//                // 定位成功
-//                if (latitude == 0 || longitude == 0) {
-//                    hashMap.put("code", 0);
-//                } else {
-//                    hashMap.put("code", 1);
-//                    hashMap.put("lat", latitude);
-//                    hashMap.put("lng", longitude);
-//                    hashMap.put("address", tencentPoi.getAddress());
-//                }
-//            } else {
-//                hashMap.put("code", 0);
-//            }
-//        } else {
-//            hashMap.put("code", 0);
-//        }
-//        result.success(hashMap);
-//    }
-
 
     //获取定位--连续定位
     public static void requestLocation(MethodCall call, Result result) {
