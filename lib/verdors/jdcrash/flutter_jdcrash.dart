@@ -42,7 +42,7 @@ class FlutterJDCrash {
      runZonedGuarded<Future<Null>>(() async {
       callback();
     },  (error, stackTrace) {
-       print('接收异常位置==jdcrash===$error,===stackTrace==$stackTrace');
+       
       _filterAndUploadException(
         debugUpload,
         _isDebug,
@@ -56,8 +56,8 @@ class FlutterJDCrash {
 
   static void _filterAndUploadException(
     debugUpload,
-    handler,
     _isDebug,
+    handler,
     filterRegExp,
     FlutterErrorDetails details,
   ) {
@@ -96,6 +96,7 @@ class FlutterJDCrash {
   static Future<Null> uploadException(
       {@required String message, @required String detail, Map data}) async {
     var map = {};
+    print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
     if (data != null) map.putIfAbsent("crash_data", () => data);
