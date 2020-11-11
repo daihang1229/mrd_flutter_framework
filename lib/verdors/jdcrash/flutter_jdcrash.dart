@@ -52,6 +52,7 @@ class FlutterJDCrash {
      runZonedGuarded<Future<Null>>(() async {
       callback();
     },  (error, stackTrace) {
+       print('接收异常位置==jdcrash===$error,===stackTrace==$stackTrace');
       _filterAndUploadException(
         debugUpload,
         _isDebug,
