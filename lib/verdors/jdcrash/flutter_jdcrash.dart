@@ -3,11 +3,12 @@
 /// Date: 2020-10-30 18:11:05
 /// FilePath: /mrd_flutter_framworks/lib/verdors/jdcrash/flutter_jdcrash.dart
 /// Description: jdcrash
+/// 参考：https://flutter.cn/docs/cookbook/maintenance/error-reporting
+/// 参考：flutter bugly
 ///
 
 import 'dart:async';
 import 'dart:isolate';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -25,8 +26,7 @@ class FlutterJDCrash {
     String filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
-    bool _isDebug = false;
-    assert(_isDebug = true);
+  
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack);
@@ -37,53 +37,29 @@ class FlutterJDCrash {
       var _stackTrace = isolateError.last;
       Zone.current.handleUncaughtError(_error, _stackTrace);
     }).sendPort);
-    // This creates a [Zone] that contains the Flutter application and stablishes
-    // an error handler that captures errors and reports them.
-    //
-    // Using a zone makes sure that as many errors as possible are captured,
-    // including those thrown from [Timer]s, microtasks, I/O, and those forwarded
-    // from the `FlutterError` handler.
-    //
-    // More about zones:
-    //
-    // - https://api.dartlang.org/stable/1.24.2/dart-async/Zone-class.html
-    // - https://www.dartlang.org/articles/libraries/zones
-    // runZonedGuarded(body, onError);
+    // 在包含了 Dart 2.8 的 Flutter 1.17 中，使用 runZonedGuarded：
      runZonedGuarded<Future<Null>>(() async {
       callback();
     },  (error, stackTrace) {
        print('接收异常位置==jdcrash===$error,===stackTrace==$stackTrace');
       _filterAndUploadException(
         debugUpload,
-        _isDebug,
         handler,
         filterRegExp,
         FlutterErrorDetails(exception: error, stack: stackTrace),
       );
     });
-    // runZoned<Future<Null>>(() async {
-    //   callback();
-    // }, onError: (error, stackTrace) {
-    //   _filterAndUploadException(
-    //     debugUpload,
-    //     _isDebug,
-    //     handler,
-    //     filterRegExp,
-    //     FlutterErrorDetails(exception: error, stack: stackTrace),
-    //   );
-    // });
+ 
   }
 
   static void _filterAndUploadException(
     debugUpload,
-    _isDebug,
     handler,
     filterRegExp,
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
       debugUpload,
-      _isDebug,
       handler,
       filterRegExp,
       details,
@@ -92,10 +68,10 @@ class FlutterJDCrash {
     }
   }
 
-  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler handler,
+  static bool _filterException(bool debugUpload, FlutterExceptionHandler handler,
       String filterRegExp, FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
-    if (!debugUpload && _isDebug) {
+    if (!debugUpload ) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
