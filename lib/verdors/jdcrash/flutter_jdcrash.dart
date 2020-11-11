@@ -42,7 +42,7 @@ class FlutterJDCrash {
      runZonedGuarded<Future<Null>>(() async {
       callback();
     },  (error, stackTrace) {
-       
+        print('接收异常位置==0');
       _filterAndUploadException(
         debugUpload,
         _isDebug,
@@ -74,11 +74,13 @@ class FlutterJDCrash {
 
   static bool _filterException(bool debugUpload,  bool _isDebug, FlutterExceptionHandler handler,
       String filterRegExp, FlutterErrorDetails details) {
+          print('接收异常位置==1');
     //默认debug下打印异常，不上传异常
     if (!debugUpload && _isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
+     print('接收异常位置==2');
     //异常过滤
     if (filterRegExp != null) {
       RegExp reg = new RegExp(filterRegExp);
@@ -87,6 +89,7 @@ class FlutterJDCrash {
         return true;
       }
     }
+    print('接收异常位置==3');
     return false;
   }
 
