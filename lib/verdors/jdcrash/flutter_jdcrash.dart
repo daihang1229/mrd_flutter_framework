@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 class FlutterJDCrash {
   FlutterJDCrash._();
@@ -42,6 +43,7 @@ class FlutterJDCrash {
      runZonedGuarded<Future<Null>>(() async {
       callback();
     },  (error, stackTrace) {
+      ToastUtils.openToast('捕获到了异常');
         print('接收异常位置==0');
       _filterAndUploadException(
         debugUpload,
