@@ -15,6 +15,8 @@ class FlutterJDCrash {
   FlutterJDCrash._();
 
   static const MethodChannel _channel = const MethodChannel('mrd_flutter_framworks');
+    static const MethodChannel _buglyChannel =
+      const MethodChannel('crazecoder/flutter_bugly');
 
   ///异常上报
   static void postCatchedException<T>(
@@ -116,6 +118,7 @@ class FlutterJDCrash {
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
     if (data != null) map.putIfAbsent("crash_data", () => data);
-    await _channel.invokeMethod('postCatchedException', map);
+    await _channel.invokeMethod('postCatchedException', map);//jdflutter
+    await _buglyChannel.invokeMethod('postCatchedException', map);//bugly
   }
 }
