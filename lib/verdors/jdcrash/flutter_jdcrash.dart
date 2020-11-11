@@ -26,7 +26,8 @@ class FlutterJDCrash {
     String filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
-  
+    bool _isDebug = false;
+    assert(_isDebug = true);//只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack);
@@ -44,6 +45,7 @@ class FlutterJDCrash {
        print('接收异常位置==jdcrash===$error,===stackTrace==$stackTrace');
       _filterAndUploadException(
         debugUpload,
+        _isDebug,
         handler,
         filterRegExp,
         FlutterErrorDetails(exception: error, stack: stackTrace),
@@ -55,11 +57,13 @@ class FlutterJDCrash {
   static void _filterAndUploadException(
     debugUpload,
     handler,
+    _isDebug,
     filterRegExp,
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
       debugUpload,
+      _isDebug,
       handler,
       filterRegExp,
       details,
@@ -68,10 +72,10 @@ class FlutterJDCrash {
     }
   }
 
-  static bool _filterException(bool debugUpload, FlutterExceptionHandler handler,
+  static bool _filterException(bool debugUpload,  bool _isDebug, FlutterExceptionHandler handler,
       String filterRegExp, FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
-    if (!debugUpload ) {
+    if (!debugUpload && _isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
