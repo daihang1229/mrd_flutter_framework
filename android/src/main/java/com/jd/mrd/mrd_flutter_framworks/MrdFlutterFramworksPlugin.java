@@ -751,7 +751,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void getFeedbackStatistics(Result result) {
-        if (isTest) {
+        //为测试环境时，或者phoneNumber为空
+        //说明进入页面的时候 没有设置userid 这样执行下面 会报错  再次拦截
+        // Unhandled Exception: PlatformException(error, Param 'userId' is necessary., null, java.lang.IllegalStateException: Param 'userId' is necessary.
+        if(isTest||CommonBase.getPhoneNumber().isEmpty()){
             Map<String, Object> mapResult = new HashMap<>();
             mapResult.put("code", 1);
             mapResult.put("unreadReplyCount", "0");
