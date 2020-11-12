@@ -68,7 +68,7 @@ class FlutterJDCrash {
       handler,
       filterRegExp,
       details,
-    )) {
+    )&& CommonChannel.developModeType == 2) {//只有线上环境才上报
       uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
@@ -99,7 +99,6 @@ class FlutterJDCrash {
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
   static Future<Null> uploadException(
       {@required String message, @required String detail, Map data}) async {
-    if(CommonChannel.developModeType!=2)return;//只有线上环境才上报
     var map = {};
     print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
     map.putIfAbsent("crash_message", () => message);
