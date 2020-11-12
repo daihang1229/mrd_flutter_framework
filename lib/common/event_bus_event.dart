@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// LastEditTime: 2020-10-29 18:22:47
+/// LastEditTime: 2020-11-10 18:34:02
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
 /// Description:
 ///
@@ -42,9 +42,12 @@ class MessageListTitleShowStateEvent extends EventBusEvent<dynamic> {
 
 /// 消息全部已读
 class MessageAllReadShowStateEvent extends EventBusEvent<dynamic> {
-  static bool titleOffStage = false;
-
   MessageAllReadShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+/// 消息单个类型已读
+class MessageTypeReadShowStateEvent extends EventBusEvent<dynamic> {
+  MessageTypeReadShowStateEvent({String id, dynamic data}) : super(id, data);
 }
 
 ///点击去找货切换到找货列表页
@@ -101,6 +104,7 @@ class LoginOutEvent extends EventBusEvent<dynamic> {
 class UpdateSelectPathListEvent extends EventBusEvent<dynamic> {
   UpdateSelectPathListEvent({String id, dynamic data}) : super(id, data);
 }
+
 //原生给flutter发消息接收后中 转发的通知
 class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
   DriverAppNativeToFlutterEvent({String id, EventSinkBean data}) : super(id, data);
