@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 class FlutterJDCrash {
   FlutterJDCrash._();
@@ -98,6 +99,7 @@ class FlutterJDCrash {
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
   static Future<Null> uploadException(
       {@required String message, @required String detail, Map data}) async {
+    if(CommonChannel.developModeType!=2)return;//只有线上环境才上报
     var map = {};
     print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
     map.putIfAbsent("crash_message", () => message);
