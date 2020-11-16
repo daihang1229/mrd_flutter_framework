@@ -198,8 +198,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                     }
                     break;
+                    //获取84坐标系  没有地址名称
                 case "getLocationInfo":
-                    requestLocation(call, result);
+                    requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84,call, result);
+                    break;
+                    //获取GCJ02坐标系 有地址名称
+                case "getLocationInfoGCJ02":
+                    requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02,call, result);
                     break;
                 case "getUserName":
                     String account;
@@ -653,7 +658,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     //获取定位--连续定位
-    public static void requestLocation(MethodCall call, Result result) {
+    public static void requestLocation(int coordinateType,MethodCall call, Result result) {
         if (isTest) {
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
@@ -669,14 +674,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
-        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
+        mLocationManager.setCoordinateType(coordinateType);
         mLocationManager.triggerCodeGuarder(true);
 
         // 创建定位请求
+        // 创建定位请求
+        //create()得到一个缺省的定位请求
+        //定位周期(位置监听器回调周期)：10秒
+        //Request Level：REQUEST_LEVEL_NAME
+        //是否允许GPS：true
+        //是否需要获取传感器方向：false
+        //是否需要开启室内定位：false
         TencentLocationRequest request = TencentLocationRequest
                 .create()
-                .setAllowGPS(true)
-                .setRequestLevel(TencentLocationRequest.REQUEST_LEVEL_NAME)
+                .setIndoorLocationMode(true)
                 .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
