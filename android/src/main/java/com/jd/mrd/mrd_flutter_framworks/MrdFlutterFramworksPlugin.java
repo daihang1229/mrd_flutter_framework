@@ -39,6 +39,7 @@ import com.jingdong.jdma.JDMaInterface;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
 import com.jingdong.jdma.minterface.MaInitCommonInfo;
 import com.jingdong.jdma.minterface.PvInterfaceParam;
+import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
@@ -198,13 +199,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                     }
                     break;
-                    //获取84坐标系  没有地址名称
+                //获取84坐标系  没有地址名称
                 case "getLocationInfo":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84,call, result);
+                    requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
                     break;
-                    //获取GCJ02坐标系 有地址名称
+                //获取GCJ02坐标系 有地址名称
                 case "getLocationInfoGCJ02":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02,call, result);
+                    requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
                     break;
                 case "getUserName":
                     String account;
@@ -338,6 +339,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 default:
                     result.notImplemented();
                     break;
+            }
+        } else if (methodName.startsWith("postCatchedException")) {
+            //线上环境才开启
+            if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+                String crashDetail = call.argument("crash_detail");
+                Map<String, String> map = new HashMap<>();
+                JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersion(mActivity), map);
             }
         } else {//不常用的放最后
             switch (methodName) {
@@ -628,7 +636,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String toLng = arguments.get("toLng");
         String from = arguments.get("from");
         String to = arguments.get("to");
-        if(tag!=null){
+        if (tag != null) {
             switch (tag) {
                 case MapUtils.BAIDU_MAP_TAG:
                     MapUtils.openBaiDuMap(mActivity, fromLat, fromLng, toLat, toLng, from, to);
@@ -641,7 +649,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
             }
             result.success(true);
-        }else{
+        } else {
             result.success(false);
         }
     }
@@ -658,7 +666,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     //获取定位--连续定位
-    public static void requestLocation(int coordinateType,MethodCall call, Result result) {
+    public static void requestLocation(int coordinateType, MethodCall call, Result result) {
         if (isTest) {
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
@@ -765,7 +773,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         //为测试环境时，或者phoneNumber为空
         //说明进入页面的时候 没有设置userid 这样执行下面 会报错  再次拦截
         // Unhandled Exception: PlatformException(error, Param 'userId' is necessary., null, java.lang.IllegalStateException: Param 'userId' is necessary.
-        if(isTest||CommonBase.getPhoneNumber().isEmpty()){
+        if (isTest || CommonBase.getPhoneNumber().isEmpty()) {
             Map<String, Object> mapResult = new HashMap<>();
             mapResult.put("code", 1);
             mapResult.put("unreadReplyCount", "0");
