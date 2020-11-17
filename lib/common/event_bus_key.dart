@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: xufan65@jd.com
 /// Date: 2019-11-29 18:20:46
-/// LastEditTime: 2020-11-10 18:33:38
+/// LastEditTime: 2020-11-17 13:51:09
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_key.dart
 /// Description:
 ///
@@ -41,8 +41,13 @@ class EventBusKey {
 
   //更新任务tabBar红点数
   static final String updateTaskTabRedCounttKey = 'updateTaskTabRedCounttKey';
+
   //更新结算tabBar红点数
   static final String updateSettleTabRedCounttKey = 'updateSettleTabRedCounttKey';
+
+  //更新结算tabBar红点数
+  static final String updateSettlingRedPointCounttKey = 'updateSettlingRedPointCounttKey';
+
   //更新我的tabBar红点数
   static final String updateMineTabRedCounttKey = 'updateMineTabRedCounttKey';
 
