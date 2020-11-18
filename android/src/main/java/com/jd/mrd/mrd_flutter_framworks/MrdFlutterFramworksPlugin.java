@@ -200,7 +200,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                     break;
                 //获取84坐标系  没有地址名称
-                case "getLocationInfo":
+                case "getLocationInfoWGS84":
                     requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
                     break;
                 //获取GCJ02坐标系 有地址名称
