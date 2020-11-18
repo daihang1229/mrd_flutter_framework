@@ -3,8 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: xufan65@jd.com
 /// Date: 2019-11-29 18:20:46
-/// LastEditTime: 2020-11-17 13:51:09
-/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_key.dart
+/// FilePath: /mrd_flutter_framworks/lib/common/event_bus_key.dart
 /// Description:
 ///
 ///存放所有的eventBus的key值，防止重复注册

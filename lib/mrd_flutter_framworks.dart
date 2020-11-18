@@ -2,16 +2,12 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2020-08-05 17:48:01
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
-/// Description: 
+/// Description:
 ///
 ///
-/// Author: liyanjun43@jd.com
-/// Date: 2020-01-16 18:43:24
-/// LastEditTime: 2020-10-30 18:33:21
-/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
-/// Description: 
-///
+
 library jd.mrd_flutter_frameworks;
+
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:rxdart/rxdart.dart';

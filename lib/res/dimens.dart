@@ -1,7 +1,6 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-23 18:36:07
-/// LastEditTime: 2020-08-03 16:15:13
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd_flutter_framworks/lib/res/dimens.dart
 /// Description: 字体大小的
 ///

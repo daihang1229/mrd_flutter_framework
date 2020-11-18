@@ -2,14 +2,9 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2020-07-06 11:33:48
 /// FilePath: /mrd_flutter_framworks/lib/common/base_frame_dto.dart
-/// Description: 
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
-
-/// Author: hele40
-/// Date: 2020/6/16
-/// LastEditTime:2020/6/16
-/// Description:jd_base_frame_dto
 
 class JDBaseFrameDto<T> {
   UIState _uiState;
@@ -24,13 +19,13 @@ class JDBaseFrameDto<T> {
 
   T data;
 
-  JDBaseFrameDto(this._uiState,{@required this.data});
+  JDBaseFrameDto(this._uiState, {@required this.data});
 
   JDBaseFrameDto.init() {
     _uiState = UIState.STATE_LOADING;
   }
 
-  JDBaseFrameDto.content(){
+  JDBaseFrameDto.content() {
     _uiState = UIState.STATE_CONTENT;
   }
 
@@ -41,7 +36,6 @@ class JDBaseFrameDto<T> {
   void showNoDateAndBtnWidget() {
     _uiState = UIState.STATE_NO_DATA_BUTTON;
   }
-
 
   void showNetErrorWidget() {
     _uiState = UIState.STATE_NET_ERROR;
@@ -55,15 +49,14 @@ class JDBaseFrameDto<T> {
     _uiState = UIState.STATE_LOADING;
   }
 
-  void showMessageWidget(String message,{bool isNoButton = false}) {
+  void showMessageWidget(String message, {bool isNoButton = false}) {
     this.message = message;
     if (isNoButton == true) {
       _uiState = UIState.STATE_SHOW_MESSAGE_NO_BUTTON;
-    }else{
+    } else {
       _uiState = UIState.STATE_SHOW_MESSAGE;
     }
   }
-  
 
   void showMessageNoImageWidget({@required String message, bool showButton = true}) {
     this.message = message;
