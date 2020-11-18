@@ -103,6 +103,8 @@ dependencies:
   cached_network_image: 2.3.3
   #图片合并 https://pub.flutter-io.cn/packages/merge_images
   merge_images: 1.0.3
+  #sp https://github.com/Sky24n/sp_util
+  sp_util: 1.0.1
 
 dev_dependencies:
   flutter_test:

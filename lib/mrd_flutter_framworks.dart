@@ -22,7 +22,6 @@ import 'package:event_bus/event_bus.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:package_info/package_info.dart';
-//import 'package:flustars/flustars.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'dart:convert';
