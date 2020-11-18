@@ -3,7 +3,6 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// LastEditTime: 2020-11-10 18:34:02
 /// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
 /// Description:
 ///

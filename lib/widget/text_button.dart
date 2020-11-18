@@ -1,7 +1,6 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2019-12-20 09:49:52
-/// LastEditTime: 2020-03-26 10:12:30
 /// FilePath: /mrd_flutter_framworks/lib/widget/text_button.dart
 /// Description:
 ///

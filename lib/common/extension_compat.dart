@@ -2,7 +2,6 @@ part of jd.mrd_flutter_frameworks;
 
 /// Author: hele40
 /// Date: 2020/6/16
-/// LastEditTime:2020/6/16
 /// Description:extension_compat
 
 extension IterableExtension on Iterable{
