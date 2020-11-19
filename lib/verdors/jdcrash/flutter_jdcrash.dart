@@ -6,9 +6,9 @@
 /// 参考：https://flutter.cn/docs/cookbook/maintenance/error-reporting
 /// 参考：flutter bugly
 ///
-
 import 'dart:async';
 import 'dart:isolate';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
@@ -17,8 +17,7 @@ class FlutterJDCrash {
   FlutterJDCrash._();
 
   static const MethodChannel _channel = const MethodChannel('mrd_flutter_framworks');
-    static const MethodChannel _buglyChannel =
-      const MethodChannel('crazecoder/flutter_bugly');
+  static const MethodChannel _buglyChannel = const MethodChannel('crazecoder/flutter_bugly');
 
   ///异常上报
   static void postCatchedException<T>(
@@ -28,7 +27,7 @@ class FlutterJDCrash {
     bool debugUpload = false,
   }) {
     bool _isDebug = false;
-    assert(_isDebug = true);//只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+    assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack);
@@ -40,10 +39,10 @@ class FlutterJDCrash {
       Zone.current.handleUncaughtError(_error, _stackTrace);
     }).sendPort);
     // 在包含了 Dart 2.8 的 Flutter 1.17 中，使用 runZonedGuarded：
-     runZonedGuarded<Future<Null>>(() async {
+    runZonedGuarded<Future<Null>>(() async {
       callback();
-    },  (error, stackTrace) {
-        print('接收异常位置==0');
+    }, (error, stackTrace) {
+      print('接收异常位置==0');
       _filterAndUploadException(
         debugUpload,
         _isDebug,
@@ -52,7 +51,6 @@ class FlutterJDCrash {
         FlutterErrorDetails(exception: error, stack: stackTrace),
       );
     });
- 
   }
 
   static void _filterAndUploadException(
@@ -63,25 +61,26 @@ class FlutterJDCrash {
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
-      debugUpload,
-      _isDebug,
-      handler,
-      filterRegExp,
-      details,
-    )&& CommonChannel.developModeType == 2) {//只有线上环境才上报
+          debugUpload,
+          _isDebug,
+          handler,
+          filterRegExp,
+          details,
+        ) &&
+        CommonChannel.developModeType == 2) {
+      //只有线上环境才上报
       uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
 
-  static bool _filterException(bool debugUpload,  bool _isDebug, FlutterExceptionHandler handler,
-      String filterRegExp, FlutterErrorDetails details) {
-          print('接收异常位置==1');
+  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler handler, String filterRegExp, FlutterErrorDetails details) {
+    print('接收异常位置==1');
     //默认debug下打印异常，不上传异常
     if (!debugUpload && _isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
-     print('接收异常位置==2');
+    print('接收异常位置==2');
     //异常过滤
     if (filterRegExp != null) {
       RegExp reg = new RegExp(filterRegExp);
@@ -97,14 +96,12 @@ class FlutterJDCrash {
   ///上报自定义异常信息，data为文本附件
   ///Android 错误分析=>跟踪数据=>extraMessage.txt
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
-  static Future<Null> uploadException(
-      {@required String message, @required String detail, Map data}) async {
+  static Future<Null> uploadException({@required String message, @required String detail}) async {
     var map = {};
     print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
-    if (data != null) map.putIfAbsent("crash_data", () => data);
-    await _channel.invokeMethod('postCatchedException', map);//jdflutter
-    await _buglyChannel.invokeMethod('postCatchedException', map);//bugly
+    await _channel.invokeMethod('postCatchedException', map); //jdflutter
+    await _buglyChannel.invokeMethod('postCatchedException', map); //bugly
   }
 }
