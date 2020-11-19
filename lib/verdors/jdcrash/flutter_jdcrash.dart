@@ -76,10 +76,10 @@ class FlutterJDCrash {
   static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler handler, String filterRegExp, FlutterErrorDetails details) {
     print('接收异常位置==1===是否是debug===${_isDebug}');
     //默认debug下打印异常，不上传异常
-    if (!debugUpload ) {
-      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
-      return true;
-    }
+    // if (!debugUpload && _isDebug) {
+    //   handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
+    //   return true;
+    // }
     print('接收异常位置==2');
     //异常过滤
     if (filterRegExp != null) {
