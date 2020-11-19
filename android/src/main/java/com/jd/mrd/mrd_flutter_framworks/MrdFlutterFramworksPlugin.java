@@ -188,7 +188,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 }
             } else if (methodName.equals("getLocationInfo")) {
-                requestLocation(call, result);
+                requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
+            } else if (methodName.equals("getLocationInfoWGS84")) {
+                requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
             } else if (methodName.equals("getUserName")) {
                 String account;
                 if (isTest) {
@@ -661,7 +663,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
 
     //获取定位--连续定位
-    public static void requestLocation(MethodCall call, Result result) {
+    public static void requestLocation(int coordinateType, MethodCall call, Result result) {
         if (isTest) {
             HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
@@ -677,7 +679,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
-        mLocationManager.setCoordinateType(TencentLocationManager.COORDINATE_TYPE_GCJ02);
+        mLocationManager.setCoordinateType(coordinateType);
         mLocationManager.triggerCodeGuarder(true);
 
         // 创建定位请求
