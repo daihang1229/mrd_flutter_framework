@@ -42,7 +42,7 @@ class FlutterJDCrash {
     runZonedGuarded<Future<Null>>(() async {
       callback();
     }, (error, stackTrace) {
-      print('接收异常位置==0');
+      // print('接收异常位置==0');
       _filterAndUploadException(
         debugUpload,
         _isDebug,
@@ -74,13 +74,13 @@ class FlutterJDCrash {
   }
 
   static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler handler, String filterRegExp, FlutterErrorDetails details) {
-    print('接收异常位置==1===是否是debug===${_isDebug}');
+    // print('接收异常位置==1===是否是debug===${_isDebug}');
     //默认debug下打印异常，不上传异常
-    // if (!debugUpload && _isDebug) {
-    //   handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
-    //   return true;
-    // }
-    print('接收异常位置==2');
+    if (!debugUpload && _isDebug) {
+      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
+      return true;
+    }
+    // print('接收异常位置==2');
     //异常过滤
     if (filterRegExp != null) {
       RegExp reg = new RegExp(filterRegExp);
@@ -89,7 +89,7 @@ class FlutterJDCrash {
         return true;
       }
     }
-    print('接收异常位置==3');
+    // print('接收异常位置==3');
     return false;
   }
 
@@ -98,11 +98,11 @@ class FlutterJDCrash {
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
   static Future<Null> uploadException({@required String message, @required String detail}) async {
     var map = {};
-    print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
+    // print('接收异常位置==jdcrash===$message,===stackTrace==$detail');
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
-    print('_channel==$_channel=====实际====${MethodChannel('mrd_flutter_framworks')}');
-   print('_buglyChannel==$_buglyChannel====实际===${MethodChannel('crazecoder/flutter_bugly')}');
+  //   print('_channel==$_channel=====实际====${MethodChannel('mrd_flutter_framworks')}');
+  //  print('_buglyChannel==$_buglyChannel====实际===${MethodChannel('crazecoder/flutter_bugly')}');
 
     await _channel.invokeMethod('postCatchedException', map); //jdflutter
     await _buglyChannel.invokeMethod('postCatchedException', map); //bugly
