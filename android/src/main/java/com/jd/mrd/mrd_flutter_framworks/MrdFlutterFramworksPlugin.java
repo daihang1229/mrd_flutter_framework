@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -681,22 +682,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             IS_FIRST_HINT_LOCATION_DIALOG = (boolean) arguments.get("openDialog");
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
-        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02, 所以通常不必进行如下调用
         mLocationManager.setCoordinateType(coordinateType);
         mLocationManager.triggerCodeGuarder(true);
 
-        // 创建定位请求
-        // 创建定位请求
-        //create()得到一个缺省的定位请求
-        //定位周期(位置监听器回调周期)：10秒
-        //Request Level：REQUEST_LEVEL_NAME
-        //是否允许GPS：true
-        //是否需要获取传感器方向：false
-        //是否需要开启室内定位：false
-        TencentLocationRequest request = TencentLocationRequest
-                .create()
-                .setIndoorLocationMode(true)
-                .setInterval(TimeUnit.SECONDS.toMillis(1000)); // 设置定位周期, 建议值为 1s-20s
         final HashMap<String, Object> hashMap = new HashMap<>();
         TencentLocationListener tencentLocationListener = new TencentLocationListener() {
             @Override
@@ -756,10 +744,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(hashMap);
                     })
                     .setGrantedAction(o -> {
-                        mLocationManager.requestLocationUpdates(request, tencentLocationListener);
+                        mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                     }).start();
         } else {
-            mLocationManager.requestLocationUpdates(request, tencentLocationListener);
+            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
         }
     }
 
