@@ -63,7 +63,7 @@ part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
 part 'package:mrd_flutter_framworks/widget/common_widgets.dart';
 part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/refresh_scaffold.dart';
-part 'package:mrd_flutter_framworks/widget/base_frame.dart';
+part 'package:mrd_flutter_framworks/widget/jd_base_frame.dart';
 part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
 part 'package:mrd_flutter_framworks/widget/loading_translucence_widget.dart';
 part 'package:mrd_flutter_framworks/widget/jd_frame_abnormal_widget.dart';

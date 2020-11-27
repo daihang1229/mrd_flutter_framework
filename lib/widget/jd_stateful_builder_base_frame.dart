@@ -1,11 +1,8 @@
 part of jd.mrd_flutter_frameworks;
 
-typedef void RefreshOperationHandler();
-
 class JDStatefulBuilderBaseFrame {
   UIState uiState = UIState.STATE_LOADING;
   StateSetter myState;
-  RefreshOperationHandler refreshOperationHandler;
   String message = '';
   bool showButton = true;
   int requestMode;
@@ -58,7 +55,6 @@ class JDStatefulBuilderBaseFrame {
   Widget buidStateWidget(Widget contentWidget, UIState uiState, StateSetter myState, OnTapHandler onTapHandler) {
     this.uiState = uiState;
     this.myState = myState;
-    this.refreshOperationHandler = refreshOperationHandler;
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return contentWidget;
