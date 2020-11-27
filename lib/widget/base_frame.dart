@@ -50,16 +50,16 @@ class JDBaseFrame {
   int requestMode;
 
   JDBaseFrame(this.myState, this.onTapHandler,
-      {this.noDataText = '当前无数据',
-      this.wrongDataText = '接口返回异常',
-      this.netErrorText = '世界上最遥远的距离是没有网！',
-      this.noDataImagePath = 'images/no_date_task_icon.png',
-      this.noDataImagePackage = 'mrd_flutter_framworks',
-      this.wrongDataImagePath = "images/no_date_task_icon.png",
-      this.wrongDataImagePackage = 'mrd_flutter_framworks',
-      this.netErrorImagePath = "images/no_wifi.png",
-      this.netErrorImagePackage = 'mrd_flutter_framworks',
-      this.buttonText = '点击刷新'});
+      {this.noDataText = JDConstants.frame_no_data_text,
+      this.wrongDataText = JDConstants.frame_wrong_data_text,
+      this.netErrorText = JDConstants.frame_net_error_text,
+      this.noDataImagePath = JDConstants.frame_no_data_image_path,
+      this.noDataImagePackage = JDConstants.frame_image_package,
+      this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
+      this.wrongDataImagePackage = JDConstants.frame_image_package,
+      this.netErrorImagePath = JDConstants.frame_net_error_image_path,
+      this.netErrorImagePackage = JDConstants.frame_image_package,
+      this.buttonText = JDConstants.frame_button_text});
 
   void showNoDateWidget() {
     if (!myState.mounted) {
