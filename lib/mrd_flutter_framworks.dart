@@ -82,3 +82,4 @@ part 'package:mrd_flutter_framworks/widget/common_divider.dart';
 part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
 part 'package:mrd_flutter_framworks/common/extension_compat.dart';
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
+part 'package:mrd_flutter_framworks/widget/jd_stateful_builder_base_frame.dart';
