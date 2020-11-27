@@ -16,10 +16,6 @@ typedef void LoadingCallBack();
 typedef void ErrorCallBack(var errorMessage);
 
 class JDBaseFrame {
-  final String noDataImagePath = "images/no_date_task_icon.png";
-  final String wrongDataImagePath = "images/no_date_task_icon.png";
-  final String netErrorImagePath = "images/no_date_task_icon.png";
-
   final State myState;
 
   final OnTapHandler onTapHandler;
@@ -36,13 +32,34 @@ class JDBaseFrame {
   //按钮文字
   final String buttonText;
 
+  //无数据的图片地址
+  final String noDataImagePath;
+  final String noDataImagePackage;
+
+  //请求错误的图片地址
+  final String wrongDataImagePath;
+  final String wrongDataImagePackage;
+
+  //网络错误的图片地址
+  final String netErrorImagePath;
+  final String netErrorImagePackage;
+
   UIState uiState = UIState.STATE_LOADING;
   String message = '';
   bool showButton = true;
   int requestMode;
 
   JDBaseFrame(this.myState, this.onTapHandler,
-      {this.noDataText = '当前无数据', this.wrongDataText = '接口返回异常', this.netErrorText = '世界上最遥远的距离是没有网！', this.buttonText = '点击刷新'});
+      {this.noDataText = '当前无数据',
+      this.wrongDataText = '接口返回异常',
+      this.netErrorText = '世界上最遥远的距离是没有网！',
+      this.noDataImagePath = 'images/no_date_task_icon.png',
+      this.noDataImagePackage = 'mrd_flutter_framworks',
+      this.wrongDataImagePath = "images/no_date_task_icon.png",
+      this.wrongDataImagePackage = 'mrd_flutter_framworks',
+      this.netErrorImagePath = "images/no_wifi.png",
+      this.netErrorImagePackage = 'mrd_flutter_framworks',
+      this.buttonText = '点击刷新'});
 
   void showNoDateWidget() {
     if (!myState.mounted) {
@@ -124,6 +141,7 @@ class JDBaseFrame {
           text: noDataText,
           buttonText: buttonText,
           imagePath: noDataImagePath,
+          imagePackage: noDataImagePackage,
         );
         break;
       case UIState.STATE_NO_DATA_BUTTON:
@@ -131,6 +149,7 @@ class JDBaseFrame {
           onTapHandler: onTapHandler,
           text: noDataText,
           imagePath: noDataImagePath,
+          imagePackage: noDataImagePackage,
         );
         break;
       case UIState.STATE_NET_ERROR:
@@ -139,6 +158,7 @@ class JDBaseFrame {
           text: netErrorText,
           buttonText: buttonText,
           imagePath: netErrorImagePath,
+          imagePackage: netErrorImagePackage,
           topPadding: 80.0.w,
         );
         break;
@@ -151,6 +171,7 @@ class JDBaseFrame {
           text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
           buttonText: buttonText,
           imagePath: wrongDataImagePath,
+          imagePackage: wrongDataImagePackage,
         );
         break;
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
@@ -158,6 +179,7 @@ class JDBaseFrame {
           onTapHandler: onTapHandler,
           text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
           imagePath: wrongDataImagePath,
+          imagePackage: wrongDataImagePackage,
         );
         break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
