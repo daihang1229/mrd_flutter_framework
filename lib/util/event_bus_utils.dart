@@ -11,14 +11,14 @@ class EventBusUtils{
 
   static Map<String,List<RequstHandler>> getInstance(){
     if(list == null) {
-      list = new Map();
+      list = Map();
     }
     return list;
   }
 
   static void register(String key,RequstHandler requstHandle) {
     if(!getInstance().containsKey(key)){
-      List<RequstHandler> requstHandlerList = new List();
+      List<RequstHandler> requstHandlerList = List();
       requstHandlerList.add(requstHandle);
       getInstance().addAll({
         key:requstHandlerList

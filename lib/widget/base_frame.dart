@@ -1,8 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
-
-
-enum UIState{
+enum UIState {
   STATE_LOADING,
   STATE_CONTENT,
   STATE_NET_ERROR,
@@ -14,135 +12,171 @@ enum UIState{
   STATE_SHOW_TRANSLUCENCE_LOADING
 }
 
-typedef void RefreshOperationHandler();
-//typedef bool ContentMessageCallBack(JDRespone resp);
 typedef void LoadingCallBack();
 typedef void ErrorCallBack(var errorMessage);
 
 class JDBaseFrame {
+  final String noDataImagePath = "images/no_date_task_icon.png";
+  final String wrongDataImagePath = "images/no_date_task_icon.png";
+  final String netErrorImagePath = "images/no_date_task_icon.png";
+
+  final State myState;
+
+  final OnTapHandler onTapHandler;
+
+  //无数据提示文字
+  final String noDataText;
+
+  //请求错误提示文字
+  final String wrongDataText;
+
+  //网络错误提示
+  final String netErrorText;
+
+  //按钮文字
+  final String buttonText;
+
   UIState uiState = UIState.STATE_LOADING;
-  State myState;
-  RefreshOperationHandler refreshOperationHandler;
   String message = '';
   bool showButton = true;
   int requestMode;
-  final String text;
-  final String buttonText;
-  final String noDataImagePath;
-  final String noDataImagePackage;
-  final String netErrorText = '世界上最遥远的距离是没有网！';
 
-  JDBaseFrame(this.myState,this.refreshOperationHandler,{this.text = '当前无数据',this.buttonText = '点击刷新',
-    this.noDataImagePath = 'images/no_date_task_icon.png',this.noDataImagePackage = 'mrd_flutter_framworks'});
+  JDBaseFrame(this.myState, this.onTapHandler,
+      {this.noDataText = '当前无数据', this.wrongDataText = '接口返回异常', this.netErrorText = '世界上最遥远的距离是没有网！', this.buttonText = '点击刷新'});
 
-  void showNoDateWidget(){
-    if(!myState.mounted){
+  void showNoDateWidget() {
+    if (!myState.mounted) {
       return;
     }
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_NO_DATE;
     });
   }
 
-  void showNetErrorWidget(){
-    if(!myState.mounted){
+  void showNetErrorWidget() {
+    if (!myState.mounted) {
       return;
     }
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_NET_ERROR;
     });
   }
 
-  void showContentWidget(){
+  void showContentWidget() {
     print("");
-    if(!myState.mounted){
+    if (!myState.mounted) {
       return;
     }
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_CONTENT;
     });
   }
 
-  void showLoadingWidget(){
-    if(!myState.mounted){
+  void showLoadingWidget() {
+    if (!myState.mounted) {
       return;
     }
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_LOADING;
     });
   }
 
-  void showMessageWidget(String message){
-    if(!myState.mounted){
+  void showMessageWidget(String message) {
+    if (!myState.mounted) {
       return;
     }
 
     this.message = message;
-//    this.showButton = showButton;
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE;
     });
   }
 
-  void showMessageNoImageWidget(String message,bool showButton){
-    if(!myState.mounted){
+  void showMessageNoImageWidget(String message, bool showButton) {
+    if (!myState.mounted) {
       return;
     }
-
     this.message = message;
     this.showButton = showButton;
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
     });
   }
 
-  void showLoadingTranslucenceWidget(){
-    if(!myState.mounted){
+  void showLoadingTranslucenceWidget() {
+    if (!myState.mounted) {
       return;
     }
 
-    myState.setState((){
+    myState.setState(() {
       uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
     });
   }
 
-  Widget buidStateWidget(Widget contentWidget){
-    switch(uiState){
+  Widget buidStateWidget(Widget contentWidget) {
+    switch (uiState) {
       case UIState.STATE_CONTENT:
         return contentWidget;
         break;
       case UIState.STATE_NO_DATE:
-        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,);
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: noDataText,
+          buttonText: buttonText,
+          imagePath: noDataImagePath,
+        );
         break;
       case UIState.STATE_NO_DATA_BUTTON:
-        return new EmptyWidget(onTabReflashHandler: refreshOperationHandler,text: text,buttonText: buttonText,imagePath: noDataImagePath,imagePackage: noDataImagePackage,isNoButton: true,);
-        break;  
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: noDataText,
+          imagePath: noDataImagePath,
+        );
+        break;
       case UIState.STATE_NET_ERROR:
-        return new NetErrorWidget(onTabReflashHandler: refreshOperationHandler,text: netErrorText,);
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: netErrorText,
+          buttonText: buttonText,
+          imagePath: netErrorImagePath,
+          topPadding: 80.0.w,
+        );
         break;
       case UIState.STATE_LOADING:
-        return new LoadingWidget();
+        return LoadingWidget();
         break;
       case UIState.STATE_SHOW_MESSAGE:
-        return new ShowMessageEmptyWidget(text:this.message,onTabReflashHandler:refreshOperationHandler);
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
+          buttonText: buttonText,
+          imagePath: wrongDataImagePath,
+        );
         break;
-       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
-        return new ShowMessageEmptyWidget(text:this.message,onTabReflashHandler:refreshOperationHandler,isNoButton:true);
-        break;  
+      case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
+          imagePath: wrongDataImagePath,
+        );
+        break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
-        return new ShowMessageNoImageEmptyWidget(this.message,this.showButton,refreshOperationHandler);
+        return JdFrameAbnormalWidget(
+          onTapHandler: onTapHandler,
+          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
+          buttonText: this.showButton ? buttonText : "",
+        );
         break;
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
-        return new LoadingTranslucenceWidget(contentWidget);
+        return LoadingTranslucenceWidget(contentWidget);
         break;
     }
     return null;
   }
 
-  void setupWithDto(JDBaseFrameDto dto){
+  void setupWithDto(JDBaseFrameDto dto) {
     uiState = dto.uiState;
     message = dto.message;
     showButton = dto.showButton;
   }
 }
-

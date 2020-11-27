@@ -109,7 +109,7 @@ class JDDialogCommonUtils {
         context: context, //BuildContext对象
         barrierDismissible: false,
         builder: (BuildContext context) {
-          return new JDCommonThreeBtnDialog(
+          return JDCommonThreeBtnDialog(
             title,
             content,
             firstBtnCallBack,

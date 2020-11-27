@@ -7,14 +7,14 @@ class NavigatorUtil {
     if (context == null || page == null) return null;
     return Navigator.push(
         context,
-        new cupertino.CupertinoPageRoute<void>(
+        cupertino.CupertinoPageRoute<void>(
             settings: RouteSettings(name: routeSettingName),
             builder: (ctx) => page));
   }
   ///push新的page入栈，并关闭掉当前页面
   static Future pushReplacement(BuildContext context, Widget page,
       {String routeSettingName}) {
-    return Navigator.of(context).pushReplacement(new cupertino.CupertinoPageRoute<void>(
+    return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(
         settings: RouteSettings(name: routeSettingName),
         builder: (ctx) => page));
   }
@@ -22,7 +22,7 @@ class NavigatorUtil {
   static Future pushAndRemoveUntil(BuildContext context, Widget page,
       {String routeSettingName}) {
     return Navigator.of(context).pushAndRemoveUntil(
-        new cupertino.CupertinoPageRoute<void>(
+        cupertino.CupertinoPageRoute<void>(
             settings: RouteSettings(name: routeSettingName),
             builder: (ctx) => page),
         (cupertino.Route<dynamic> route) => false);

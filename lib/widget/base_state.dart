@@ -6,6 +6,7 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
     super.dispose();
     CommonChannel.trackEndPage(this.runtimeType.toString());
   }
+
   @override
   void initState() {
     super.initState();
@@ -13,14 +14,13 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
   }
 }
 
-
-
 abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWithLifecycle<T> {
   @override
   void dispose() {
     super.dispose();
     CommonChannel.trackEndPage(this.runtimeType.toString());
   }
+
   @override
   void initState() {
     super.initState();

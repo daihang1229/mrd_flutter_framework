@@ -32,7 +32,7 @@ class FlutterJDCrash {
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack);
     };
-    Isolate.current.addErrorListener(new RawReceivePort((dynamic pair) {
+    Isolate.current.addErrorListener(RawReceivePort((dynamic pair) {
       var isolateError = pair as List<dynamic>;
       var _error = isolateError.first;
       var _stackTrace = isolateError.last;
@@ -83,7 +83,7 @@ class FlutterJDCrash {
     // print('接收异常位置==2');
     //异常过滤
     if (filterRegExp != null) {
-      RegExp reg = new RegExp(filterRegExp);
+      RegExp reg = RegExp(filterRegExp);
       Iterable<Match> matches = reg.allMatches(details.exception.toString());
       if (matches.length > 0) {
         return true;

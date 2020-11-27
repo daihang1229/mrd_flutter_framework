@@ -1,6 +1,5 @@
 part of jd.mrd_flutter_frameworks;
 
-
 class ProgressView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

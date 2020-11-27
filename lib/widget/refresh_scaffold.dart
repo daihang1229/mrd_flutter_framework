@@ -1,7 +1,5 @@
 part of jd.mrd_flutter_frameworks;
 
-
-
 typedef void OnLoadMore();
 
 class RefreshScaffold extends StatefulWidget {
@@ -34,7 +32,7 @@ class RefreshScaffold extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return new RefreshScaffoldState();
+    return RefreshScaffoldState();
   }
 }
 
@@ -42,33 +40,35 @@ class RefreshScaffold extends StatefulWidget {
 class RefreshScaffoldState extends State<RefreshScaffold> {
   bool isShowFloatBtn = false;
   PullToRefresh.RefreshController _refreshController;
+
   @override
   void initState() {
     super.initState();
-    _refreshController = PullToRefresh.RefreshController(initialRefresh:true);
+    _refreshController = PullToRefresh.RefreshController(initialRefresh: true);
   }
 
   @override
   Widget build(BuildContext context) {
-    return new Scaffold(
-        body: new Stack(
+    return Scaffold(
+        body: Stack(
       children: <Widget>[
         widget.data != null && widget.data.length == 0
-            ? new Container(
+            ? Container(
                 alignment: Alignment.center,
                 child: InkWell(
-                  onTap: (){
+                  onTap: () {
                     widget.onRefresh();
                   },
-                  child: new Text("暂无数据，点击可刷新"),),
+                  child: Text("暂无数据，点击可刷新"),
+                ),
               )
             : Container(),
-        new RefreshIndicator(
-          child: new Offstage(
+        RefreshIndicator(
+          child: Offstage(
             offstage: widget.data == null || widget.data.isEmpty,
-            child: new PullToRefresh.SmartRefresher(
+            child: PullToRefresh.SmartRefresher(
               child: widget.child ??
-                  new ListView.builder(
+                  ListView.builder(
                     padding: EdgeInsets.only(top: widget.paddingTop),
                     itemCount: widget.itemCount,
                     itemBuilder: widget.itemBuilder,
@@ -83,11 +83,11 @@ class RefreshScaffoldState extends State<RefreshScaffold> {
           ),
           onRefresh: widget.onRefresh,
         ),
-        new Offstage(
+        Offstage(
           offstage: widget.data != null,
-          child: new Container(
+          child: Container(
             alignment: Alignment.center,
-            child: new ProgressView(),
+            child: ProgressView(),
           ),
         ),
       ],

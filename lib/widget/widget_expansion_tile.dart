@@ -6,10 +6,11 @@ part of jd.mrd_flutter_frameworks;
 class JDWLExpansion extends StatefulWidget {
   Widget title;
   List<Widget> item;
+
   JDWLExpansion(this.title, this.item);
 
   @override
-  _JDWLExpansionState createState() => new _JDWLExpansionState();
+  _JDWLExpansionState createState() => _JDWLExpansionState();
 
   /**
    * 生成标题控件
@@ -17,24 +18,22 @@ class JDWLExpansion extends StatefulWidget {
   static Widget getTitleWidget(String title, {titleImagePath, titleImagePackage}) {
     Widget titleWdiget;
     if (titleImagePath != null && titleImagePath != '') {
-      titleWdiget = new Row(
+      titleWdiget = Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          new Image.asset(
+          Image.asset(
             titleImagePath,
-            package:
-                titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
+            package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
             width: 24.0,
             height: 24.0,
           ),
-          new Padding(
+          Padding(
             padding: const EdgeInsets.only(left: 4.0),
             child: Text(
               title,
-              style: new TextStyle(
-                  fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -42,7 +41,7 @@ class JDWLExpansion extends StatefulWidget {
     } else {
       titleWdiget = Text(
         title,
-        style: new TextStyle(fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
+        style: TextStyle(fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
       );
     }
     return titleWdiget;
@@ -52,13 +51,12 @@ class JDWLExpansion extends StatefulWidget {
    * 生成只有一行文字的item样式widget集合
    */
   static List<Widget> getOnlyTitleItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = new List();
+    List<Widget> itemList = List();
     if (itemTitleList.length <= 0) {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item =
-          getOnlyTitleItemWidget(itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
+      Widget item = getOnlyTitleItemWidget(itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
       itemList.add(item);
     }
     return itemList;
@@ -68,7 +66,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成只有一行文字的item且无分隔线样式widget集合
    */
   static List<Widget> getOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = new List();
+    List<Widget> itemList = List();
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -83,13 +81,12 @@ class JDWLExpansion extends StatefulWidget {
    * 生成有圆点只有一行文字的item样式widget集合
    */
   static List<Widget> getDotOnlyTitleItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = new List();
+    List<Widget> itemList = List();
     if (itemTitleList.length <= 0) {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item = getDotOnlyTitleItemWidget(
-          itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
+      Widget item = getDotOnlyTitleItemWidget(itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
       itemList.add(item);
     }
     return itemList;
@@ -99,7 +96,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成有圆点只有一行文字的item样式widget集合
    */
   static List<Widget> getDotOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = new List();
+    List<Widget> itemList = List();
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -115,31 +112,29 @@ class JDWLExpansion extends StatefulWidget {
    * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
    * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
    */
-  static Widget getOnlyTitleItemWidget(
-      String title, bool topDividerOffstage, bool bottomDividerOffstage) {
-    Widget item = new Container(
+  static Widget getOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
+    Widget item = Container(
       width: double.infinity,
       color: Colors.white,
-      child: new Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          new Padding(
+          Padding(
             padding: const EdgeInsets.only(bottom: 12.0),
-            child: new Offstage(
+            child: Offstage(
               offstage: topDividerOffstage,
-              child: new Divider(
+              child: Divider(
                 height: 1.0,
                 color: Color(0xffEEEEEE),
               ),
             ),
           ),
-          new Padding(
+          Padding(
             padding: const EdgeInsets.only(left: 29.0),
-            child: new Text(
+            child: Text(
               title,
-              style: new TextStyle(
-                  fontSize: 14.0, color: Color(0xff333333), fontWeight: FontWeight.w300),
+              style: TextStyle(fontSize: 14.0, color: Color(0xff333333), fontWeight: FontWeight.w300),
             ),
           ),
           new Padding(
@@ -163,8 +158,7 @@ class JDWLExpansion extends StatefulWidget {
    * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
    * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
    */
-  static Widget getDotOnlyTitleItemWidget(
-      String title, bool topDividerOffstage, bool bottomDividerOffstage) {
+  static Widget getDotOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
       width: double.infinity,
       color: Colors.white,
@@ -220,8 +214,8 @@ class JDWLExpansion extends StatefulWidget {
    * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
    * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
    */
-  static Widget getIconTitleItemWidget(String title, String titleImagePath,
-      String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
+  static Widget getIconTitleItemWidget(
+      String title, String titleImagePath, String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
       width: double.infinity,
       color: Colors.white,
@@ -246,9 +240,7 @@ class JDWLExpansion extends StatefulWidget {
                 padding: const EdgeInsets.only(left: 15.0, right: 8.0),
                 child: Image.asset(
                   titleImagePath,
-                  package: titleImagePackage == null || titleImagePackage == ''
-                      ? null
-                      : titleImagePackage,
+                  package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
                   width: 24.0,
                   height: 24.0,
                 ),
@@ -283,8 +275,8 @@ class JDWLExpansion extends StatefulWidget {
    * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
    * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
    */
-  static Widget getIconTowTitleItemWidget(String title, String subTitle, String titleImagePath,
-      String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
+  static Widget getIconTowTitleItemWidget(
+      String title, String subTitle, String titleImagePath, String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
       width: double.infinity,
       color: Colors.white,
@@ -309,9 +301,7 @@ class JDWLExpansion extends StatefulWidget {
                 padding: const EdgeInsets.only(left: 15.0, right: 8.0),
                 child: Image.asset(
                   titleImagePath,
-                  package: titleImagePackage == null || titleImagePackage == ''
-                      ? null
-                      : titleImagePackage,
+                  package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
                   width: 24.0,
                   height: 24.0,
                 ),

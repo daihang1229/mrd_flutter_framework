@@ -1,12 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
 ///通用appBar
-createCommonAppBar(String title,
-    {VoidCallback onBack,
-    Color color,
-    double fontSize,
-    bool centerTitle = false,
-    List<Widget> actions = const []}) {
+createCommonAppBar(String title, {VoidCallback onBack, Color color, double fontSize, bool centerTitle = false, List<Widget> actions = const []}) {
   if (color == null) {
     color = Colours.text_ff404040;
   }
@@ -53,56 +48,54 @@ createCommonAppBar(String title,
   );
 }
 
-
-  ///通用title居中显示的appBar
-   Widget createCommonTitleCenterAppBar(String title,
-      {VoidCallback onBack,
-      Color cor,
-      double fontSize,
-      bool centerTitle = false,
-      Brightness brightness = Brightness.light,
-      String bgImage = 'images/back_btn_icon.png',
-      Color bgColor,
-      double titleLeft = 0.0,
-      List<Widget> actions = const []}) {
-    if (cor == null) {
-      cor = Colours.text_ff404040;
-    }
-     if (bgColor == null) {
-      bgColor = Colors.white;
-    }
-    if (fontSize == null) {
-      fontSize = FontSize.font_ssp18;
-    }
-    if (actions.length>0) {
-      return  AppBar(
-        elevation: 0.0,
-        actions:actions,
-        title: Builder(builder: (context) {
-          return  Row(
+///通用title居中显示的appBar
+Widget createCommonTitleCenterAppBar(String title,
+    {VoidCallback onBack,
+    Color cor,
+    double fontSize,
+    bool centerTitle = false,
+    Brightness brightness = Brightness.light,
+    String bgImage = 'images/back_btn_icon.png',
+    Color bgColor,
+    double titleLeft = 0.0,
+    List<Widget> actions = const []}) {
+  if (cor == null) {
+    cor = Colours.text_ff404040;
+  }
+  if (bgColor == null) {
+    bgColor = Colors.white;
+  }
+  if (fontSize == null) {
+    fontSize = FontSize.font_ssp18;
+  }
+  if (actions.length > 0) {
+    return AppBar(
+      elevation: 0.0,
+      actions: actions,
+      title: Builder(builder: (context) {
+        return Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            new GestureDetector(
+            GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onBack ?? () => Navigator.of(context).pop(),
-              child: new Container(
+              child: Container(
                 // height: double.infinity,
                 alignment: Alignment.center,
                 padding: EdgeInsets.only(left: 7.7.w),
-                child: new Row(
+                child: Row(
                   children: <Widget>[
                     Image.asset(
-                     bgImage,
+                      bgImage,
                       package: 'individual_driver',
                     ),
-                    new Text(
+                    Text(
                       '返回',
-                       style: new TextStyle(
-                          fontSize: fontSize,
-                          color: cor,
-                          
-                        ),
+                      style: TextStyle(
+                        fontSize: fontSize,
+                        color: cor,
+                      ),
                     )
                   ],
                 ),
@@ -110,83 +103,82 @@ createCommonAppBar(String title,
             ),
             Expanded(
               child: Padding(
-                padding: EdgeInsets.only(left:titleLeft),
+                padding: EdgeInsets.only(left: titleLeft),
                 child: Text(
-                   title,
-                    style: new TextStyle(
-                      fontSize: fontSize,
-                      color: cor,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  title,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    color: cor,
+                    fontWeight: FontWeight.bold,
+                  ),
                   textAlign: TextAlign.center,
-                
                 ),
               ),
             )
           ],
-        );}),
-        titleSpacing: 0.0,
-       brightness: brightness,
-      backgroundColor: bgColor,
-      automaticallyImplyLeading: false,
-      centerTitle: true,
-      );
-    }
-    return AppBar(
-      elevation: 0.0,
-      actions: actions,
-      titleSpacing: 0.0,
-      title: Builder(builder: (context) {
-        return Container(
-          child: Stack(
-            children: <Widget>[
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onBack ?? () => Navigator.of(context).pop(),
-                child: new Container(
-                  // height: double.infinity,
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.only(left: 7.7.w),
-                  child: new Row(
-                    children: <Widget>[
-                      Image.asset(
-                        bgImage,
-                        package: 'individual_driver',
-                      ),
-                      new Text(
-                        '返回',
-                        style: new TextStyle(
-                          fontSize: fontSize,
-                          color: cor,
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                child: Center(
-                  child: Text(
-                    title,
-                    style: new TextStyle(
-                      fontSize: fontSize,
-                      color: cor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              )
-            ],
-          ),
         );
       }),
+      titleSpacing: 0.0,
       brightness: brightness,
       backgroundColor: bgColor,
       automaticallyImplyLeading: false,
       centerTitle: true,
     );
   }
-
+  return AppBar(
+    elevation: 0.0,
+    actions: actions,
+    titleSpacing: 0.0,
+    title: Builder(builder: (context) {
+      return Container(
+        child: Stack(
+          children: <Widget>[
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onBack ?? () => Navigator.of(context).pop(),
+              child: Container(
+                // height: double.infinity,
+                alignment: Alignment.center,
+                padding: EdgeInsets.only(left: 7.7.w),
+                child: Row(
+                  children: <Widget>[
+                    Image.asset(
+                      bgImage,
+                      package: 'individual_driver',
+                    ),
+                    Text(
+                      '返回',
+                      style: TextStyle(
+                        fontSize: fontSize,
+                        color: cor,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              child: Center(
+                child: Text(
+                  title,
+                  style: new TextStyle(
+                    fontSize: fontSize,
+                    color: cor,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      );
+    }),
+    brightness: brightness,
+    backgroundColor: bgColor,
+    automaticallyImplyLeading: false,
+    centerTitle: true,
+  );
+}
 
 ///分割线
 createDividerLine({
