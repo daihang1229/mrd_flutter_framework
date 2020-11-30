@@ -65,12 +65,13 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
   static openWebViewActivity(String url,
-      {String title = "", bool isNeedLogin = false,bool isShowDisclaimer = false}) async {
+      {String title = "", bool isNeedLogin = false,bool isShowDisclaimer = false,String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
       "isNeedLogin": isNeedLogin,
-      "isShowDisclaimer":isShowDisclaimer
+      "isShowDisclaimer":isShowDisclaimer,
+      "pageId":pageId
     };
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
