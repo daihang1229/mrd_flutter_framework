@@ -159,7 +159,6 @@ class JDBaseFrame {
           buttonText: buttonText,
           imagePath: netErrorImagePath,
           imagePackage: netErrorImagePackage,
-          topPadding: 80.0.w,
         );
         break;
       case UIState.STATE_LOADING:
