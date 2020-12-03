@@ -357,11 +357,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     logout(call, result);
                     break;
                 case "openFeedback":
-//                openFeedback(result);
                     openFeedbackPage(result);
                     break;
                 case "checkAppVersions":
                     JDUpgradeUtil.checkUpdate(mActivity);
+                    result.success(true);
+                    break;
+                case "checkAppVersionsWithoutToast":
+                    JDUpgradeUtil.checkUpdate(null);
                     result.success(true);
                     break;
                 case "speak":
@@ -682,6 +685,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             IS_FIRST_HINT_LOCATION_DIALOG = (boolean) arguments.get("openDialog");
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
+        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02
         mLocationManager.setCoordinateType(coordinateType);
         mLocationManager.triggerCodeGuarder(true);
 
