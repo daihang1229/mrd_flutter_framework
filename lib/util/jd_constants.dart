@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///静态变量
 class JDConstants {
   static const String frame_no_data_text = '当前无数据';
-  static const String frame_wrong_data_text = '接口返回异常';
+  static const String frame_wrong_data_text = '网络异常,请稍后重试';
   static const String frame_net_error_text = '世界上最遥远的距离是没有网！';
   static const String frame_no_data_image_path = 'images/no_date_task_icon.png';
   static const String frame_wrong_data_image_path = "images/no_date_task_icon.png";
