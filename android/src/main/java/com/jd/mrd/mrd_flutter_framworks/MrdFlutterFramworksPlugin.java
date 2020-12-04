@@ -410,8 +410,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         try {
             HashMap<String, Object> arguments = call.arguments();
             String page_name = (String) arguments.get("page_name");
-
-            JDMaUtils.pageBuryPoint(page_name);
+            if (startOrEnd == 1) {
+                JDMaUtils.pageBuryPoint(page_name);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);

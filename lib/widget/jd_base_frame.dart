@@ -80,7 +80,6 @@ class JDBaseFrame {
   }
 
   void showContentWidget() {
-    print("");
     if (!myState.mounted) {
       return;
     }
