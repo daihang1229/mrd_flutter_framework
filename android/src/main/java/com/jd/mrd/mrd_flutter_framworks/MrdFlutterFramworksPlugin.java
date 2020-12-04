@@ -26,6 +26,7 @@ import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
+import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
@@ -36,10 +37,6 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
-import com.jingdong.jdma.JDMaInterface;
-import com.jingdong.jdma.minterface.ClickInterfaceParam;
-import com.jingdong.jdma.minterface.MaInitCommonInfo;
-import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
@@ -414,17 +411,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
             String page_name = (String) arguments.get("page_name");
 
-            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
-            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
-            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
-            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
-            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
-            maInitCommonInfo.guid = CommonUtil.getRsn();
-            PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
-            pvInterfaceParam.page_id = page_name;
-            pvInterfaceParam.page_name = page_name;
-            pvInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-            JDMaInterface.sendPvData(MrdApplication.getInstance(), maInitCommonInfo, pvInterfaceParam);
+            JDMaUtils.pageBuryPoint(page_name);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -439,16 +426,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
             String track_event_key = (String) arguments.get("track_event_key");
 
-            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
-            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
-            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
-            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
-            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
-            maInitCommonInfo.guid = CommonUtil.getRsn();
-            ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
-            clickInterfaceParam.event_id = track_event_key;
-            clickInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-            JDMaInterface.sendClickData(MrdApplication.getInstance(), maInitCommonInfo, clickInterfaceParam);
+            JDMaUtils.eventBuryPoint(track_event_key);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
