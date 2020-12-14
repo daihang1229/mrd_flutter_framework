@@ -338,13 +338,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.notImplemented();
                     break;
             }
-        } else if (methodName.startsWith("postCatchedException")) {
-            //线上环境才开启
-            if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-                String crashDetail = call.argument("crash_detail");
-                Map<String, String> map = new HashMap<>();
-                JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersion(mActivity), map);
-            }
         } else {//不常用的放最后
             switch (methodName) {
                 case "router":
@@ -382,6 +375,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "uploadAddress":
                     uploadAddress(call, result);
+                    break;
+                case "postCatchedException":
+                    //线上环境才开启
+                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+                        String crashDetail = call.argument("crash_detail");
+                        Map<String, String> map = new HashMap<>();
+                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersion(mActivity), map);
+                    }
                     break;
                 default:
                     result.notImplemented();
