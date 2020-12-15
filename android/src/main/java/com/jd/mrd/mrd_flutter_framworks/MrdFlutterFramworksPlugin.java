@@ -347,11 +347,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     openFeedbackPage(result);
                     break;
                 case "checkAppVersions":
-                    JDUpgradeUtil.checkUpdate(mActivity);
-                    result.success(true);
-                    break;
-                case "checkAppVersionsWithoutToast":
-                    JDUpgradeUtil.checkUpdate(null);
+                    JDUpgradeUtil.checkUpdate();
                     result.success(true);
                     break;
                 case "speak":
