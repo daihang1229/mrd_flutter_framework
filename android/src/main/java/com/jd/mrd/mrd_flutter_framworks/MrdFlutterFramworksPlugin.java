@@ -23,13 +23,13 @@ import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
-import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
+import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -41,14 +41,11 @@ import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
-import com.tencent.map.geolocation.TencentLocationRequest;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -786,7 +783,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", TextUtils.isEmpty(CommonBase.getRsn()) ? CommonBase.getPhoneNumber() : CommonBase.getRsn());
+        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
         result.success(map);
     }
 }
