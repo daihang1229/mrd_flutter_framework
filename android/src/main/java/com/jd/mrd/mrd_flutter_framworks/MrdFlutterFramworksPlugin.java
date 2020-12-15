@@ -378,7 +378,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
                         String crashDetail = call.argument("crash_detail");
                         Map<String, String> map = new HashMap<>();
-                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersion(mActivity), map);
+                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                     }
                     break;
                 default:
