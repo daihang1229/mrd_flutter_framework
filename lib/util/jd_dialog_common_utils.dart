@@ -43,7 +43,7 @@ class JDDialogCommonUtils {
                                     fontSize: FontSize.font_ssp14,
                                     color: Colours.text_ff404040,
                                     fontWeight: FontWeight.normal,
-                                    height: 1.5.w),
+                                    height: 1.5),
                               )
                     : contentWidget,
               ),

@@ -23,12 +23,13 @@ import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
-import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
+import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
+import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -36,22 +37,15 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
-import com.jingdong.jdma.JDMaInterface;
-import com.jingdong.jdma.minterface.ClickInterfaceParam;
-import com.jingdong.jdma.minterface.MaInitCommonInfo;
-import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
-import com.tencent.map.geolocation.TencentLocationRequest;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -341,13 +335,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.notImplemented();
                     break;
             }
-        } else if (methodName.startsWith("postCatchedException")) {
-            //线上环境才开启
-            if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-                String crashDetail = call.argument("crash_detail");
-                Map<String, String> map = new HashMap<>();
-                JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersion(mActivity), map);
-            }
         } else {//不常用的放最后
             switch (methodName) {
                 case "router":
@@ -360,11 +347,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     openFeedbackPage(result);
                     break;
                 case "checkAppVersions":
-                    JDUpgradeUtil.checkUpdate(mActivity);
-                    result.success(true);
-                    break;
-                case "checkAppVersionsWithoutToast":
-                    JDUpgradeUtil.checkUpdate(null);
+                    JDUpgradeUtil.checkUpdate();
                     result.success(true);
                     break;
                 case "speak":
@@ -385,6 +368,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "uploadAddress":
                     uploadAddress(call, result);
+                    break;
+                case "postCatchedException":
+                    //线上环境才开启
+                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+                        String crashDetail = call.argument("crash_detail");
+                        Map<String, String> map = new HashMap<>();
+                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                    }
                     break;
                 default:
                     result.notImplemented();
@@ -413,18 +404,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         try {
             HashMap<String, Object> arguments = call.arguments();
             String page_name = (String) arguments.get("page_name");
-
-            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
-            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
-            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
-            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
-            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
-            maInitCommonInfo.guid = CommonUtil.getRsn();
-            PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
-            pvInterfaceParam.page_id = page_name;
-            pvInterfaceParam.page_name = page_name;
-            pvInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-            JDMaInterface.sendPvData(MrdApplication.getInstance(), maInitCommonInfo, pvInterfaceParam);
+            if (startOrEnd == 1) {
+                JDMaUtils.pageBuryPoint(page_name);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -439,16 +421,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
             String track_event_key = (String) arguments.get("track_event_key");
 
-            MaInitCommonInfo maInitCommonInfo = new MaInitCommonInfo();
-            maInitCommonInfo.site_id = BaseConstants.EASY_ANALYTICS_SITE_ID;
-            maInitCommonInfo.app_device = BaseConstants.EASY_ANALYTICS_APP_DEVICE;
-            maInitCommonInfo.appv = CommonUtil.getAppVersion(MrdApplication.getInstance());
-            maInitCommonInfo.channel = BaseConstants.EASY_ANALYTICS_CHANNEL;
-            maInitCommonInfo.guid = CommonUtil.getRsn();
-            ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
-            clickInterfaceParam.event_id = track_event_key;
-            clickInterfaceParam.pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-            JDMaInterface.sendClickData(MrdApplication.getInstance(), maInitCommonInfo, clickInterfaceParam);
+            JDMaUtils.eventBuryPoint(track_event_key);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -806,7 +779,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", TextUtils.isEmpty(CommonBase.getRsn()) ? CommonBase.getPhoneNumber() : CommonBase.getRsn());
+        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
         result.success(map);
     }
 }
