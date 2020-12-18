@@ -25,7 +25,6 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
     if (!mounted) return;
     // print('BaseState 李雁军 1');
     super.setState((){
-      if (!mounted) return;
       // print('BaseState 李雁军 2');
       if(f!=null)f();
     });
