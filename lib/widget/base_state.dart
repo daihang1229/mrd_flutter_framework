@@ -15,11 +15,7 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
 
   @override
   void initState() {
-    super.initState();
-setState(() {
-      
-    });
-    
+    super.initState();    
     CommonChannel.trackBeginPage(this.runtimeType.toString());
   }
 
