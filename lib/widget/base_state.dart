@@ -22,8 +22,9 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
   @override
   void setState(f) {
    print('BaseState 李雁军 0');
+    if (!mounted) return;
+    print('BaseState 李雁军 1');
     super.setState((){
-      print('BaseState 李雁军 1');
       if (!mounted) return;
       print('BaseState 李雁军 2');
       if(f!=null)f();
@@ -47,9 +48,9 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
    @override
   void setState(f) {
    print('BaseStateWithLifecycle 李雁军 0');
+    if (!mounted) return;
+    print('BaseStateWithLifecycle 李雁军 1');
     super.setState((){
-      print('BaseStateWithLifecycle 李雁军 1');
-      if (!mounted) return;
       print('BaseStateWithLifecycle 李雁军 2');
       if(f!=null)f();
     });
