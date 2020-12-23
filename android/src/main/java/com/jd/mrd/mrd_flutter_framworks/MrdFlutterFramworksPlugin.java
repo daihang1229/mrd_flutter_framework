@@ -27,7 +27,8 @@ import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-import com.jd.mrd.jdhelp.base.util.TTSUtils;
+
+import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
@@ -386,7 +387,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void speakStop(MethodCall call, Result result) {
-        TTSUtils.stop();
+        TTSUtil.stop();
         result.success(true);
     }
 
@@ -394,7 +395,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
         if (!TextUtils.isEmpty(text)) {
-            TTSUtils.speak(text);
+            TTSUtil.speak(text);
         }
         result.success(true);
     }
