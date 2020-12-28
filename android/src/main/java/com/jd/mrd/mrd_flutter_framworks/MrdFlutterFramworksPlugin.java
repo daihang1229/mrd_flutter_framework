@@ -318,7 +318,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } else if (methodName.startsWith("show")) {
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
-                Toast.makeText(mActivity, toastContent, Toast.LENGTH_SHORT).show();
+                if (MrdApplication.getInstance() != null) {
+                    Toast.makeText(MrdApplication.getInstance(), toastContent, Toast.LENGTH_SHORT).show();
+                }
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
