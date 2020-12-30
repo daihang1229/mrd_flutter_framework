@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 ///
 /// Author: caoyipeng@jd.com
 /// Date: 2020-05-20 18:24:56
-/// FilePath: /individual_driver/Users/caoyipeng/Documents/workspace/mrd/mrd_flutter_framworks/lib/common/event_bus_event.dart
+/// FilePath: /mrd_flutter_framworks/lib/common/event_bus_event.dart
 /// Description:
 ///
 class EventBusEvent<T> {
@@ -107,4 +107,10 @@ class UpdateSelectPathListEvent extends EventBusEvent<dynamic> {
 //原生给flutter发消息接收后中 转发的通知
 class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
   DriverAppNativeToFlutterEvent({String id, EventSinkBean data}) : super(id, data);
+}
+
+///找货标题显示与隐藏
+class RecommendGoodsListTopShowStateEvent extends EventBusEvent<dynamic> {
+  static bool titleOffStage = false;
+  RecommendGoodsListTopShowStateEvent({String id, dynamic data}) : super(id, data);
 }
