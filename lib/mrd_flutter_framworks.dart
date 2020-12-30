@@ -47,7 +47,6 @@ part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
-part 'package:mrd_flutter_framworks/util/native_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
 part 'package:mrd_flutter_framworks/util/map_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_constants.dart';
