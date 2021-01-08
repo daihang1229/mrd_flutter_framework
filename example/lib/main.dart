@@ -89,18 +89,19 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     ///初始化字体颜色适配 按照设计稿 375配置
-    FLUTTER_SCREENUTIL.ScreenUtil.init(context, designSize: Size.fromWidth(375));
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Plugin example app'),
-      ),
-      body: jdBaseFrame.buidStateWidget(new Container(
-        child: InkWell(
-          onTap: () => test(),
-          child: Text('点击测试'),
+    FLUTTER_SCREENUTIL.ScreenUtilInit(
+      designSize: Size(375, 812), //按照设计稿 375配置
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Plugin example app'),
         ),
-      )),
+        body: jdBaseFrame.buidStateWidget(new Container(
+          child: InkWell(
+            onTap: () => test(),
+            child: Text('点击测试'),
+          ),
+        )),
+      ),
     );
   }
 
