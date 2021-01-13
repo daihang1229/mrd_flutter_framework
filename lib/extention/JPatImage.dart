@@ -1,8 +1,4 @@
-import 'dart:io';
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+part of jd.mrd_flutter_frameworks;
 
 class JPatImage {
   static String filesPath = "";
