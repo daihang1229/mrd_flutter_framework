@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 class JPatImage {
   static String filesPath = "";
 
-  static Future<Widget> loadImageFromFileOrResource(
+  static Widget loadImageFromFileOrResource(
     String name, {
     Key key,
     AssetBundle bundle,
@@ -27,58 +27,64 @@ class JPatImage {
     FilterQuality filterQuality = FilterQuality.low,
     int cacheWidth,
     int cacheHeight,
-  }) async {
+  }) {
     if (filesPath == null || filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
     }
     File file = File(filesPath + '/' + name + ".png");
     //是否存在
-    bool _isExist = await file.exists();
-    if (_isExist) {
-      return Image.file(file,
-          key: key,
-          frameBuilder: frameBuilder,
-          errorBuilder: errorBuilder,
-          semanticLabel: semanticLabel,
-          excludeFromSemantics: excludeFromSemantics,
-          scale: scale,
-          width: width,
-          height: height,
-          color: color,
-          colorBlendMode: colorBlendMode,
-          fit: fit,
-          alignment: alignment,
-          repeat: repeat,
-          centerSlice: centerSlice,
-          matchTextDirection: matchTextDirection,
-          gaplessPlayback: gaplessPlayback,
-          isAntiAlias: isAntiAlias,
-          filterQuality: filterQuality,
-          cacheWidth: cacheWidth,
-          cacheHeight: cacheHeight);
-    } else {
-      return Image.asset(name,
-          key: key,
-          bundle: bundle,
-          frameBuilder: frameBuilder,
-          errorBuilder: errorBuilder,
-          semanticLabel: semanticLabel,
-          excludeFromSemantics: excludeFromSemantics,
-          scale: scale,
-          width: width,
-          height: height,
-          color: color,
-          colorBlendMode: colorBlendMode,
-          fit: fit,
-          alignment: alignment,
-          repeat: repeat,
-          centerSlice: centerSlice,
-          matchTextDirection: matchTextDirection,
-          gaplessPlayback: gaplessPlayback,
-          isAntiAlias: isAntiAlias,
-          filterQuality: filterQuality,
-          cacheWidth: cacheWidth,
-          cacheHeight: cacheHeight);
-    }
+    Widget widget;
+    file.exists().then((isExist) => {
+          if (isExist)
+            {
+              widget = Image.file(file,
+                  key: key,
+                  frameBuilder: frameBuilder,
+                  errorBuilder: errorBuilder,
+                  semanticLabel: semanticLabel,
+                  excludeFromSemantics: excludeFromSemantics,
+                  scale: scale,
+                  width: width,
+                  height: height,
+                  color: color,
+                  colorBlendMode: colorBlendMode,
+                  fit: fit,
+                  alignment: alignment,
+                  repeat: repeat,
+                  centerSlice: centerSlice,
+                  matchTextDirection: matchTextDirection,
+                  gaplessPlayback: gaplessPlayback,
+                  isAntiAlias: isAntiAlias,
+                  filterQuality: filterQuality,
+                  cacheWidth: cacheWidth,
+                  cacheHeight: cacheHeight)
+            }
+          else
+            {
+              widget = Image.asset(name,
+                  key: key,
+                  bundle: bundle,
+                  frameBuilder: frameBuilder,
+                  errorBuilder: errorBuilder,
+                  semanticLabel: semanticLabel,
+                  excludeFromSemantics: excludeFromSemantics,
+                  scale: scale,
+                  width: width,
+                  height: height,
+                  color: color,
+                  colorBlendMode: colorBlendMode,
+                  fit: fit,
+                  alignment: alignment,
+                  repeat: repeat,
+                  centerSlice: centerSlice,
+                  matchTextDirection: matchTextDirection,
+                  gaplessPlayback: gaplessPlayback,
+                  isAntiAlias: isAntiAlias,
+                  filterQuality: filterQuality,
+                  cacheWidth: cacheWidth,
+                  cacheHeight: cacheHeight)
+            }
+        });
+    return widget;
   }
 }
