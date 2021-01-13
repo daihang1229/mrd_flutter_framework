@@ -28,12 +28,38 @@ class JPatImage {
     int cacheWidth,
     int cacheHeight,
   }) {
+    Widget widget;
+    //只有Android 加此判断
+    if (Platform.isIOS) {
+      widget = Image.asset(name,
+          key: key,
+          bundle: bundle,
+          frameBuilder: frameBuilder,
+          errorBuilder: errorBuilder,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          scale: scale,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          isAntiAlias: isAntiAlias,
+          filterQuality: filterQuality,
+          cacheWidth: cacheWidth,
+          cacheHeight: cacheHeight);
+      return widget;
+    }
     if (filesPath == null || filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
     }
     File file = File(filesPath + '/' + name + ".png");
     //是否存在
-    Widget widget;
     file.exists().then((isExist) => {
           if (isExist)
             {
