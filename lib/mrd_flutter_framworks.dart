@@ -57,6 +57,7 @@ part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
 part 'package:mrd_flutter_framworks/common/event_bus_event.dart';
 part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
+part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
 part 'package:mrd_flutter_framworks/widget/common_widgets.dart';
