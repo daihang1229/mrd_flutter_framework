@@ -2,44 +2,45 @@ part of jd.mrd_flutter_frameworks;
 
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
-static const int DEVELOP_MODE_TEST_TYPE = 0;
-static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
-static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const int DEVELOP_MODE_TEST_TYPE = 0;
+  static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
+  static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
   static String truthPin;
   static String a2;
   static String account;
-  static int  developModeType;
+  static int developModeType;
   static String clientVersion;
+  static String filesPath;
   static Map<dynamic, dynamic> personinfo;
+
   static initCommonParams() async {
     try {
-
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
         developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE,developModeType);
+        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
-        if(developModeType == DEVELOP_MODE_TEST_TYPE){
+        if (developModeType == DEVELOP_MODE_TEST_TYPE) {
           pin = await COMMON_CHANNEL.invokeMethod("getPin");
         } else {
           pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
         }
-        CacheUtil.instance.putCache(CacheUtil.PIN_KEY,pin);
+        CacheUtil.instance.putCache(CacheUtil.PIN_KEY, pin);
       }
 
       a2 = CacheUtil.instance.getA2();
       if (a2 == null || a2.isEmpty) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
-        CacheUtil.instance.putCache(CacheUtil.A2_KEY,a2);
+        CacheUtil.instance.putCache(CacheUtil.A2_KEY, a2);
       }
 
       account = CacheUtil.instance.getAccount();
       if (account == null || account.isEmpty) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
-        CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY,account);
+        CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
       }
 
       PackageInfo pi = await PackageInfo.fromPlatform();
@@ -48,15 +49,20 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
       truthPin = CacheUtil.instance.getTruthPin();
       if (truthPin == null || truthPin.isEmpty) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY,truthPin);
+        CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY, truthPin);
       }
-      
-       personinfo = CacheUtil.instance.getPersoninfo();
+
+      personinfo = CacheUtil.instance.getPersoninfo();
       if (personinfo == null || personinfo.isEmpty) {
         personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
-        CacheUtil.instance.putCache(CacheUtil.PERSONINFO,personinfo);
+        CacheUtil.instance.putCache(CacheUtil.PERSONINFO, personinfo);
       }
-      
+
+      filesPath = CacheUtil.instance.getFilesPath();
+      if (filesPath == null || filesPath.isEmpty) {
+        filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
+        CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
+      }
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -64,78 +70,72 @@ static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/
 
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
-  static openWebViewActivity(String url,
-      {String title = "", bool isNeedLogin = false,bool isShowDisclaimer = false,String pageId = ""}) async {
-    Map<String, dynamic> args = {
-      'url': url,
-      'title': title,
-      "isNeedLogin": isNeedLogin,
-      "isShowDisclaimer":isShowDisclaimer,
-      "pageId":pageId
-    };
+  static openWebViewActivity(String url, {String title = "", bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+    Map<String, dynamic> args = {'url': url, 'title': title, "isNeedLogin": isNeedLogin, "isShowDisclaimer": isShowDisclaimer, "pageId": pageId};
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
-static openFeedback() async {
-  try {
-    dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
-  } on PlatformException catch (e) {
-    print(e.message);
+  static openFeedback() async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
   }
-}
+
   static router(String action, {Map<String, dynamic> args}) async {
     try {
       if (args == null) {
         args = {};
       }
       args["router_action"] = action;
-      dynamic result = await COMMON_CHANNEL.invokeMethod(
-          "router", args);
+      dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
       print(e.message);
     }
   }
-static track(String trackEventKey, {Map<String, dynamic> args}) async {
-  try {
-    if (args == null) {
-      args = {};
+
+  static track(String trackEventKey, {Map<String, dynamic> args}) async {
+    try {
+      if (args == null) {
+        args = {};
+      }
+      args["track_event_key"] = trackEventKey;
+      dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
+    } on PlatformException catch (e) {
+      print(e.message);
     }
-    args["track_event_key"] = trackEventKey;
-    dynamic result = await COMMON_CHANNEL.invokeMethod(
-        "track", args);
-  } on PlatformException catch (e) {
-    print(e.message);
   }
-}
 
   static trackBeginPage(String pageName) async {
-    await _trackPage(pageName,1);
+    await _trackPage(pageName, 1);
   }
 
   static trackEndPage(String pageName) async {
-    await _trackPage(pageName,2);
+    await _trackPage(pageName, 2);
   }
 
-  static _trackPage(String pageName,int startOrEnd) async {
+  static _trackPage(String pageName, int startOrEnd) async {
     try {
       Map<String, dynamic> args = {};
       args["page_name"] = pageName;
-      dynamic result = await COMMON_CHANNEL.invokeMethod(
-          startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
+      dynamic result = await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
       print(e.message);
     }
   }
-static speak(String text,String businessCode) async {
-  try {
-    Map<String, dynamic> args = {};
-    args["text"] = text;
-    args["businessCode"] = businessCode;
-    dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
-  } on PlatformException catch (e) {
-    print(e.message);
+
+  static speak(String text, String businessCode) async {
+    try {
+      Map<String, dynamic> args = {};
+      args["text"] = text;
+      args["businessCode"] = businessCode;
+      dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
   }
-}
+
   static speakStop() async {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
@@ -143,22 +143,19 @@ static speak(String text,String businessCode) async {
       print(e.message);
     }
   }
-static Future logout({bool promptLoginStateInvalid = false}) async {
-  bool result = false;
-  try {
-    result =  await COMMON_CHANNEL.invokeMethod(
-        "logout", {"promptLoginStateInvalid":promptLoginStateInvalid});
-  } on PlatformException catch (e) {
-    print(e.message);
-  }
-  return result;
-}
 
-  static StreamSubscription listenEvent(void onData(EventSinkBean event),
-      {Function onError, void onDone(), bool cancelOnError}) {
-    return COMMON_EVENT
-        .receiveBroadcastStream()
-        .listen((dynamic data) {
+  static Future logout({bool promptLoginStateInvalid = false}) async {
+    bool result = false;
+    try {
+      result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+    return result;
+  }
+
+  static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function onError, void onDone(), bool cancelOnError}) {
+    return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map map = json.decode(origin);
       onData(EventSinkBean.fromJson(map));

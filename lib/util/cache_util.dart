@@ -20,6 +20,8 @@ class CacheUtil {
   static const String ACCOUNT_KEY = "account_key";
   static const String DEVELOP_MODE_TYPE = "developMode_type";
   static const String PERSONINFO = "person_info";
+  static const String FILES_PATH = "files_path";
+
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
   CacheUtil._internal();
@@ -69,11 +71,17 @@ class CacheUtil {
     return null;
   }
 
-
-  Map<dynamic, dynamic> getPersoninfo(){
-     if (_commonParamCache.containsKey(PERSONINFO)) {
+  Map<dynamic, dynamic> getPersoninfo() {
+    if (_commonParamCache.containsKey(PERSONINFO)) {
       return _commonParamCache[PERSONINFO];
     }
     return null;
+  }
+
+  String getFilesPath() {
+    if (_commonParamCache.containsKey(FILES_PATH)) {
+      return _commonParamCache[FILES_PATH];
+    }
+    return "";
   }
 }
