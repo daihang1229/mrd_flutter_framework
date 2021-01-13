@@ -389,9 +389,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                     }
                     break;
-                case "":
-
-                    break;
                 default:
                     result.notImplemented();
                     break;
