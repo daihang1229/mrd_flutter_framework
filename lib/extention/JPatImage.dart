@@ -50,6 +50,7 @@ class JPatImage {
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
           isAntiAlias: isAntiAlias,
+          package: package,
           filterQuality: filterQuality,
           cacheWidth: cacheWidth,
           cacheHeight: cacheHeight);
@@ -81,6 +82,7 @@ class JPatImage {
                   matchTextDirection: matchTextDirection,
                   gaplessPlayback: gaplessPlayback,
                   isAntiAlias: isAntiAlias,
+                  package: package,
                   filterQuality: filterQuality,
                   cacheWidth: cacheWidth,
                   cacheHeight: cacheHeight)
@@ -106,6 +108,7 @@ class JPatImage {
                   matchTextDirection: matchTextDirection,
                   gaplessPlayback: gaplessPlayback,
                   isAntiAlias: isAntiAlias,
+                  package: package,
                   filterQuality: filterQuality,
                   cacheWidth: cacheWidth,
                   cacheHeight: cacheHeight)
