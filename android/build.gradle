@@ -67,7 +67,7 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         implementation "androidx.multidex:multidex:2.0.1"
-        implementation 'com.jd.mrd.android.driver:driver_base:3.0.0.0-driverapp-SNAPSHOT'
+        implementation 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:3.1.0-SNAPSHOT'
         implementation 'pub.devrel:easypermissions:3.0.0'
     }
 }
