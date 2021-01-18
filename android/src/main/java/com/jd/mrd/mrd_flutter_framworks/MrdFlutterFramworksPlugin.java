@@ -416,10 +416,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //页面埋点
     private void trackPage(MethodCall call, Result result, int startOrEnd) {
         try {
-            HashMap<String, Object> arguments = call.arguments();
-            String page_name = (String) arguments.get("page_name");
-            if (startOrEnd == 1) {
-                JDMaUtils.pageBuryPoint(page_name);
+            if (!isTest) {
+                HashMap<String, Object> arguments = call.arguments();
+                String page_name = (String) arguments.get("page_name");
+                if (startOrEnd == 1) {
+                    JDMaUtils.pageBuryPoint(page_name);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
