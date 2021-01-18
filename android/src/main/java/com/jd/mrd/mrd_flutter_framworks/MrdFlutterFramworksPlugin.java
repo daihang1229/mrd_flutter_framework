@@ -383,7 +383,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "postCatchedException":
                     //线上环境才开启
-                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+                    if (!isTest && CommonBase.getDevelopModeType() == CommonBase.environment_online) {
                         String crashDetail = call.argument("crash_detail");
                         Map<String, String> map = new HashMap<>();
                         JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
@@ -791,7 +791,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
+        map.put("deviceId", isTest ? "" : TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
         result.success(map);
     }
 }
