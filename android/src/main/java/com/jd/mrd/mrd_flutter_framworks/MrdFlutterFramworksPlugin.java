@@ -353,7 +353,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     router(call, result);
                     break;
                 case "logout":
-                    logout(call, result);
+                    if (!isTest) {
+                        logout(call, result);
+                    }
                     break;
                 case "openFeedback":
                     openFeedbackPage(result);
