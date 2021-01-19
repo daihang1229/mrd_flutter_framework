@@ -13,7 +13,7 @@ class JPatImage {
     bool matchTextDirection = false,
     bool gaplessPlayback = false,
     bool isAntiAlias = false,
-    BoxFit fit = BoxFit.fill,
+    BoxFit fit = BoxFit.cover,
     String package = "individual_driver",
     FilterQuality filterQuality = FilterQuality.low,
   }) {
@@ -51,9 +51,7 @@ class JPatImage {
     File file = File(filesPath + '/flutterCare/recourse/' + name);
     //是否存在
     bool isExist = file.existsSync();
-    print("文件地址"+file.path);
     if (isExist) {
-      print("文件存在");
       if (width == null || width == 0 || height == null || height == 0) {
         return Image.file(file,
             excludeFromSemantics: excludeFromSemantics,
@@ -78,7 +76,6 @@ class JPatImage {
             filterQuality: filterQuality);
       }
     } else {
-      print("文件不存在");
       if (width == null || width == 0 || height == null || height == 0) {
         return Image.asset(name,
             excludeFromSemantics: excludeFromSemantics,
