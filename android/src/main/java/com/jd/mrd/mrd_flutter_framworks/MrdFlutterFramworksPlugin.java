@@ -320,6 +320,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                     result.success(path);
                     break;
+                case "getVersionName":
+                    String versionName;
+                    if (mActivity != null) {
+                        versionName = CommonUtil.getAppVersionName(mActivity);
+                    } else {
+                        versionName = "3.1.00";
+                    }
+                    result.success(versionName);
+                    break;
                 default:
                     result.notImplemented();
                     break;
