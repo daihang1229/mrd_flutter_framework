@@ -63,10 +63,10 @@ mixin CommonChannel {
 
       clientVersion = CacheUtil.instance.getVersionName();
       if (clientVersion == null || clientVersion.isEmpty) {
-        PackageInfo pi = await PackageInfo.fromPlatform();
         if (Platform.isAndroid) {
           clientVersion = await COMMON_CHANNEL.invokeMethod("getVersionName");
         } else {
+          PackageInfo pi = await PackageInfo.fromPlatform();
           clientVersion = pi?.version;
         }
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
