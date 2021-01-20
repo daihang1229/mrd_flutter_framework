@@ -29,8 +29,6 @@ buildscript {
 
     dependencies {
         classpath 'com.android.tools.build:gradle:3.5.4'
-        // 1. 引入amon-build2
-        classpath 'com.jingdong.wireless.auraplus.sdk:amon-build2:1.0.67'
     }
 }
 
@@ -64,15 +62,6 @@ rootProject.allprojects {
     }
 }
 
-// 2. 引入jdfluttermodule-deps工具
-apply plugin: 'jdfluttermodule-deps'
-
-flutterModuleExtendsion {
-    // 3. 声明flutter module的maven地址。flutter module的maven地址可以在aura平台模块构建历史，点击"查看"按钮即可查看
-    dependency = 'com.jingdong.wireless.driverapp_android.sdk:individual_driver_module:3.1.0-SNAPSHOT'
-    //apply()
-}
-
 apply plugin: 'com.android.library'
 
 android {
@@ -97,8 +86,6 @@ android {
         implementation "androidx.multidex:multidex:2.0.1"
         api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:3.1.0-SNAPSHOT'
         implementation 'pub.devrel:easypermissions:3.0.0'
-        //添加Flutter  不参与打包
-        compileOnly 'com.jd.mrd.individual_driver_module:flutter_release:3.1.0-SNAPSHOT'
     }
 }
 
