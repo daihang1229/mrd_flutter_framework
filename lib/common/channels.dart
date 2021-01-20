@@ -43,9 +43,6 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
       }
 
-      PackageInfo pi = await PackageInfo.fromPlatform();
-      clientVersion = pi?.version;
-
       truthPin = CacheUtil.instance.getTruthPin();
       if (truthPin == null || truthPin.isEmpty) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
@@ -62,6 +59,17 @@ mixin CommonChannel {
       if (filesPath == null || filesPath.isEmpty) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
+      }
+
+      clientVersion = CacheUtil.instance.getVersionName();
+      if (clientVersion == null || clientVersion.isEmpty) {
+        PackageInfo pi = await PackageInfo.fromPlatform();
+        if (Platform.isAndroid) {
+          clientVersion = await COMMON_CHANNEL.invokeMethod("getVersionName");
+        } else {
+          clientVersion = pi?.version;
+        }
+        CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
     } on PlatformException catch (e) {
       print(e.message);

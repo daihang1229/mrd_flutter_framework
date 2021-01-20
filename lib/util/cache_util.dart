@@ -21,6 +21,7 @@ class CacheUtil {
   static const String DEVELOP_MODE_TYPE = "developMode_type";
   static const String PERSONINFO = "person_info";
   static const String FILES_PATH = "files_path";
+  static const String VERSION_NAME = "version_name";
 
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
@@ -81,6 +82,13 @@ class CacheUtil {
   String getFilesPath() {
     if (_commonParamCache.containsKey(FILES_PATH)) {
       return _commonParamCache[FILES_PATH];
+    }
+    return "";
+  }
+
+  String getVersionName() {
+    if (_commonParamCache.containsKey(VERSION_NAME)) {
+      return _commonParamCache[VERSION_NAME];
     }
     return "";
   }
