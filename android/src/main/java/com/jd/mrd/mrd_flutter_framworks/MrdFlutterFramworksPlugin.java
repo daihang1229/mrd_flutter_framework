@@ -39,6 +39,7 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
+import com.jingdong.sdk.uuid.UUID;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
@@ -169,7 +170,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) {
                         pin = testPin;
                     } else {
-                        pin = LoginUtils.getHelper(mActivity.getApplication(), UUIDUtil.getUUID()).getPin();
+                        pin = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance())).getPin();
                     }
                     result.success(pin);
                     break;
@@ -181,7 +182,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) {
                         a2 = testA2;
                     } else {
-                        a2 = LoginUtils.getHelper(mActivity.getApplication(), UUIDUtil.getUUID()).getA2();
+                        a2 = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance())).getA2();
                     }
                     result.success(a2);
                     break;
@@ -208,7 +209,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) {
                         account = testPin;
                     } else {
-                        account = LoginUtils.getHelper(mActivity.getApplication(), UUIDUtil.getUUID()).getUserAccount();
+                        account = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance())).getUserAccount();
                     }
                     result.success(account);
                     break;
@@ -456,9 +457,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void openFeedback(Result result) {
-        String pin = LoginUtils.getHelper(MrdApplication.getInstance(), UUIDUtil.getUUID()).getPin();
+        String pin = LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance())).getPin();
         Intent intent = new Intent();
-        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance(), UUIDUtil.getUUID()).getA2(), pin);
+        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance())).getA2(), pin);
         intent.putExtra("feedback_bean", passportLoginFeedbackBean);
         intent.setClass(mActivity, FeedbackWebActivity.class);
         mActivity.startActivity(intent);
@@ -804,7 +805,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", isTest ? "" : TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
+        map.put("deviceId", isTest ? "" : TextUtils.isEmpty(UUID.readDeviceUUIDBySync(MrdApplication.getInstance())) ? CommonBase.getPhoneNumber() : UUID.readDeviceUUIDBySync(MrdApplication.getInstance()));
         result.success(map);
     }
 }
