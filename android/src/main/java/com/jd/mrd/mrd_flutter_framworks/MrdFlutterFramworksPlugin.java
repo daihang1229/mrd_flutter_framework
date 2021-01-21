@@ -30,7 +30,6 @@ import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
-import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
