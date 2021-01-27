@@ -19,19 +19,19 @@ import androidx.core.content.ContextCompat;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
-import com.jd.feedback.FeedbackActivity;
-import com.jd.feedback.FeedbackSDK;
-import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
-import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
+//import com.jd.feedback.FeedbackActivity;
+//import com.jd.feedback.FeedbackSDK;
+//import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+//import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
-import com.jd.mrd.jdhelp.base.util.JDMaUtils;
-import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-
-import com.jd.mrd.jdhelp.base.util.TTSUtil;
-import com.jd.mrd.jdhelp.base.util.ToastUtil;
+//import com.jd.mrd.jdhelp.base.util.JDMaUtils;
+//import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
+//
+//import com.jd.mrd.jdhelp.base.util.TTSUtil;
+//import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
-import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
+//import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
@@ -162,7 +162,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (methodName.startsWith("get")) {
             switch (methodName) {
                 case "getDevelopModeType":
-                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
+//                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
                     break;
                 case "getPin":
                     String pin;
@@ -251,41 +251,41 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         map.put("phoneNumber", "15117979742");
                         map.put("bankStatus", 1);
                     } else {
-                        CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
-                        if (dto != null) {
-                            map.put("carrierCode", dto.carrierCode);
-                            if (dto.carrierType != null) {
-                                map.put("carrierType", dto.carrierType.toString());
-                            } else {
-                                map.put("carrierType", "");
-                            }
-                            map.put("personalName", dto.personalName);
-                            map.put("personalIdCard", dto.personalIdCard);
-                            map.put("personalMobile", dto.personalMobile);
-                            map.put("vehicleNumber", dto.vehicleNumber);
-                            map.put("vehicleNumberClear", dto.vehicleNumberClear);
-                            map.put("headImg", dto.headImg);
-                            if (dto.verifyStatus != null) {
-                                map.put("verifyStatus", dto.verifyStatus);
-                            } else {
-                                map.put("verifyStatus", -1);
-                            }
-                            if (dto.dataSource != null) {
-                                map.put("dataSource", dto.dataSource);
-                            } else {
-                                map.put("dataSource", -1);
-                            }
-                            if (dto.bankStatus != null) {
-                                map.put("bankStatus", dto.bankStatus);
-                            } else {
-                                map.put("bankStatus", -1);
-                            }
-                            map.put("personalRealName", dto.personalRealName);
-                            map.put("personalRealMobile", dto.personalRealMobile);
-                            map.put("phoneNumber", dto.phoneNumber);
+//                        CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
+//                        if (dto != null) {
+//                            map.put("carrierCode", dto.carrierCode);
+//                            if (dto.carrierType != null) {
+//                                map.put("carrierType", dto.carrierType.toString());
+//                            } else {
+//                                map.put("carrierType", "");
+//                            }
+//                            map.put("personalName", dto.personalName);
+//                            map.put("personalIdCard", dto.personalIdCard);
+//                            map.put("personalMobile", dto.personalMobile);
+//                            map.put("vehicleNumber", dto.vehicleNumber);
+//                            map.put("vehicleNumberClear", dto.vehicleNumberClear);
+//                            map.put("headImg", dto.headImg);
+//                            if (dto.verifyStatus != null) {
+//                                map.put("verifyStatus", dto.verifyStatus);
+//                            } else {
+//                                map.put("verifyStatus", -1);
+//                            }
+//                            if (dto.dataSource != null) {
+//                                map.put("dataSource", dto.dataSource);
+//                            } else {
+//                                map.put("dataSource", -1);
+//                            }
+//                            if (dto.bankStatus != null) {
+//                                map.put("bankStatus", dto.bankStatus);
+//                            } else {
+//                                map.put("bankStatus", -1);
+//                            }
+//                            map.put("personalRealName", dto.personalRealName);
+//                            map.put("personalRealMobile", dto.personalRealMobile);
+//                            map.put("phoneNumber", dto.phoneNumber);
                         }
-                    }
-                    result.success(map);
+//                    }
+//                    result.success(map);
                     break;
                 }
                 case "getOSPrivacySetting": {
@@ -350,7 +350,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     openFeedbackPage(result);
                     break;
                 case "checkAppVersions":
-                    JDUpgradeUtil.checkUpdate();
+//                    JDUpgradeUtil.checkUpdate();
                     result.success(true);
                     break;
                 case "speak":
@@ -374,11 +374,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "postCatchedException":
                     //线上环境才开启
-                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-                        String crashDetail = call.argument("crash_detail");
-                        Map<String, String> map = new HashMap<>();
-                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
-                    }
+//                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+//                        String crashDetail = call.argument("crash_detail");
+//                        Map<String, String> map = new HashMap<>();
+//                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+//                    }
                     break;
                 default:
                     result.notImplemented();
@@ -389,7 +389,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void speakStop(MethodCall call, Result result) {
-        TTSUtil.stop();
+//        TTSUtil.stop();
         result.success(true);
     }
 
@@ -397,7 +397,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
         if (!TextUtils.isEmpty(text)) {
-            TTSUtil.speak(text);
+//            TTSUtil.speak(text);
         }
         result.success(true);
     }
@@ -408,7 +408,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
             String page_name = (String) arguments.get("page_name");
             if (startOrEnd == 1) {
-                JDMaUtils.pageBuryPoint(page_name);
+//                JDMaUtils.pageBuryPoint(page_name);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -424,7 +424,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, Object> arguments = call.arguments();
             String track_event_key = (String) arguments.get("track_event_key");
 
-            JDMaUtils.eventBuryPoint(track_event_key);
+//            JDMaUtils.eventBuryPoint(track_event_key);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -446,7 +446,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void logout(MethodCall call, Result result) {
         HashMap<String, Object> arguments = call.arguments();
         boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
-        UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+//        UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
         result.success(true);
     }
 
@@ -638,9 +638,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
         if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-            UpLoadLocationUtils.startLocationAndUpload(true);
+//            UpLoadLocationUtils.startLocationAndUpload(true);
         } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-            UpLoadLocationUtils.startLocationAndUpload(false);
+//            UpLoadLocationUtils.startLocationAndUpload(false);
         }
         result.success(true);
     }
@@ -719,7 +719,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             IS_FIRST_HINT_LOCATION_DIALOG = false;
             JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
                     .setDeniedAction(o -> {
-                        ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT);
+//                        ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT);
                         hashMap.put("code", 0);
                         result.success(hashMap);
                     })
@@ -733,7 +733,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
 
     private void openFeedbackPage(Result result) {
-        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
+//        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
         result.success(true);
     }
 
@@ -741,48 +741,48 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         //为测试环境时，或者phoneNumber为空
         //说明进入页面的时候 没有设置userid 这样执行下面 会报错  再次拦截
         // Unhandled Exception: PlatformException(error, Param 'userId' is necessary., null, java.lang.IllegalStateException: Param 'userId' is necessary.
-        if (isTest || CommonBase.getPhoneNumber().isEmpty()) {
-            Map<String, Object> mapResult = new HashMap<>();
-            mapResult.put("code", 1);
-            mapResult.put("unreadReplyCount", "0");
-            result.success(mapResult);
-            return;
-        }
-        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
-            @Override
-            public void onSuccess(String s) {
-                Gson gson = new Gson();
-                Map<String, Object> map = gson.fromJson(s, Map.class);
-                Map<String, Object> datamap = (Map) map.get("data");
-                String unreadReplyCount = "0";
-                if (datamap.containsKey("unreadReplyCount")) {
-                    Integer integer = new Integer(0);
-                    try {
-                        unreadReplyCount = ((Double) datamap.get("unreadReplyCount")).intValue() + "";
-                    } catch (Exception e) {
-                        unreadReplyCount = "0";
-                        e.printStackTrace();
-                    }
-                }
-                Map<String, Object> mapResult = new HashMap<>();
-                mapResult.put("code", 1);
-                mapResult.put("unreadReplyCount", unreadReplyCount);
-                result.success(mapResult);
-            }
-
-            @Override
-            public void onFailure(Throwable throwable) {
-                Map<String, Object> mapResult = new HashMap<>();
-                mapResult.put("code", 0);
-                mapResult.put("unreadReplyCount", "");
-                result.success(mapResult);
-            }
-        });
+//        if (isTest || CommonBase.getPhoneNumber().isEmpty()) {
+//            Map<String, Object> mapResult = new HashMap<>();
+//            mapResult.put("code", 1);
+//            mapResult.put("unreadReplyCount", "0");
+//            result.success(mapResult);
+//            return;
+//        }
+//        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
+//            @Override
+//            public void onSuccess(String s) {
+//                Gson gson = new Gson();
+//                Map<String, Object> map = gson.fromJson(s, Map.class);
+//                Map<String, Object> datamap = (Map) map.get("data");
+//                String unreadReplyCount = "0";
+//                if (datamap.containsKey("unreadReplyCount")) {
+//                    Integer integer = new Integer(0);
+//                    try {
+//                        unreadReplyCount = ((Double) datamap.get("unreadReplyCount")).intValue() + "";
+//                    } catch (Exception e) {
+//                        unreadReplyCount = "0";
+//                        e.printStackTrace();
+//                    }
+//                }
+//                Map<String, Object> mapResult = new HashMap<>();
+//                mapResult.put("code", 1);
+//                mapResult.put("unreadReplyCount", unreadReplyCount);
+//                result.success(mapResult);
+//            }
+//
+//            @Override
+//            public void onFailure(Throwable throwable) {
+//                Map<String, Object> mapResult = new HashMap<>();
+//                mapResult.put("code", 0);
+//                mapResult.put("unreadReplyCount", "");
+//                result.success(mapResult);
+//            }
+//        });
     }
 
     private void getDeviceInfo(Result result) {
-        Map<String, Object> map = new HashMap<>();
-        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
-        result.success(map);
+//        Map<String, Object> map = new HashMap<>();
+//        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
+//        result.success(map);
     }
 }
