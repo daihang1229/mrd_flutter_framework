@@ -31,10 +31,10 @@ dependencies:
 
   # https://github.com/crazecoder/flutter_bugly
   # 升级了flutter注册方式
-  flutter_bugly:
-    git:
-      url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
-      ref: master
+#  flutter_bugly:
+#    git:
+#      url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
+#      ref: master
 
   #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
   flutter_cupertino_date_picker:
