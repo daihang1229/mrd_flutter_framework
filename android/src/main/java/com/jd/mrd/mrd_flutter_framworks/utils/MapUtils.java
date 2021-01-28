@@ -122,7 +122,7 @@ public class MapUtils {
 
             JZLocationConverter.LatLng startLatLng = null;
             if(startLatitude != null) {
-                startLatLng =  JZLocationConverter.gcj02ToBd09(startLatitude);
+//                startLatLng =  JZLocationConverter.gcj02ToBd09(startLatitude);
             }
 
             JZLocationConverter.LatLng endLatitude = new JZLocationConverter.LatLng();
@@ -136,19 +136,19 @@ public class MapUtils {
                     endLatitude.longitude = 0.0;
                 }
             }
-            JZLocationConverter.LatLng endLatLng =  JZLocationConverter.gcj02ToBd09(endLatitude);
-            Uri uri = null;
-            if(startLatLng != null && endLatLng != null){
-                uri = Uri.parse("baidumap://map/direction?origin=latlng:"+startLatLng.latitude+","+startLatLng.longitude+"&destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
-            } else if(endLatLng != null){
-                uri = Uri.parse("baidumap://map/direction?destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
-            }
-            if(uri != null) {
-                Intent intent = new Intent(Intent.ACTION_VIEW,uri);
-                activity.startActivity(intent);
-            } else {
-                Toast.makeText(activity,"经纬度为空",Toast.LENGTH_SHORT);
-            }
+//            JZLocationConverter.LatLng endLatLng =  JZLocationConverter.gcj02ToBd09(endLatitude);
+//            Uri uri = null;
+//            if(startLatLng != null && endLatLng != null){
+//                uri = Uri.parse("baidumap://map/direction?origin=latlng:"+startLatLng.latitude+","+startLatLng.longitude+"&destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+//            } else if(endLatLng != null){
+//                uri = Uri.parse("baidumap://map/direction?destination=latlng:"+endLatLng.latitude+","+ endLatLng.longitude+"|name:"+""+"&mode=driving");
+//            }
+//            if(uri != null) {
+//                Intent intent = new Intent(Intent.ACTION_VIEW,uri);
+//                activity.startActivity(intent);
+//            } else {
+//                Toast.makeText(activity,"经纬度为空",Toast.LENGTH_SHORT);
+//            }
         }
     }
 
