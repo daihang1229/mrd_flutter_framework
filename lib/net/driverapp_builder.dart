@@ -82,16 +82,4 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     super.setPath(path);
     return setTag(path);
   }
-
-  getWGUrl() {
-    switch (CommonChannel.developModeType) {
-      case 0:
-        return "http://test-proxy.jd.com/";
-      case 1:
-        return "https://uat-proxy.jd.com/";
-      case 2:
-      default:
-        return "https://lop-proxy.jd.com/";
-    }
-  }
 }
