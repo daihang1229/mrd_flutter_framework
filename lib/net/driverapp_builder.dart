@@ -15,21 +15,22 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
             success: success,
             failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
-     .setCookie(
-            "ws_key=${CommonChannel.a2}")
+        .setCookie("ws_key=${CommonChannel.a2}")
         // .setCookie(
-            // "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
+        // "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
         .setShowLog(BaseConfigArgs.isTest())
         .setSuccessCode(1)
+        .setUrl(getWGUrl())
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true);
   }
 
   static Failure wrapFailure(Failure failure) {
-    if(failure == null){//兼容之前使用callback的方式
+    if (failure == null) {
+      //兼容之前使用callback的方式
       return null;
     }
     return (BaseResponse response) {
@@ -46,7 +47,8 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   static Error wrapError(Error error) {
-    if(error == null){//兼容之前使用callback的方式
+    if (error == null) {
+      //兼容之前使用callback的方式
       return null;
     }
     return (StringResponse response, String msg) {
@@ -78,5 +80,17 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   WLWgHttpBuilder<WLWgResponseAndBusinessBean> setPath(String path) {
     super.setPath(path);
     return setTag(path);
+  }
+
+  getWGUrl() {
+    switch (CommonChannel.developModeType) {
+      case 0:
+        return "http://test-proxy.jd.com/";
+      case 1:
+        return "https://uat-proxy.jd.com/";
+      case 2:
+      default:
+        return "https://lop-proxy.jd.com/";
+    }
   }
 }
