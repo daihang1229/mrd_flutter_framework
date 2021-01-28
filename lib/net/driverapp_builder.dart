@@ -1,6 +1,8 @@
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
+  String _UrlPath = "";
+
   DriverAppWLWgHttpBuilder(
       {StartCall start,
       Error error,
@@ -22,6 +24,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
         .setShowLog(true)
+        .setUrl(getWGUrl())
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true);
@@ -79,7 +82,20 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
 
   @override
   WLWgHttpBuilder<WLWgResponseAndBusinessBean> setPath(String path) {
+    _UrlPath = path;
     super.setPath(path);
     return setTag(path);
+  }
+
+  getWGUrl() {
+    switch (CommonChannel.developModeType) {
+      case 0:
+        return "http://test-proxy.jd.com/" + _UrlPath;
+      case 1:
+        return "https://uat-proxy.jd.com/" + _UrlPath;
+      case 2:
+      default:
+        return "https://lop-proxy.jd.com/" + _UrlPath;
+    }
   }
 }
