@@ -21,11 +21,13 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
-        .setShowLog(BaseConfigArgs.isTest())
+        .setShowLog(true)
         .setSuccessCode(1)
         .setUrl(getWGUrl())
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true);
+    print("#########当前请求的url：" + getWGUrl());
+    print("#########当前请求的A2：" + CommonChannel.a2);
   }
 
   static Failure wrapFailure(Failure failure) {
