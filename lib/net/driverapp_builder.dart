@@ -23,7 +23,6 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setNetworkType(CommonChannel.developModeType)
         .setShowLog(true)
         .setSuccessCode(1)
-        .setUrl(getWGUrl())
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true);
     print("#########当前请求的url：" + getWGUrl());
