@@ -3,8 +3,10 @@ part of jd.mrd_flutter_frameworks;
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
   static const int DEVELOP_MODE_TEST_TYPE = 0;
-  static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
-  static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const MethodChannel COMMON_CHANNEL =
+      const MethodChannel('mrd_flutter_framworks');
+  static const EventChannel COMMON_EVENT =
+      const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
   static String truthPin;
   static String a2;
@@ -18,8 +20,10 @@ mixin CommonChannel {
     try {
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
-        developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
+        developModeType =
+            await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
+        CacheUtil.instance
+            .putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
@@ -72,22 +76,33 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
-  static openWebViewActivity(String url, {String title = "", bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
-    Map<String, dynamic> args = {'url': url, 'title': title, "isNeedLogin": isNeedLogin, "isShowDisclaimer": isShowDisclaimer, "pageId": pageId};
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
+  static openWebViewActivity(String url,
+      {String title = "",
+      bool isNeedLogin = false,
+      bool isShowDisclaimer = false,
+      String pageId = ""}) async {
+    Map<String, dynamic> args = {
+      'url': url,
+      'title': title,
+      "isNeedLogin": isNeedLogin,
+      "isShowDisclaimer": isShowDisclaimer,
+      "pageId": pageId
+    };
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
+        args: args);
   }
 
   static openFeedback() async {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
@@ -99,7 +114,7 @@ mixin CommonChannel {
       args["router_action"] = action;
       dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
@@ -111,7 +126,7 @@ mixin CommonChannel {
       args["track_event_key"] = trackEventKey;
       dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
@@ -127,9 +142,10 @@ mixin CommonChannel {
     try {
       Map<String, dynamic> args = {};
       args["page_name"] = pageName;
-      dynamic result = await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
+      dynamic result = await COMMON_CHANNEL.invokeMethod(
+          startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
@@ -140,7 +156,7 @@ mixin CommonChannel {
       args["businessCode"] = businessCode;
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
@@ -148,21 +164,23 @@ mixin CommonChannel {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
   }
 
   static Future logout({bool promptLoginStateInvalid = false}) async {
     bool result = false;
     try {
-      result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+      result = await COMMON_CHANNEL.invokeMethod(
+          "logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
-      print(e.message);
+      FlutterLogx.error(e.message);
     }
     return result;
   }
 
-  static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function onError, void onDone(), bool cancelOnError}) {
+  static StreamSubscription listenEvent(void onData(EventSinkBean event),
+      {Function onError, void onDone(), bool cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map map = json.decode(origin);

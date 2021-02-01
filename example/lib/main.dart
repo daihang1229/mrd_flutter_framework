@@ -8,7 +8,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
+import 'package:flutter_logx/flutter_logx.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart'
+    as FLUTTER_SCREENUTIL;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 void main() => runApp(MyApp());
@@ -62,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
 //      platformVersion = await MrdFlutterFramworks.platformVersion;
-      print('====qiao===${CommonChannel.pin}===');
+      FlutterLogx.error('====qiao===${CommonChannel.pin}===');
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -106,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   test() {
-    print('12312');
+    FlutterLogx.error('12312');
     JDDialogCommonUtils.showCommontDialog(context, 'test');
   }
 }
