@@ -1,4 +1,4 @@
-import 'package:flutter_logx/flutter_logx.dart';
+part of jd.mrd_flutter_frameworks;
 
 ///一个日志打印工具类
 class LogUtils {

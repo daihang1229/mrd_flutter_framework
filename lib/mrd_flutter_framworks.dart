@@ -65,6 +65,7 @@ part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 part 'package:mrd_flutter_framworks/widget/base_stateful_widget.dart';
+part 'package:mrd_flutter_framworks/util/log_utils.dart';
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
 part 'package:mrd_flutter_framworks/widget/common_divider.dart';
