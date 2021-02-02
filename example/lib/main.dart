@@ -64,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
 //      platformVersion = await MrdFlutterFramworks.platformVersion;
-      FlutterLogx.error('====qiao===${CommonChannel.pin}===');
+       LogUtils.e('====qiao===${CommonChannel.pin}===');
     } on PlatformException {
       platformVersion = 'Failed to get platform version.';
     }
@@ -108,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   test() {
-    FlutterLogx.error('12312');
+     LogUtils.e('12312');
     JDDialogCommonUtils.showCommontDialog(context, 'test');
   }
 }
