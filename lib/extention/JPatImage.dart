@@ -19,32 +19,18 @@ class JPatImage {
   }) {
     //只有Android 加此判断
     if (Platform.isIOS) {
-      if (fit == null) {
-        return Image.asset(name,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            package: package,
-            filterQuality: filterQuality);
-      } else {
-        return Image.asset(name,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            fit: fit,
-            package: package,
-            filterQuality: filterQuality);
-      }
+      return Image.asset(name,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          alignment: alignment,
+          repeat: repeat,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          isAntiAlias: isAntiAlias,
+          fit: fit,
+          package: package,
+          filterQuality: filterQuality);
     }
     if (filesPath == null || filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
@@ -53,57 +39,30 @@ class JPatImage {
     //是否存在
     bool isExist = file.existsSync();
     if (isExist) {
-      if (fit == null) {
-        return Image.file(file,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            filterQuality: filterQuality);
-      } else {
-        return Image.file(file,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            fit: fit,
-            filterQuality: filterQuality);
-      }
+      return Image.file(file,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          alignment: alignment,
+          repeat: repeat,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          isAntiAlias: isAntiAlias,
+          fit: fit,
+          filterQuality: filterQuality);
     } else {
-      if (fit == null) {
-        return Image.asset(name,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            package: package,
-            filterQuality: filterQuality);
-      } else {
-        return Image.asset(name,
-            excludeFromSemantics: excludeFromSemantics,
-            width: width,
-            height: height,
-            alignment: alignment,
-            repeat: repeat,
-            matchTextDirection: matchTextDirection,
-            gaplessPlayback: gaplessPlayback,
-            isAntiAlias: isAntiAlias,
-            fit: fit,
-            package: package,
-            filterQuality: filterQuality);
-      }
+      return Image.asset(name,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          alignment: alignment,
+          repeat: repeat,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          isAntiAlias: isAntiAlias,
+          fit: fit,
+          package: package,
+          filterQuality: filterQuality);
     }
   }
 }
