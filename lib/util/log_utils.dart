@@ -5,22 +5,52 @@ class LogUtils {
   LogUtils._();
 
   static void i(String msg, {String tag = "driverapp"}) {
-    FlutterLogx.info("msg", tag: tag);
+    // FlutterlogX.info("msg", tag: tag);
+    if (BaseConfigArgs.isOnline()) {
+      CommonChannel.COMMON_CHANNEL
+          .invokeMethod('logXInfo', <String, String>{"tag": tag, "msg": msg});
+    } else {
+      print(msg);
+    }
   }
 
   static void d(String msg, {String tag = "driverapp"}) {
-    FlutterLogx.debug("msg", tag: tag);
+    // FlutterlogX.debug("msg", tag: tag);
+    if (BaseConfigArgs.isOnline()) {
+      CommonChannel.COMMON_CHANNEL
+          .invokeMethod('logXDebug', <String, String>{"tag": tag, "msg": msg});
+    } else {
+      print(msg);
+    }
   }
 
   static void v(String msg, {String tag = "driverapp"}) {
-    FlutterLogx.verbose("msg", tag: tag);
+    // FlutterlogX.verbose("msg", tag: tag);
+    if (BaseConfigArgs.isOnline()) {
+      CommonChannel.COMMON_CHANNEL
+          .invokeMethod('logXVerbose', <String, String>{"tag": tag, "msg": msg});
+    } else {
+      print(msg);
+    }
   }
 
   static void w(String msg, {String tag = "driverapp"}) {
-    FlutterLogx.warn("msg", tag: tag);
+    // FlutterlogX.warn("msg", tag: tag);
+    if (BaseConfigArgs.isOnline()) {
+      CommonChannel.COMMON_CHANNEL
+          .invokeMethod('logXWarn', <String, String>{"tag": tag, "msg": msg});
+    } else {
+      print(msg);
+    }
   }
 
   static void e(String msg, {String tag = "driverapp"}) {
-    FlutterLogx.error("msg", tag: tag);
+    // FlutterlogX.error("msg", tag: tag);
+    if (BaseConfigArgs.isOnline()) {
+      CommonChannel.COMMON_CHANNEL
+          .invokeMethod('logXError', <String, String>{"tag": tag, "msg": msg});
+    } else {
+      print(msg);
+    }
   }
 }
