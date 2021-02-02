@@ -1,151 +1,124 @@
 PODS:
+  - audioplayers (0.0.1):
+    - Flutter
   - Bugly (2.5.5)
+  - city_pickers (0.0.1):
+    - Flutter
   - Flutter (1.0.0)
   - flutter_bugly (0.0.1):
     - Bugly
     - Flutter
+  - fluwx (0.0.1):
+    - Flutter
+    - WechatOpenSDK (= 1.8.7.1)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
-  - image_picker (0.0.1):
-    - Flutter
-    - Luban_iOS (~> 1.0.6)
-    - TZImagePickerController (= 3.2.6)
   - image_save (0.0.1):
     - Flutter
-  - jdf_cache_image_plugin (0.0.1):
-    - Flutter
-  - jdf_container_plugin (1.0.0):
-    - Flutter
-  - Luban_iOS (1.0.6)
   - mrd_flutter_framworks (0.0.1):
     - Flutter
   - package_info (0.0.1):
     - Flutter
   - path_provider (0.0.1):
     - Flutter
-  - path_provider_linux (0.0.1):
-    - Flutter
-  - path_provider_macos (0.0.1):
-    - Flutter
-  - permission_handler (4.4.0):
+  - "permission_handler (5.0.1+1)":
     - Flutter
   - shared_preferences (0.0.1):
     - Flutter
-  - shared_preferences_macos (0.0.1):
+  - sqflite (0.0.2):
     - Flutter
-  - shared_preferences_web (0.0.1):
+    - FMDB (>= 2.7.5)
+  - stone_flutter_code_scanner (2.0.0):
     - Flutter
-  - sqflite (0.0.1):
-    - Flutter
-    - FMDB (~> 2.7.2)
-  - TZImagePickerController (3.2.6)
   - url_launcher (0.0.1):
     - Flutter
-  - url_launcher_macos (0.0.1):
-    - Flutter
-  - url_launcher_web (0.0.1):
+  - vibration (1.7.1):
     - Flutter
   - webview_flutter (0.0.1):
     - Flutter
+  - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
-  - Flutter (from `.symlinks/flutter/ios`)
+  - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
+  - city_pickers (from `.symlinks/plugins/city_pickers/ios`)
+  - Flutter (from `Flutter`)
   - flutter_bugly (from `.symlinks/plugins/flutter_bugly/ios`)
-  - image_picker (from `.symlinks/plugins/image_picker/ios`)
+  - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - image_save (from `.symlinks/plugins/image_save/ios`)
-  - jdf_cache_image_plugin (from `.symlinks/plugins/jdf_cache_image_plugin/ios`)
-  - jdf_container_plugin (from `.symlinks/plugins/jdf_container_plugin/ios`)
   - mrd_flutter_framworks (from `.symlinks/plugins/mrd_flutter_framworks/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
-  - path_provider_linux (from `.symlinks/plugins/path_provider_linux/ios`)
-  - path_provider_macos (from `.symlinks/plugins/path_provider_macos/ios`)
   - permission_handler (from `.symlinks/plugins/permission_handler/ios`)
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
-  - shared_preferences_macos (from `.symlinks/plugins/shared_preferences_macos/ios`)
-  - shared_preferences_web (from `.symlinks/plugins/shared_preferences_web/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
+  - stone_flutter_code_scanner (from `.symlinks/plugins/stone_flutter_code_scanner/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
-  - url_launcher_macos (from `.symlinks/plugins/url_launcher_macos/ios`)
-  - url_launcher_web (from `.symlinks/plugins/url_launcher_web/ios`)
+  - vibration (from `.symlinks/plugins/vibration/ios`)
   - webview_flutter (from `.symlinks/plugins/webview_flutter/ios`)
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  https://github.com/CocoaPods/Specs.git:
     - Bugly
     - FMDB
-    - Luban_iOS
-    - TZImagePickerController
+  trunk:
+    - WechatOpenSDK
 
 EXTERNAL SOURCES:
+  audioplayers:
+    :path: ".symlinks/plugins/audioplayers/ios"
+  city_pickers:
+    :path: ".symlinks/plugins/city_pickers/ios"
   Flutter:
-    :path: ".symlinks/flutter/ios"
+    :path: Flutter
   flutter_bugly:
     :path: ".symlinks/plugins/flutter_bugly/ios"
-  image_picker:
-    :path: ".symlinks/plugins/image_picker/ios"
+  fluwx:
+    :path: ".symlinks/plugins/fluwx/ios"
   image_save:
     :path: ".symlinks/plugins/image_save/ios"
-  jdf_cache_image_plugin:
-    :path: ".symlinks/plugins/jdf_cache_image_plugin/ios"
-  jdf_container_plugin:
-    :path: ".symlinks/plugins/jdf_container_plugin/ios"
   mrd_flutter_framworks:
     :path: ".symlinks/plugins/mrd_flutter_framworks/ios"
   package_info:
     :path: ".symlinks/plugins/package_info/ios"
   path_provider:
     :path: ".symlinks/plugins/path_provider/ios"
-  path_provider_linux:
-    :path: ".symlinks/plugins/path_provider_linux/ios"
-  path_provider_macos:
-    :path: ".symlinks/plugins/path_provider_macos/ios"
   permission_handler:
     :path: ".symlinks/plugins/permission_handler/ios"
   shared_preferences:
     :path: ".symlinks/plugins/shared_preferences/ios"
-  shared_preferences_macos:
-    :path: ".symlinks/plugins/shared_preferences_macos/ios"
-  shared_preferences_web:
-    :path: ".symlinks/plugins/shared_preferences_web/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
+  stone_flutter_code_scanner:
+    :path: ".symlinks/plugins/stone_flutter_code_scanner/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
-  url_launcher_macos:
-    :path: ".symlinks/plugins/url_launcher_macos/ios"
-  url_launcher_web:
-    :path: ".symlinks/plugins/url_launcher_web/ios"
+  vibration:
+    :path: ".symlinks/plugins/vibration/ios"
   webview_flutter:
     :path: ".symlinks/plugins/webview_flutter/ios"
 
 SPEC CHECKSUMS:
+  audioplayers: 455322b54050b30ea4b1af7cd9e9d105f74efa8c
   Bugly: eded937bbb1f731cacf689c2d934ddbd9ab34f83
+  city_pickers: b0370f4c35c201723b5b7fcce10ec29b59d5bc35
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_bugly: c9800f4d5bc5bdc27ffdde3417a26ba44266e0c3
+  fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
-  image_picker: 448e693b34f550f6792992fb48c41d1a8f1e9658
   image_save: 649d17295d8b73bdc4d0e9e714ebcf1abc4da46c
-  jdf_cache_image_plugin: 1aec5adf14023dd2b1c345a550ed28b494d59c11
-  jdf_container_plugin: 8e1e9da0c000cc538a8a18503222acf783b8e718
-  Luban_iOS: 585915b852276bd69b0c6a45eae265d85a1cb07f
   mrd_flutter_framworks: 907d7be8ebff4fe2bcc0a96d6966c8759c69e398
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
-  path_provider_linux: 4d630dc393e1f20364f3e3b4a2ff41d9674a84e4
-  path_provider_macos: f760a3c5b04357c380e2fddb6f9db6f3015897e0
-  permission_handler: f615215121f43c1640d2b8500d4ad749512828a8
+  permission_handler: eac8e15b4a1a3fba55b761d19f3f4e6b005d15b6
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
-  shared_preferences_macos: f3f29b71ccbb56bf40c9dd6396c9acf15e214087
-  shared_preferences_web: 141cce0c3ed1a1c5bf2a0e44f52d31eeb66e5ea9
-  sqflite: 4001a31ff81d210346b500c55b17f4d6c7589dd0
-  TZImagePickerController: 3900e8d68428ff3a88817efce82ae9e7d9ffebc9
+  sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
+  stone_flutter_code_scanner: a7765be3e4535c4a93c43fd742cfe1706fbcdc38
   url_launcher: a1c0cc845906122c4784c542523d8cacbded5626
-  url_launcher_macos: fd7894421cd39320dce5f292fc99ea9270b2a313
-  url_launcher_web: e5527357f037c87560776e36436bf2b0288b965c
-  webview_flutter: bec7599de6bfbe8008a739aa3ebd7b364ea9d0cd
+  vibration: 4f4ded27b9d0e21e4110ca43978f057412d28c44
+  webview_flutter: d2b4d6c66968ad042ad94cbb791f5b72b4678a96
+  WechatOpenSDK: 6a4d1436c15b3b5fe2a0bd383f3046010186da44
 
-PODFILE CHECKSUM: aff02bfeed411c636180d6812254b2daeea14d09
+PODFILE CHECKSUM: 8e679eca47255a8ca8067c4c67aab20e64cb974d
 
-COCOAPODS: 1.6.2
+COCOAPODS: 1.8.3
