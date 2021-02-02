@@ -21,11 +21,11 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
 
   @override
   void setState(f) {
-  //  FlutterLogx.error('BaseState 李雁军 0');
+  //   LogUtils.e('BaseState 李雁军 0');
     if (!mounted) return;
-    // FlutterLogx.error('BaseState 李雁军 1');
+    //  LogUtils.e('BaseState 李雁军 1');
     super.setState((){
-      // FlutterLogx.error('BaseState 李雁军 2');
+      //  LogUtils.e('BaseState 李雁军 2');
       if(f!=null)f();
     });
   }
@@ -46,11 +46,11 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
 
    @override
   void setState(f) {
-  //  FlutterLogx.error('BaseStateWithLifecycle 李雁军 0');
+  //   LogUtils.e('BaseStateWithLifecycle 李雁军 0');
     if (!mounted) return;
-    // FlutterLogx.error('BaseStateWithLifecycle 李雁军 1');
+    //  LogUtils.e('BaseStateWithLifecycle 李雁军 1');
     super.setState((){
-      // FlutterLogx.error('BaseStateWithLifecycle 李雁军 2');
+      //  LogUtils.e('BaseStateWithLifecycle 李雁军 2');
       if(f!=null)f();
     });
   }

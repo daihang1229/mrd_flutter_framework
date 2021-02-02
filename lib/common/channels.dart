@@ -82,7 +82,8 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+      LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -108,7 +109,8 @@ mixin CommonChannel {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -120,7 +122,8 @@ mixin CommonChannel {
       args["router_action"] = action;
       dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -132,7 +135,8 @@ mixin CommonChannel {
       args["track_event_key"] = trackEventKey;
       dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -151,7 +155,8 @@ mixin CommonChannel {
       dynamic result = await COMMON_CHANNEL.invokeMethod(
           startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -162,7 +167,8 @@ mixin CommonChannel {
       args["businessCode"] = businessCode;
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -170,7 +176,8 @@ mixin CommonChannel {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
   }
 
@@ -180,7 +187,8 @@ mixin CommonChannel {
       result = await COMMON_CHANNEL.invokeMethod(
           "logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
-      // FlutterLogx.error(e.message);
+       LogUtils.e(e.message);
+      //  LogUtils.e(e.message);
     }
     return result;
   }
