@@ -38,6 +38,7 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.mrd.permission.JDPermissionInfos;
 import com.jd.mrd.permission.JDPermissionRequest;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
+import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
@@ -351,6 +352,44 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "trackEndPage":
                     trackPage(call, result, 2);
+                    break;
+                default:
+                    result.notImplemented();
+                    break;
+            }
+        } else if (methodName.startsWith("logX")) {
+            //logX相关
+            String tag = call.argument("tag");
+            String msg = call.argument("msg");
+            switch (methodName) {
+                case "logXUploadTodayLog":
+                    LogX.uploadLogManually();
+                    result.success(true);
+                    break;
+                case "logXUploadLogManually":
+                    String date = call.argument("date");
+                    LogX.uploadLogManually(date);
+                    result.success(true);
+                    break;
+                case "logXVerbose":
+                    LogX.v(tag, msg);
+                    result.success(true);
+                    break;
+                case "logXDebug":
+                    LogX.d(tag, msg);
+                    result.success(true);
+                    break;
+                case "logXWarn":
+                    LogX.w(tag, msg);
+                    result.success(true);
+                    break;
+                case "logXInfo":
+                    LogX.i(tag, msg);
+                    result.success(true);
+                    break;
+                case "logXError":
+                    LogX.e(tag, msg);
+                    result.success(true);
                     break;
                 default:
                     result.notImplemented();
