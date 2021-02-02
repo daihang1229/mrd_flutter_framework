@@ -30,7 +30,7 @@ import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:package_info/package_info.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
 import 'package:rxdart/rxdart.dart';
-import 'package:flutter_logx/flutter_logx.dart';
+// import 'package:flutter_logx/flutter_logx.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
