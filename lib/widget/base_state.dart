@@ -21,11 +21,11 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
 
   @override
   void setState(f) {
-  //   LogUtils.e('BaseState 李雁军 0');
+  //   JPatLogUtils.e('BaseState 李雁军 0');
     if (!mounted) return;
-    //  LogUtils.e('BaseState 李雁军 1');
+    //  JPatLogUtils.e('BaseState 李雁军 1');
     super.setState((){
-      //  LogUtils.e('BaseState 李雁军 2');
+      //  JPatLogUtils.e('BaseState 李雁军 2');
       if(f!=null)f();
     });
   }
@@ -46,11 +46,11 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
 
    @override
   void setState(f) {
-  //   LogUtils.e('BaseStateWithLifecycle 李雁军 0');
+  //   JPatLogUtils.e('BaseStateWithLifecycle 李雁军 0');
     if (!mounted) return;
-    //  LogUtils.e('BaseStateWithLifecycle 李雁军 1');
+    //  JPatLogUtils.e('BaseStateWithLifecycle 李雁军 1');
     super.setState((){
-      //  LogUtils.e('BaseStateWithLifecycle 李雁军 2');
+      //  JPatLogUtils.e('BaseStateWithLifecycle 李雁军 2');
       if(f!=null)f();
     });
   }

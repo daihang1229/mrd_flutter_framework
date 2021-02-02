@@ -1,8 +1,8 @@
 part of jd.mrd_flutter_frameworks;
 
 ///一个日志打印工具类
-class LogUtils {
-  LogUtils._();
+class JPatLogUtils {
+  JPatLogUtils._();
 
   static void i(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
