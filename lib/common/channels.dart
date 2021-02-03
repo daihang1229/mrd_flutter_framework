@@ -164,11 +164,13 @@ mixin CommonChannel {
 
   static putCommonLineJson(String json) async {
     try {
-      dynamic result = await COMMON_CHANNEL.invokeMethod("putCommonLineJson",json);
+      dynamic result = await COMMON_CHANNEL
+          .invokeMethod("putCommonLineJson", {"json", json});
     } on PlatformException catch (e) {
       print(e.message);
     }
   }
+
   static getCommonLineJson() async {
     try {
       dynamic result = await COMMON_CHANNEL.invokeMethod("getCommonLineJson");
@@ -178,7 +180,6 @@ mixin CommonChannel {
       print(e.message);
     }
   }
-
 
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
