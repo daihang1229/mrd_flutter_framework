@@ -22,6 +22,7 @@ import com.google.gson.Gson;
 import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
@@ -61,6 +62,7 @@ import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
 import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
+import jd.wjlogin_sdk.common.WJLoginHelper;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -808,6 +810,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             mapResult.put("unreadReplyCount", "0");
             result.success(mapResult);
             return;
+        }
+        WJLoginHelper wjLoginHelper = LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance()));
+        boolean hasLogin = wjLoginHelper.hasLogin();
+        if (hasLogin) {
+            String pin = wjLoginHelper.getPin();
+            FeedbackUtils.setUserNameAndPhoen(TextUtils.isEmpty(CommonBase.getPhoneNumber()) ? "" : CommonBase.getPhoneNumber(), pin);
         }
         FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
             @Override
