@@ -162,6 +162,24 @@ mixin CommonChannel {
     return result;
   }
 
+  static putCommonLineJson(String json) async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("putCommonLineJson",json);
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+  static getCommonLineJson() async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("getCommonLineJson");
+
+      return result;
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+
+
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
 //   return COMMON_EVENT
