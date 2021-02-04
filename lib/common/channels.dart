@@ -173,7 +173,7 @@ mixin CommonChannel {
 
   static getCommonLineJson() async {
     try {
-      dynamic result = await COMMON_CHANNEL.invokeMethod("getCommonLineJson");
+      String result = await COMMON_CHANNEL.invokeMethod("getCommonLineJson");
 
       return result;
     } on PlatformException catch (e) {
