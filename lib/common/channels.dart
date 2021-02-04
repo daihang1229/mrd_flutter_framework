@@ -165,7 +165,7 @@ mixin CommonChannel {
   static putCommonLineJson(String json) async {
     try {
       dynamic result = await COMMON_CHANNEL
-          .invokeMethod("putCommonLineJson", {"json", json});
+          .invokeMethod("putCommonLineJson", <String, String>{"json": json});
     } on PlatformException catch (e) {
       print(e.message);
     }
