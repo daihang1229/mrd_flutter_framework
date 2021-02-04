@@ -171,13 +171,13 @@ mixin CommonChannel {
     }
   }
 
-  static getCommonLineJson() async {
+  static Future<String> getCommonLineJson() async {
     try {
       String result = await COMMON_CHANNEL.invokeMethod("getCommonLineJson");
-
       return result;
     } on PlatformException catch (e) {
       print(e.message);
+      return '';
     }
   }
 
