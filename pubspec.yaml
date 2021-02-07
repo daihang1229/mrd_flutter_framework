@@ -68,7 +68,7 @@ dependencies:
   # https://pub.flutter-io.cn/packages/package_info
   package_info: 0.4.3+4
   # https://github.com/peng8350/flutter_pulltorefresh
-  pull_to_refresh: 1.6.4
+  pull_to_refresh: 1.6.2
   #https://pub.flutter-io.cn/packages/flutter_swiper
   flutter_swiper: 1.1.6
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
