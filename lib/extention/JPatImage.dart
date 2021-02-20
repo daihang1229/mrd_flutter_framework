@@ -74,7 +74,7 @@ class JPatImage {
     if (filesPath == null || filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
     }
-    File file = File(filesPath + '/flutterCare/recourse/' + name);
+    File file = File(filesPath + '/flutterCare/' + name);
     //是否存在
     bool isExist = file.existsSync();
     if (isExist) {
