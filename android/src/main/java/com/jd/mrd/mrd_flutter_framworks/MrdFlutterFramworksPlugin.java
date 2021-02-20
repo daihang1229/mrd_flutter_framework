@@ -159,7 +159,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (methodName.startsWith("get")) {
             switch (methodName) {
                 case "getDevelopModeType":
-//                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
+                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopMode());
                     break;
                 case "getPin":
                     String pin;
