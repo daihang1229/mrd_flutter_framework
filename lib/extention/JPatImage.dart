@@ -21,6 +21,10 @@ class JPatImage {
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在
     if (file.existsSync()) {
+      if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
+        print("进到判断里了。。。");
+        fit = BoxFit.contain;
+      }
       return Image.file(
         file,
         width: width,
