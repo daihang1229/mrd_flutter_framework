@@ -24,7 +24,7 @@ createCommonAppBar(String title, {VoidCallback onBack, Color color, double fontS
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Image.asset(
-                  'images/back_btn_icon.png',
+                  'resources/back_btn_icon.png',
                   package: 'mrd_flutter_framworks',
                   alignment: Alignment.centerLeft,
                 ),
@@ -55,7 +55,7 @@ Widget createCommonTitleCenterAppBar(String title,
     double fontSize,
     bool centerTitle = false,
     Brightness brightness = Brightness.light,
-    String bgImage = 'images/back_btn_icon.png',
+    String bgImage = 'resources/back_btn_icon.png',
     Color bgColor,
     double titleLeft = 0.0,
     List<Widget> actions = const []}) {

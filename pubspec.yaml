@@ -121,8 +121,8 @@ flutter:
     pluginClass: MrdFlutterFramworksPlugin
 
   assets:
-    - packages/mrd_flutter_framworks/images/back_btn_icon.png
-    - packages/mrd_flutter_framworks/images/no_date_task_icon.png
-    - packages/mrd_flutter_framworks/images/no_date_nolist_icon.png
-    - packages/mrd_flutter_framworks/images/data_wrong.png
-    - packages/mrd_flutter_framworks/images/no_wifi.png
+    - resources/back_btn_icon.png
+    - resources/no_date_task_icon.png
+    - resources/no_date_nolist_icon.png
+    - resources/data_wrong.png
+    - resources/no_wifi.png
