@@ -39,4 +39,25 @@ class JPatImage {
       );
     }
   }
+
+  //加载assetImage
+  static ImageProvider loadAssetImageFromFileOrResource(
+    String name, {
+    String package = "individual_driver",
+  }) {
+    //只有Android 加此判断
+    if (Platform.isIOS) {
+      return AssetImage(name, package: package);
+    }
+    if (filesPath == null || filesPath.isEmpty) {
+      filesPath = CommonChannel.filesPath;
+    }
+    File file = File(filesPath + '/flutterCare/' + name);
+    //是否存在
+    if (file.existsSync()) {
+      return FileImage(file);
+    } else {
+      return AssetImage(name, package: package);
+    }
+  }
 }
