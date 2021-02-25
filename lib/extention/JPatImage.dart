@@ -23,11 +23,12 @@ class JPatImage {
     if (file.existsSync()) {
       if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
         WidgetUtil.getImageWH(image: Image.file(file)).then((Rect rect) {
-          print("rect: " + rect.toString());
+          print("width: " + rect.width.toString() + " height: " + rect.height.toString());
           width = rect.width / 2;
           height = rect.height / 2;
         });
       }
+      print("width: " + width.toString() + " height: " + height.toString());
       return Image.file(
         file,
         width: width,
