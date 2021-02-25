@@ -22,13 +22,14 @@ class JPatImage {
     //是否存在
     if (file.existsSync()) {
       if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
-        WidgetUtil.getImageWH(image: Image.file(file)).then((Rect rect) {
-          print("width: " + rect.width.toString() + " height: " + rect.height.toString());
-          width = rect.width / 2;
-          height = rect.height / 2;
-        });
+        Image image = Image.file(file);
+        // 预先获取图片信息
+        image.image.resolve(new ImageConfiguration()).addListener(new ImageStreamListener((ImageInfo info, bool _) {
+          width = info.image.width / 2;
+          height = info.image.height / 2;
+        }));
+        print("name" + name + "width: " + width.toString() + " height: " + height.toString());
       }
-      print("width: " + width.toString() + " height: " + height.toString());
       return Image.file(
         file,
         width: width,
