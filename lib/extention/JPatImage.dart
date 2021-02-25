@@ -21,24 +21,20 @@ class JPatImage {
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在
     if (file.existsSync()) {
-      Image imageFile = new Image.file(file);
       if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
-        return Image.file(
-          file,
-          width: imageFile.width / 2,
-          height: imageFile.height / 2,
-          alignment: alignment,
-          fit: fit,
-        );
-      } else {
-        return Image.file(
-          file,
-          width: width,
-          height: height,
-          alignment: alignment,
-          fit: fit,
-        );
+        WidgetUtil.getImageWH(image: Image.file(file)).then((Rect rect) {
+          print("rect: " + rect.toString());
+          width = rect.width / 2;
+          height = rect.height / 2;
+        });
       }
+      return Image.file(
+        file,
+        width: width,
+        height: height,
+        alignment: alignment,
+        fit: fit,
+      );
     } else {
       return Image.asset(
         name,
