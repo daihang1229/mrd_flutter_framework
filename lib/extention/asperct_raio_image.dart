@@ -49,6 +49,7 @@ class AsperctRaioImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('build');
     final ImageConfiguration config = createLocalImageConfiguration(context);
     final Completer<ui.Image> completer = Completer<ui.Image>();
     final ImageStream stream = provider.resolve(config);
@@ -77,6 +78,7 @@ class AsperctRaioImage extends StatelessWidget {
         builder: (BuildContext context, AsyncSnapshot<ui.Image> snapshot) {
           if (snapshot.hasData) {
             if (type == AsperctRaioImageType.FILE) {
+              print('FutureBuilder=file');
               return filebBuilder(context, snapshot, file);
             } else if (type == AsperctRaioImageType.MEMORY) {
               return memoryBuilder(context, snapshot, bytes);

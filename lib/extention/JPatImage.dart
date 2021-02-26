@@ -27,7 +27,8 @@ class JPatImage {
         //   width = info.image.width / 2;
         //   height = info.image.height / 2;
         // }));
-
+        print('width=$width');
+        print('heiht=$height');
         return AsperctRaioImage.file(
           file,
           filebBuilder: (context, snapshot, file) {
