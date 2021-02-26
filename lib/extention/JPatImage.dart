@@ -27,13 +27,9 @@ class JPatImage {
         //   width = info.image.width / 2;
         //   height = info.image.height / 2;
         // }));
-        print('width=$width');
-        print('heiht=$height');
         return AsperctRaioImage.file(
           file,
           filebBuilder: (context, snapshot, file) {
-            print('width=${snapshot.data.width}');
-            print('heiht=${snapshot.data.height}');
             return Image.file(
               file,
               width: snapshot.data.width / 2,
@@ -43,15 +39,14 @@ class JPatImage {
             );
           },
         );
-      } else {
-        return Image.file(
-          file,
-          width: width,
-          height: height,
-          alignment: alignment,
-          fit: fit,
-        );
       }
+      return Image.file(
+        file,
+        width: width,
+        height: height,
+        alignment: alignment,
+        fit: fit,
+      );
     } else {
       return Image.asset(
         name,

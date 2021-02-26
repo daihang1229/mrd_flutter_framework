@@ -24,25 +24,25 @@ class AsperctRaioImage extends StatelessWidget {
   AsyncImageFileWidgetBuilder<ui.Image> filebBuilder;
   AsyncImageMemoryWidgetBuilder<ui.Image> memoryBuilder;
 
-  AsperctRaioImage.network(url, {Key key, @required this.builder})
+  AsperctRaioImage.network(String url, {Key key, @required this.builder})
       : provider = NetworkImage(url),
         type = AsperctRaioImageType.NETWORK,
         this.url = url;
 
   AsperctRaioImage.file(
-    file, {
+    File file, {
     Key key,
     @required this.filebBuilder,
   })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,
         this.file = file;
 
-  AsperctRaioImage.asset(name, {Key key, @required this.builder})
-      : provider = AssetImage(name),
+  AsperctRaioImage.asset(String name, {Key key, @required this.builder})
+      : provider = AssetImage(name, package: "individual_driver"),
         type = AsperctRaioImageType.ASSET,
         this.url = name;
 
-  AsperctRaioImage.memory(bytes, {Key key, @required this.memoryBuilder})
+  AsperctRaioImage.memory(Uint8List bytes, {Key key, @required this.memoryBuilder})
       : provider = MemoryImage(bytes),
         type = AsperctRaioImageType.MEMORY,
         this.bytes = bytes;
