@@ -22,11 +22,6 @@ class JPatImage {
     //是否存在
     if (file.existsSync()) {
       if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
-        // // 预先获取图片信息
-        // Image.file(file).image.resolve(new ImageConfiguration()).addListener(new ImageStreamListener((ImageInfo info, bool _) {
-        //   width = info.image.width / 2;
-        //   height = info.image.height / 2;
-        // }));
         return AsperctRaioImage.file(
           file,
           filebBuilder: (context, snapshot, file) {
