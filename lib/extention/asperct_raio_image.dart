@@ -13,7 +13,7 @@ typedef AsyncImageMemoryWidgetBuilder<T> = Widget Function(BuildContext context,
 
 enum AsperctRaioImageType { NETWORK, FILE, ASSET, MEMORY }
 
-///有宽高的Image
+//拿资源，文件，网络图片的宽高
 class AsperctRaioImage extends StatelessWidget {
   String url;
   File file;
