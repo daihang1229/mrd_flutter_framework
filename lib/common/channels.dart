@@ -181,6 +181,25 @@ mixin CommonChannel {
     }
   }
 
+  static Future<String> getUserRoleListJson() async {
+    try {
+      String result = await COMMON_CHANNEL.invokeMethod("getUserRoleListJson");
+      return result;
+    } on PlatformException catch (e) {
+      print(e.message);
+      return '';
+    }
+  }
+
+  static changeUserRole(String roleCode) async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod(
+          "changeUserRole", <String, String>{"roleCode": roleCode});
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
 //   return COMMON_EVENT
