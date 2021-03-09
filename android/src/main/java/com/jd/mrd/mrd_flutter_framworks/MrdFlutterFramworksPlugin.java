@@ -10,7 +10,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
 import android.text.TextUtils;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -340,7 +339,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 if (MrdApplication.getInstance() != null) {
-                    Toast.makeText(MrdApplication.getInstance(), toastContent, Toast.LENGTH_SHORT).show();
+                    ToastUtil.text(toastContent);
                 }
                 result.success(true);
             } else result.notImplemented();
@@ -586,7 +585,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(mActivity, "手机系统暂无不支持打开此文件", Toast.LENGTH_SHORT).show();
+            ToastUtil.text("手机系统暂无不支持打开此文件");
         } finally {
             result.success(true);
         }
@@ -597,7 +596,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(mActivity, "打开系统界面失败", Toast.LENGTH_SHORT).show();
+            ToastUtil.text("打开系统界面失败");
         } finally {
             result.success(true);
         }
@@ -782,7 +781,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             IS_FIRST_HINT_LOCATION_DIALOG = false;
             JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
                     .setDeniedAction(o -> {
-                        ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT);
+                        ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
                         hashMap.put("code", 0);
                         result.success(hashMap);
                     })
