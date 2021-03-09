@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.view.Gravity;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -339,7 +340,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 if (MrdApplication.getInstance() != null) {
-                    ToastUtil.text(toastContent);
+                    ToastUtil.text(toastContent, Gravity.BOTTOM);
                 }
                 result.success(true);
             } else result.notImplemented();
