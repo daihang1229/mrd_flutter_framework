@@ -98,7 +98,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
     //读写权限
-    private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+    private static String[] PERMISSIONS_STORAGE = {Permission.READ_PHONE_STATE, Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE,Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
     //是否是第一次弹出提示申请定位权限框
     private static boolean IS_FIRST_HINT_LOCATION_DIALOG = true;
 
