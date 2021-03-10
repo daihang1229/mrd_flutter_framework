@@ -191,10 +191,10 @@ mixin CommonChannel {
     }
   }
 
-  static changeUserRole(String roleCode) async {
+  static changeUserRole(int roleCode) async {
     try {
-      dynamic result = await COMMON_CHANNEL.invokeMethod(
-          "changeUserRole", <String, String>{"roleCode": roleCode});
+      dynamic result = await COMMON_CHANNEL
+          .invokeMethod("changeUserRole", <String, int>{"roleCode": roleCode});
     } on PlatformException catch (e) {
       print(e.message);
     }
