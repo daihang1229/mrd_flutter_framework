@@ -5,6 +5,8 @@ mixin CommonChannel {
   static const int DEVELOP_MODE_TEST_TYPE = 0;
   static const MethodChannel COMMON_CHANNEL =
       const MethodChannel('mrd_flutter_framworks');
+  static const MethodChannel OLD_COMMON_CHANNEL =
+  const MethodChannel('com.delivery/common_param');
 
 // static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
@@ -205,6 +207,36 @@ mixin CommonChannel {
     } on PlatformException catch (e) {
       print(e.message);
     }
+  }
+
+  static Future<String> getCid() {
+    return getParams<String>("getCid", defaultValue: "default_cid");
+  }
+
+  static Future<T> getParams<T>(String methodName, {T defaultValue}) async {
+    T value;
+    try {
+      value = await OLD_COMMON_CHANNEL.invokeMethod(methodName);
+    } on PlatformException {}
+
+    if (value is String) {
+      String stringValue = value as String;
+      value = (stringValue == null || stringValue.length == 0)
+          ? defaultValue
+          : stringValue as T;
+    } else {
+      value ??= defaultValue;
+    }
+
+    return value;
+  }
+
+  static Future<String> scan() async {
+    String barcode = "";
+    try {
+      barcode = await OLD_COMMON_CHANNEL.invokeMethod("scanBarCode");
+    } on PlatformException {}
+    return barcode;
   }
 
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
