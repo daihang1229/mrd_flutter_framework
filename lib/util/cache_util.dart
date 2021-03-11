@@ -19,6 +19,7 @@ class CacheUtil {
   static const String A2_KEY = "a2_key";
   static const String ACCOUNT_KEY = "account_key";
   static const String DEVELOP_MODE_TYPE = "developMode_type";
+  static const String _CARRIER_CODE_KEY = "carrier_code_key";
   static const String PERSONINFO = "person_info";
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
@@ -76,4 +77,16 @@ class CacheUtil {
     }
     return null;
   }
+
+  void putCarrierCode(String code) {
+    _commonParamCache[_CARRIER_CODE_KEY] = code;
+  }
+
+  String getCarrierCode() {
+    if (_commonParamCache.containsKey(_CARRIER_CODE_KEY)) {
+      return _commonParamCache[_CARRIER_CODE_KEY];
+    }
+    return null;
+  }
+
 }

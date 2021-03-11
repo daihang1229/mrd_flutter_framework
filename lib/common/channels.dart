@@ -13,6 +13,7 @@ mixin CommonChannel {
   static String account;
   static int developModeType;
   static String clientVersion;
+  static String carrierCode;
   static Map<dynamic, dynamic> personinfo;
 
   static initCommonParams() async {
@@ -57,6 +58,12 @@ mixin CommonChannel {
       //   personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
       //   CacheUtil.instance.putCache(CacheUtil.PERSONINFO,personinfo);
       // }
+
+      carrierCode = CacheUtil.instance.getCarrierCode();
+      if (carrierCode == null || carrierCode.isEmpty) {
+        carrierCode = await COMMON_CHANNEL.invokeMethod("getCarrierCode");
+        CacheUtil.instance.putCarrierCode(carrierCode);
+      }
 
     } on PlatformException catch (e) {
       print(e.message);
