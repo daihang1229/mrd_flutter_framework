@@ -24,10 +24,8 @@ dependencies:
       ref: optv117
 
   #参照url_launch，添加在弹框前的权限检测。
-  url_launcher:
-    git:
-      url: https://coding.jd.com/flutter_mrd/url_launcher.git
-      ref: driverapp_v1.0.8
+  # URL 启动
+  url_launcher: ^5.4.1
 
   # https://github.com/crazecoder/flutter_bugly
   # 升级了flutter注册方式
