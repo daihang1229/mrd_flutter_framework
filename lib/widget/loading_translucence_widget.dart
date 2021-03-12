@@ -12,7 +12,7 @@ class LoadingTranslucenceWidget extends StatelessWidget {
         children: <Widget>[
           content,
           Container(
-            padding: EdgeInsets.all(20.0.w),
+            padding: EdgeInsets.all(20.0),
             color: Colours.bg_33000000,
             child: Center(
               child: Stack(alignment: AlignmentDirectional.center, children: <Widget>[

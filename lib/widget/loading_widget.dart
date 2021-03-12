@@ -6,7 +6,7 @@ class LoadingWidget extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: Container(
-          padding: EdgeInsets.all(20.0.w),
+          padding: EdgeInsets.all(20.0),
           color: Colors.white,
           child: Center(
             child: Stack(alignment: AlignmentDirectional.center, children: <Widget>[
