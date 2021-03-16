@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.FragmentActivity;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
@@ -41,6 +42,7 @@ import com.jd.mrd.permission.JDPermissionRequest;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
+import com.permissionx.guolindev.PermissionX;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
@@ -99,7 +101,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
     //读写权限
-    private static String[] PERMISSIONS_STORAGE = {Permission.READ_PHONE_STATE, Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE,Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
     //是否是第一次弹出提示申请定位权限框
     private static boolean IS_FIRST_HINT_LOCATION_DIALOG = true;
 
@@ -606,13 +607,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private int getCameraJurisdictionIsOpen() {
         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            PackageManager packageManager = mActivity.getPackageManager();
-            int permission = packageManager.checkPermission("android.permission.CAMERA", mActivity.getPackageName());
-            if (PackageManager.PERMISSION_GRANTED == permission) {
-                return SYSTEM_PERMISSION_IS_OPEN;
-            } else {
+            if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                 return SYSTEM_PERMISSION_IS_CLOSE;
             }
+            return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             Camera mCamera = null;
             try {
@@ -627,8 +625,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     mCamera.release();
                 }
             }
+            return SYSTEM_PERMISSION_IS_OPEN;
         }
-        return SYSTEM_PERMISSION_IS_OPEN;
     }
 
     //0 询问 1 未开启 2已打开
@@ -642,7 +640,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private int getGalleryJurisdictionIsOpen() {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP) {
-            if (ActivityCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                 return SYSTEM_PERMISSION_IS_CLOSE;
             }
         }
@@ -793,6 +791,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } else {
             mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
         }
+    }
+
+    private void requestPermission() {
+        PermissionX.init((FragmentActivity) mActivity)
+                .permissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_FINE_LOCATION)
+                .onExplainRequestReason((scope, deniedList) -> {
+                    String message = "京驿货车需要您同意以下权限才能正常使用";
+                    scope.showRequestReasonDialog(deniedList, message, "确定", "取消");
+                })
+                .request((allGranted, grantedList, deniedList) -> {
+                    if (!allGranted) {
+                        ToastUtil.text("您拒绝了如下权限：" + deniedList);
+                    }
+                });
     }
 
 
