@@ -74,8 +74,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private static final boolean isTest = false;
 
     private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-    private String testPin = "fengtengxiao";
-    private String testA2 = "AAJdQo4JAEAJPq4iS5S0dwn2Ud3zENgAxiSMNY4rIzV3VFp3DKDSHlCz9k5JknlxUOx2l2ruvXAAGDhDpHIgErcxoa-W4B5O";
+    private String testPin = "tms4f";
+    private String testA2 = "AAJgNOUDAEDn8UTKZ-XBOmMZnOdCpVx_Jir4sdi9kIHp7NbDgLRERBDC96mj-arLSskDIkj08iTVjoa5MPxO93-ahlvkgGNL";
 
 //    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
 //    private String testPin = "hrrtest";
@@ -345,6 +345,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
+            if (isTest)return;
             switch (methodName) {
                 case "track":
                     track(call, result);
