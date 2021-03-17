@@ -340,7 +340,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 if (MrdApplication.getInstance() != null) {
-                    ToastUtil.text(toastContent, Gravity.BOTTOM);
+                    ToastUtil.text(toastContent, 0);
                 }
                 result.success(true);
             } else result.notImplemented();
