@@ -62,11 +62,11 @@ dependencies:
     version: 2.0.0+5
 
   #https://pub.flutter-io.cn/packages/vibration
-  vibration: 1.7.1
+  vibration: 1.7.3
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: 1.1.1
   # https://pub.flutter-io.cn/packages/package_info
-  package_info: 0.4.3
+  package_info: 0.4.3+4
   # https://github.com/peng8350/flutter_pulltorefresh
   pull_to_refresh: 1.6.2
   #https://pub.flutter-io.cn/packages/flutter_swiper
@@ -82,7 +82,7 @@ dependencies:
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
   #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  permission_handler: 5.0.1+1
+  permission_handler: 5.1.0+2
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 4.1.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
@@ -92,21 +92,21 @@ dependencies:
   #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
-  scrollable_positioned_list: 0.1.8
+  scrollable_positioned_list: 0.1.9
   #https://pub.flutter-io.cn/packages/city_pickers
   city_pickers: 0.2.0
   #分享 https://github.com/OpenFlutter/fluwx
-  fluwx: 2.4.0
+  fluwx: 2.5.0+1
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
-  photo_view: 0.10.2
+  photo_view: 0.10.3
   #图片加载 https://pub.flutter-io.cn/packages/cached_network_image
-  cached_network_image: 2.3.3
+  cached_network_image: 2.5.0
   #图片合并 https://pub.flutter-io.cn/packages/merge_images
   merge_images: 1.0.3
   #音频播放 https://pub.flutter-io.cn/packages/audioplayers
   audioplayers: 0.17.0
   #数据库 https://pub.flutter-io.cn/packages/sqflite
-  sqflite: 1.3.2+2
+  sqflite: 1.3.2+3
 
 dev_dependencies:
   flutter_test:
