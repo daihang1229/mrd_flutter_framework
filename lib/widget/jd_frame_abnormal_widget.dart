@@ -9,7 +9,12 @@ class JdFrameAbnormalWidget extends StatelessWidget {
   final double topPadding;
 
   const JdFrameAbnormalWidget(
-      {this.onTapHandler, this.text = '暂无数据', this.buttonText, this.imagePath, this.imagePackage = 'mrd_flutter_framworks', this.topPadding = 0});
+      {this.onTapHandler,
+      this.text = '暂无数据',
+      this.buttonText,
+      this.imagePath,
+      this.imagePackage = 'mrd_flutter_framworks',
+      this.topPadding = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +36,11 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                     ? Container()
                     : Container(
                         width: MediaQuery.of(context).size.width,
-                        height: 200.0.w,
+                        height: 200.0,
                         child: Image.asset(
                           StringUtils.checkStringEmpty(imagePath),
                           package: imagePackage,
-                          height: 200.0.w,
+                          height: 200.0,
                         ),
                       );
                 break;
@@ -44,9 +49,12 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                     ? Container()
                     : Container(
                         width: MediaQuery.of(context).size.width,
-                        padding: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
+                        padding: EdgeInsets.only(left: 20.0, right: 20.0),
                         alignment: Alignment.topCenter,
-                        child: Text(text == null ? '接口返回异常' : StringUtils.checkStringEmpty(text),
+                        child: Text(
+                            text == null
+                                ? '接口返回异常'
+                                : StringUtils.checkStringEmpty(text),
                             style: TextStyle(
                               fontSize: FontSize.font_ssp12,
                               color: Colors.black45,
@@ -61,8 +69,9 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                           textContent: StringUtils.checkStringEmpty(buttonText),
                           onTapHandler: onTapHandler,
                         ),
-                        margin: EdgeInsets.only(top: 15.0.w, left: 130.0.w, right: 130.0.w),
-                        padding: EdgeInsets.only(bottom: 2.0.w),
+                        margin: EdgeInsets.only(
+                            top: 15.0, left: 130.0, right: 130.0),
+                        padding: EdgeInsets.only(bottom: 2.0),
                       );
                 break;
             }
