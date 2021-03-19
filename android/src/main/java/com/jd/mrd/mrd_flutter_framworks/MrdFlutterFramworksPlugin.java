@@ -255,39 +255,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         map.put("personalRealMobile", "15117979742");
                         map.put("phoneNumber", "15117979742");
                         map.put("bankStatus", 1);
+                        map.put("carrierRole", "1");
                     } else {
                         CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                         if (dto != null) {
                             map.put("carrierCode", dto.carrierCode);
-                            if (dto.carrierType != null) {
-                                map.put("carrierType", dto.carrierType.toString());
-                            } else {
-                                map.put("carrierType", "");
-                            }
+                            map.put("carrierType", dto.carrierType != null ? dto.carrierType.toString() : "");
                             map.put("personalName", dto.personalName);
                             map.put("personalIdCard", dto.personalIdCard);
                             map.put("personalMobile", dto.personalMobile);
                             map.put("vehicleNumber", dto.vehicleNumber);
                             map.put("vehicleNumberClear", dto.vehicleNumberClear);
                             map.put("headImg", dto.headImg);
-                            if (dto.verifyStatus != null) {
-                                map.put("verifyStatus", dto.verifyStatus);
-                            } else {
-                                map.put("verifyStatus", -1);
-                            }
-                            if (dto.dataSource != null) {
-                                map.put("dataSource", dto.dataSource);
-                            } else {
-                                map.put("dataSource", -1);
-                            }
-                            if (dto.bankStatus != null) {
-                                map.put("bankStatus", dto.bankStatus);
-                            } else {
-                                map.put("bankStatus", -1);
-                            }
+                            map.put("verifyStatus", dto.verifyStatus != null ? dto.verifyStatus : -1);
+                            map.put("dataSource", dto.dataSource != null ? dto.dataSource : -1);
+                            map.put("bankStatus", dto.bankStatus != null ? dto.bankStatus : -1);
                             map.put("personalRealName", dto.personalRealName);
                             map.put("personalRealMobile", dto.personalRealMobile);
                             map.put("phoneNumber", dto.phoneNumber);
+                            map.put("carrierRole", dto.bankStatus != null ? dto.carrierRole : "1");
                         }
                     }
                     result.success(map);
