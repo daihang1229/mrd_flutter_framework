@@ -23,7 +23,6 @@ buildscript {
         maven { url "https://jitpack.io" }
         maven { url 'https://maven.google.com' }
         mavenCentral()
-        jcenter()
         google()
     }
 
@@ -57,7 +56,6 @@ rootProject.allprojects {
         maven { url "https://jitpack.io" }
         maven { url 'https://maven.google.com' }
         mavenCentral()
-        jcenter()
         google()
     }
 }
@@ -84,7 +82,7 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         implementation "androidx.multidex:multidex:2.0.1"
-        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:3.2.0-SNAPSHOT'
+        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:3.2.0'
         implementation 'pub.devrel:easypermissions:3.0.0'
     }
 }
