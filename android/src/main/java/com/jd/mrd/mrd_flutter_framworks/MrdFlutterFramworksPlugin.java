@@ -273,7 +273,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             map.put("personalRealName", dto.personalRealName);
                             map.put("personalRealMobile", dto.personalRealMobile);
                             map.put("phoneNumber", dto.phoneNumber);
-                            map.put("carrierRole", dto.bankStatus != null ? dto.carrierRole : "1");
+                            map.put("carrierRole", dto.carrierRole != null ? dto.carrierRole : "1");
                         }
                     }
                     result.success(map);
