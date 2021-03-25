@@ -2,6 +2,7 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -42,10 +43,10 @@ import com.jd.mrd.permission.JDPermissionRequest;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
-import com.permissionx.guolindev.PermissionX;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
 import java.util.ArrayList;
@@ -278,7 +279,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     Map<String, Integer> map = new HashMap<>();
                     map.put("location", getLocationPermissionIsOpen());
                     map.put("camera", getCameraPermissionIsOpen());
-                    map.put("photo", getReadPhoneStateIsOpen());
+                    map.put("photo", getWriteReadPermissionIsOpen());
                     map.put("readPhoneState", getReadPhoneStateIsOpen());
                     map.put("notification", getNotificationIsOpen(mActivity));
                     result.success(map);
@@ -593,7 +594,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //相机权限是否打开
     private int getCameraPermissionIsOpen() {
-        if (PermissionX.isGranted(mActivity, Manifest.permission.CAMERA)) {
+        if (AndPermission.hasPermissions(mActivity, Permission.CAMERA)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             return SYSTEM_PERMISSION_IS_CLOSE;
@@ -602,7 +603,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //定位权限是否打开
     private int getLocationPermissionIsOpen() {
-        if (PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) && PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
+        if (AndPermission.hasPermissions(mActivity, Permission.Group.LOCATION)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             return SYSTEM_PERMISSION_IS_CLOSE;
@@ -611,7 +612,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //读写权限是否开启
     private int getWriteReadPermissionIsOpen() {
-        if (PermissionX.isGranted(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) && PermissionX.isGranted(mActivity, Manifest.permission.READ_EXTERNAL_STORAGE)) {
+        if (AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             return SYSTEM_PERMISSION_IS_CLOSE;
@@ -620,7 +621,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //读取手机状态是否开启
     private int getReadPhoneStateIsOpen() {
-        if (PermissionX.isGranted(mActivity, Manifest.permission.READ_PHONE_STATE)) {
+        if (AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             return SYSTEM_PERMISSION_IS_CLOSE;
@@ -766,23 +767,26 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission() &&
-                !(PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) && PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_COARSE_LOCATION) &&
-                        PermissionX.isGranted(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) && PermissionX.isGranted(mActivity, Manifest.permission.READ_EXTERNAL_STORAGE) &&
-                        PermissionX.isGranted(mActivity, Manifest.permission.READ_PHONE_STATE))) {
-            CommonBase.setFirstRequestPermission();
-            PermissionX.init((FragmentActivity) mActivity)
-                    .permissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE,
-                            Manifest.permission.READ_PHONE_STATE,
-                            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
-                    .onExplainRequestReason((scope, deniedList) ->
-                            scope.showRequestReasonDialog(deniedList, "京驿货车需要您同意以下权限才能正常使用", "确定"))
-                    .request((allGranted, grantedList, deniedList) -> {
-                        if (!allGranted) {
-                            ToastUtil.text("您拒绝了如下权限：" + deniedList);
-                        }
-                        result.success(true);
-                    });
+        if (CommonBase.isFirstRequestPermission()) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
+                    .setMessage("京驿货车需要您同意以下权限才能正常使用")
+                    .setPositiveButton("确认", (dialog, which) ->
+                            AndPermission.with(mActivity)
+                                    .runtime()
+                                    .permission(Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE,
+                                            Permission.READ_PHONE_STATE,
+                                            Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
+                                    .onGranted(permissions -> {
+                                        result.success(true);
+                                    })
+                                    .onDenied(permissions -> {
+                                        result.success(true);
+                                    })
+                                    .start());
+            //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+            if (!mActivity.isFinishing()) {
+                builder.show();
+            }
         }
     }
 
