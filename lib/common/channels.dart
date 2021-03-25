@@ -97,6 +97,14 @@ mixin CommonChannel {
     }
   }
 
+  static requestPermission() async {
+    try {
+      dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
+    } on PlatformException catch (e) {
+      JPatLogUtils.e(e.message);
+    }
+  }
+
   static router(String action, {Map<String, dynamic> args}) async {
     try {
       if (args == null) {
