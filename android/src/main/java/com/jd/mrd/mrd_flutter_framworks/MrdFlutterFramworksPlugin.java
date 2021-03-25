@@ -100,10 +100,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static String UPLOAD_ADDRESS_OPEN = "1";
     private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
-    //读写权限
-    //是否是第一次弹出提示申请定位权限框
-    private static boolean IS_FIRST_HINT_LOCATION_DIALOG = true;
-
     /**
      * Plugin registration.
      */
@@ -132,7 +128,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     @Override
     public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
         mActivity = activityPluginBinding.getActivity();
-        IS_FIRST_HINT_LOCATION_DIALOG = true;
         Log.e("onAttachedToActivity", "onAttachedToActivity");
 
     }
@@ -281,9 +276,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 case "getOSPrivacySetting": {
                     Map<String, Integer> map = new HashMap<>();
-                    map.put("location", getLocationJurisdictionIsOpen());
-                    map.put("camera", getCameraJurisdictionIsOpen());
-                    map.put("photo", getGalleryJurisdictionIsOpen());
+                    map.put("location", getLocationPermissionIsOpen());
+                    map.put("camera", getCameraPermissionIsOpen());
+                    map.put("photo", getReadPhoneStateIsOpen());
+                    map.put("readPhoneState", getReadPhoneStateIsOpen());
                     map.put("notification", getNotificationIsOpen(mActivity));
                     result.success(map);
                     break;
@@ -333,7 +329,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
-            if (isTest)return;
+            if (isTest) return;
             switch (methodName) {
                 case "track":
                     track(call, result);
@@ -429,6 +425,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         Map<String, String> map = new HashMap<>();
                         JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                     }
+                    break;
+                case "requestPermission":
+                    requestPermission(result);
                     break;
                 default:
                     result.notImplemented();
@@ -592,46 +591,40 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private int getCameraJurisdictionIsOpen() {
-        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            }
+    //相机权限是否打开
+    private int getCameraPermissionIsOpen() {
+        if (PermissionX.isGranted(mActivity, Manifest.permission.CAMERA)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
-            Camera mCamera = null;
-            try {
-                mCamera = Camera.open();
-                Camera.Parameters mParameters = mCamera.getParameters(); //针对魅族手机
-                mCamera.setParameters(mParameters);
-            } catch (Exception e) {
-                e.printStackTrace();
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            } finally {
-                if (mCamera != null) {
-                    mCamera.release();
-                }
-            }
-            return SYSTEM_PERMISSION_IS_OPEN;
-        }
-    }
-
-    //0 询问 1 未开启 2已打开
-    private int getLocationJurisdictionIsOpen() {
-        if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(mActivity,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return SYSTEM_PERMISSION_IS_CLOSE;
         }
-        return SYSTEM_PERMISSION_IS_OPEN;
     }
 
-    private int getGalleryJurisdictionIsOpen() {
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP) {
-            if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            }
+    //定位权限是否打开
+    private int getLocationPermissionIsOpen() {
+        if (PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) && PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_COARSE_LOCATION)) {
+            return SYSTEM_PERMISSION_IS_OPEN;
+        } else {
+            return SYSTEM_PERMISSION_IS_CLOSE;
         }
-        return SYSTEM_PERMISSION_IS_OPEN;
+    }
+
+    //读写权限是否开启
+    private int getWriteReadPermissionIsOpen() {
+        if (PermissionX.isGranted(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) && PermissionX.isGranted(mActivity, Manifest.permission.READ_EXTERNAL_STORAGE)) {
+            return SYSTEM_PERMISSION_IS_OPEN;
+        } else {
+            return SYSTEM_PERMISSION_IS_CLOSE;
+        }
+    }
+
+    //读取手机状态是否开启
+    private int getReadPhoneStateIsOpen() {
+        if (PermissionX.isGranted(mActivity, Manifest.permission.READ_PHONE_STATE)) {
+            return SYSTEM_PERMISSION_IS_OPEN;
+        } else {
+            return SYSTEM_PERMISSION_IS_CLOSE;
+        }
     }
 
     //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
@@ -705,9 +698,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(hashMap);
             return;
         }
+        boolean openDialog = false;
         HashMap<String, Object> arguments = call.arguments();
         if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
-            IS_FIRST_HINT_LOCATION_DIALOG = (boolean) arguments.get("openDialog");
+            openDialog = (boolean) arguments.get("openDialog");
         }
         TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
         // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02
@@ -764,34 +758,32 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
             }
         };
-        if (IS_FIRST_HINT_LOCATION_DIALOG) {
-            IS_FIRST_HINT_LOCATION_DIALOG = false;
-            JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
-                    .setDeniedAction(o -> {
-                        ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    })
-                    .setGrantedAction(o -> {
-                        mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
-                    }).start();
-        } else {
-            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
+        if (openDialog) {
+            ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
         }
+        mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
     }
 
-    private void requestPermission() {
-        PermissionX.init((FragmentActivity) mActivity)
-                .permissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_FINE_LOCATION)
-                .onExplainRequestReason((scope, deniedList) -> {
-                    String message = "京驿货车需要您同意以下权限才能正常使用";
-                    scope.showRequestReasonDialog(deniedList, message, "确定", "取消");
-                })
-                .request((allGranted, grantedList, deniedList) -> {
-                    if (!allGranted) {
-                        ToastUtil.text("您拒绝了如下权限：" + deniedList);
-                    }
-                });
+    //获取权限
+    private void requestPermission(Result result) {
+        if (CommonBase.isFirstRequestPermission() &&
+                !(PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) && PermissionX.isGranted(mActivity, Manifest.permission.ACCESS_COARSE_LOCATION) &&
+                        PermissionX.isGranted(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) && PermissionX.isGranted(mActivity, Manifest.permission.READ_EXTERNAL_STORAGE) &&
+                        PermissionX.isGranted(mActivity, Manifest.permission.READ_PHONE_STATE))) {
+            CommonBase.setFirstRequestPermission();
+            PermissionX.init((FragmentActivity) mActivity)
+                    .permissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE,
+                            Manifest.permission.READ_PHONE_STATE,
+                            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
+                    .onExplainRequestReason((scope, deniedList) ->
+                            scope.showRequestReasonDialog(deniedList, "京驿货车需要您同意以下权限才能正常使用", "确定"))
+                    .request((allGranted, grantedList, deniedList) -> {
+                        if (!allGranted) {
+                            ToastUtil.text("您拒绝了如下权限：" + deniedList);
+                        }
+                        result.success(true);
+                    });
+        }
     }
 
 
