@@ -81,8 +81,14 @@ dependencies:
   flustars: 0.3.3
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
-  #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  permission_handler: 5.1.0+2
+  # #申请权限 https://github.com/Baseflow/flutter-permission-handler
+  # permission_handler: 5.1.0+2
+  permission_handler:
+    git:
+      url: https://coding.jd.com/driverapp_project/permission_handler.git
+      ref: master
+
+
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 4.1.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
