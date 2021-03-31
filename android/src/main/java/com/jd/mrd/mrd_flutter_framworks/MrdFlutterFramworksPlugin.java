@@ -769,7 +769,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void requestPermission(Result result) {
         if (CommonBase.isFirstRequestPermission()) {
             AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
-                    .setMessage("京驿货车需要您同意以下权限才能正常使用")
+                    .setMessage("1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
+                            "2.京驿想访问您的设备信息，为您提供升级检测、数据推送的服务以及必要节点的埋点统计服务；\n" +
+                            "3.京驿想访问您的存储权限，帮助您完成图片上传、数据推送操作。")
                     .setPositiveButton("确认", (dialog, which) ->
                             AndPermission.with(mActivity)
                                     .runtime()
