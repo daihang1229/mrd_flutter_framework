@@ -11,7 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  #选择图片并上传的库 cella_driver里面有安全图片的上传  其中引用了jdl
+  #选择图片并上传的库 cella_driver里面有安全图片的上传
   image_picker:
     git:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
