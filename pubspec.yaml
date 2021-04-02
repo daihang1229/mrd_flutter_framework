@@ -11,11 +11,17 @@ dependencies:
   flutter:
     sdk: flutter
 
-  flutter_network:
-    hosted:
-      name: flutter_network
-      url: http://pub.jd.com
-    version: 0.0.4+19
+  #选择图片并上传的库 cella_driver里面有安全图片的上传  其中引用了jdl
+  image_picker:
+    git:
+      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
+      ref: cella_driver
+
+  #目前里面集成了flutter_network，event_bus,为了解决image_picker里面引用framework的问题
+  jdl_flutter_base:
+    git:
+      url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
+      ref: master
 
   #jdflutter不维护 换自己的
   jd_flutter_lifecycle_state:
@@ -36,22 +42,18 @@ dependencies:
       url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
       ref: master
 
-  # #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-  # flutter_cupertino_date_picker:
-  #   git:
-  #     url: https://coding.jd.com/driverapp_project/flutter-cupertino-date-picker.git
-  #     ref: master
- #日期选择
+  #日期选择
   jpat_date_picker:
     git:
       url: https://coding.jd.com/driverapp_project/jpat_date_picker.git
       ref: master
+
   #选择保存并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
     git:
       url: https://coding.jd.com/xufan65/flutter_image_save.git
       ref: master
-      
+
   #webView库  原git地址 https://github.com/flutter/plugins/tree/master/packages/webview_flutter
   webview_flutter:
     git:
@@ -65,10 +67,14 @@ dependencies:
       url: http://pub.jd.com
     version: 2.0.0+5
 
+  #申请权限 https://github.com/Baseflow/flutter-permission-handler
+  permission_handler:
+    git:
+      url: https://coding.jd.com/driverapp_project/permission_handler.git
+      ref: master
+
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.3
-  # https://pub.flutter-io.cn/packages/event_bus
-  event_bus: 1.1.1
   # https://pub.flutter-io.cn/packages/package_info
   package_info: 0.4.3+4
   # https://github.com/peng8350/flutter_pulltorefresh
@@ -85,14 +91,6 @@ dependencies:
   flustars: 0.3.3
   #https://github.com/chenfanfang/flutter_tableview
   flutter_tableview: 1.0.1
-  # #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  # permission_handler: 5.1.0+2
-  permission_handler:
-    git:
-      url: https://coding.jd.com/driverapp_project/permission_handler.git
-      ref: master
-
-
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 4.1.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
@@ -117,6 +115,8 @@ dependencies:
   audioplayers: 0.17.0
   #数据库 https://pub.flutter-io.cn/packages/sqflite
   sqflite: 1.3.2+3
+  #获取网络状态 https://pub.flutter-io.cn/packages/connectivity
+  connectivity: ^0.3.2
 
 dev_dependencies:
   flutter_test:
