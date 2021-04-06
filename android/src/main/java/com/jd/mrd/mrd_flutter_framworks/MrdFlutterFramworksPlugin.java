@@ -794,6 +794,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (!mActivity.isFinishing()) {
                 builder.show();
             }
+            CommonBase.setFirstRequestPermission();
         }
     }
 
