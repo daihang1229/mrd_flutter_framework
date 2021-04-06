@@ -52,6 +52,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -333,7 +335,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
             } else result.notImplemented();
         } else if (methodName.startsWith("track")) {
-            if (isTest)return;
+            if (isTest) return;
             switch (methodName) {
                 case "track":
                     track(call, result);
@@ -425,9 +427,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "postCatchedException":
                     //线上环境才开启
                     if (!isTest && CommonBase.getDevelopModeType() == CommonBase.environment_online) {
+                        String crashMessage = call.argument("crash_message");
                         String crashDetail = call.argument("crash_detail");
                         Map<String, String> map = new HashMap<>();
-                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                        JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                     }
                     break;
                 default:
@@ -853,5 +856,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         Map<String, Object> map = new HashMap<>();
         map.put("deviceId", isTest ? "" : TextUtils.isEmpty(UUID.readDeviceUUIDBySync(mActivity)) ? CommonBase.getPhoneNumber() : UUID.readDeviceUUIDBySync(mActivity));
         result.success(map);
+    }
+
+    private final Pattern TRACE_PATTERN = Pattern.compile("(#[0-9]+ +[\\S]+)\\.(.+ )\\((package:[\\S]+):([0-9]+)\\)");
+
+    private Throwable createThrowable(String crashMessage, String crashStack) {
+        Matcher matcher = TRACE_PATTERN.matcher(crashStack);
+        List<StackTraceElement> elementList = new ArrayList<>();
+
+        String className, methodName, fileName;
+        int lineNum;
+        while (matcher.find()) {
+            className = matcher.group(1);
+            methodName = matcher.group(2);
+            fileName = matcher.group(3);
+            lineNum = Integer.parseInt(matcher.group(4));
+            StackTraceElement element = new StackTraceElement(className, methodName, fileName, lineNum);
+            elementList.add(element);
+        }
+        Throwable throwable = new Throwable(crashMessage);
+        StackTraceElement[] elements = new StackTraceElement[elementList.size()];
+        throwable.setStackTrace(elementList.toArray(elements));
+        return throwable;
     }
 }
