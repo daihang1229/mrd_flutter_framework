@@ -770,7 +770,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission() && AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
+        if (CommonBase.isFirstRequestPermission() && !AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
                 Permission.Group.PHONE,
                 Permission.Group.LOCATION)) {
             AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
