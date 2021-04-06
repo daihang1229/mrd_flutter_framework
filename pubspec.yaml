@@ -119,6 +119,10 @@ dependencies:
   connectivity: ^0.3.2
   #弹出各种widget  https://pub.flutter-io.cn/packages/bot_toast
   bot_toast: 3.0.5
+  #水印  https://pub.flutter-io.cn/packages/image
+  image: 2.1.14
+  #日历  https://pub.flutter-io.cn/packages/table_calendar
+  table_calendar: ^2.3.3
 
 dev_dependencies:
   flutter_test:
