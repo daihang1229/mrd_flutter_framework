@@ -120,7 +120,7 @@ dependencies:
   #弹出各种widget  https://pub.flutter-io.cn/packages/bot_toast
   bot_toast: 3.0.5
   #水印  https://pub.flutter-io.cn/packages/image
-  image: 2.1.14
+  image: 2.1.19
   #日历  https://pub.flutter-io.cn/packages/table_calendar
   table_calendar: ^2.3.3
 
