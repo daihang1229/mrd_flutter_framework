@@ -624,7 +624,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //读取手机状态是否开启
     private int getReadPhoneStateIsOpen() {
-        if (AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
+        if (AndPermission.hasPermissions(mActivity, Permission.Group.PHONE)) {
             return SYSTEM_PERMISSION_IS_OPEN;
         } else {
             return SYSTEM_PERMISSION_IS_CLOSE;
@@ -770,7 +770,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission()) {
+        if (CommonBase.isFirstRequestPermission() && AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
+                Permission.Group.PHONE,
+                Permission.Group.LOCATION)) {
             AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
                     .setMessage("1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
                             "2.京驿想访问您的设备信息，为您提供升级检测、数据推送的服务以及必要节点的埋点统计服务；\n" +
@@ -778,9 +780,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     .setPositiveButton("确认", (dialog, which) ->
                             AndPermission.with(mActivity)
                                     .runtime()
-                                    .permission(Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE,
-                                            Permission.READ_PHONE_STATE,
-                                            Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
+                                    .permission(Permission.Group.STORAGE,
+                                            Permission.Group.PHONE,
+                                            Permission.Group.LOCATION)
                                     .onGranted(permissions -> {
                                         result.success(true);
                                     })
