@@ -597,38 +597,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //相机权限是否打开
     private int getCameraPermissionIsOpen() {
-        if (AndPermission.hasPermissions(mActivity, Permission.CAMERA)) {
-            return SYSTEM_PERMISSION_IS_OPEN;
-        } else {
-            return SYSTEM_PERMISSION_IS_CLOSE;
-        }
+        return AndPermission.hasPermissions(mActivity, Permission.CAMERA) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE;
     }
 
     //定位权限是否打开
     private int getLocationPermissionIsOpen() {
-        if (AndPermission.hasPermissions(mActivity, Permission.Group.LOCATION)) {
-            return SYSTEM_PERMISSION_IS_OPEN;
-        } else {
-            return SYSTEM_PERMISSION_IS_CLOSE;
-        }
+        return AndPermission.hasPermissions(mActivity, Permission.Group.LOCATION) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE;
     }
 
     //读写权限是否开启
     private int getWriteReadPermissionIsOpen() {
-        if (AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE)) {
-            return SYSTEM_PERMISSION_IS_OPEN;
-        } else {
-            return SYSTEM_PERMISSION_IS_CLOSE;
-        }
+        return AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE;
     }
 
     //读取手机状态是否开启
     private int getReadPhoneStateIsOpen() {
-        if (AndPermission.hasPermissions(mActivity, Permission.Group.PHONE)) {
-            return SYSTEM_PERMISSION_IS_OPEN;
-        } else {
-            return SYSTEM_PERMISSION_IS_CLOSE;
-        }
+        return AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE;
     }
 
     //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
@@ -643,7 +627,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             e.printStackTrace();
         }
         return SYSTEM_PERMISSION_IS_CLOSE;
-
     }
 
     private void openMapPage(MethodCall call, Result result) {
@@ -770,7 +753,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission() && (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
+        if (CommonBase.isFirstRequestPermission() || (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
                 Permission.Group.LOCATION) || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE))) {
             AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
                     .setMessage("1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
