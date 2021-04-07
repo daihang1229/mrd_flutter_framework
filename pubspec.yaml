@@ -2,7 +2,7 @@ name: mrd_flutter_framworks
 description: A new Flutter framworks.
 version: 0.0.1
 author:
-homepage: http://coding.jd.com/xufan65/mrd_flutter_framworks/
+homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
 
 environment:
   sdk: ">=2.8.0 <3.0.0"
@@ -26,7 +26,7 @@ dependencies:
   #jdflutter不维护 换自己的
   jd_flutter_lifecycle_state:
     git:
-      url: https://coding.jd.com/xufan65/jd_flutter_lifecycle_state.git
+      url: https://coding.jd.com/driverapp_project/jd_flutter_lifecycle_state.git
       ref: optv117
 
   #参照url_launch，添加在弹框前的权限检测。
@@ -39,7 +39,7 @@ dependencies:
   # 升级了flutter注册方式
   flutter_bugly:
     git:
-      url: https://coding.jd.com/xufan65/jd_flutter_bugly.git
+      url: https://coding.jd.com/driverapp_project/jd_flutter_bugly.git
       ref: master
 
   #日期选择
@@ -51,13 +51,13 @@ dependencies:
   #选择保存并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
     git:
-      url: https://coding.jd.com/xufan65/flutter_image_save.git
+      url: https://coding.jd.com/driverapp_project/flutter_image_save.git
       ref: master
 
   #webView库  原git地址 https://github.com/flutter/plugins/tree/master/packages/webview_flutter
   webview_flutter:
     git:
-      url: https://coding.jd.com/qiaojiuyuan/webview_flutter.git
+      url: https://coding.jd.com/driverapp_project/webview_flutter.git
       ref: master
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
