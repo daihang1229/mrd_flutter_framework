@@ -753,7 +753,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission() || (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
+        if (CommonBase.isFirstRequestPermission() && (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
                 Permission.Group.LOCATION) || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE))) {
             AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
                     .setMessage("1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
