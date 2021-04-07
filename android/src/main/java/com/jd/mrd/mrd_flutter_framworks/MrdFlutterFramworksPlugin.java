@@ -283,7 +283,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     map.put("camera", getCameraPermissionIsOpen());
                     map.put("photo", getWriteReadPermissionIsOpen());
                     map.put("readPhoneState", getReadPhoneStateIsOpen());
-                    map.put("notification", getNotificationIsOpen(mActivity));
+                    map.put("notification", getNotificationIsOpen());
                     result.success(map);
                     break;
                 }
@@ -616,9 +616,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
-    private int getNotificationIsOpen(Context context) {
+    private int getNotificationIsOpen() {
         try {
-            if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            if (NotificationManagerCompat.from(mActivity).areNotificationsEnabled()) {
                 return SYSTEM_PERMISSION_IS_OPEN;
             } else {
                 return SYSTEM_PERMISSION_IS_CLOSE;
