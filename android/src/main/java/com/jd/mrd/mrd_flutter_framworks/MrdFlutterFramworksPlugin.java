@@ -767,7 +767,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             "3.京驿想访问您的存储权限，帮助您完成图片上传、数据推送操作。",
                     "",
                     "我知道了");
-            dialog.setOnLeftButtonClickListener(v -> {
+            dialog.setOnRightButtonClickListener(v -> {
                 dialog.dismiss();
                 AndPermission.with(mActivity)
                         .runtime()
