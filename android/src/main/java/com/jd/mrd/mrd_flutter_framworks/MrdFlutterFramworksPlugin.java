@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -24,6 +25,8 @@ import com.google.gson.Gson;
 import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
+import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
@@ -46,6 +49,7 @@ import com.jingdong.sdk.uuid.UUID;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
+import com.yanzhenjie.permission.Action;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -755,54 +759,40 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void requestPermission(Result result) {
         if (CommonBase.isFirstRequestPermission() && (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
                 Permission.Group.LOCATION) || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE))) {
-            AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
-                    .setMessage("1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
+            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                    mActivity,
+                    "京驿货车APP想要访问您的一些权限，问您提供更好的体验服务",
+                    "1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
                             "2.京驿想访问您的设备信息，为您提供升级检测、数据推送的服务以及必要节点的埋点统计服务；\n" +
-                            "3.京驿想访问您的存储权限，帮助您完成图片上传、数据推送操作。")
-                    .setPositiveButton("确认", (dialog, which) ->
-                            AndPermission.with(mActivity)
-                                    .runtime()
-                                    .permission(Permission.Group.STORAGE,
-                                            Permission.Group.LOCATION)
-                                    .onGranted(p1 -> {
-                                        AndPermission.with(mActivity)
-                                                .runtime()
-                                                .permission(Permission.READ_PHONE_STATE)
-                                                .onGranted(p2 -> AndPermission.with(mActivity)
-                                                        .runtime()
-                                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                                        .onGranted(p3 -> result.success(true))
-                                                        .onDenied(p3 -> result.success(true))
-                                                        .start())
-                                                .onDenied(p2 -> AndPermission.with(mActivity)
-                                                        .runtime()
-                                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                                        .onGranted(p3 -> result.success(true))
-                                                        .onDenied(p3 -> result.success(true))
-                                                        .start())
-                                                .start();
-                                        result.success(true);
-                                    })
-                                    .onDenied(p1 -> AndPermission.with(mActivity)
-                                            .runtime()
-                                            .permission(Permission.READ_PHONE_STATE)
-                                            .onGranted(p2 -> AndPermission.with(mActivity)
-                                                    .runtime()
-                                                    .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                                    .onGranted(p3 -> result.success(true))
-                                                    .onDenied(p3 -> result.success(true))
-                                                    .start())
-                                            .onDenied(p2 -> AndPermission.with(mActivity)
-                                                    .runtime()
-                                                    .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                                    .onGranted(p3 -> result.success(true))
-                                                    .onDenied(p3 -> result.success(true))
-                                                    .start())
-                                            .start())
-                                    .start());
+                            "3.京驿想访问您的存储权限，帮助您完成图片上传、数据推送操作。",
+                    "",
+                    "我知道了");
+            dialog.setOnLeftButtonClickListener(v -> {
+                dialog.dismiss();
+                AndPermission.with(mActivity)
+                        .runtime()
+                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                                Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
+                        .onGranted(p1 -> {
+                            if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                                AndPermission.with(mActivity)
+                                        .runtime()
+                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                        .onGranted(p3 -> result.success(true))
+                                        .onDenied(p3 -> result.success(true))
+                                        .start();
+                            } else {
+                                result.success(true);
+                            }
+                        })
+                        .onDenied(p1 -> {
+                            result.success(true);
+                        })
+                        .start();
+            });
             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
             if (!mActivity.isFinishing()) {
-                builder.show();
+                dialog.show();
             }
             CommonBase.setFirstRequestPermission();
         }
@@ -890,4 +880,5 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         throwable.setStackTrace(elementList.toArray(elements));
         return throwable;
     }
+
 }
