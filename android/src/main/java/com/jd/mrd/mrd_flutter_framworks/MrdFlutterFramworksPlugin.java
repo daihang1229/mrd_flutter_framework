@@ -749,10 +749,40 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
             }
         };
-        if (openDialog) {
-            ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
+        if (openDialog && !AndPermission.hasPermissions(mActivity, Permission.Group.LOCATION)) {
+            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                    mActivity,
+                    "",
+                    "京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点",
+                    "",
+                    "我知道了");
+            dialog.setOnRightButtonClickListener(v -> {
+                dialog.dismiss();
+                AndPermission.with(mActivity)
+                        .runtime()
+                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
+                        .onGranted(p1 -> {
+                            if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                                AndPermission.with(mActivity)
+                                        .runtime()
+                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                        .onGranted(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
+                                        .onDenied(p2 -> ToastUtil.text("请打开定位，不然会对执行任务有影响哦~"))
+                                        .start();
+                            }
+                        })
+                        .onDenied(p1 -> {
+                            ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
+                        })
+                        .start();
+            });
+            //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+            if (!mActivity.isFinishing()) {
+                dialog.show();
+            }
+        }else{
+            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
         }
-        mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
     }
 
     //获取权限
