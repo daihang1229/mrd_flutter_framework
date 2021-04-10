@@ -60,7 +60,7 @@ class JDDialogCommonUtils {
                         isDefaultAction: true,
                         onPressed: () {
                           if (btn1Event != null) {
-                            btn1Event();
+                            btn1Event(context);
                           }
                         },
                       ),
@@ -73,7 +73,7 @@ class JDDialogCommonUtils {
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
-                            btn2Event();
+                            btn2Event(context);
                           }
                         },
                       )
@@ -88,7 +88,7 @@ class JDDialogCommonUtils {
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
-                            btn2Event();
+                            btn2Event(context);
                           }
                         },
                       )
