@@ -34,6 +34,7 @@ import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 
+import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
@@ -366,23 +367,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(true);
                     break;
                 case "logXVerbose":
-                    LogX.v(tag, msg);
+                    LogUtils.vWithTag(tag, msg);
                     result.success(true);
                     break;
                 case "logXDebug":
-                    LogX.d(tag, msg);
-                    result.success(true);
-                    break;
-                case "logXWarn":
-                    LogX.w(tag, msg);
+                    LogUtils.dWithTag(tag, msg);
                     result.success(true);
                     break;
                 case "logXInfo":
-                    LogX.i(tag, msg);
+                    LogUtils.iWithTag(tag, msg);
+                    result.success(true);
+                    break;
+                case "logXWarn":
+                    LogUtils.wWithTag(tag, msg);
                     result.success(true);
                     break;
                 case "logXError":
-                    LogX.e(tag, msg);
+                    LogUtils.eWithTag(tag, msg);
                     result.success(true);
                     break;
                 default:
@@ -780,7 +781,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (!mActivity.isFinishing()) {
                 dialog.show();
             }
-        }else{
+        } else {
             mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
         }
     }
