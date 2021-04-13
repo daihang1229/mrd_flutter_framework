@@ -31,12 +31,12 @@ import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
 import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
+import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 
 import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
-import com.jd.mrd.jdhelp.base.util.ToastUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -332,7 +332,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (methodName.equals("showToast")) {
                 String toastContent = call.argument("toastContent");
                 if (MrdApplication.getInstance() != null) {
-                    ToastUtil.text(toastContent, 0);
+                    JDLToastUtils.show(toastContent);
                 }
                 result.success(true);
             } else result.notImplemented();
@@ -583,7 +583,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            ToastUtil.text("手机系统暂无不支持打开此文件");
+            JDLToastUtils.show("手机系统暂无不支持打开此文件");
         } finally {
             result.success(true);
         }
@@ -594,7 +594,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            ToastUtil.text("打开系统界面失败");
+            JDLToastUtils.show("打开系统界面失败");
         } finally {
             result.success(true);
         }
@@ -768,12 +768,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                         .runtime()
                                         .permission(Permission.ACCESS_BACKGROUND_LOCATION)
                                         .onGranted(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
-                                        .onDenied(p2 -> ToastUtil.text("请打开定位，不然会对执行任务有影响哦~"))
+                                        .onDenied(p2 -> JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~"))
                                         .start();
                             }
                         })
                         .onDenied(p1 -> {
-                            ToastUtil.text("请打开定位，不然会对执行任务有影响哦~");
+                            JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~");
                         })
                         .start();
             });
