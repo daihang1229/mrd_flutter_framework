@@ -64,7 +64,6 @@ import jd.wjlogin_sdk.common.WJLoginHelper;
  * MrdFlutterFramworksPlugin
  */
 public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware {
-    private static final String TAG = "MrdFlutterFramworksPlugin";
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
     private static final boolean isTest = false;
@@ -72,14 +71,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private int testDevelopModeType = 0; //0 测试  1 预发  2正式
     private String testPin = "tms4f";
     private String testA2 = "AAJgNOUDAEDn8UTKZ-XBOmMZnOdCpVx_Jir4sdi9kIHp7NbDgLRERBDC96mj-arLSskDIkj08iTVjoa5MPxO93-ahlvkgGNL";
-
-//    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-//    private String testPin = "hrrtest";
-//    private String testA2 = "AAJefeX2AEAleRzJwbx-n0AwMkAx0aGYKBncn9RPBR8TmoCsn5ZWdTR_8WZBBd1ci1KMY6ewpDHMu0OWthgk9K-G3lZXTjgd";
-
-//    private int testDevelopModeType = 1; //0 测试  1 预发  2正式
-//    private String testPin = "tkggjatuff1234";
-//    private String testA2 = "AAJeuipmAEBuPIEMx0qNH--Cec7xFKzLOeJB4rNSN8lE-R2W-wqqGpG8dc90kqQFUYuiUrZJmZ4IKc6BKYGwzbmgYOEQeOtu";
 
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
@@ -179,14 +170,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(a2);
                     break;
                 case "getLoginName":
-                    result.success(CommonBase.getLoginName());
+                    result.success(isTest ? "" : CommonBase.getLoginName());
                     break;
                 case "getAccount":
-                    if (isTest) {
-                        result.success(testPin);
-                    } else {
-                        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-                    }
+                    result.success(isTest ? testPin : CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                     break;
                 //获取84坐标系  没有地址名称
                 case "getLocationInfoWGS84":
@@ -209,24 +196,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(Build.MODEL);
                     break;
                 case "getpersoninfo": {
-//                {
-////                    balance = "0.4";
-////                    bankStatus = 2;
-////                    carrierCode = CR190927004861;
-////                    dataSource = 9;
-////                    headImg = "";
-////                    personalIdCard = "130821********0627";
-////                    personalMobile = "1368****362";
-////                    personalName = "\U7a0b\U6653*";
-////                    personalRealMobile = "NxEUM/kmk597M8B76OnzolAonkmQIjU34v5D5XuBl3/CkZsPfwNVSUrm4AYWEii5mNmbmCIlb2Uxj0qy45zRxYS/hhKsWjFWVCHPLnk9EXhIIeOt70
-// /+tliXYC8DF9Mq34p87AXc3maswnWe5Hirdias+ZwB2to3VST7edvXAFo=";
-////                    personalRealName = "\U7a0b\U6653\U5170";
-////                    phoneNumber = 13681470362;
-////                    totalPayPrice = 0;
-////                    vehicleNumber = "\U8c6bD***011";
-////                    vehicleNumberClear = "\U8c6bDM2011";
-////                    verifyStatus = 30;
-////                }
                     Map<String, Object> map = new HashMap<>();
                     if (isTest) {
                         map.put("carrierCode", "CR190927004861");
@@ -421,6 +390,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                     break;
                 case "requestPermission":
+                    if (isTest) return;
                     requestPermission(result);
                     break;
                 default:
@@ -610,13 +580,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void openMapPage(MethodCall call, Result result) {
-        //        {
-//            "mapKey":"baidu",
-//                "fromLat":120.23,
-//                "fromLng":120.23,
-//                "toLat":120.23,
-//                "toLng":120.23
-//        }
         HashMap<String, String> arguments = call.arguments();
         String tag = arguments.get("mapKey");
         String fromLat = arguments.get("fromLat");
