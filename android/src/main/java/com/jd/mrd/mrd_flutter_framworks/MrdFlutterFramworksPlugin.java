@@ -1,24 +1,14 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
-import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
 import android.text.TextUtils;
-import android.view.Gravity;
-import android.view.View;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationManagerCompat;
-import androidx.core.content.ContextCompat;
-import androidx.fragment.app.FragmentActivity;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
@@ -42,15 +32,12 @@ import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
-import com.jd.mrd.permission.JDPermissionInfos;
-import com.jd.mrd.permission.JDPermissionRequest;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
 import com.tencent.map.geolocation.TencentLocation;
 import com.tencent.map.geolocation.TencentLocationListener;
 import com.tencent.map.geolocation.TencentLocationManager;
-import com.yanzhenjie.permission.Action;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -71,8 +58,6 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
-import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
-import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 import jd.wjlogin_sdk.common.WJLoginHelper;
 
 /**
@@ -490,16 +475,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(false);
             return;
         }
-        result.success(true);
-    }
-
-    private void openFeedback(Result result) {
-        String pin = LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(mActivity)).getPin();
-        Intent intent = new Intent();
-        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(mActivity)).getA2(), pin);
-        intent.putExtra("feedback_bean", passportLoginFeedbackBean);
-        intent.setClass(mActivity, FeedbackWebActivity.class);
-        mActivity.startActivity(intent);
         result.success(true);
     }
 
