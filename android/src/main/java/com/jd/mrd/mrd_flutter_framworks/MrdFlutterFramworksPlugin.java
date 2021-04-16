@@ -689,30 +689,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         };
         if (openDialog) {
-            if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
-                final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
-                        mActivity,
-                        "",
-                        "请前往设置页面打开定位，不然会对执行任务有影响哦~",
-                        "",
-                        "我知道了");
-                dialog.setOnRightButtonClickListener(v -> {
-                    dialog.dismiss();
-                    try {
-                        Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
-                        mActivity.startActivity(intent);
-                    } catch (Exception e) {
-                        JDLToastUtils.show("打开系统界面失败");
-                    }
-                });
-                //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
-                if (!mActivity.isFinishing()) {
-                    dialog.show();
-                }
-                hashMap.put("code", 0);
-                result.success(hashMap);
-                return;
-            }
             if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
@@ -730,7 +706,29 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
                         .onGranted(p1 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
                         .onDenied(p1 -> {
-                            JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~");
+                            // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
+                            if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+                                // 打开权限设置页
+                                final MRDDialog dialog1 = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                        mActivity,
+                                        "",
+                                        "请前往设置页面打开定位，不然会对执行任务有影响哦~",
+                                        "",
+                                        "我知道了");
+                                dialog1.setOnRightButtonClickListener(v1 -> {
+                                    dialog.dismiss();
+                                    try {
+                                        Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                                        mActivity.startActivity(intent);
+                                    } catch (Exception e) {
+                                        JDLToastUtils.show("打开系统界面失败");
+                                    }
+                                });
+                                //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+                                if (!mActivity.isFinishing()) {
+                                    dialog1.show();
+                                }
+                            }
                             hashMap.put("code", 0);
                             result.success(hashMap);
                         })
@@ -740,6 +738,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (!mActivity.isFinishing()) {
                 dialog.show();
             }
+        } else {
+            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
         }
     }
 
