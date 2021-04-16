@@ -689,50 +689,57 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         };
         if (openDialog) {
-            if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.Group.LOCATION)) {
-                JDLToastUtils.show("请前往设置页面打开定位，不然会对执行任务有影响哦~");
-                try {
-                    Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
-                    mActivity.startActivity(intent);
-                } catch (Exception e) {
-                    JDLToastUtils.show("打开系统界面失败");
-                }
-                return;
-            }
-            if (!AndPermission.hasPermissions(mActivity, Permission.Group.LOCATION)) {
+            if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                 final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                         mActivity,
                         "",
-                        "京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点",
+                        "请前往设置页面打开定位，不然会对执行任务有影响哦~",
                         "",
                         "我知道了");
                 dialog.setOnRightButtonClickListener(v -> {
                     dialog.dismiss();
-                    AndPermission.with(mActivity)
-                            .runtime()
-                            .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
-                            .onGranted(p1 -> {
-                                AndPermission.with(mActivity)
-                                        .runtime()
-                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                        .onGranted(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
-                                        .onDenied(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
-                                        .start();
-                            })
-                            .onDenied(p1 -> {
-                                JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~");
-                                hashMap.put("code", 0);
-                                result.success(hashMap);
-                            })
-                            .start();
+                    try {
+                        Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                        mActivity.startActivity(intent);
+                    } catch (Exception e) {
+                        JDLToastUtils.show("打开系统界面失败");
+                    }
                 });
                 //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
                 if (!mActivity.isFinishing()) {
                     dialog.show();
                 }
+                hashMap.put("code", 0);
+                result.success(hashMap);
+                return;
             }
-        } else {
-            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
+            if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+                mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
+                return;
+            }
+            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                    mActivity,
+                    "",
+                    "京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点",
+                    "",
+                    "我知道了");
+            dialog.setOnRightButtonClickListener(v -> {
+                dialog.dismiss();
+                AndPermission.with(mActivity)
+                        .runtime()
+                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
+                        .onGranted(p1 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
+                        .onDenied(p1 -> {
+                            JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~");
+                            hashMap.put("code", 0);
+                            result.success(hashMap);
+                        })
+                        .start();
+            });
+            //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+            if (!mActivity.isFinishing()) {
+                dialog.show();
+            }
         }
     }
 
