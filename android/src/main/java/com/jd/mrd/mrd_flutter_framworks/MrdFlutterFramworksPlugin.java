@@ -712,14 +712,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             .runtime()
                             .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
                             .onGranted(p1 -> {
-                                if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
-                                    AndPermission.with(mActivity)
-                                            .runtime()
-                                            .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                            .onGranted(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
-                                            .onDenied(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
-                                            .start();
-                                }
+                                AndPermission.with(mActivity)
+                                        .runtime()
+                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                        .onGranted(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
+                                        .onDenied(p2 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
+                                        .start();
                             })
                             .onDenied(p1 -> {
                                 JDLToastUtils.show("请打开定位，不然会对执行任务有影响哦~");
