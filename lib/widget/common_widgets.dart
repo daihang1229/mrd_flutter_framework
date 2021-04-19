@@ -77,6 +77,21 @@ Widget createCommonTitleCenterAppBar(String title,
         return Container(
           child: Stack(
             children: <Widget>[
+               Positioned(
+                child: Container(
+                  width: MediaQuery.of(context).size.width,
+                  // color: Colors.red,
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: new TextStyle(
+                      fontSize: fontSize,
+                      color: cor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -107,21 +122,7 @@ Widget createCommonTitleCenterAppBar(String title,
                   Row(children: actions,),
                 ],
               ),
-              Positioned(
-                child: Container(
-                  width: MediaQuery.of(context).size.width,
-                  // color: Colors.red,
-                  child: Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: new TextStyle(
-                      fontSize: fontSize,
-                      color: cor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              )
+             
             ],
           ),
         );
