@@ -68,116 +68,180 @@ Widget createCommonTitleCenterAppBar(String title,
   if (fontSize == null) {
     fontSize = FontSize.font_ssp18;
   }
-  if (actions.length > 0) {
+
     return AppBar(
       elevation: 0.0,
-      actions: actions,
+      // actions: actions,
+      titleSpacing: 0.0,
       title: Builder(builder: (context) {
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onBack ?? () => Navigator.of(context).pop(),
-              child: Container(
-                // height: double.infinity,
-                alignment: Alignment.center,
-                padding: EdgeInsets.only(left: 7.7.w),
-                child: Row(
-                  children: <Widget>[
-                    Image.asset(
-                      bgImage,
-                      package: 'individual_driver',
-                    ),
-                    Text(
-                      '返回',
-                      style: TextStyle(
-                        fontSize: fontSize,
-                        color: cor,
+        return Container(
+          child: Stack(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onBack ?? () => Navigator.of(context).pop(),
+                    child: Container(
+                      // height: double.infinity,
+                      alignment: Alignment.center,
+                      padding: EdgeInsets.only(left: 7.7.w),
+                      child: Row(
+                        children: <Widget>[
+                          Image.asset(
+                            bgImage,
+                            package: 'individual_driver',
+                          ),
+                          Text(
+                            '返回',
+                            style: TextStyle(
+                              fontSize: fontSize,
+                              color: cor,
+                            ),
+                          )
+                        ],
                       ),
-                    )
-                  ],
-                ),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(left: titleLeft),
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    color: cor,
-                    fontWeight: FontWeight.bold,
+                    ),
                   ),
-                  textAlign: TextAlign.center,
-                ),
+                  Row(children: actions,),
+                ],
               ),
-            )
-          ],
+              Positioned(
+                child: Container(
+                  width: MediaQuery.of(context).size.width,
+                  // color: Colors.red,
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: new TextStyle(
+                      fontSize: fontSize,
+                      color: cor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              )
+            ],
+          ),
         );
       }),
-      titleSpacing: 0.0,
       brightness: brightness,
       backgroundColor: bgColor,
       automaticallyImplyLeading: false,
       centerTitle: true,
     );
-  }
-  return AppBar(
-    elevation: 0.0,
-    actions: actions,
-    titleSpacing: 0.0,
-    title: Builder(builder: (context) {
-      return Container(
-        child: Stack(
-          children: <Widget>[
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onBack ?? () => Navigator.of(context).pop(),
-              child: Container(
-                // height: double.infinity,
-                alignment: Alignment.center,
-                padding: EdgeInsets.only(left: 7.7.w),
-                child: Row(
-                  children: <Widget>[
-                    Image.asset(
-                      bgImage,
-                      package: 'individual_driver',
-                    ),
-                    Text(
-                      '返回',
-                      style: TextStyle(
-                        fontSize: fontSize,
-                        color: cor,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            ),
-            Positioned(
-              child: Center(
-                child: Text(
-                  title,
-                  style: new TextStyle(
-                    fontSize: fontSize,
-                    color: cor,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
-      );
-    }),
-    brightness: brightness,
-    backgroundColor: bgColor,
-    automaticallyImplyLeading: false,
-    centerTitle: true,
-  );
+
+  // if (actions.length > 0) {
+  //   return AppBar(
+  //     elevation: 0.0,
+  //     actions: actions,
+  //     title: Builder(builder: (context) {
+  //       return Row(
+  //         mainAxisAlignment: MainAxisAlignment.start,
+  //         crossAxisAlignment: CrossAxisAlignment.center,
+  //         children: <Widget>[
+  //           GestureDetector(
+  //             behavior: HitTestBehavior.opaque,
+  //             onTap: onBack ?? () => Navigator.of(context).pop(),
+  //             child: Container(
+  //               // height: double.infinity,
+  //               alignment: Alignment.center,
+  //               padding: EdgeInsets.only(left: 7.7.w),
+  //               child: Row(
+  //                 children: <Widget>[
+  //                   Image.asset(
+  //                     bgImage,
+  //                     package: 'individual_driver',
+  //                   ),
+  //                   Text(
+  //                     '返回',
+  //                     style: TextStyle(
+  //                       fontSize: fontSize,
+  //                       color: cor,
+  //                     ),
+  //                   )
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //           Expanded(
+  //             child: Padding(
+  //               padding: EdgeInsets.only(left: titleLeft),
+  //               child: Text(
+  //                 title,
+  //                 style: TextStyle(
+  //                   fontSize: fontSize,
+  //                   color: cor,
+  //                   fontWeight: FontWeight.bold,
+  //                 ),
+  //                 textAlign: TextAlign.center,
+  //               ),
+  //             ),
+  //           )
+  //         ],
+  //       );
+  //     }),
+  //     titleSpacing: 0.0,
+  //     brightness: brightness,
+  //     backgroundColor: bgColor,
+  //     automaticallyImplyLeading: false,
+  //     centerTitle: true,
+  //   );
+  // }
+  // return AppBar(
+  //   elevation: 0.0,
+  //   actions: actions,
+  //   titleSpacing: 0.0,
+  //   title: Builder(builder: (context) {
+  //     return Container(
+  //       child: Stack(
+  //         children: <Widget>[
+  //           GestureDetector(
+  //             behavior: HitTestBehavior.opaque,
+  //             onTap: onBack ?? () => Navigator.of(context).pop(),
+  //             child: Container(
+  //               // height: double.infinity,
+  //               alignment: Alignment.center,
+  //               padding: EdgeInsets.only(left: 7.7.w),
+  //               child: Row(
+  //                 children: <Widget>[
+  //                   Image.asset(
+  //                     bgImage,
+  //                     package: 'individual_driver',
+  //                   ),
+  //                   Text(
+  //                     '返回',
+  //                     style: TextStyle(
+  //                       fontSize: fontSize,
+  //                       color: cor,
+  //                     ),
+  //                   )
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //           Positioned(
+  //             child: Center(
+  //               child: Text(
+  //                 title,
+  //                 style: new TextStyle(
+  //                   fontSize: fontSize,
+  //                   color: cor,
+  //                   fontWeight: FontWeight.bold,
+  //                 ),
+  //               ),
+  //             ),
+  //           )
+  //         ],
+  //       ),
+  //     );
+  //   }),
+  //   brightness: brightness,
+  //   backgroundColor: bgColor,
+  //   automaticallyImplyLeading: false,
+  //   centerTitle: true,
+  // );
 }
 
 ///分割线
