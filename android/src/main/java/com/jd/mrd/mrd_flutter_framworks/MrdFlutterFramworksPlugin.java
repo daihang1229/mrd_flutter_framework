@@ -716,7 +716,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                         "",
                                         "我知道了");
                                 dialog1.setOnRightButtonClickListener(v1 -> {
-                                    dialog.dismiss();
+                                    dialog1.dismiss();
                                     try {
                                         Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
                                         mActivity.startActivity(intent);
