@@ -124,7 +124,7 @@ dependencies:
   #日历  https://pub.flutter-io.cn/packages/table_calendar
   table_calendar: 2.3.3
   # 视频播放器
-  video_player:
+  video_player: 1.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
