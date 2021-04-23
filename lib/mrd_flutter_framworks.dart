@@ -53,6 +53,8 @@ part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
 
 part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
 
+part 'package:mrd_flutter_framworks/common/extension_compat.dart';
+
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 
 part 'package:mrd_flutter_framworks/net/net_work_string.dart';
