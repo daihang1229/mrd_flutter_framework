@@ -91,7 +91,7 @@ part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 
 /**widget*/
-part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
+
 
 part 'package:mrd_flutter_framworks/widget/common_divider.dart';
 
@@ -116,8 +116,6 @@ part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
 part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.dart';
 
 part 'package:mrd_flutter_framworks/widget/progress_view.dart';
-
-part 'package:mrd_flutter_framworks/widget/refresh_scaffold.dart';
 
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 
