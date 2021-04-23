@@ -35,13 +35,6 @@ dependencies:
       url: https://coding.jd.com/flutter_mrd/url_launcher.git
       ref: driverapp_v1.0.8
 
-  # https://github.com/crazecoder/flutter_bugly
-  # 升级了flutter注册方式
-  flutter_bugly:
-    git:
-      url: https://coding.jd.com/driverapp_project/jd_flutter_bugly.git
-      ref: master
-
   #日期选择
   jpat_date_picker:
     git:
