@@ -68,7 +68,7 @@ dependencies:
   #    version: 2.0.0+5
 
   #https://pub.flutter-io.cn/packages/vibration
-  vibration: 1.7.1
+  vibration: 1.7.3
   # https://pub.flutter-io.cn/packages/event_bus
   event_bus: 1.1.1
   # https://pub.flutter-io.cn/packages/package_info
