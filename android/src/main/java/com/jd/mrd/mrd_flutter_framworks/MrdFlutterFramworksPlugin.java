@@ -696,7 +696,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "",
-                    "京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点",
+                    "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
                     "",
                     "我知道了");
             dialog.setOnRightButtonClickListener(v -> {
