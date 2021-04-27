@@ -21,8 +21,7 @@ dependencies:
   jdl_flutter_base:
     git:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
-      ref: master
-
+      ref: v0.0.1
   #jdflutter不维护 换自己的
   jd_flutter_lifecycle_state:
     git:
