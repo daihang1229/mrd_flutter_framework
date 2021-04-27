@@ -750,9 +750,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "京驿货车APP想要访问您的一些权限，问您提供更好的体验服务",
-                    "1.京驿想访问您的定位权限，为您推荐附近合适的货源以及校验必要的在途节点；\n" +
-                            "2.京驿想访问您的设备信息，为您提供升级检测、数据推送的服务以及必要节点的埋点统计服务；\n" +
-                            "3.京驿想访问您的存储权限，帮助您完成图片上传、数据推送操作。",
+                    "1.京驿想访问您的存储权限，帮助您在司机认证、意见反馈、任务执行、结算绑卡时完成所需证明材料上传；\n" +
+                            "2.京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点；\n" +
+                            "3.京驿想访问您的设备信息，以便完成安全风控、进行统计和服务推送。\n",
                     "",
                     "我知道了");
             dialog.setOnRightButtonClickListener(v -> {
@@ -773,9 +773,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                 result.success(true);
                             }
                         })
-                        .onDenied(p1 -> {
-                            result.success(true);
-                        })
+                        .onDenied(p1 -> result.success(true))
                         .start();
             });
             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
