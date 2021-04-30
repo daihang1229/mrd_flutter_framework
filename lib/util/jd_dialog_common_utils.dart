@@ -12,6 +12,7 @@ class JDDialogCommonUtils {
     Function btn1Event,
     Function btn2Event,
     bool showLeftBtn = true,
+    bool isNeedaction = true, // 是否需要底部按钮actions
     Widget titleWidget,
     Widget contentWidget,
     bool btn1EventFunctionWithContext = false,
@@ -44,55 +45,57 @@ class JDDialogCommonUtils {
                               )
                     : contentWidget,
               ),
-              actions: showLeftBtn
-                  ? <Widget>[
-                      JDCupertinoDialogAction(
-                        child: Text(
-                          btn1String,
-                          style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
-                        ),
-                        isDefaultAction: true,
-                        onPressed: () {
-                          if (btn1Event != null) {
-                            if (btn1EventFunctionWithContext) {
-                              btn1Event(context);
-                            } else {
-                              btn1Event();
-                            }
-                          }
-                        },
-                      ),
-                      JDCupertinoDialogAction(
-                        child: Text(btn2String,
-                            style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
-                        isDestructiveAction: true,
-                        onPressed: () {
-                          if (btn2Event != null) {
-                            if (btn2EventFunctionWithContext) {
-                              btn2Event(context);
-                            } else {
-                              btn2Event();
-                            }
-                          }
-                        },
-                      )
-                    ]
-                  : <Widget>[
-                      JDCupertinoDialogAction(
-                        child: Text(btn2String,
-                            style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
-                        isDestructiveAction: true,
-                        onPressed: () {
-                          if (btn2Event != null) {
-                            if (btn2EventFunctionWithContext) {
-                              btn2Event(context);
-                            } else {
-                              btn2Event();
-                            }
-                          }
-                        },
-                      )
-                    ]);
+              actions: isNeedaction
+                  ? showLeftBtn
+                      ? <Widget>[
+                          JDCupertinoDialogAction(
+                            child: Text(
+                              btn1String,
+                              style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ff404040, fontWeight: FontWeight.bold),
+                            ),
+                            isDefaultAction: true,
+                            onPressed: () {
+                              if (btn1Event != null) {
+                                if (btn1EventFunctionWithContext) {
+                                  btn1Event(context);
+                                } else {
+                                  btn1Event();
+                                }
+                              }
+                            },
+                          ),
+                          JDCupertinoDialogAction(
+                            child: Text(btn2String,
+                                style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                            isDestructiveAction: true,
+                            onPressed: () {
+                              if (btn2Event != null) {
+                                if (btn2EventFunctionWithContext) {
+                                  btn2Event(context);
+                                } else {
+                                  btn2Event();
+                                }
+                              }
+                            },
+                          )
+                        ]
+                      : <Widget>[
+                          JDCupertinoDialogAction(
+                            child: Text(btn2String,
+                                style: TextStyle(fontSize: FontSize.font_ssp16, color: Colours.text_ffff483d, fontWeight: FontWeight.bold)),
+                            isDestructiveAction: true,
+                            onPressed: () {
+                              if (btn2Event != null) {
+                                if (btn2EventFunctionWithContext) {
+                                  btn2Event(context);
+                                } else {
+                                  btn2Event();
+                                }
+                              }
+                            },
+                          )
+                        ]
+                  : []);
         });
   }
 
