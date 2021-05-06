@@ -378,16 +378,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     openMapPage(call, result);
                     break;
                 case "uploadAddress":
+                    if (isTest) return;
                     uploadAddress(call, result);
                     break;
                 case "postCatchedException":
                     //线上环境才开启
-                    if (!isTest && CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-                        String crashMessage = call.argument("crash_message");
-                        String crashDetail = call.argument("crash_detail");
-                        Map<String, String> map = new HashMap<>();
-                        JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
-                    }
+                    if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online)
+                        return;
+                    String crashMessage = call.argument("crash_message");
+                    String crashDetail = call.argument("crash_detail");
+                    Map<String, String> map = new HashMap<>();
+                    JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                     break;
                 case "requestPermission":
                     if (isTest) return;
