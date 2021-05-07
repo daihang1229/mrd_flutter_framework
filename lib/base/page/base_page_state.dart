@@ -6,6 +6,7 @@
 ///
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/base/style/images.dart';
 import 'package:mrd_flutter_framworks/base/widget/base_empty_widget.dart';
 import 'package:mrd_flutter_framworks/base/widget/keyboard_destoryer.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +35,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   final String tagInStateWithLifecycle = 'StateWithLifecycle';
 
   ///界面viewModel
-T model; //界面viewModel
+  T model; //界面viewModel
   ///是否是第一次初始化
   bool _firstInit = true;
 
@@ -46,7 +47,7 @@ T model; //界面viewModel
     logV("${widget.runtimeType.toString()}调用了initState");
     model = initModel();
     model.context = context;
-   CommonChannel.trackBeginPage(this.runtimeType.toString());
+    CommonChannel.trackBeginPage(this.runtimeType.toString());
     super.initState();
   }
 
@@ -68,7 +69,7 @@ T model; //界面viewModel
 
   @override
   void dispose() {
-     CommonChannel.trackEndPage(this.runtimeType.toString());
+    CommonChannel.trackEndPage(this.runtimeType.toString());
     if (autoDisposeModel) model?.dispose();
     super.dispose();
   }
@@ -81,7 +82,7 @@ T model; //界面viewModel
       logV("${widget.runtimeType.toString()}  BasePageState  调用了build");
       return true;
     }());
-   return dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
+    return dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
   }
 
   Widget _buildContentWidget() {
@@ -115,6 +116,7 @@ T model; //界面viewModel
               if (model.isEmpty) return createEmptyWidget();
               if (model.isError) return createErrorWidget();
               if (model.isLoading) return createLoadingWidget();
+              if (model.isErrorUnNetWork) return createErrorNoNetWidget();
               return Container();
             },
           ),
@@ -128,7 +130,7 @@ T model; //界面viewModel
 
   @protected
   Widget createAppBar() {
-    return createCommonTitleCenterAppBar(getTitle());
+    return createCommonTitleCenterAppBar(getTitle(),bgImagePackage:'mrd_flutter_framworks');
   }
 
   double getBottomPadding() {
@@ -152,8 +154,13 @@ T model; //界面viewModel
 
   @protected
   Widget createEmptyWidget() {
-    return BaseEmptyContentWidget(
-      onTapInitRequest: model.initLoadData,
+    return BaseErrorContentWidget(
+      model.initLoadData,
+      message: StringUtils.checkStringEmpty(model.errorMessage).isEmpty?'暂无数据':model.errorMessage,
+      operateName: '点击刷新',
+      onOperateTap: model.initLoadData,
+      icon: JDConstants.frame_no_data_image_path,
+      needErrorImage: needErrorImage,
     );
   }
 
@@ -162,6 +169,10 @@ T model; //界面viewModel
     return BaseErrorContentWidget(
       model.initLoadData,
       message: model.errorMessage,
+      operateName: '点击刷新',
+      onOperateTap: model.initLoadData,
+      icon: JDConstants.frame_wrong_data_image_path,
+      needErrorImage: needErrorImage,
     );
   }
 
@@ -171,6 +182,10 @@ T model; //界面viewModel
       return BaseErrorContentWidget(
         model.initLoadData,
         message: model.errorMessage,
+        operateName: '点击刷新',
+        icon: JDConstants.frame_net_error_image_path,
+        onOperateTap: model.initLoadData,
+        needErrorImage: needErrorImage,
       );
     });
   }
@@ -247,6 +262,12 @@ T model; //界面viewModel
    */
   @protected
   bool get dealAndroidBack => false;
+
+  /*
+   * 失败页面是否需要上部图片
+   */
+  @protected
+  bool get needErrorImage => true;
 
   /*
    * 是否自动隐藏键盘，默认false

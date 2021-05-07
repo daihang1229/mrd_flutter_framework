@@ -11,56 +11,29 @@ import '../style/images.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 
-///带按钮的空界面
-class BaseEmptyContentWidget extends StatelessWidget {
-  final String message;
-  final String icon;
-  final GestureTapCallback onOperateTap;
-
-  ///点击空界面请求初始化数据
-  final GestureTapCallback onTapInitRequest;
-  final String operateName;
-  BaseEmptyContentWidget(
-      {this.message, this.operateName = '点击刷新', this.icon, this.onOperateTap, @required this.onTapInitRequest});
-
-  @override
-  Widget build(BuildContext context) {
-    var tempMessage = message == null ? "暂无内容" : message;
-    var tempIcon = icon == null ? ComImageRes.icon_common_page_empty : icon;
-    return GestureDetector(
-        onTap: onTapInitRequest,
-        child: JdFrameAbnormalWidget(
-          onTapHandler: onOperateTap,
-          text: tempMessage,
-          buttonText: operateName,
-          imagePath: tempIcon,
-          imagePackage: Config.PACKAGE_MRD,
-        ));
-  }
-}
 
 ///空页面
 class BaseErrorContentWidget extends StatelessWidget {
   final String message;
   final String icon;
   final GestureTapCallback onOperateTap;
-
+  final bool needErrorImage;
   ///点击空界面请求初始化数据
   final GestureTapCallback onTapInitRequest;
   final String operateName;
-  BaseErrorContentWidget(this.onTapInitRequest, {this.onOperateTap,this.operateName,this.message, this.icon});
+  BaseErrorContentWidget(this.onTapInitRequest, {this.needErrorImage = true,this.onOperateTap,this.operateName,this.message, this.icon});
 
   @override
   Widget build(BuildContext context) {
-    var tempMessage = message == null ?  "网络异常，请链接网络重试" : message;
-    var tempIcon = icon == null ? ComImageRes.icon_no_network : icon;
+    var tempMessage = message == null ?  JDConstants.frame_wrong_data_text : message;
+    var tempIcon = icon == null ? JDConstants.frame_net_error_image_path : icon;
     return GestureDetector(
         onTap: onTapInitRequest,
         child: JdFrameAbnormalWidget(
           onTapHandler: onOperateTap,
           text: tempMessage,
           buttonText: operateName,
-          imagePath: tempIcon,
+          imagePath: needErrorImage?tempIcon:null,
           imagePackage: Config.PACKAGE_MRD,
         ));
   }

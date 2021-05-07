@@ -174,7 +174,7 @@ class ComSmartFutureListWithConsumer<T extends BaseStateFutureRefreshListModel>
       footer: RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,
-      enablePullUp: false,
+      enablePullUp: true,
       child: ListView.separated(
         controller:controller,
         physics: BouncingScrollPhysics(),

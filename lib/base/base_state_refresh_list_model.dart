@@ -10,13 +10,14 @@ import 'package:flutter/scheduler.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'base_state_list_model.dart';
 
+const  PAGESIZE = 15;
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> {
   /// 分页第一页页码
   static const int pageNumFirst = 1;
 
   /// 分页条目数量
-  static const int pageSize = 20;
+  int pageSize = PAGESIZE;
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
@@ -34,6 +35,11 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
 
   get mPageNum => _currentPageNum;
 
+
+  @protected
+  setPageSize(int size){
+    pageSize = size;
+  }
   /// 下拉刷新
   ///
   /// [init] 是否是第一次加载
@@ -49,7 +55,7 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
       /// 而是显示之前的页面数据.给出错误提示
       if (init) mList.clear();
       refreshController.refreshFailed();
-      setError();
+      setError(null);
       assert(() {
         print(
             "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
@@ -71,7 +77,7 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
         refreshController.refreshCompleted(resetFooterState: true);
         mList.clear();
         if (error)
-          setError(message: errorMessage);
+          setError( errorMessage);
         else
           setEmpty();
       } else {
@@ -93,7 +99,7 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
       /// 而是显示之前的页面数据.给出错误提示
       if (init) mList.clear();
       refreshController.refreshFailed();
-      setError();
+      setError(null);
       assert(() {
         print(
             "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
@@ -191,11 +197,15 @@ abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> 
 
   /// 当前页码
   int _currentPageNum = pageNumFirst;
-
-  get mPageSize => 20;
+  int pageSize = PAGESIZE;
+  get mPageSize => pageSize;
 
   get mPageNum => _currentPageNum;
 
+  @protected
+  setPageSize(int size){
+    pageSize = size;
+  }
   /// 第一次进入页面loading skeleton
   initLoadData() async {
     super.initLoadData();
@@ -216,7 +226,7 @@ abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> 
       var data = await loadData(pageNum: pageNumFirst);
       if(data == null){
         refreshController.loadFailed();
-        setError();
+        setError(null);
         return null;
       }
       if (data.isEmpty) {
@@ -248,7 +258,7 @@ abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> 
       /// 而是显示之前的页面数据.给出错误提示
       mList.clear();//if (init)
       refreshController.refreshFailed();
-      setError();
+      setError(null);
       return null;
     }
   }
@@ -355,11 +365,15 @@ abstract class BaseStatePCFutureRefreshListModel<T> extends BaseStateListModel<T
 
   /// 当前页码
   int currentPageNum = pageNumFirst;
-
-  get mPageSize => 200;
+  int pageSize = PAGESIZE;
+  get mPageSize => PAGESIZE;
 
   get mPageNum => currentPageNum;
 
+@protected
+  setPageSize(int size){
+    pageSize = size;
+  }
 
   /// 页面数据
   List<T> listOld = [];
@@ -417,7 +431,7 @@ abstract class BaseStatePCFutureRefreshListModel<T> extends BaseStateListModel<T
       var data = await loadData(pageNum: currentPageNum);
       if(data == null){
         refreshController.loadFailed();
-        setError();
+        setError(null);
         return null;
       }
       if (data.isEmpty) {
@@ -460,7 +474,7 @@ abstract class BaseStatePCFutureRefreshListModel<T> extends BaseStateListModel<T
       /// 而是显示之前的页面数据.给出错误提示
       mList.clear();//if (init)
       refreshController.refreshFailed();
-      setError();
+      setError(null);
       return null;
     }
   }

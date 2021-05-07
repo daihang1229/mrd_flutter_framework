@@ -44,8 +44,10 @@ class TestPageVM extends BaseStateModel {
   void initLoadData() async {
     super.initLoadData();
     setLoading();
-    await Future.delayed(Duration(seconds: 2));
-    setSuccess();
+    await Future.delayed(Duration(seconds: 1));
+    // setError('1231');
+    // setEmpty();
+    setNetError();
   }
 }
 

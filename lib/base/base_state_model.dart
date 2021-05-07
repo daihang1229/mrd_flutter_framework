@@ -1,10 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 11:02:46
-/// FilePath: /jpat_flutter_framworks/lib/base/jpat_base_state_model.dart
+/// FilePath: /mrd_flutter_framworks/lib/base/base_state_model.dart
 /// Description: 
 ///
 import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 import 'page_state.dart';
 
@@ -92,9 +93,14 @@ class BaseStateModel with ChangeNotifier {
     pageState = PageState.EMPTY;
   }
 
-  void setError({String message}) {
-    _errorMessage = message??"网络异常，请链接网络重试";
+  void setError(String message) {
+    _errorMessage = message?? JDConstants.frame_wrong_data_text ;
     pageState = PageState.ERROR;
+  }
+
+   void setNetError({String message}) {
+    _errorMessage = message?? JDConstants.frame_net_error_text ;
+    pageState = PageState.ERROR_NO_CONNECT;
   }
 
   // void onError(ViewStateError viewStateError) {}
