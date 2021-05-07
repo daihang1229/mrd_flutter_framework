@@ -6,17 +6,12 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
-
-
 class TestPage extends BasePage{
   TestPage({queryParams}) : super(params: queryParams);
-
   @override
    State<StatefulWidget> createState() => _TestPageState();
 }
-
 class _TestPageState extends BasePageState<TestPage,TestPageVM> {
-
   @override
     Widget createBodyWidget(Widget noUpdateWidget) {
          return Container(
@@ -44,7 +39,6 @@ class TestPageVM extends BaseStateModel {
   void initLoadData() async {
     super.initLoadData();
     setLoading();
-    
     await Future.delayed(Duration(seconds: 1));
     // setError('1231');
     // setEmpty();
