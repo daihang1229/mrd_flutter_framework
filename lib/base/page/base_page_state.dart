@@ -128,7 +128,7 @@ T model; //界面viewModel
 
   @protected
   Widget createAppBar() {
-    return createCommonAppBar(getTitle());
+    return createCommonTitleCenterAppBar(getTitle());
   }
 
   double getBottomPadding() {

@@ -19,7 +19,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+     return FLUTTER_SCREENUTIL.ScreenUtilInit(
+      designSize: Size(375, 812), //按照
+      child: MaterialApp(
       //调用BotToastInit
       builder: BotToastInit(),
       //注册路由观察者
@@ -35,7 +37,9 @@ class MyApp extends StatelessWidget {
         accentColor: Colors.redAccent[100],
       ),
       // navigatorObservers: [routeObserver],
-    );
+    ),
+     );
+  
   }
 }
 
@@ -53,11 +57,9 @@ class _InitAppState extends State<InitApp> {
 
   @override
   Widget build(BuildContext context) {
-    return FLUTTER_SCREENUTIL.ScreenUtilInit(
-      designSize: Size(375, 812), //按照设计稿 375配置
-      child: Container(
+    return Container(
         child: MyHomePage(),
-      ),
+      
     );
   }
 }

@@ -31,6 +31,12 @@ class _TestPageState extends BasePageState<TestPage,TestPageVM> {
    // TODO: implement initModel
     return TestPageVM();
   }
+
+  @override
+  String getTitle() {
+    // TODO: implement getTitle
+    return '你好';
+  }
 }
 
 class TestPageVM extends BaseStateModel {
