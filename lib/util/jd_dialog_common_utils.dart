@@ -22,7 +22,7 @@ class JDDialogCommonUtils {
     String _content = StringUtils.checkStringEmpty(content);
     showDialog(
         context: context,
-        barrierDismissible: barrierDismissible,
+        // barrierDismissible: barrierDismissible,
         builder: (context) {
           return JDCupertinoAlertDialog(
               title: titleWidget == null
