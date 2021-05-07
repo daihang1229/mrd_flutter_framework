@@ -12,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTI
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart' as LIFECYCLE;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 
@@ -136,6 +137,13 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Text('分页的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestListPage());
+            },
+          ),
+           Container(height: 10),
+          InkWell(
+            child: Text('可以控制失败和成功按钮的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestList1Page());
             },
           ),
         ]),

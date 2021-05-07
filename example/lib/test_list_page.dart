@@ -19,8 +19,12 @@ class _TestListPageState extends BasePageState<TestListPage,TestListPageVM> {
     Widget createBodyWidget(Widget noUpdateWidget) {
        return ComSmartFutureListWithConsumer<TestListPageVM>(
         model: model,
+        showBtnRefresh: true,
         itemBuilder: (context, index) {
-          return Container(child: Text("$index---${model.mList[index].groupNum}"),);
+          return Container(
+            height: 100,
+            color: Colors.yellow,
+            child: Text("$index---${model.mList[index].groupNum}"),);
           // return SCHomeForwardItemWidget(
           //   model: model.mList[index],
           // );
@@ -47,6 +51,7 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
     return time ==0? mockData(15):mockData(5);
   }
 
+ 
 
   List<ListModel> mockData(int length )  {
     List<ListModel> dataList = [];
@@ -65,28 +70,10 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
 //城配正向
 class ListModel{
 
-  get lineName{
-    return "通州一号线路";
-  }
-
-  get shopName{
-    return "七鲜7fresh经海路亦庄店";
-  }
-
-  get shopAddress{
-    return "北京市通州区马驹桥镇合生世界分拣中心";
-  }
-
-  get shopTakeTime{
-    return "2021.05.03 16:00";
-  }
-
 
   get groupNum{
     return "20";
   }
 
-  get groupCenterNum{
-    return "6";
-  }
+  
 }

@@ -86,7 +86,8 @@ class ComSmartListWithConsumer<T extends ViewStateRefreshListModel>
                     controller:controller,
                     showBtn: showBtnRefresh,
                     onTapRefresh:(){
-                      model.refreshController.requestRefresh(needMove: true,duration: const Duration(milliseconds: 65));
+                       model.scrollController.animateTo(0.0, duration: Duration(milliseconds: 500), curve: Curves.easeOut);
+                      // model.refreshController.requestRefresh(needMove: true,duration: const Duration(milliseconds: 65));
                     }
                 )
             ),
@@ -126,7 +127,7 @@ class ComSmartFutureListWithConsumer<T extends BaseStateFutureRefreshListModel>
     extends StatelessWidget {
   final BaseStateFutureRefreshListModel model;
   final IndexedWidgetBuilder itemBuilder;
-  final bool showBtnRefresh;///列表是否显示刷新按钮
+  final bool showBtnRefresh;///列表是否显示刷新按钮 默认不刷新
   final ScrollController controller;///列表滚动监听
   final Color dividerColor;
   final double dividerHeight;
@@ -142,31 +143,31 @@ class ComSmartFutureListWithConsumer<T extends BaseStateFutureRefreshListModel>
     this.dividerHeight
   }):this.controller = controller ?? model.scrollController;
 
+
   @override
   Widget build(BuildContext context) {
     return Consumer<T>(
       builder: (context, model, widget) {
-        return _buildSmartList(context);
+        return showBtnRefresh ? Stack(
+          children: [
+            _buildSmartList(context),
+            Positioned(
+                bottom: 10,
+                right: 10,
+                child: BtnRefreshListWidget(
+                    controller:controller,
+                    showBtn: showBtnRefresh,
+                    onTapRefresh:(){
+                      model.scrollController.animateTo(0.0, duration: Duration(milliseconds: 500), curve: Curves.easeOut);
+                      // model.refreshController.requestRefresh(needMove: true,duration: const Duration(milliseconds: 65));
+                    }
+                )
+            ),
+          ],
+        ):_buildSmartList(context);
       },
     );
   }
-  // showBtnRefresh ? Stack(
-  // children: [
-  // _buildSmartList(context),
-  // Positioned(
-  // bottom: 10,
-  // right: 10,
-  // child: BtnRefreshListWidget(
-  // controller:controller,
-  // showBtn: showBtnRefresh,
-  // onTapRefresh:(){
-  // model.refreshController.requestRefresh(needMove: true,duration: const Duration(milliseconds: 65));
-  // }
-  // )
-  // ),
-  // ],
-  // ):
-
   _buildSmartList(context){
     return SmartRefresher(
       controller: model.refreshController,
