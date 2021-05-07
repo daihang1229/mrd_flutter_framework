@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 11:10:52
-/// FilePath: /jpat_flutter_framworks/lib/base/page/jpat_base_page_state.dart
+/// FilePath: /mrd_flutter_framworks/lib/base/page/base_page_state.dart
 /// Description:
 ///
 import 'package:flutter/cupertino.dart';
@@ -34,7 +34,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   final String tagInStateWithLifecycle = 'StateWithLifecycle';
 
   ///界面viewModel
-  T model; //界面viewModel
+T model; //界面viewModel
   ///是否是第一次初始化
   bool _firstInit = true;
 
@@ -81,7 +81,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
       logV("${widget.runtimeType.toString()}  BasePageState  调用了build");
       return true;
     }());
-    dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
+   return dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
   }
 
   Widget _buildContentWidget() {

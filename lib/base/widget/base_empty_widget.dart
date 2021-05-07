@@ -1,7 +1,7 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 11:24:11
-/// FilePath: /jpat_flutter_framworks/lib/base/widget/jpat_base_empty_widget.dart
+/// FilePath: /mrd_flutter_framworks/lib/base/widget/base_empty_widget.dart
 /// Description:
 ///
 import 'package:flutter/material.dart';
@@ -73,7 +73,7 @@ class EmptyInnerProgressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return new Container(
+    return  Container(
       padding: EdgeInsets.only(bottom: 50),
       color: bgColor,
       child: SpinKitFadingCircle(
