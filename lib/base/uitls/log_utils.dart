@@ -13,6 +13,7 @@ import '../../mrd_flutter_framworks.dart';
 void logI(message, {bool needcallInfo = true}) {
   JPatLogUtils.i("===========京驿货车Info日志开始=================");
   if (needcallInfo) {
+    
     CustomTrace programInfo = CustomTrace(StackTrace.current);
     JPatLogUtils.i("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.i("行号：${programInfo.lineNumber}");
