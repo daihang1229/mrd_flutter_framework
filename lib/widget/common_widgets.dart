@@ -1,7 +1,10 @@
 part of jd.mrd_flutter_frameworks;
 
 ///通用appBar
-createCommonAppBar(String title, {VoidCallback onBack, Color color, double fontSize, bool centerTitle = false, List<Widget> actions = const []}) {
+createCommonAppBar(String title, 
+{VoidCallback onBack, Color color,
+ Color bgColor = const Color(0xffffffff),
+ double fontSize, bool centerTitle = false, List<Widget> actions = const []}) {
   if (color == null) {
     color = Colours.text_ff404040;
   }
@@ -44,7 +47,7 @@ createCommonAppBar(String title, {VoidCallback onBack, Color color, double fontS
           onTap: onBack ?? () => Navigator.of(context).pop());
     }),
     centerTitle: centerTitle,
-    backgroundColor: Color(0xffffffff),
+    backgroundColor: bgColor,
   );
 }
 
@@ -56,6 +59,7 @@ Widget createCommonTitleCenterAppBar(String title,
     bool centerTitle = false,
     Brightness brightness = Brightness.light,
     String bgImage = 'resources/back_btn_icon.png',
+    String  bgImagePackage = 'individual_driver',
     Color bgColor,
     double titleLeft = 0.0,
     List<Widget> actions = const []}) {
@@ -106,7 +110,7 @@ Widget createCommonTitleCenterAppBar(String title,
                         children: <Widget>[
                           Image.asset(
                             bgImage,
-                            package: 'individual_driver',
+                            package: bgImagePackage,
                           ),
                           Text(
                             '返回',
