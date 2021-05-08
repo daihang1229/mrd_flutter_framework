@@ -28,11 +28,11 @@ class DriverAppLogInterceptor extends Interceptor {
   FutureOr<void> before(RouteBase route) {
     super.before(route);
     List<String> messages = [];
-    messages.add("请求head:" + route.getHeaders.toString());
-    messages.add("请求body Query:" + route.getQuery.toString());
-    messages.add("请求url:" + route.getUrl.toString());
-    messages.add("请求metadataMap:" + route.metadataMap.toString());
-    messages.add("请求cookice:" + route.getCookies.toString());
+    messages.add("请求 head:" + route.getHeaders.toString());
+    messages.add("请求 body Query:" + route.getQuery.toString());
+    messages.add("请求 url:" + route.getUrl.toString());
+    messages.add("请求 metadataMap:" + route.metadataMap.toString());
+    messages.add("请求 cookice:" + route.getCookies.toString());
     if (route is Post) {
       Post p = route;
       messages.add("请求body:" + p.getBody().toString());
