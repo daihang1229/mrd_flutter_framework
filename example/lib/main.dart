@@ -5,31 +5,60 @@
 /// Description:
 ///
 import 'dart:async';
-
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart'
-    as FLUTTER_SCREENUTIL;
+import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
+import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart' as LIFECYCLE;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
+import 'package:mrd_flutter_framworks_example/test_list_page.dart';
+import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
-  JDBaseFrame jdBaseFrame;
+  @override
+  Widget build(BuildContext context) {
+    return FLUTTER_SCREENUTIL.ScreenUtilInit(
+      designSize: Size(375, 812), //按照
+      child: MaterialApp(
+        //调用BotToastInit
+        builder: BotToastInit(),
+        //注册路由观察者
+        supportedLocales: [
+          const Locale('zh', 'CN'),
+          const Locale('en', 'US'),
+        ],
+        navigatorObservers: [LIFECYCLE.routeObserver, BotToastNavigatorObserver()],
+
+        home: MyHomePage(),
+        theme: ThemeData(
+          primaryColor: Colors.red[100],
+          accentColor: Colors.redAccent[100],
+        ),
+        // navigatorObservers: [routeObserver],
+      ),
+    );
+  }
+}
+
+class InitApp extends StatefulWidget {
+  @override
+  _InitAppState createState() => _InitAppState();
+}
+
+class _InitAppState extends State<InitApp> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      supportedLocales: [
-        const Locale('zh', 'CN'),
-        const Locale('en', 'US'),
-      ],
-      home: MyHomePage(),
-      theme: ThemeData(
-        primaryColor: Colors.red[100],
-        accentColor: Colors.redAccent[100],
-      ),
-      // navigatorObservers: [routeObserver],
+    return Container(
+      child: MyHomePage(),
     );
   }
 }
@@ -90,18 +119,34 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     ///初始化字体颜色适配 按照设计稿 375配置
-    FLUTTER_SCREENUTIL.ScreenUtilInit(
-      designSize: Size(375, 812), //按照设计稿 375配置
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Plugin example app'),
-        ),
-        body: jdBaseFrame.buidStateWidget(new Container(
-          child: InkWell(
-            onTap: () => test(),
-            child: Text('点击测试'),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Plugin example app'),
+      ),
+      body: Container(
+        width: MediaQuery.of(context).size.width,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          InkWell(
+            child: Text('测试单个mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestPage());
+            },
           ),
-        )),
+          Container(height: 10),
+          InkWell(
+            child: Text('分页的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestListPage());
+            },
+          ),
+           Container(height: 10),
+          InkWell(
+            child: Text('可以控制失败和成功按钮的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestList1Page());
+            },
+          ),
+        ]),
       ),
     );
   }
