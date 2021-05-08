@@ -35,7 +35,7 @@ class DriverAppLogInterceptor extends Interceptor {
     messages.add("请求 cookice:" + route.getCookies.toString());
     if (route is Post) {
       Post p = route;
-      messages.add("请求body:" + p.getBody().toString());
+      messages.add("请求 body:" + p.getBody().toString());
     }
     logDs(messages,needcallInfo: false);
     return null;
