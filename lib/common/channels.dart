@@ -78,30 +78,41 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
-  static openWebViewActivity(String url, {String title = "", bool needNav = true,bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
-    Map<String, dynamic> args = {'url': url, 'title': title, "isNeedLogin": isNeedLogin,"needNav": needNav, "isShowDisclaimer": isShowDisclaimer, "pageId": pageId};
+  static openWebViewActivity(String url,
+      {String title = "", bool needNav = true, bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+    Map<String, dynamic> args = {
+      'url': url,
+      'title': title,
+      "isNeedLogin": isNeedLogin,
+      "needNav": needNav,
+      "isShowDisclaimer": isShowDisclaimer,
+      "pageId": pageId
+    };
+    logD('打开webview：$args',isbase:true);
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   static openFeedback() async {
     try {
+       logD('打开意见反馈',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
   static requestPermission() async {
     try {
+      logD('requestPermission 获取权限请求',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
@@ -111,9 +122,10 @@ mixin CommonChannel {
         args = {};
       }
       args["router_action"] = action;
+      logD('打开原生页面router：$args',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
@@ -125,7 +137,7 @@ mixin CommonChannel {
       args["track_event_key"] = trackEventKey;
       dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
@@ -143,7 +155,7 @@ mixin CommonChannel {
       args["page_name"] = pageName;
       dynamic result = await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
@@ -152,26 +164,29 @@ mixin CommonChannel {
       Map<String, dynamic> args = {};
       args["text"] = text;
       args["businessCode"] = businessCode;
+       logD('speak 播放语音：$args',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
   static speakStop() async {
     try {
+       logD('speakStop 播放语音停止',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
   }
 
   static Future logout({bool promptLoginStateInvalid = false}) async {
     bool result = false;
     try {
+      logD('logout 登录退出',isbase:true);
       result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
-      JPatLogUtils.e(e.message);
+      logE(e.message);
     }
     return result;
   }

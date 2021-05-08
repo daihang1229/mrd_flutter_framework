@@ -12,12 +12,16 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
   @override
   void dispose() {
     super.dispose();
+    String runtimeType = widget.runtimeType.toString();
+    logD("退出 $runtimeType",needcallInfo: false);
     CommonChannel.trackEndPage(this.runtimeType.toString());
   }
 
   @override
   void initState() {
-    super.initState();    
+    super.initState();  
+     String runtimeType = widget.runtimeType.toString();
+    logD("进入 $runtimeType",needcallInfo: false);  
     CommonChannel.trackBeginPage(this.runtimeType.toString());
   }
 
@@ -37,12 +41,16 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
   @override
   void dispose() {
     super.dispose();
+     String runtimeType = widget.runtimeType.toString();
+    logD("退出 $runtimeType",needcallInfo: false);
     CommonChannel.trackEndPage(this.runtimeType.toString());
   }
 
   @override
   void initState() {
     super.initState();
+     String runtimeType = widget.runtimeType.toString();
+    logD("进入 $runtimeType",needcallInfo: false);
     CommonChannel.trackBeginPage(this.runtimeType.toString());
   }
 

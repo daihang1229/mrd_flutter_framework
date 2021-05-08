@@ -44,10 +44,11 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
 
   @override
   void initState() {
-    logI("${widget.runtimeType.toString()}调用了initState");
     model = initModel();
     model.context = context;
-    CommonChannel.trackBeginPage(this.runtimeType.toString());
+     String runtimeType = widget.runtimeType.toString();
+    logD("进入 $runtimeType",needcallInfo: false);
+     CommonChannel.trackBeginPage(this.runtimeType.toString());
     super.initState();
   }
 
@@ -69,7 +70,9 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
 
   @override
   void dispose() {
-    CommonChannel.trackEndPage(this.runtimeType.toString());
+    String runtimeType = widget.runtimeType.toString();
+    logD('退出 $runtimeType ',needcallInfo: false);
+     CommonChannel.trackEndPage(this.runtimeType.toString());
     if (autoDisposeModel) model?.dispose();
     super.dispose();
   }
@@ -79,7 +82,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
     // ScreenUtil.getInstance().init(context);
     super.build(context);
     assert(() {
-      logI("${widget.runtimeType.toString()}  BasePageState  调用了build");
+      logD("${widget.runtimeType.toString()}  BasePageState  调用了build");
       return true;
     }());
     return dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
@@ -104,7 +107,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
             child: createNotUpdateChild(context) ?? Container(),
             builder: (context, state, parent) {
               assert(() {
-                logI("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}");
+                logD("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}");
                 return true;
               }());
               if (model.isSuccess)
@@ -227,7 +230,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void onDestroy() {
     assert(() {
-      logI('${this.runtimeType.toString()} --> onDestroy()');
+      logD('${this.runtimeType.toString()} --> onDestroy()');
       return true;
     }());
     model.onDestroy();
@@ -237,7 +240,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void firstFrameCallback() {
     assert(() {
-      logI("${runtimeType.toString()} -> firstFrameCallback");
+      logD("${runtimeType.toString()} -> firstFrameCallback");
       return true;
     }());
   }
@@ -246,7 +249,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void dealAndroidBackAction() {
     assert(() {
-      logI("${runtimeType.toString()} -> dealAndroidBackAction");
+      logD("${runtimeType.toString()} -> dealAndroidBackAction");
       return true;
     }());
   }

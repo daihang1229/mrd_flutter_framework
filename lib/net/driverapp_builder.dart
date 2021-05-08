@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-08 14:35:13
+/// FilePath: /mrd_flutter_framworks/lib/net/driverapp_builder.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
@@ -22,10 +28,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
-        .setShowLog(BaseConfigArgs.isTest())
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion)
-        .setIsPostJson(true);
+        .setIsPostJson(true)
+        .mHttpParams.interceptors?.add(DriverAppLogInterceptor())
+        ;
   }
 
   static Failure wrapFailure(Failure failure) {
