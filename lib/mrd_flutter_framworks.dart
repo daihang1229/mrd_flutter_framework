@@ -39,6 +39,7 @@ import 'package:package_info/package_info.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
 import 'package:rxdart/rxdart.dart';
 import 'package:bot_toast/bot_toast.dart';
+import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
