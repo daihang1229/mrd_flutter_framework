@@ -43,7 +43,7 @@ class _BaseScopePropertyWidgetState<T extends BaseStateModel,S>
   void initState() {
     widget.onModelReady?.call(widget.model);
     assert((){
-      logV("${widget.logTag}  initState");
+      logI("${widget.logTag}  initState");
       return true;
     }());
     super.initState();
@@ -64,7 +64,7 @@ class _BaseScopePropertyWidgetState<T extends BaseStateModel,S>
   void dispose() {
     if (widget.autoDispose) widget.model.dispose();
     assert((){
-      logV("${widget.logTag}  dispose");
+      logI("${widget.logTag}  dispose");
       return true;
     }());
     super.dispose();
@@ -73,7 +73,7 @@ class _BaseScopePropertyWidgetState<T extends BaseStateModel,S>
   @override
   Widget build(BuildContext context) {
     assert((){
-      logV("${widget.logTag}  build");
+      logI("${widget.logTag}  build");
       return true;
     }());
     return ChangeNotifierProvider<T>.value(

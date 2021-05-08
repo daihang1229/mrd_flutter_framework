@@ -29,8 +29,8 @@ abstract class BaseStatePagingListModel<T> extends BaseStateListModel<T> impleme
       loadData();
     } catch (e, s) {
       if (init) mList.clear();
-      logV('error--->\n' + e.toString());
-      logV('statck--->\n' + s.toString());
+      logI('error--->\n' + e.toString());
+      logI('statck--->\n' + s.toString());
       setError(null);
       assert((){
         print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
@@ -58,8 +58,8 @@ abstract class BaseStatePagingListModel<T> extends BaseStateListModel<T> impleme
       }
     } catch (e, s) {
       if (init) mList.clear();
-      logV('error--->\n' + e.toString());
-      logV('statck--->\n' + s.toString());
+      logI('error--->\n' + e.toString());
+      logI('statck--->\n' + s.toString());
       print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
       setError(null);
       // setError(e, s);

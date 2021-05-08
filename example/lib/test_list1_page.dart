@@ -65,8 +65,11 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
   @override
   loadData({int pageNum})async  {
     if(pageNum == 0) setLoading();
-     await Future.delayed(Duration(seconds: 1));
-    mockData(15);
+      return  Future.delayed(Duration(seconds: 1),(){
+          mockData(15);
+      });
+   
+   
   }
 }
 

@@ -5,6 +5,7 @@
 /// Description:
 ///
 import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import '../config.dart';
 import '../style/images.dart';
@@ -30,7 +31,10 @@ class BaseErrorContentWidget extends StatelessWidget {
     return GestureDetector(
         onTap: onTapInitRequest,
         child: JdFrameAbnormalWidget(
-          onTapHandler: onOperateTap,
+          onTapHandler:(){
+            logI('李雁军');
+            onOperateTap();
+          } ,
           text: tempMessage,
           buttonText: operateName,
           imagePath: needErrorImage?tempIcon:null,

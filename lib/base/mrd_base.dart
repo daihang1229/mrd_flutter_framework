@@ -16,3 +16,5 @@ export 'package:mrd_flutter_framworks/base/page/base_scope_widget.dart';
 export 'package:mrd_flutter_framworks/base/widget/popup_window.dart';
 export 'package:mrd_flutter_framworks/base/widget/common_list_smart_list.dart';
 
+export 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
+export 'package:mrd_flutter_framworks/base/uitls/times_tools.dart';

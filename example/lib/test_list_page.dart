@@ -1,3 +1,5 @@
+import 'dart:async';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-07 18:01:36
@@ -6,6 +8,10 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
+
+
+
+
 class TestListPage extends BasePage{
   TestListPage({queryParams}) : super(params: queryParams);
 
@@ -47,8 +53,17 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
   int time = 0;
   @override
   Future<List<ListModel>> loadData({int pageNum})async {
-     await Future.delayed(Duration(seconds: 1));
-    return time ==0? mockData(15):mockData(5);
+      //  await Future.delayed(Duration(seconds: 1));
+    // return time ==0? mockData(15):mockData(5);
+
+    Completer<List<ListModel>> completer = Completer<List<ListModel>>();
+    Future<List<ListModel>> future = completer.future;
+      Future.delayed(Duration(seconds: 1),(){
+        List<ListModel> list = time ==0? mockData(15):mockData(5);
+        completer.complete(list);
+      });
+   
+   return future;
   }
 
  

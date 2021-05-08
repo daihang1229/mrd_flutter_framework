@@ -11,14 +11,9 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'base_state_list_model.dart';
 
 const  PAGESIZE = 15;
-/// 基于
-abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> {
-  /// 分页第一页页码
-  static const int pageNumFirst = 1;
 
-  /// 分页条目数量
-  int pageSize = PAGESIZE;
-  RefreshController _refreshController =
+mixin RefreshWithController{
+ RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
   RefreshController get refreshController => _refreshController;
@@ -26,6 +21,16 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
   ScrollController _scrollController = ScrollController(initialScrollOffset: 0);
   ScrollController get scrollController => _scrollController;
 
+}
+
+/// 基于
+abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> with RefreshWithController{
+  /// 分页第一页页码
+  static const int pageNumFirst = 1;
+
+  /// 分页条目数量
+  int pageSize = PAGESIZE;
+ 
   /// 当前页码
   int _currentPageNum = pageNumFirst;
 
@@ -185,15 +190,15 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
 
 
 /// 分页baseModel 同步处理数据
-abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> {
+abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> with RefreshWithController {
   /// 分页第一页页码
   static const int pageNumFirst = 1;
 
-  RefreshController _refreshController = RefreshController(initialRefresh: false);
-  RefreshController get refreshController => _refreshController;
-  ///list 滚动监听
-  ScrollController _scrollController = ScrollController(initialScrollOffset: 0);
-  ScrollController get scrollController => _scrollController;
+  // RefreshController _refreshController = RefreshController(initialRefresh: false);
+  // RefreshController get refreshController => _refreshController;
+  // ///list 滚动监听
+  // ScrollController _scrollController = ScrollController(initialScrollOffset: 0);
+  // ScrollController get scrollController => _scrollController;
 
   /// 当前页码
   int _currentPageNum = pageNumFirst;
