@@ -47,7 +47,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
     model = initModel();
     model.context = context;
      String runtimeType = widget.runtimeType.toString();
-    logD("进入 $runtimeType");
+    logD("进入 $runtimeType",needcallInfo: false);
      CommonChannel.trackBeginPage(this.runtimeType.toString());
     super.initState();
   }
@@ -71,7 +71,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @override
   void dispose() {
     String runtimeType = widget.runtimeType.toString();
-    logD('退出 $runtimeType ');
+    logD('退出 $runtimeType ',needcallInfo: false);
      CommonChannel.trackEndPage(this.runtimeType.toString());
     if (autoDisposeModel) model?.dispose();
     super.dispose();
