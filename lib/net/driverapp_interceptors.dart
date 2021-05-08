@@ -17,9 +17,9 @@ class DriverAppLogInterceptor extends Interceptor {
   @override
   FutureOr after(StringResponse response) {
     List<String> messages = [];
-    messages.add("请求 url:" + response.request.url.toString());
-    messages.add("response code:" + response.statusCode.toString());
-    messages.add("response body:" + response.body);
+    messages.add("响应 url:" + response.request.url.toString());
+    messages.add("响应 response code:" + response.statusCode.toString());
+    messages.add("响应 response body:" + response.body);
     logDs(messages);
     return null;
   }
@@ -28,14 +28,14 @@ class DriverAppLogInterceptor extends Interceptor {
   FutureOr<void> before(RouteBase route) {
     super.before(route);
     List<String> messages = [];
-    messages.add("head:" + route.getHeaders.toString());
-    messages.add("body Query:" + route.getQuery.toString());
-    messages.add("url:" + route.getUrl.toString());
-    messages.add("metadataMap:" + route.metadataMap.toString());
-    messages.add("cookice:" + route.getCookies.toString());
+    messages.add("请求head:" + route.getHeaders.toString());
+    messages.add("请求body Query:" + route.getQuery.toString());
+    messages.add("请求url:" + route.getUrl.toString());
+    messages.add("请求metadataMap:" + route.metadataMap.toString());
+    messages.add("请求cookice:" + route.getCookies.toString());
     if (route is Post) {
       Post p = route;
-      messages.add("body:" + p.getBody().toString());
+      messages.add("请求body:" + p.getBody().toString());
     }
     logDs(messages);
     return null;
