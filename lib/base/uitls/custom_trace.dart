@@ -2,10 +2,17 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-08 10:24:29
 /// FilePath: /mrd_flutter_framworks/lib/base/uitls/custom_trace.dart
-/// Description: 
+/// Description:
 ///
+
+enum CustomTraceType {
+  callerFunction, //调用者，适合普通类使用
+  supercaller, //调用者的上一层，适合基类使用
+}
+
 class CustomTrace {
   final StackTrace _trace;
+  final CustomTraceType type;
 
   // String fileName;
   // String functionName;
@@ -13,7 +20,7 @@ class CustomTrace {
   int lineNumber;
   // int columnNumber;
 
-  CustomTrace(this._trace) {
+  CustomTrace(this._trace, {this.type = CustomTraceType.callerFunction}) {
     _parseTrace();
   }
 
@@ -48,30 +55,31 @@ class CustomTrace {
     // /* The first frame is the current function */
     // this.functionName = _getFunctionNameFromFrame(frames[0]);
 
-    /* The second frame is the caller function */
-    this.callerFunctionName = _getFunctionNameFromFrame(frames[1]);
+    if (this.type == CustomTraceType.callerFunction) {
+      /* The second frame is the caller function */
+      this.callerFunctionName = _getFunctionNameFromFrame(frames[1]);
 
-    /* The first frame has all the information we need */
-    var traceString = frames[1];
+      /* The first frame has all the information we need */
+      var traceString = frames[1];
 
-    /* Search through the string and find the index of the file name by looking for the '.dart' regex */
-    var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
+      /* Search through the string and find the index of the file name by looking for the '.dart' regex */
+      var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
 
-    var fileInfo = traceString.substring(indexOfFileName);
+      var fileInfo = traceString.substring(indexOfFileName);
 
-    var listOfInfos = fileInfo.split(":");
-
-    /* Splitting fileInfo by the character ":" separates the file name, the line number and the column counter nicely.
-      Example: main.dart:5:12
-      To get the file name, we split with ":" and get the first index
-      To get the line number, we would have to get the second index
-      To get the column number, we would have to get the third index
-    */
-
-    // this.fileName = listOfInfos[0];
-    this.lineNumber = int.parse(listOfInfos[1]);
-    // var columnStr = listOfInfos[2];
-    // columnStr = columnStr.replaceFirst(")", "");
-    // this.columnNumber = int.parse(columnStr);
+      var listOfInfos = fileInfo.split(":");
+      // this.fileName = listOfInfos[0];
+      this.lineNumber = int.parse(listOfInfos[1]);
+      // var columnStr = listOfInfos[2];
+      // columnStr = columnStr.replaceFirst(")", "");
+      // this.columnNumber = int.parse(columnStr);
+    } else {
+      this.callerFunctionName = _getFunctionNameFromFrame(frames[2]);
+      var traceString = frames[2];
+      var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
+      var fileInfo = traceString.substring(indexOfFileName);
+      var listOfInfos = fileInfo.split(":");
+      this.lineNumber = int.parse(listOfInfos[1]);
+    }
   }
 }
