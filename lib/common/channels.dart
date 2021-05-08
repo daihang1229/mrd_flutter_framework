@@ -94,13 +94,13 @@ mixin CommonChannel {
       "isShowDisclaimer": isShowDisclaimer,
       "pageId": pageId
     };
-    logD('打开webview：$args',needcallInfo: false);
+    logD('打开webview：$args',isbase:true);
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   static openFeedback() async {
     try {
-       logD('打开意见反馈',needcallInfo: false);
+       logD('打开意见反馈',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
     } on PlatformException catch (e) {
       logE(e.message);
@@ -109,7 +109,7 @@ mixin CommonChannel {
 
   static requestPermission() async {
     try {
-      logD('requestPermission 获取权限请求',needcallInfo: false);
+      logD('requestPermission 获取权限请求',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
     } on PlatformException catch (e) {
       logE(e.message);
@@ -122,7 +122,7 @@ mixin CommonChannel {
         args = {};
       }
       args["router_action"] = action;
-      logD('打开原生页面router：$args',needcallInfo: false);
+      logD('打开原生页面router：$args',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -164,7 +164,7 @@ mixin CommonChannel {
       Map<String, dynamic> args = {};
       args["text"] = text;
       args["businessCode"] = businessCode;
-       logD('speak 播放语音：$args',needcallInfo: false);
+       logD('speak 播放语音：$args',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -173,7 +173,7 @@ mixin CommonChannel {
 
   static speakStop() async {
     try {
-       logD('speakStop 播放语音停止',needcallInfo: false);
+       logD('speakStop 播放语音停止',isbase:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
       logE(e.message);
@@ -183,7 +183,7 @@ mixin CommonChannel {
   static Future logout({bool promptLoginStateInvalid = false}) async {
     bool result = false;
     try {
-      logD('logout 登录退出',needcallInfo: false);
+      logD('logout 登录退出',isbase:true);
       result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
       logE(e.message);
