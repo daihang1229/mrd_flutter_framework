@@ -17,7 +17,6 @@ class DriverAppLogInterceptor extends Interceptor {
   @override
   FutureOr after(StringResponse response) {
     List<String> messages = [];
-    
     messages.add("请求 url:" + response.request.url.toString());
     messages.add("response code:" + response.statusCode.toString());
     messages.add("response body:" + response.body);
