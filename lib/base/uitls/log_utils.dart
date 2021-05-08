@@ -28,7 +28,6 @@ void logD(message) {
   JPatLogUtils.d("===========京驿货车Debug日志结束=================");
 }
 
-
 void logV(message) {
   CustomTrace programInfo = CustomTrace(StackTrace.current);
   JPatLogUtils.v("===========京驿货车Verbose日志开始=================");
@@ -47,9 +46,8 @@ void logW(message) {
   JPatLogUtils.w("===========京驿货车Warn日志结束=================");
 }
 
-
 void logE(message) {
-   CustomTrace programInfo = CustomTrace(StackTrace.current);
+  CustomTrace programInfo = CustomTrace(StackTrace.current);
   JPatLogUtils.e("===========京驿货车Error日志开始=================");
   JPatLogUtils.e("调用者：${programInfo.callerFunctionName}");
   JPatLogUtils.e("行号：${programInfo.lineNumber}");
@@ -57,16 +55,17 @@ void logE(message) {
   JPatLogUtils.e("===========京驿货车Error日志结束=================");
 }
 
-
-
-// void logIs(List<Object> messages) {
-//   // if (!kReleaseMode) {
-//   if (messages != null) {
-//     JPatLogUtils.i("调试信息 ----------start：$messages");
-//     for (int i = 0; i < messages.length; i++) {
-//       JPatLogUtils.i("调试信息：${messages[i]}");
-//     }
-//     JPatLogUtils.i("调试信息 ----------end.");
-//   }
-//   // }
-// }
+void logDs(List<Object> messages) {
+  if (messages != null) {
+    CustomTrace programInfo = CustomTrace(StackTrace.current);
+    JPatLogUtils.d("===========京驿货车Debug数组日志开始=================");
+    JPatLogUtils.d("调用者：${programInfo.callerFunctionName}");
+    JPatLogUtils.d("行号：${programInfo.lineNumber}");
+    JPatLogUtils.d("调试信息：----------begin----");
+    for (int i = 0; i < messages.length; i++) {
+      JPatLogUtils.d("${messages[i]}");
+    }
+    JPatLogUtils.d("调试信息 ----------end----");
+  }
+  JPatLogUtils.d("===========京驿货车Debug数组日志结束=================");
+}
