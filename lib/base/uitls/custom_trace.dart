@@ -11,7 +11,7 @@ enum CustomTraceType {
 }
 
 class CustomTrace {
-  final StackTrace _trace;
+  final StackTrace trace;
   final CustomTraceType type;
 
   // String fileName;
@@ -20,7 +20,7 @@ class CustomTrace {
   int lineNumber;
   // int columnNumber;
 
-  CustomTrace(this._trace, {this.type = CustomTraceType.callerFunction}) {
+  CustomTrace(this.trace, {this.type = CustomTraceType.callerFunction}) {
     _parseTrace();
   }
 
@@ -50,17 +50,17 @@ class CustomTrace {
 
   void _parseTrace() {
     /* The trace comes with multiple lines of strings, (each line is also known as a frame), so split the trace's string by lines to get all the frames */
-    var frames = this._trace.toString().split("\n");
+    var frames = this.trace.toString().split("\n");
 
-    // /* The first frame is the current function */
+    /* The first frame is the current function */
     // this.functionName = _getFunctionNameFromFrame(frames[0]);
 
     if (this.type == CustomTraceType.callerFunction) {
       /* The second frame is the caller function */
-      this.callerFunctionName = _getFunctionNameFromFrame(frames[1]);
+      this.callerFunctionName = _getFunctionNameFromFrame(frames[2]);
 
       /* The first frame has all the information we need */
-      var traceString = frames[1];
+      var traceString = frames[2];
 
       /* Search through the string and find the index of the file name by looking for the '.dart' regex */
       var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
@@ -74,12 +74,13 @@ class CustomTrace {
       // columnStr = columnStr.replaceFirst(")", "");
       // this.columnNumber = int.parse(columnStr);
     } else {
-      this.callerFunctionName = _getFunctionNameFromFrame(frames[2]);
-      var traceString = frames[2];
+      this.callerFunctionName = _getFunctionNameFromFrame(frames[3]);
+      var traceString = frames[3];
       var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
       var fileInfo = traceString.substring(indexOfFileName);
       var listOfInfos = fileInfo.split(":");
       this.lineNumber = int.parse(listOfInfos[1]);
-    }
+    // }
   }
+}
 }

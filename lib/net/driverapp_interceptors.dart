@@ -20,7 +20,7 @@ class DriverAppLogInterceptor extends Interceptor {
     messages.add("响应 url:" + response.request.url.toString());
     messages.add("响应 response code:" + response.statusCode.toString());
     messages.add("响应 response body:" + response.body);
-    logDs(messages,isbase: true);
+    logDs(messages,isCallSuper: true);
     return null;
   }
 
@@ -37,7 +37,7 @@ class DriverAppLogInterceptor extends Interceptor {
       Post p = route;
       messages.add("请求 body:" + p.getBody().toString());
     }
-    logDs(messages,isbase: true);
+    logDs(messages,isCallSuper: true);
     return null;
   }
 }
