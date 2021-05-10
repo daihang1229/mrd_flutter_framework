@@ -1,3 +1,5 @@
+import '../../mrd_flutter_framworks.dart';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-08 10:24:29
@@ -24,7 +26,7 @@ class CustomTrace {
    try {
      _parseTrace();
    } catch (e) {
-     print(e.toString());
+      JPatLogUtils.e("CustomTrace初始化出错：${e.toString()}");
    }
   }
 
