@@ -14,9 +14,9 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": tag, "msg": msg});
     } else {
-      if (!kReleaseMode) {
+      // if (!kReleaseMode) {
         print(msg);
-      }
+      // }
     }
   }
 
@@ -24,9 +24,9 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": tag, "msg": msg});
     } else {
-     if (!kReleaseMode) {
+    //  if (!kReleaseMode) {
         print(msg);
-      }
+      // }
     }
   }
 
@@ -34,9 +34,9 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": tag, "msg": msg});
     } else {
-      if (!kReleaseMode) {
+      // if (!kReleaseMode) {
         print(msg);
-      }
+      // }
     }
   }
 
@@ -44,9 +44,9 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": tag, "msg": msg});
     } else {
-      if (!kReleaseMode) {
+      // if (!kReleaseMode) {
         print(msg);
-      }
+      // }
     }
   }
 
@@ -54,9 +54,9 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": tag, "msg": msg});
     } else {
-      if (!kReleaseMode) {
+      // if (!kReleaseMode) {
         print(msg);
-      }
+      // }
     }
   }
 
