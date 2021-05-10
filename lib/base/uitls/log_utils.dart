@@ -1,21 +1,19 @@
-import 'package:flutter/material.dart';
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 11:09:43
 /// FilePath: /mrd_flutter_framworks/lib/base/uitls/log_utils.dart
 /// Description:
 ///
-
 import 'package:mrd_flutter_framworks/base/uitls/custom_trace.dart';
 
 import '../../mrd_flutter_framworks.dart';
 
-CustomTrace _getCustomTrace( bool isCallSuper){
-return CustomTrace(StackTrace.current,type:isCallSuper?CustomTraceType.supercaller:CustomTraceType.callerFunction);
+CustomTrace _getCustomTrace(bool isCallSuper) {
+  return CustomTrace(StackTrace.current, type: isCallSuper ? CustomTraceType.supercaller : CustomTraceType.callerFunction);
 }
 
 /// Prints a string representation of the object to the console.
-void logI(message, {bool needcallInfo = true,bool isCallSuper = false}) {
+void logI(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.i("===========京驿货车Info日志开始=================");
   if (needcallInfo) {
     CustomTrace programInfo = _getCustomTrace(isCallSuper);
@@ -27,10 +25,10 @@ void logI(message, {bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.i("===========京驿货车Info日志结束=================");
 }
 
-void logD(message,  {bool needcallInfo = true,bool isCallSuper = false}) {
+void logD(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.d("===========京驿货车Debug日志开始=================");
   if (needcallInfo) {
-     CustomTrace programInfo = _getCustomTrace(isCallSuper);
+    CustomTrace programInfo = _getCustomTrace(isCallSuper);
     JPatLogUtils.d("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.d("行号：${programInfo.lineNumber}");
   }
@@ -38,10 +36,10 @@ void logD(message,  {bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.d("===========京驿货车Debug日志结束=================");
 }
 
-void logV(message, {bool needcallInfo = true,bool isCallSuper = false}) {
+void logV(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.v("===========京驿货车Verbose日志开始=================");
   if (needcallInfo) {
-     CustomTrace programInfo = _getCustomTrace(isCallSuper);
+    CustomTrace programInfo = _getCustomTrace(isCallSuper);
     JPatLogUtils.v("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.v("行号：${programInfo.lineNumber}");
   }
@@ -49,10 +47,10 @@ void logV(message, {bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.v("===========京驿货车Verbose日志结束=================");
 }
 
-void logW(message,{bool needcallInfo = true,bool isCallSuper = false}) {
+void logW(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.w("===========京驿货车Warn日志开始=================");
   if (needcallInfo) {
-     CustomTrace programInfo = _getCustomTrace(isCallSuper);
+    CustomTrace programInfo = _getCustomTrace(isCallSuper);
     JPatLogUtils.w("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.w("行号：${programInfo.lineNumber}");
   }
@@ -60,10 +58,10 @@ void logW(message,{bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.w("===========京驿货车Warn日志结束=================");
 }
 
-void logE(message, {bool needcallInfo = true,bool isCallSuper = false}) {
+void logE(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.e("===========京驿货车Error日志开始=================");
   if (needcallInfo) {
-     CustomTrace programInfo = _getCustomTrace(isCallSuper);
+    CustomTrace programInfo = _getCustomTrace(isCallSuper);
     JPatLogUtils.e("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.e("行号：${programInfo.lineNumber}");
   }
@@ -71,11 +69,11 @@ void logE(message, {bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.e("===========京驿货车Error日志结束=================");
 }
 
-void logDs(List<Object> messages, {bool needcallInfo = true,bool isCallSuper = false}) {
+void logDs(List<Object> messages, {bool needcallInfo = true, bool isCallSuper = false}) {
   if (messages != null) {
     JPatLogUtils.d("===========京驿货车Debug数组日志开始=================");
     if (needcallInfo) {
-       CustomTrace programInfo = _getCustomTrace(isCallSuper);
+      CustomTrace programInfo = _getCustomTrace(isCallSuper);
       JPatLogUtils.d("调用者：${programInfo.callerFunctionName}");
       JPatLogUtils.d("行号：${programInfo.lineNumber}");
     }

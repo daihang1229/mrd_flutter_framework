@@ -2,7 +2,7 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
 /// FilePath: /mrd_flutter_framworks/lib/util/jpat_log_utils.dart
-/// Description: 
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
 
@@ -14,9 +14,7 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": tag, "msg": msg});
     } else {
-      // if (!kReleaseMode) {
-        print(msg);
-      // }
+      print(msg);
     }
   }
 
@@ -24,9 +22,7 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": tag, "msg": msg});
     } else {
-    //  if (!kReleaseMode) {
-        print(msg);
-      // }
+      print(msg);
     }
   }
 
@@ -34,9 +30,7 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": tag, "msg": msg});
     } else {
-      // if (!kReleaseMode) {
-        print(msg);
-      // }
+      print(msg);
     }
   }
 
@@ -44,9 +38,7 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": tag, "msg": msg});
     } else {
-      // if (!kReleaseMode) {
-        print(msg);
-      // }
+      print(msg);
     }
   }
 
@@ -54,9 +46,7 @@ class JPatLogUtils {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": tag, "msg": msg});
     } else {
-      // if (!kReleaseMode) {
-        print(msg);
-      // }
+      print(msg);
     }
   }
 
