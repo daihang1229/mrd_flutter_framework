@@ -109,7 +109,7 @@ mixin CommonChannel {
 
   static requestPermission() async {
     try {
-      logD('requestPermission 获取权限请求',isCallSuper:true);
+      // logD('requestPermission 获取权限请求',isCallSuper:true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
     } on PlatformException catch (e) {
       logE(e.message);
