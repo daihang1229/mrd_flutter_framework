@@ -21,7 +21,11 @@ class CustomTrace {
   // int columnNumber;
 
   CustomTrace(this.trace, {this.type = CustomTraceType.callerFunction}) {
-    _parseTrace();
+   try {
+     _parseTrace();
+   } catch (e) {
+     print(e.toString());
+   }
   }
 
   String _getFunctionNameFromFrame(String frame) {
