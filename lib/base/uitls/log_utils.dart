@@ -31,6 +31,7 @@ void logD(message,  {bool needcallInfo = true,bool isCallSuper = false}) {
   JPatLogUtils.d("===========京驿货车Debug日志开始=================");
   if (needcallInfo) {
      CustomTrace programInfo = _getCustomTrace(isCallSuper);
+      // print(programInfo.trace);
     JPatLogUtils.d("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.d("行号：${programInfo.lineNumber}");
   }
