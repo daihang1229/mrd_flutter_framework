@@ -5,6 +5,8 @@
 /// Description: 
 ///
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+GlobalKey<NavigatorState> comNavigatorKey = GlobalKey();
 class Config {
   static const DEBUG = !kReleaseMode;
 

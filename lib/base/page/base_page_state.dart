@@ -46,9 +46,9 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   void initState() {
     model = initModel();
     model.context = context;
-     String runtimeType = widget.runtimeType.toString();
-    logD("进入 $runtimeType",needcallInfo: false);
-     CommonChannel.trackBeginPage(this.runtimeType.toString());
+    String runtimeType = widget.runtimeType.toString();
+    logD("进入 $runtimeType", needcallInfo: false);
+    CommonChannel.trackBeginPage(this.runtimeType.toString());
     super.initState();
   }
 
@@ -71,8 +71,8 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @override
   void dispose() {
     String runtimeType = widget.runtimeType.toString();
-    logD('退出 $runtimeType ',needcallInfo: false);
-     CommonChannel.trackEndPage(this.runtimeType.toString());
+    logD('退出 $runtimeType ', needcallInfo: false);
+    CommonChannel.trackEndPage(this.runtimeType.toString());
     if (autoDisposeModel) model?.dispose();
     super.dispose();
   }
@@ -99,33 +99,34 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
         return Scaffold(
           appBar: showAppBar ? createAppBar() : null,
           resizeToAvoidBottomInset: false,
-          backgroundColor: Colours.bg_fff6f6f6,
-          body: Selector<T, PageState>(
-            selector: (context, model) {
-              return model.pageState;
-            },
-            child: createNotUpdateChild(context) ?? Container(),
-            builder: (context, state, parent) {
-              assert(() {
-                logD("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}");
-                return true;
-              }());
-              if (model.isSuccess)
-                return autoDissmisskeyBoard
-                    ? KeyboardDestroyer(
-                        child: createBodyWidget(createNotUpdateChild(context)),
-                      )
-                    : createBodyWidget(createNotUpdateChild(context));
-              if (model.isEmpty) return createEmptyWidget();
-              if (model.isError) return createErrorWidget();
-              if (model.isLoading) return createLoadingWidget();
-              if (model.isErrorUnNetWork) return createErrorNoNetWidget();
-              return Container();
-            },
+          backgroundColor: Colours.bg_white,
+          body: Container(
+            color: Colours.bg_fff6f6f6,
+            child: Selector<T, PageState>(
+              selector: (context, model) {
+                return model.pageState;
+              },
+              child: createNotUpdateChild(context) ?? Container(),
+              builder: (context, state, parent) {
+                assert(() {
+                  logD("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}");
+                  return true;
+                }());
+                if (model.isSuccess)
+                  return autoDissmisskeyBoard
+                      ? KeyboardDestroyer(
+                          child: createBodyWidget(createNotUpdateChild(context)),
+                        )
+                      : createBodyWidget(createNotUpdateChild(context));
+                if (model.isEmpty) return createEmptyWidget();
+                if (model.isError) return createErrorWidget();
+                if (model.isLoading) return createLoadingWidget();
+                if (model.isErrorUnNetWork) return createErrorNoNetWidget();
+                return Container();
+              },
+            ),
           ),
-          bottomNavigationBar: SafeArea(
-            child: showBottomBar ? createBottomBar() : SizedBox.shrink(),
-          ),
+          bottomNavigationBar: SafeArea(child: showBottomBar ? createBottomBar() : SizedBox.shrink()) ,
         );
       }),
     );
@@ -133,7 +134,11 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
 
   @protected
   Widget createAppBar() {
-    return createCommonTitleCenterAppBar(getTitle(),bgImagePackage:'mrd_flutter_framworks');
+    return createCommonTitleCenterAppBar(getTitle(), 
+    onBack: (){
+      NavigatorUtil.pop(context);
+    },
+    bgImagePackage: 'mrd_flutter_framworks');
   }
 
   double getBottomPadding() {
@@ -159,7 +164,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   Widget createEmptyWidget() {
     return BaseErrorContentWidget(
       model.initLoadData,
-      message: StringUtils.checkStringEmpty(model.errorMessage).isEmpty?'暂无数据':model.errorMessage,
+      message: StringUtils.checkStringEmpty(model.errorMessage).isEmpty ? '暂无数据' : model.errorMessage,
       operateName: '点击刷新',
       onOperateTap: model.initLoadData,
       icon: JDConstants.frame_no_data_image_path,

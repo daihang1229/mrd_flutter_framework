@@ -11,11 +11,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart' as LIFECYCLE;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
-
+import 'package:mrd_flutter_framworks/base/config.dart';
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
@@ -24,6 +23,7 @@ class MyApp extends StatelessWidget {
     return FLUTTER_SCREENUTIL.ScreenUtilInit(
       designSize: Size(375, 812), //按照
       child: MaterialApp(
+        navigatorKey: comNavigatorKey,
         //调用BotToastInit
         builder: BotToastInit(),
         //注册路由观察者

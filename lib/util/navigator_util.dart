@@ -37,4 +37,17 @@ class NavigatorUtil {
   static void popUntilToMain(BuildContext context) {
      popUntilToSpecifyPage(context, "/");
   }
+  
+//pop 
+  static pop(BuildContext context,{Object obj}) async{
+    if(context == null)return;
+    var navigatorState = Navigator.of(context);
+    if(navigatorState == null) return;
+    logD("pop  ${navigatorState.canPop()}",needcallInfo: false);
+    if(navigatorState.canPop()){
+      navigatorState.pop(obj);
+    }else{
+//      ConfigChannel.goBack();
+    }
+  }
 }

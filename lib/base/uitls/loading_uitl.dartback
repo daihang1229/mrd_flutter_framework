@@ -1,0 +1,77 @@
+// import 'dart:async';
+// import 'dart:math' as math;
+// import 'package:flutter/material.dart';
+// import 'package:mrd_flutter_framworks/base/config.dart';
+// import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+// import 'log_utils.dart';
+
+
+// bool _showing = false;
+// dismissLoadingDialog({BuildContext context}){
+//   if(!_showing) return;
+//   try{
+//     var curContext = context?? comNavigatorKey.currentContext;
+//     if(curContext == null) return;
+//     NavigatorUtil.pop(curContext);
+//   }catch (e){
+//     logE("dismissLoadingDialog  $dismissLoadingDialog");
+//   }
+
+// }
+
+// Future<Null> showLoadingDialog({BuildContext context,String text = '加载中...', bool isCancel = false}) {
+//   try{
+//     if(_showing) return null;
+//     _showing = true;
+//     var curContext = context?? comNavigatorKey.currentContext;
+//     if(curContext == null) return null;
+//     return showDialog(
+//         context: curContext,
+//         barrierDismissible: false,
+//         barrierColor:Color(0x01FFFFFF),
+//         builder: (BuildContext context) {
+//           return new Material(
+//               color: Colors.transparent,
+//               child: WillPopScope(
+//                 onWillPop: () => new Future.value(isCancel),
+//                 child: Center(
+//                   child: new Container(
+//                     width: 100.0,
+//                     height: 100.0,
+//                     padding: new EdgeInsets.all(8.0),
+//                     decoration: new BoxDecoration(
+//                       color: Color(0x83000000),
+//                       borderRadius: BorderRadius.all(Radius.circular(4.0)),
+//                     ),
+//                     child: new Column(
+//                       mainAxisAlignment: MainAxisAlignment.center,
+//                       children: <Widget>[
+//                         Container(
+//                           child:CircularProgressIndicator(
+//                 backgroundColor: Colors.redAccent[100],
+//                 valueColor: AlwaysStoppedAnimation<Color>(Colors.red[100]),
+//               ),
+//                         ),
+//                         new Container(height: 10.0),
+//                         new Container(
+//                             child: new Text(
+//                                 text,
+//                                 maxLines: 1,
+//                                 style: TextStyle(
+//                                     color: Colors.white,
+//                                     fontSize: 16))),
+//                       ],
+//                     ),
+//                   ),
+//                 ),
+//               ));
+//         }).then((value) {
+//       _showing = false;
+//     });
+//   }catch(e){
+//     logE("showLoadingDialog  $dismissLoadingDialog");
+//     return null;
+//   }
+
+// }
+
