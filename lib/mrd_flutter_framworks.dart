@@ -2,7 +2,7 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
-/// Description: 
+/// Description:
 ///
 ///
 /// Author: liyanjun43@jd.com
@@ -21,11 +21,11 @@ import 'dart:math' as math;
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
+import 'package:bot_toast/bot_toast.dart';
 import 'package:event_bus/event_bus.dart';
 import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' as material;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -33,13 +33,11 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart' as PullToRefresh;
 import 'package:rxdart/rxdart.dart';
-import 'package:bot_toast/bot_toast.dart';
-import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
@@ -55,13 +53,13 @@ part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
 
 part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 
+part 'package:mrd_flutter_framworks/common/extension_compat.dart';
+
 part 'package:mrd_flutter_framworks/constant/base_config.dart';
 
 part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
 
 part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
-
-part 'package:mrd_flutter_framworks/common/extension_compat.dart';
 
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 
@@ -103,8 +101,6 @@ part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 
 /**widget*/
-
-
 part 'package:mrd_flutter_framworks/widget/common_divider.dart';
 
 part 'package:mrd_flutter_framworks/widget/common_widgets.dart';

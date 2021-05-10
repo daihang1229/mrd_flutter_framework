@@ -17,7 +17,6 @@ void logI(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.i("===========京驿货车Info日志开始=================");
   if (needcallInfo) {
     CustomTrace programInfo = _getCustomTrace(isCallSuper);
-    // print(programInfo.trace);
     JPatLogUtils.i("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.i("行号：${programInfo.lineNumber}");
   }
@@ -28,8 +27,7 @@ void logI(message, {bool needcallInfo = true, bool isCallSuper = false}) {
 void logD(message, {bool needcallInfo = true, bool isCallSuper = false}) {
   JPatLogUtils.d("===========京驿货车Debug日志开始=================");
   if (needcallInfo) {
-     CustomTrace programInfo = _getCustomTrace(isCallSuper);
-      // print(programInfo.trace);
+    CustomTrace programInfo = _getCustomTrace(isCallSuper);
     JPatLogUtils.d("调用者：${programInfo.callerFunctionName}");
     JPatLogUtils.d("行号：${programInfo.lineNumber}");
   }
