@@ -23,7 +23,9 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
               //  TimesTools.test('测试有栈点击3000次', () {
                 // for (var i = 0; i < 3000; i++) {
                  
-                  logI('测试有栈点击');
+                  logD('测试有栈点击');
+                  testlog();
+                  print('结尾');
                 // }
               // });
             },
@@ -50,6 +52,10 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
         //     )),
       ],
     );
+  }
+
+  testlog(){
+    logD('测试哈哈哈',needcallInfo: true);
   }
 
   @override

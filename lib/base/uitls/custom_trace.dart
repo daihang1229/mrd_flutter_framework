@@ -1,3 +1,5 @@
+import '../../mrd_flutter_framworks.dart';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-08 10:24:29
@@ -17,11 +19,15 @@ class CustomTrace {
   // String fileName;
   // String functionName;
   String callerFunctionName;
-  int lineNumber;
+  String lineNumber;
   // int columnNumber;
 
   CustomTrace(this.trace, {this.type = CustomTraceType.callerFunction}) {
-    _parseTrace();
+   try {
+     _parseTrace();
+   } catch (e) {
+      JPatLogUtils.e("CustomTrace初始化出错：${e.toString()}");
+   }
   }
 
   String _getFunctionNameFromFrame(String frame) {
@@ -57,29 +63,26 @@ class CustomTrace {
 
     if (this.type == CustomTraceType.callerFunction) {
       /* The second frame is the caller function */
-      this.callerFunctionName = _getFunctionNameFromFrame(frames[2]);
-
+        var traceString = frames.length>2?frames[2]:':';
+      this.callerFunctionName = _getFunctionNameFromFrame(traceString);
       /* The first frame has all the information we need */
-      var traceString = frames[2];
-
+    
       /* Search through the string and find the index of the file name by looking for the '.dart' regex */
       var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
-
-      var fileInfo = traceString.substring(indexOfFileName);
-
+      var fileInfo = traceString.substring(indexOfFileName).replaceAll(')', '');
       var listOfInfos = fileInfo.split(":");
       // this.fileName = listOfInfos[0];
-      this.lineNumber = int.parse(listOfInfos[1]);
+      this.lineNumber =  listOfInfos[1];
       // var columnStr = listOfInfos[2];
       // columnStr = columnStr.replaceFirst(")", "");
       // this.columnNumber = int.parse(columnStr);
     } else {
-      this.callerFunctionName = _getFunctionNameFromFrame(frames[3]);
-      var traceString = frames[3];
+      var traceString =  frames.length>3?frames[3]:':';
+      this.callerFunctionName = _getFunctionNameFromFrame(traceString);
       var indexOfFileName = traceString.indexOf(RegExp(r'[A-Za-z]+.dart'));
-      var fileInfo = traceString.substring(indexOfFileName);
+      var fileInfo = traceString.substring(indexOfFileName).replaceAll(')', '');
       var listOfInfos = fileInfo.split(":");
-      this.lineNumber = int.parse(listOfInfos[1]);
+      this.lineNumber = listOfInfos[1];
     // }
   }
 }
