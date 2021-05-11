@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/lib/util/navigator_util.dart
+/// Description: 
+///
 part of jd.mrd_flutter_frameworks;
 ///https://juejin.im/post/5be2d6546fb9a049be5cf6d5
 class NavigatorUtil {
@@ -47,7 +53,8 @@ class NavigatorUtil {
     if(navigatorState.canPop()){
       navigatorState.pop(obj);
     }else{
-//      ConfigChannel.goBack();
+      logD("pop 不能canPop",needcallInfo: false);
+      //
     }
   }
 }
