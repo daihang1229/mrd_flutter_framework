@@ -1,9 +1,3 @@
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2021-05-06 09:18:01
-/// FilePath: /mrd_flutter_framworks/lib/bloc/bloc_provider.dart
-/// Description: 
-///
 part of jd.mrd_flutter_frameworks;
 
 abstract class AbstractBaseBloc {
@@ -16,23 +10,34 @@ abstract class AbstractBaseBloc {
   void dispose();
 }
 
-
+///
+/// Author: liyanjun43
+/// description: 实现下拉刷新替换的某一页接口数据
+/// 使用方法 [with AbstractBaseBlocMix<T>]
+/// 点击某一item的时候要执行 [clickPageWithIndex(index)] 记录点击的行，系统自动计算点击的是那一页
+/// 接口返回的时候要使用[dealCurrentPage(resultList,responseList)] 自动处理替换数据，
+/// 外部调用第一页不要做[resultList.clear()]操作，[dealCurrentPage]里已经做了，否则会影响结果
+///
 mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
   int currentPage;
   int pageSize = 15;
   int totalPage;
   int replacePage = -1; //要替换的某一页
 
+//刷新某一页
   Future onreloadCurrentPage({dynamic params}) {
     return getData(params: params, page: replacePage);
   }
 
+//点击某一行的时候要传入参数
   void clickPageWithIndex(int index) {
-    debugPrint('点击的行数==$index');
+    logD('点击的行数==$index');
     replacePage = (index / pageSize).floor() + 1;
-    debugPrint('点击的页数==$replacePage');
+    logD('点击的页数==$replacePage');
   }
 
+///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据
+///最终[resultList]是给用户用的
   void dealCurrentPage(List<T> resultList, List<T> responseList) {
     if (resultList == null) {
       resultList = List();
