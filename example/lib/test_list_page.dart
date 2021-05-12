@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
 import 'package:bot_toast/bot_toast.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 class TestListPage extends BasePage {
   TestListPage({queryParams}) : super(params: queryParams);
 
@@ -91,10 +92,7 @@ class _TestListPageState extends BasePageState<TestListPage, TestListPageVM> {
 class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
   int time = 0;
   @override
-  Future<List<ListModel>> loadData({int pageNum}) async {
-    //  await Future.delayed(Duration(seconds: 1));
-    // return time ==0? mockData(15):mockData(5);
-
+  Future<dynamic> loadData({int pageNum}) async {
     Completer<List<ListModel>> completer = Completer<List<ListModel>>();
     Future<List<ListModel>> future = completer.future;
     Future.delayed(Duration(seconds: 1), () {
@@ -104,6 +102,7 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
 
     return future;
   }
+
 
   List<ListModel> mockData(int length) {
     List<ListModel> dataList = [];
@@ -117,7 +116,6 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
   }
 }
 
-//城配正向
 class ListModel {
   get groupNum {
     return "20";

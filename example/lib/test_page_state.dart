@@ -6,7 +6,7 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
-
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 class TestPage extends BasePage {
   TestPage({queryParams}) : super(params: queryParams);
   @override
@@ -26,6 +26,7 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
                   logD('测试有栈点击');
                   testlog();
                   print('结尾');
+                  NavigatorUtil.pop(context,obj:true);
                 // }
               // });
             },

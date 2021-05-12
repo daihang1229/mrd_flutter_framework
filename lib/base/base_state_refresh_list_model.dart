@@ -39,7 +39,6 @@ mixin RefreshWithCommon {
     pageSize = size;
   }
 
-  @protected
   //点击某一行的时候要传入参数
   void clickPageWithIndex(int index) {
     logD('点击的行数==$index');
@@ -78,6 +77,13 @@ mixin RefreshWithCommon {
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> with RefreshWithCommon {
   bool isRefresh = true;
+
+  /// 第一次进入页面loading skeleton
+  initLoadData() async {
+    super.initLoadData();
+    setLoading();
+    refresh(init: true);
+  }
 
   /// 下拉刷新
   ///
@@ -163,7 +169,7 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
   }
 
   /// 替换某一页
-  onreloadReplacePage()async {
+  onreloadReplacePage() async {
     try {
       loadData(pageNum: replacePage);
     } catch (e, s) {
@@ -179,25 +185,25 @@ abstract class ViewStateRefreshListModel<T> extends BaseStatePagingListModel<T> 
   ///替换页面的时候的刷新
   updateReplacePage(data, {bool error = false, String errorMessage}) {
     if (!isDisposed) {
-    try {
-      if (data.isEmpty) {
-        if (!error)
-          ToastUtils.openToast(errorMessage);
-      } else {
-        onCompleted(data);
-        dealReplacePage(mList, data);
-        notifyListeners();
+      try {
+        if (data.isEmpty) {
+          if (!error) ToastUtils.openToast(errorMessage);
+        } else {
+          onCompleted(data);
+          dealReplacePage(mList, data);
+          notifyListeners();
+        }
+        return data;
+      } catch (e, s) {
+        assert(() {
+          print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
+          return true;
+        }());
+        return null;
       }
-      return data;
-    } catch (e, s) {
-      assert(() {
-        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! error ViewStateRefreshListModel     e = $e   s = $s");
-        return true;
-      }());
-      return null;
-    }
     }
   }
+
   /// 上拉加载更多
   _updateMorePage(data, {bool error = false}) {
     try {
@@ -330,14 +336,12 @@ abstract class BaseStateFutureRefreshListModel<T> extends BaseStateListModel<T> 
         return null;
       }
       if (data.runtimeType == String) {
-     
         String errorMessage = data;
         ToastUtils.openToast(errorMessage);
         return null;
       }
       List<T> list = data;
       if (list.isEmpty) {
-      
         String errorMessage = '暂无数据';
         ToastUtils.openToast(errorMessage);
         return list;

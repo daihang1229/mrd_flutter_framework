@@ -6,7 +6,8 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
-
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 class TestList1Page extends BasePage {
   TestList1Page({queryParams}) : super(params: queryParams);
 
@@ -20,10 +21,19 @@ class _TestList1PageState extends BasePageState<TestList1Page, TestList1PageVM> 
     return ComSmartListWithConsumer<TestList1PageVM>(
         model: model,
         itemBuilder: (context, index) {
-          return Container(
+          return InkWell(
+            onTap: (){
+              model.clickPageWithIndex(index);
+              
+              NavigatorUtil.pushPage(context, TestPage()).then((value){
+                if(value == true) model.onreloadReplacePage();
+              });
+            },
+            child: Container(
             height: 100,
             color: Colors.yellow,
             child: Text("$index---${model.mList[index].groupNum}"),
+          ),
           );
           // return SCHomeForwardItemWidget(
           //   model: model.mList[index],
@@ -63,7 +73,6 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
 
   @override
   loadData({int pageNum})async  {
-    if(pageNum == 0) setLoading();
       return  Future.delayed(Duration(seconds: 1),(){
           mockData(15);
       });
@@ -72,7 +81,6 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
   
 }
 
-//城配正向
 class ListModel {
   get groupNum {
     return "20";
