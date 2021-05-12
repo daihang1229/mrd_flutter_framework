@@ -41,9 +41,9 @@ mixin RefreshWithCommon {
 
   //点击某一行的时候要传入参数
   void clickPageWithIndex(int index) {
-    logD('点击的行数==$index');
+    logD('RefreshWithCommon 点击的行数==$index',needcallInfo: false);
     _replacePage = (index / pageSize).floor() + 1;
-    logD('点击的页数==$replacePage');
+    logD('RefreshWithCommon 点击的页数==$replacePage',needcallInfo: false);
   }
 
   ///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据

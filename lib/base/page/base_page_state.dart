@@ -82,7 +82,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
     // ScreenUtil.getInstance().init(context);
     super.build(context);
     assert(() {
-      logD("${widget.runtimeType.toString()}  BasePageState  调用了build");
+      logD("${widget.runtimeType.toString()}  BasePageState  调用了build",needcallInfo: false);
       return true;
     }());
     return dealAndroidBack ? WillPopScope(child: _buildContentWidget(), onWillPop: dealAndroidBackAction) : _buildContentWidget();
@@ -109,7 +109,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
               child: createNotUpdateChild(context) ?? Container(),
               builder: (context, state, parent) {
                 assert(() {
-                  logD("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}");
+                  logD("${widget.runtimeType.toString()} BasePageState  Selector -> builder  ${model.pageState}",needcallInfo: false);;
                   return true;
                 }());
                 if (model.isSuccess)
@@ -235,7 +235,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void onDestroy() {
     assert(() {
-      logD('${this.runtimeType.toString()} --> onDestroy()');
+      logD('${this.runtimeType.toString()} --> onDestroy()',needcallInfo: false);;
       return true;
     }());
     model.onDestroy();
@@ -245,7 +245,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void firstFrameCallback() {
     assert(() {
-      logD("${runtimeType.toString()} -> firstFrameCallback");
+      logD("${runtimeType.toString()} -> firstFrameCallback",needcallInfo: false);
       return true;
     }());
   }
@@ -254,7 +254,7 @@ abstract class BasePageState<W extends BasePage, T extends BaseStateModel> exten
   @protected
   void dealAndroidBackAction() {
     assert(() {
-      logD("${runtimeType.toString()} -> dealAndroidBackAction");
+      logD("${runtimeType.toString()} -> dealAndroidBackAction",needcallInfo: false);
       return true;
     }());
   }

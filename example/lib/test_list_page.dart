@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 class TestListPage extends BasePage {
   TestListPage({queryParams}) : super(params: queryParams);
 
@@ -25,10 +26,18 @@ class _TestListPageState extends BasePageState<TestListPage, TestListPageVM> {
         model: model,
         showBtnRefresh: true,
         itemBuilder: (context, index) {
-          return Container(
+          return InkWell(
+            onTap: (){
+              model.clickPageWithIndex(index);//点击记录某一行
+              NavigatorUtil.pushPage(context, TestPage()).then((value){
+                if(value == true) model.onreloadReplacePage();//刷新某一页
+              });
+            },
+            child: Container(
             height: 100,
             color: Colors.yellow,
             child: Text("$index---${model.mList[index].groupNum}"),
+          ),
           );
           // return SCHomeForwardItemWidget(
           //   model: model.mList[index],
@@ -93,6 +102,7 @@ class TestListPageVM extends BaseStateFutureRefreshListModel<ListModel> {
   int time = 0;
   @override
   Future<dynamic> loadData({int pageNum}) async {
+    print('pageNum===$pageNum');
     Completer<List<ListModel>> completer = Completer<List<ListModel>>();
     Future<List<ListModel>> future = completer.future;
     Future.delayed(Duration(seconds: 1), () {

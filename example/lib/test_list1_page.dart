@@ -23,10 +23,9 @@ class _TestList1PageState extends BasePageState<TestList1Page, TestList1PageVM> 
         itemBuilder: (context, index) {
           return InkWell(
             onTap: (){
-              model.clickPageWithIndex(index);
-              
+              model.clickPageWithIndex(index);//点击记录某一行
               NavigatorUtil.pushPage(context, TestPage()).then((value){
-                if(value == true) model.onreloadReplacePage();
+                if(value == true) model.onreloadReplacePage();//刷新某一页
               });
             },
             child: Container(
@@ -73,6 +72,7 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
 
   @override
   loadData({int pageNum})async  {
+    print('page:$pageNum');
       return  Future.delayed(Duration(seconds: 1),(){
           mockData(15);
       });
