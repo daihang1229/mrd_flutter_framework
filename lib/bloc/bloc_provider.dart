@@ -28,6 +28,10 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
     if (resultList == null) {
       resultList = List();
     }
+    if (replacePage == -1) {
+      resultList.addAll(responseList);
+      return;
+    }
     int relpacePageSize = replacePage * pageSize;
     if (resultList.length >= relpacePageSize) {
       //替换中间页面
@@ -39,6 +43,7 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
       }
       resultList.addAll(responseList);
     }
+    replacePage = -1;
   }
 }
 
