@@ -10,34 +10,35 @@ abstract class AbstractBaseBloc {
   void dispose();
 }
 
-mixin AbstractBaseBlocMix<T> on AbstractBaseBloc{
-  
+mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
   int currentPage;
   int pageSize = 15;
   int totalPage;
-  
+  int replacePage = -1; //要替换的某一页
 
-  Future onreloadCurrentPage({dynamic params}){
-   return getData(params: params,page:currentPage); 
+  Future onreloadCurrentPage({dynamic params}) {
+    return getData(params: params, page: replacePage);
   }
 
-  void dealCurrentPage(List<T> resultList,List<T> responseList){
-     if (currentPage == 1) {
-        resultList.addAll(responseList);
-      }else {
-        int relpacePageSize = currentPage *pageSize;
-        if(resultList.length>=relpacePageSize){
-          //替换中间页面
-          resultList.replaceRange(relpacePageSize-pageSize,relpacePageSize-1, responseList);
-        }else{
-          // 此时再判断当前页面是否是新的一页还是最后一页，最后一页要删除之前最后一页的数据
-          if(resultList.length/pageSize.ceil() == currentPage){
-            resultList.removeRange(relpacePageSize-pageSize, resultList.length-1);
-          } 
-          resultList.addAll(responseList);
-        }
+  void clickPageWithIndex(int index) {
+    replacePage = (index / pageSize).ceil();
+  }
 
+  void dealCurrentPage(List<T> resultList, List<T> responseList) {
+    if (resultList == null) {
+      resultList = List();
+    }
+    int relpacePageSize = replacePage * pageSize;
+    if (resultList.length >= relpacePageSize) {
+      //替换中间页面
+      resultList.replaceRange(relpacePageSize - pageSize, relpacePageSize - 1, responseList);
+    } else {
+      // 此时再判断当前页面是否是新的一页还是最后一页，最后一页要删除之前最后一页的数据
+      if (resultList.length / pageSize.ceil() == replacePage) {
+        resultList.removeRange(relpacePageSize - pageSize, resultList.length - 1);
       }
+      resultList.addAll(responseList);
+    }
   }
 }
 
@@ -58,8 +59,7 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
 
   static T of<T extends AbstractBaseBloc>(BuildContext context) {
     final type = _typeOf<_BlocProviderInheritedWidget<T>>();
-    _BlocProviderInheritedWidget<T> inheritedWidget =
-        context.ancestorInheritedElementForWidgetOfExactType(type)?.widget;
+    _BlocProviderInheritedWidget<T> inheritedWidget = context.ancestorInheritedElementForWidgetOfExactType(type)?.widget;
     return inheritedWidget?.bloc;
   }
 
