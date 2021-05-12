@@ -58,9 +58,8 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
     time == 0 ? time = 1 : time = 0;
 
     updatePage(dataList);
-   
-   
   }
+
 
   @override
   loadData({int pageNum})async  {
@@ -68,9 +67,9 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
       return  Future.delayed(Duration(seconds: 1),(){
           mockData(15);
       });
-   
-   
   }
+  
+  
 }
 
 //城配正向
