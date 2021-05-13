@@ -1,15 +1,23 @@
-part of jd.jpat_flutter_framworks;
+import 'package:flutter/material.dart';
+
+import '../../mrd_flutter_framworks.dart';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-04-23 18:07:30
-/// FilePath: /jpat_flutter_framworks/lib/extention/jpat_string_extentinon.dart
+/// FilePath: /mrd_flutter_framworks/lib/base/extention/mrd_string_extentinon.dart
 /// Description: 
 ///
 
 
-extension JPatStringExtension on String {
+extension MrdStringExtension on String {
   /// 是否为空白字符串
-  String get getNotNull =>  JaptStringUtils.checkStringEmpty(this);
+  String get getNotNull{
+     if (this == null || this == 'null') {
+      return '';
+    }
+    return this;
+  }
 
 
   /// 计算一段特定样式的文本段落的尺寸
