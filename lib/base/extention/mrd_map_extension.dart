@@ -17,7 +17,7 @@ extension MrdMapExtension on Map {
   } 
 
   dynamic getSafekey({@required Object key,@required dynamic defalutValue}){
-    Map r = this.getNotNull;
+    Map r = this??this.getNotNull;
     if(this.containsKey(key)) return r[key];
     return defalutValue;
   }

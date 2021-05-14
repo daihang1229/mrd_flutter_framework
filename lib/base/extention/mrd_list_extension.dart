@@ -17,7 +17,7 @@ extension MrdListExtension on List {
 
 
   dynamic operator [](int index) {
-    List temp = this.getNotNull;
+    List temp =  this ??this.getNotNull;
     if (index >= 0 && index < temp.length) return temp.indexOf(index);
     return null;
   }
