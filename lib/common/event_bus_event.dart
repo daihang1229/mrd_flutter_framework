@@ -109,8 +109,13 @@ class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
   DriverAppNativeToFlutterEvent({String id, EventSinkBean data}) : super(id, data);
 }
 
-///找货标题显示与隐藏
+///招投记录标题显示与隐藏
 class RecommendGoodsListTopShowStateEvent extends EventBusEvent<dynamic> {
   static bool titleOffStage = false;
   RecommendGoodsListTopShowStateEvent({String id, dynamic data}) : super(id, data);
+}
+
+/// 全国货源提货距离、招投记录全部的弹窗是否展示
+class UpdateMeunDialogShowInfoListEvent extends EventBusEvent<dynamic> {
+  UpdateMeunDialogShowInfoListEvent({String id, dynamic data}) : super(id, data);
 }
