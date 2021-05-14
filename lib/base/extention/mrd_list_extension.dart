@@ -21,6 +21,6 @@ extension MrdListExtension on List {
   dynamic getSafeIndex({@required int index,@required dynamic defalutValue}){
     List temp =  this ??this.getNotNull;
     if (index >= 0 && index < temp.length) return temp[index];
-    return this[index]??defalutValue;
+    return defalutValue;
   }
 }
