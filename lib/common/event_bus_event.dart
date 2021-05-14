@@ -116,6 +116,6 @@ class RecommendGoodsListTopShowStateEvent extends EventBusEvent<dynamic> {
 }
 
 /// 全国货源提货距离、招投记录全部的弹窗是否展示
-class UpdateMeunDialogShowInfoListEvent extends EventBusEvent<dynamic> {
-  UpdateMeunDialogShowInfoListEvent({String id, dynamic data}) : super(id, data);
+class UpdateMeunDialogShowStateEvent extends EventBusEvent<dynamic> {
+  UpdateMeunDialogShowStateEvent({String id, dynamic data}) : super(id, data);
 }
