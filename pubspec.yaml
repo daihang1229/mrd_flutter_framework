@@ -103,6 +103,7 @@ dependencies:
   merge_images: 1.0.3
   #音频播放 https://pub.flutter-io.cn/packages/audioplayers
   audioplayers: 0.17.0
+  #弹出各种widget  https://pub.flutter-io.cn/packages/bot_toast
   bot_toast: 3.0.5
   #水印  https://pub.flutter-io.cn/packages/image
   image: 2.1.19
@@ -113,7 +114,8 @@ dependencies:
   # 状态管理
   provider: 4.3.3 
   # 加载控件 https://pub.flutter-io.cn/packages/flutter_spinkit
-  flutter_spinkit: 3.1.0   
+  flutter_spinkit: 3.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
