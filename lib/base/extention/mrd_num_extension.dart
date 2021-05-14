@@ -8,7 +8,7 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 ///
 
 
-extension MrdNumUIExtension on num {
+extension MrdNumExtension on num {
   
   /// 是否为空白字符串
   num get getNotNull {
