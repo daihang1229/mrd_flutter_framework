@@ -2,48 +2,36 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-08 14:35:13
 /// FilePath: /mrd_flutter_framworks/lib/net/driverapp_builder.dart
-/// Description: 
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
-  DriverAppWLWgHttpBuilder(
-      {StartCall start,
-      Error error,
-      Success success,
-      Failure failure,
-      Complete complete,
-      WLWGError wlwgError})
-      : super(
-            wlwgError: wrapWlwgError(wlwgError),
-            start: start,
-            error: wrapError(error),
-            success: success,
-            failure: wrapFailure(failure)) {
+  DriverAppWLWgHttpBuilder({StartCall start, Error error, Success success, Failure failure, Complete complete, WLWGError wlwgError})
+      : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
-     .setCookie(
-            "ws_key=${CommonChannel.a2}")
+        .setCookie("ws_key=${CommonChannel.a2}")
         // .setCookie(
-            // "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
+        // "ws_key=${CommonChannel.a2};pin=${Uri.encodeFull(CommonChannel.pin)}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setNetworkType(CommonChannel.developModeType)
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true)
-        .mHttpParams.interceptors?.add(DriverAppLogInterceptor())
-        ;
+        .mHttpParams
+        .interceptors
+        ?.add(DriverAppLogInterceptor());
   }
 
   static Failure wrapFailure(Failure failure) {
-    if(failure == null){//兼容之前使用callback的方式
+    if (failure == null) {
+      //兼容之前使用callback的方式
       return null;
     }
     return (BaseResponse response) {
       if (failure != null) {
-        if (response.getResponseCode() == null &&
-            (response.getResponseMessage() == null ||
-                response.getResponseMessage() == "")) {
+        if (response.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
           //网关发生错误
           response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
         }
@@ -53,7 +41,8 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   static Error wrapError(Error error) {
-    if(error == null){//兼容之前使用callback的方式
+    if (error == null) {
+      //兼容之前使用callback的方式
       return null;
     }
     return (StringResponse response, String msg) {
@@ -76,8 +65,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(
-      HttpCallBack callBack) {
+  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(HttpCallBack callBack) {
     return super.setCallBack(DriverAppBaseHttpCallBack(callBack));
   }
 

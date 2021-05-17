@@ -67,4 +67,7 @@ class EventBusKey {
 
   //原生给flutter发消息接收后中转的key
   static final String driverappNativeToFlutter = 'driverappNativeToFlutter';
+
+  // 全国货源提货距离、招投记录全部的弹窗是否展示
+  static final String meunDialogShowState = 'meunDialogShowState';
 }
