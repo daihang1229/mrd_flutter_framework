@@ -833,7 +833,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } else {
             list.add(imagePath);
         }
-        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class).putStringArrayListExtra("IMAGE_PATH", list));
+        FeedbackSDK.launch(mActivity,list);
         result.success(true);
     }
 
