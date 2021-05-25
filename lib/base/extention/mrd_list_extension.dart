@@ -6,9 +6,9 @@ import 'package:flutter/cupertino.dart';
 /// FilePath: /mrd_flutter_framworks/lib/base/extention/mrd_list_extension.dart
 /// Description:
 ///
-extension MrdListExtension on List {
+extension MrdListExtension<T> on List<T> {
   /// 是否为空白字符串
-  List get getNotNull {
+  List<T> get getNotNull {
     if (this == null) {
       return [];
     }
@@ -18,7 +18,7 @@ extension MrdListExtension on List {
 
 
 
-  dynamic getSafeIndex({@required int index,@required dynamic defalutValue}){
+  T getSafeIndex({@required int index,@required T defalutValue}){
     List temp =  this ??this.getNotNull;
     if (index >= 0 && index < temp.length) return temp[index];
     return defalutValue;
