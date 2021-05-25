@@ -358,7 +358,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                     break;
                 case "openFeedback":
-                    openFeedbackPage(result);
+                    String path = call.argument("imagePath");
+                    openFeedbackPage(path, result);
                     break;
                 case "checkAppVersions":
                     JDUpgradeUtil.checkUpdate();
@@ -400,10 +401,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "shareToOtherApp":
                     //分享
                     //获取参数
-                    String imagePath = call.argument("imagePath");
+                    String image = call.argument("imagePath");
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("image/png");
-                    intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, imagePath == null ? "" : imagePath));
+                    intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, image == null ? "" : image));
                     mActivity.startActivity(Intent.createChooser(intent, "分享图片"));
                     result.success(true);
                     break;
@@ -825,8 +826,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
 
-    private void openFeedbackPage(Result result) {
-        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
+    private void openFeedbackPage(String imagePath, Result result) {
+        ArrayList<String> list = new ArrayList<>();
+        if (TextUtils.isEmpty(imagePath)) {
+            list = null;
+        } else {
+            list.add(imagePath);
+        }
+        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class).putStringArrayListExtra("IMAGE_PATH", list));
         result.success(true);
     }
 
