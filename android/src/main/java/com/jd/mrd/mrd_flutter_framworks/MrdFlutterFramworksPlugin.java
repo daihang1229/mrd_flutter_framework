@@ -1,10 +1,14 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
 import android.app.Activity;
+import android.content.ContentUris;
+import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
+import android.provider.MediaStore;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
@@ -24,7 +28,6 @@ import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-
 import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
@@ -394,12 +397,48 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) return;
                     requestPermission(result);
                     break;
+                case "shareToOtherApp":
+                    //分享
+                    //获取参数
+                    String imagePath = call.argument("imagePath");
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("image/png");
+                    intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, imagePath == null ? "" : imagePath));
+                    mActivity.startActivity(Intent.createChooser(intent, "分享图片"));
+                    result.success(true);
+                    break;
                 default:
                     result.notImplemented();
                     break;
             }
         }
 
+    }
+
+    /***
+     * 将指定路径的图片转uri
+     * @param context
+     * @param path ，指定图片(或文件)的路径
+     * @return
+     */
+    private Uri getMediaUriFromPath(Context context, String path) {
+        Uri mediaUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+        Cursor cursor = context.getContentResolver().query(mediaUri,
+                null,
+                MediaStore.Images.Media.DISPLAY_NAME + "= ?",
+                new String[]{path.substring(path.lastIndexOf("/") + 1)},
+                null);
+
+        Uri uri = null;
+        if (cursor == null) {
+            return null;
+        }
+        if (cursor.moveToFirst()) {
+            uri = ContentUris.withAppendedId(mediaUri,
+                    cursor.getLong(cursor.getColumnIndex(MediaStore.Images.Media._ID)));
+        }
+        cursor.close();
+        return uri;
     }
 
     private void speakStop(MethodCall call, Result result) {
