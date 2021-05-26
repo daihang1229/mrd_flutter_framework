@@ -21,8 +21,10 @@ void main() => runApp(MyApp());
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return  MaterialApp(
-      localizationsDelegates: [
+    return FLUTTER_SCREENUTIL.ScreenUtilInit(
+      designSize: Size(375, 812), //按照
+      child: MaterialApp(
+        localizationsDelegates: [
         GlobalCupertinoLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate
@@ -43,7 +45,7 @@ class MyApp extends StatelessWidget {
           accentColor: Colors.redAccent[100],
         ),
         // navigatorObservers: [routeObserver],
-      
+      ),
     );
   }
 }
@@ -85,9 +87,9 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
     initPlatformState();
-    // jdBaseFrame = new JDBaseFrame(this, () {});
-    // jdBaseFrame.showLoadingTranslucenceWidget();
-    // jdBaseFrame.showContentWidget();
+    jdBaseFrame = new JDBaseFrame(this, () {});
+    jdBaseFrame.showLoadingTranslucenceWidget();
+    jdBaseFrame.showContentWidget();
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
