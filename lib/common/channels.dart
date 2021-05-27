@@ -98,10 +98,10 @@ mixin CommonChannel {
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
-  static openFeedback() async {
+  static openFeedback({String imagePath = ''}) async {
     try {
       logD('打开意见反馈',isCallSuper:true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback");
+      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback",{'imagePath':imagePath});
     } on PlatformException catch (e) {
       logE(e.message);
     }

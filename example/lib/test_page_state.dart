@@ -19,22 +19,17 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
     return Column(
       children: [
         InkWell(
-            onTap: () {
-              //  TimesTools.test('测试有栈点击3000次', () {
-                // for (var i = 0; i < 3000; i++) {
-                 
+            onTap: () {     
                   logD('测试有栈点击');
                   testlog();
                   print('结尾');
                   NavigatorUtil.pop(context,obj:true);
-                // }
-              // });
             },
             child: Container(
               width: 100,
               height: 100,
               color: Colors.yellow,
-              child: Text('有堆栈'),
+              child: Text('测试内容'),
             )),
         // Container(height: 20),
         // InkWell(
@@ -78,9 +73,6 @@ class TestPageVM extends BaseStateModel {
     super.initLoadData();
     setLoading();
     await Future.delayed(Duration(seconds: 1));
-    // setError('1231');
-    // setEmpty();
-    // setNetError();
     setSuccess();
   }
 }

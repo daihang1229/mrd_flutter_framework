@@ -65,6 +65,13 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/permission_handler.git
       ref: master
+
+  # flutter_screenshot_callback: 0.0.5+6
+  flutter_screenshot_callback:
+    git:
+      url: https://coding.jd.com/driverapp_project/flutter_screenshot_callback.git
+      ref: master
+
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.3
   # https://pub.flutter-io.cn/packages/package_info

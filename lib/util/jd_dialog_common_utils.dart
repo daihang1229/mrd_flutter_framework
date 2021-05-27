@@ -18,6 +18,7 @@ class JDDialogCommonUtils {
     bool btn2EventFunctionWithContext = false,
     bool barrierDismissible = true,
   }) {
+    context = comNavigatorKey.currentContext;
     String _title = StringUtils.checkStringEmpty(title);
     String _content = StringUtils.checkStringEmpty(content);
     showDialog(

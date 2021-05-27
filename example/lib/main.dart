@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart' as LIFECYCLE;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
@@ -23,6 +24,11 @@ class MyApp extends StatelessWidget {
     return FLUTTER_SCREENUTIL.ScreenUtilInit(
       designSize: Size(375, 812), //按照
       child: MaterialApp(
+        localizationsDelegates: [
+        GlobalCupertinoLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate
+      ],
         navigatorKey: comNavigatorKey,
         //调用BotToastInit
         builder: BotToastInit(),
@@ -31,8 +37,8 @@ class MyApp extends StatelessWidget {
           const Locale('zh', 'CN'),
           const Locale('en', 'US'),
         ],
+        locale: const Locale('zh', 'CN'),
         navigatorObservers: [LIFECYCLE.routeObserver, BotToastNavigatorObserver()],
-
         home: MyHomePage(),
         theme: ThemeData(
           primaryColor: Colors.red[100],

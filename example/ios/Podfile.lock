@@ -39,8 +39,6 @@ PODS:
     - Flutter
   - vibration (1.7.3):
     - Flutter
-  - video_player (0.0.1):
-    - Flutter
   - webview_flutter (0.0.1):
     - Flutter
   - WechatOpenSDK (1.8.7.1)
@@ -62,7 +60,6 @@ DEPENDENCIES:
   - stone_flutter_code_scanner (from `.symlinks/plugins/stone_flutter_code_scanner/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - vibration (from `.symlinks/plugins/vibration/ios`)
-  - video_player (from `.symlinks/plugins/video_player/ios`)
   - webview_flutter (from `.symlinks/plugins/webview_flutter/ios`)
 
 SPEC REPOS:
@@ -106,8 +103,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/url_launcher/ios"
   vibration:
     :path: ".symlinks/plugins/vibration/ios"
-  video_player:
-    :path: ".symlinks/plugins/video_player/ios"
   webview_flutter:
     :path: ".symlinks/plugins/webview_flutter/ios"
 
@@ -131,7 +126,6 @@ SPEC CHECKSUMS:
   TZImagePickerController: f1e4ed5ca1ddfc7e48d20867ff6a5c1e41a4b579
   url_launcher: a1c0cc845906122c4784c542523d8cacbded5626
   vibration: b5a33e764c3f609a975b9dca73dce20fdde627dc
-  video_player: 9cc823b1d9da7e8427ee591e8438bfbcde500e6e
   webview_flutter: d2b4d6c66968ad042ad94cbb791f5b72b4678a96
   WechatOpenSDK: 6a4d1436c15b3b5fe2a0bd383f3046010186da44
 
