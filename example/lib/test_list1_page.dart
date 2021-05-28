@@ -5,26 +5,26 @@
 /// Description:
 ///
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/base/mrd_base.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
+import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
-class TestList1Page extends BasePage {
+class TestList1Page extends JpatBasePage {
   TestList1Page({queryParams}) : super(params: queryParams);
 
   @override
   State<StatefulWidget> createState() => _TestList1PageState();
 }
 
-class _TestList1PageState extends BasePageState<TestList1Page, TestList1PageVM> {
+class _TestList1PageState extends JpatBasePageState<TestList1Page, TestList1PageVM> {
   @override
   Widget createBodyWidget(Widget noUpdateWidget) {
-    return ComSmartListWithConsumer<TestList1PageVM>(
+    return JpatComSmartListWithConsumer<TestList1PageVM>(
         model: model,
         itemBuilder: (context, index) {
           return InkWell(
             onTap: (){
               model.clickPageWithIndex(index);//点击记录某一行
-              NavigatorUtil.pushPage(context, TestPage()).then((value){
+              JpatNavigatorUtil.pushPage(context, TestPage()).then((value){
                 if(value == true) model.onreloadReplacePage();//刷新某一页
               });
             },
@@ -66,7 +66,8 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
     }
     time == 0 ? time = 1 : time = 0;
 
-    updatePage(dataList);
+    // updatePage(dataList);//正常
+    updatePage(null,errorInfo: JpatFetchDataError(message: '失败',type:JpatFetchDataErrorType.fetchFailed));
   }
 
 
@@ -76,6 +77,11 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
       return  Future.delayed(Duration(seconds: 1),(){
           mockData(15);
       });
+  }
+
+  @override
+  void showToast(JpatFetchDataError error) {
+    
   }
   
   
