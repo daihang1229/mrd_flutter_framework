@@ -26,7 +26,6 @@ import 'package:rxdart/rxdart.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
-import 'package:mrd_flutter_framworks/log/logger.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
@@ -113,3 +112,5 @@ part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
+
+part 'package:mrd_flutter_framworks/log/logger.dart';

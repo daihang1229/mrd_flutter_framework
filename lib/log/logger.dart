@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+
 
 ///
 /// Author: liyanjun43@jd.com
@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 /// FilePath: /mrd_flutter_framworks/lib/log/logger.dart
 /// Description:
 ///
-import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
-
-import '../mrd_flutter_framworks.dart';
+part of jd.mrd_flutter_frameworks;
 
 class Logger {
   static JpatLogger logger = JpatLogger.getLogger('driverapp');

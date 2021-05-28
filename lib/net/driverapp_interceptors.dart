@@ -9,7 +9,7 @@ import 'dart:async';
 import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:jaguar_resty/response/response.dart';
 import 'package:jaguar_resty/routes/routes.dart';
-import 'package:mrd_flutter_framworks/log/logger.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {

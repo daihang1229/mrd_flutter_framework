@@ -6,8 +6,7 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
-import 'package:mrd_flutter_framworks/log/logger.dart';
-import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 class TestPage extends  JpatBasePage {
   TestPage({queryParams}) : super(params: queryParams);
   @override
