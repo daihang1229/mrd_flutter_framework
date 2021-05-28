@@ -6,9 +6,6 @@ part of jd.mrd_flutter_frameworks;
 class DoubleUtils {
 
   static double checkDoubleEmpty(double num) {
-    if(num == null) {
-      return 0.00;
-    }
-    return num;
+    return num.getNotNull;
   }
 }

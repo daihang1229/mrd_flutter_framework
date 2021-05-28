@@ -20,7 +20,7 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
       children: [
         InkWell(
             onTap: () {     
-                  logD('测试有栈点击');
+                  // logD('测试有栈点击');
                   testlog();
                   print('结尾');
                   NavigatorUtil.pop(context,obj:true);
@@ -51,7 +51,7 @@ class _TestPageState extends BasePageState<TestPage, TestPageVM> {
   }
 
   testlog(){
-    logD('测试哈哈哈',needcallInfo: true);
+    // logD('测试哈哈哈',needCallInfo: true);
   }
 
   @override

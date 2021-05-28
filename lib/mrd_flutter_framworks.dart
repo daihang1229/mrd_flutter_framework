@@ -1,5 +1,17 @@
 ///
 /// Author: liyanjun43@jd.com
+/// Date: 2021-05-10 16:25:56
+/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
+/// Description: 
+///
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-10 16:25:56
+/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
+/// Description: 
+///
+///
+/// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
 /// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
 /// Description:
@@ -33,12 +45,14 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
-import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:mrd_flutter_framworks/base/config.dart';
+import 'package:mrd_flutter_framworks/config.dart';
+import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:mrd_flutter_framworks/log/logger.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 

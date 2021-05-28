@@ -5,9 +5,6 @@ part of jd.mrd_flutter_frameworks;
  */
 class MapUtils {
   static Map<Object, Object> checkMapEmpty(Map<Object, Object> map) {
-    if (map == null) {
-      return {};
-    }
-    return map;
+    return map.getNotNull;
   }
 }
