@@ -85,7 +85,7 @@ mixin CommonChannel {
         disableLog: false, //是否禁用
         hideFlag: false, //隐藏前后分割线
         hideTag: false, //隐藏 Tag，仅打印日志
-        online: developModeType==1, //是否线上环境
+        online: developModeType==2, //是否线上环境
         maxLength: 1000, //最长字符后换行，默认是1000
         callback: LogCallback(), //日志的回调
       );
