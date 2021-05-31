@@ -170,22 +170,14 @@ mixin CommonChannel {
       logE(e.message);
     }
   }
-/// [needNotification] 是否需要关联通知，[true]:即通知关闭的时候不播放语言 [false]关不关通知无所谓
-  static speak(String text, String businessCode,{bool needNotification = false}) async {
+
+  static speak(String text, String businessCode) async {
     try {
-      PermissionStatus staus = PermissionStatus.granted;
-     if(needNotification == true){
-       staus =  await Permission.notification.request();
-     }
-     if(staus!=PermissionStatus.denied)  {
-        Map<String, dynamic> args = {};
+      Map<String, dynamic> args = {};
       args["text"] = text;
       args["businessCode"] = businessCode;
       logD('speak 播放语音：$args', isCallSuper: true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
-      
-     }
-     
     } on PlatformException catch (e) {
       logE(e.message);
     }
