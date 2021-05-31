@@ -22,6 +22,7 @@ import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';

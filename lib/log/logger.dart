@@ -111,7 +111,7 @@ void logE(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
   bool keepList = false, //true:按照默认样式，false:换行打印
-  bool needCallInfo = false, //是否更详细调用信息，会利用堆栈信息打出调用者和行号
+  bool needCallInfo = true, //是否更详细调用信息，会利用堆栈信息打出调用者和行号
   bool isCallSuper = false,
 }) {
   //是否是super调用的，比如某些工具类，要打印父类调用该行才有意义
