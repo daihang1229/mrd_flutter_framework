@@ -23,11 +23,11 @@ dependencies:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: master
 
-  #jdflutter不维护 换自己的
-  jd_flutter_lifecycle_state:
+  #状态管理
+  jpat_flutter_state_manage:
     git:
-      url: https://coding.jd.com/driverapp_project/jd_flutter_lifecycle_state.git
-      ref: optv117
+      url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
+      ref: v0.1.1
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
@@ -114,10 +114,6 @@ dependencies:
   bot_toast: 3.0.5
   #日历  https://pub.flutter-io.cn/packages/table_calendar
   table_calendar: 2.3.3
-  # 状态管理
-  provider: 4.3.3 
-  # 加载控件 https://pub.flutter-io.cn/packages/flutter_spinkit
-  flutter_spinkit: 3.1.0
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
   flutter_image_compress: 0.7.0
   # 图片加载和保存 https://pub.dev/packages/image

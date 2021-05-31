@@ -49,11 +49,11 @@ class NavigatorUtil {
     if(context == null)return;
     var navigatorState = Navigator.of(context);
     if(navigatorState == null) return;
-    logD("pop  ${navigatorState.canPop()}",needcallInfo: false);
+    logD("pop  ${navigatorState.canPop()}",needCallInfo: false);
     if(navigatorState.canPop()){
       navigatorState.pop(obj);
     }else{
-      logD("pop 不能canPop",needcallInfo: false);
+      logD("pop 不能canPop",needCallInfo: false);
       //
     }
   }

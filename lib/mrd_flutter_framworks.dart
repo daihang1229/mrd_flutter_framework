@@ -1,17 +1,3 @@
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2021-05-06 09:18:01
-/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
-/// Description:
-///
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2020-08-05 17:48:01
-/// FilePath: /mrd_flutter_framworks/lib/mrd_flutter_framworks.dart
-/// Description:
-///
-///
-
 library jd.mrd_flutter_frameworks;
 
 import 'dart:async';
@@ -33,12 +19,13 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
-import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
+import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
@@ -78,9 +65,6 @@ part 'package:mrd_flutter_framworks/util/double_utils.dart';
 
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 
-part 'package:mrd_flutter_framworks/util/event_bus_util.dart';
-
-part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 
@@ -128,3 +112,5 @@ part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
+
+part 'package:mrd_flutter_framworks/log/logger.dart';

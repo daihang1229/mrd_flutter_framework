@@ -4,6 +4,12 @@ PODS:
   - city_pickers (0.0.1):
     - Flutter
   - Flutter (1.0.0)
+  - flutter_image_compress (0.0.1):
+    - Flutter
+    - Mantle
+    - SDWebImageWebPCoder
+  - flutter_screenshot_callback (0.0.1):
+    - Flutter
   - fluwx (0.0.1):
     - Flutter
     - WechatOpenSDK (= 1.8.7.1)
@@ -18,7 +24,19 @@ PODS:
     - Flutter
   - jpat_date_picker (0.0.1):
     - Flutter
+  - libwebp (1.2.0):
+    - libwebp/demux (= 1.2.0)
+    - libwebp/mux (= 1.2.0)
+    - libwebp/webp (= 1.2.0)
+  - libwebp/demux (1.2.0):
+    - libwebp/webp
+  - libwebp/mux (1.2.0):
+    - libwebp/demux
+  - libwebp/webp (1.2.0)
   - Luban_iOS (1.0.6)
+  - Mantle (2.1.6):
+    - Mantle/extobjc (= 2.1.6)
+  - Mantle/extobjc (2.1.6)
   - mrd_flutter_framworks (0.0.1):
     - Flutter
   - package_info (0.0.1):
@@ -27,6 +45,10 @@ PODS:
     - Flutter
   - "permission_handler (5.1.0+2)":
     - Flutter
+  - SDWebImage/Core (5.11.1)
+  - SDWebImageWebPCoder (0.8.3):
+    - libwebp (~> 1.0)
+    - SDWebImage/Core (~> 5.10)
   - shared_preferences (0.0.1):
     - Flutter
   - sqflite (0.0.2):
@@ -47,6 +69,8 @@ DEPENDENCIES:
   - audioplayers (from `.symlinks/plugins/audioplayers/ios`)
   - city_pickers (from `.symlinks/plugins/city_pickers/ios`)
   - Flutter (from `Flutter`)
+  - flutter_image_compress (from `.symlinks/plugins/flutter_image_compress/ios`)
+  - flutter_screenshot_callback (from `.symlinks/plugins/flutter_screenshot_callback/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - image_save (from `.symlinks/plugins/image_save/ios`)
@@ -66,7 +90,11 @@ SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - FMDB
   trunk:
+    - libwebp
     - Luban_iOS
+    - Mantle
+    - SDWebImage
+    - SDWebImageWebPCoder
     - TZImagePickerController
     - WechatOpenSDK
 
@@ -77,6 +105,10 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/city_pickers/ios"
   Flutter:
     :path: Flutter
+  flutter_image_compress:
+    :path: ".symlinks/plugins/flutter_image_compress/ios"
+  flutter_screenshot_callback:
+    :path: ".symlinks/plugins/flutter_screenshot_callback/ios"
   fluwx:
     :path: ".symlinks/plugins/fluwx/ios"
   image_picker:
@@ -110,16 +142,22 @@ SPEC CHECKSUMS:
   audioplayers: 455322b54050b30ea4b1af7cd9e9d105f74efa8c
   city_pickers: b0370f4c35c201723b5b7fcce10ec29b59d5bc35
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
+  flutter_image_compress: 082f8daaf6c1b0c9fe798251c750ef0ecd98d7ae
+  flutter_screenshot_callback: b3814cf40474a13a9c0d567e152740b6c9139bac
   fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   image_picker: 3042339422df96958e05f1ef60afa1fa8556438a
   image_save: 649d17295d8b73bdc4d0e9e714ebcf1abc4da46c
   jpat_date_picker: 44ee57cac322876b87d2185bfc2adf6cc6187865
+  libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
   Luban_iOS: 585915b852276bd69b0c6a45eae265d85a1cb07f
+  Mantle: 4c0ed6ce47c96eccc4dc3bb071deb3def0e2c3be
   mrd_flutter_framworks: 907d7be8ebff4fe2bcc0a96d6966c8759c69e398
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
   permission_handler: ccb20a9fad0ee9b1314a52b70b76b473c5f8dab0
+  SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
+  SDWebImageWebPCoder: bbf46e29fb8d1980a78ad3d5e9b4123c77f10ebc
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   stone_flutter_code_scanner: a7765be3e4535c4a93c43fd742cfe1706fbcdc38

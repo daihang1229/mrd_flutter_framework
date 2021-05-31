@@ -5,10 +5,7 @@ class StringUtils {
      检查字符串是否为null，为null返回空字符串，防止空指针
    */
   static String checkStringEmpty(String s) {
-    if (s == null || s == 'null') {
-      return '';
-    }
-    return s;
+    return  s.getNotNull;
   }
 
   ///大陆手机号码11位数，匹配格式：前三位固定格式+后8位任意数

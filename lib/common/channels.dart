@@ -21,6 +21,8 @@ mixin CommonChannel {
   static Map<dynamic, dynamic> personinfo;
 
   static initCommonParams() async {
+    //在这里同步日志初始化
+
     try {
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
@@ -77,6 +79,16 @@ mixin CommonChannel {
         }
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
+
+      JpatLogger.initialize(
+        '京驿货车', //app名称
+        disableLog: false, //是否禁用
+        hideFlag: false, //隐藏前后分割线
+        hideTag: false, //隐藏 Tag，仅打印日志
+        online: developModeType==2, //是否线上环境
+        maxLength: 1000, //最长字符后换行，默认是1000
+        callback: LogCallback(), //日志的回调
+      );
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -94,14 +106,14 @@ mixin CommonChannel {
       "isShowDisclaimer": isShowDisclaimer,
       "pageId": pageId
     };
-    logD('打开webview：$args',isCallSuper:true);
+    logD('打开webview：$args', isCallSuper: true);
     await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   static openFeedback({String imagePath = ''}) async {
     try {
-      logD('打开意见反馈',isCallSuper:true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback",{'imagePath':imagePath});
+      logD('打开意见反馈', isCallSuper: true);
+      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback", {'imagePath': imagePath});
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -109,7 +121,7 @@ mixin CommonChannel {
 
   static requestPermission() async {
     try {
-      logD('requestPermission 获取权限请求',isCallSuper:true);
+      logD('requestPermission 获取权限请求', isCallSuper: true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
     } on PlatformException catch (e) {
       logE(e.message);
@@ -122,7 +134,7 @@ mixin CommonChannel {
         args = {};
       }
       args["router_action"] = action;
-      logD('打开原生页面router：$args',isCallSuper:true);
+      logD('打开原生页面router：$args', isCallSuper: true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -164,7 +176,7 @@ mixin CommonChannel {
       Map<String, dynamic> args = {};
       args["text"] = text;
       args["businessCode"] = businessCode;
-      logD('speak 播放语音：$args',isCallSuper:true);
+      logD('speak 播放语音：$args', isCallSuper: true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -173,7 +185,7 @@ mixin CommonChannel {
 
   static speakStop() async {
     try {
-      logD('speakStop 播放语音停止',isCallSuper:true);
+      logD('speakStop 播放语音停止', isCallSuper: true);
       dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
       logE(e.message);
@@ -183,7 +195,7 @@ mixin CommonChannel {
   static Future logout({bool promptLoginStateInvalid = false}) async {
     bool result = false;
     try {
-      logD('logout 登录退出',isCallSuper:true);
+      logD('logout 登录退出', isCallSuper: true);
       result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
       logE(e.message);

@@ -9,7 +9,7 @@ import 'dart:async';
 import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:jaguar_resty/response/response.dart';
 import 'package:jaguar_resty/routes/routes.dart';
-import 'package:mrd_flutter_framworks/base/uitls/log_utils.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {
@@ -19,7 +19,7 @@ class DriverAppLogInterceptor extends Interceptor {
     messages.add("响应 url:" + response.request.url.path);
     messages.add("响应 response code:" + response.statusCode.toString());
     messages.add("响应 response body:" + response.body);
-    logDs(messages, needcallInfo: false);
+    logD(messages, needCallInfo: false);
     return null;
   }
 
@@ -36,7 +36,7 @@ class DriverAppLogInterceptor extends Interceptor {
       Post p = route;
       messages.add("请求 body:" + p.getBody().toString());
     }
-    logDs(messages, needcallInfo: false);
+    logD(messages, needCallInfo: false);
     return null;
   }
 }
