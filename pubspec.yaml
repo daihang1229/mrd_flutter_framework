@@ -27,7 +27,7 @@ dependencies:
   jpat_flutter_state_manage:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
-      ref: v0.1.1
+      ref: v0.1.2
 
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
