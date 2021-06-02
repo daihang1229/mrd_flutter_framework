@@ -27,6 +27,7 @@ import 'package:rxdart/rxdart.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
