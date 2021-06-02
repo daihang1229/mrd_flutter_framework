@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
@@ -6,8 +7,11 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 /// Date: 2021-06-02 17:50:47
 /// FilePath: /mrd_flutter_framworks/lib/base/mrd_base_page_state.dart
 /// Description:集成的JpatBasePageState,实现埋点
-///
+///MrdBasePage
 
+abstract class MrdBasePage extends JpatBasePage {
+  MrdBasePage({Key key,params}) : super(key: key,params: params);
+}
 abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState{
   @override
   void initState() {
