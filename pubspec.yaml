@@ -28,7 +28,11 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
       ref: v0.1.2
-
+  #渐变色按钮
+  jpat_linear_gradient_button:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_linear_gradient_button.git
+      ref: v0.1.0
   #参照url_launch，添加在弹框前的权限检测。
   url_launcher:
     git:
