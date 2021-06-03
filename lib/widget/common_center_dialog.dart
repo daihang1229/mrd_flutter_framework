@@ -27,11 +27,13 @@ class CommonCenterDialog {
     String cancelButtonTitle: "取消",
     final VoidCallback okCallback,
     final VoidCallback cancelCallback,
+    bool barrierDismissible = false,//点击背景是否消失
       bool dismissByCallBack = true,
         double marginTop = 30,
   }) {
     return showDialog(
         context: context??comNavigatorKey.currentContext,
+        barrierDismissible:barrierDismissible,
         builder: (BuildContext context) {
           return BaseDialog(
             title: title,
