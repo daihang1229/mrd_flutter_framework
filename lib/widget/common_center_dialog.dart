@@ -2,12 +2,13 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-06-03 15:29:22
 /// FilePath: /mrd_flutter_framworks/lib/widget/common_center_dialog.dart
-/// Description: 
+/// Description:
 ///
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+
 class CommonCenterDialog {
   /// title:标题
   /// contentWidget:自定义内容widget;
@@ -27,25 +28,25 @@ class CommonCenterDialog {
     String cancelButtonTitle: "取消",
     final VoidCallback okCallback,
     final VoidCallback cancelCallback,
-    bool barrierDismissible = false,//点击背景是否消失
-      bool dismissByCallBack = true,
-        double marginTop = 30,
+    bool dismissByCallBack = true,
+    double width,
+   
   }) {
     return showDialog(
-        context: context??comNavigatorKey.currentContext,
-        barrierDismissible:barrierDismissible,
+        context: context ?? comNavigatorKey.currentContext,
         builder: (BuildContext context) {
           return BaseDialog(
             title: title,
             content: content,
-            contentColor:contentColor,
+            contentColor: contentColor,
             contentWidget: contentWidget,
             okButtonTitle: okButtonTitle,
             cancelButtonTitle: cancelButtonTitle,
             okCallback: okCallback,
             cancelCallback: cancelCallback,
-            dismissByCallBack:dismissByCallBack,
-              marginTop:marginTop,
+            dismissByCallBack: dismissByCallBack,
+            width: width,
+      
           );
         });
   }
@@ -60,8 +61,8 @@ class BaseDialog extends StatefulWidget {
   final String cancelButtonTitle;
   final VoidCallback okCallback;
   final VoidCallback cancelCallback;
-  final double marginTop;
   final bool dismissByCallBack;
+  final double width;
 
   BaseDialog({
     Key key,
@@ -73,8 +74,8 @@ class BaseDialog extends StatefulWidget {
     this.cancelButtonTitle = "取消",
     this.okCallback,
     this.cancelCallback,
-    this.marginTop,
     this.dismissByCallBack = true,
+    this.width,
   }) : super(key: key);
 
   createState() => _BaseDialogState();
@@ -105,8 +106,9 @@ class _BaseDialogState extends State<BaseDialog> {
   }
 
   Widget _createDialog() {
+    double width = widget.width ?? MediaQuery.of(context).size.width * 0.75;
     return Container(
-      width: MediaQuery.of(context).size.width * 0.75,
+      width: width,
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
         color: Color(0xFFFFFFFF),
@@ -115,7 +117,6 @@ class _BaseDialogState extends State<BaseDialog> {
           children: <Widget>[
             Container(
                 alignment: Alignment.center,
-                margin: EdgeInsets.only(top: widget.marginTop, left: 30, right: 30),
                 child: Column(children: <Widget>[
                   widget.title.isEmpty
                       ? Container()
@@ -143,13 +144,13 @@ class _BaseDialogState extends State<BaseDialog> {
             ),
             Row(
               children: <Widget>[
-                     widget.cancelButtonTitle.getNotNull.isEmpty
+                widget.cancelButtonTitle.getNotNull.isEmpty
                     ? Container()
                     : Expanded(
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            if(widget.dismissByCallBack) Navigator.of(context).pop(false);
+                            if (widget.dismissByCallBack) Navigator.of(context).pop(false);
                             if (widget.cancelCallback != null) {
                               widget.cancelCallback();
                             }
@@ -176,7 +177,7 @@ class _BaseDialogState extends State<BaseDialog> {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            if(widget.dismissByCallBack) Navigator.of(context).pop(true);
+                            if (widget.dismissByCallBack) Navigator.of(context).pop(true);
                             if (widget.okCallback != null) {
                               widget.okCallback();
                             }
