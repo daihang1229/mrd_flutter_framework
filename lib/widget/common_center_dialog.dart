@@ -30,7 +30,7 @@ class CommonCenterDialog {
     final VoidCallback cancelCallback,
     bool dismissByCallBack = true,
     double width,
-   
+    double marginTop = 30,
   }) {
     return showDialog(
         context: context ?? comNavigatorKey.currentContext,
@@ -46,7 +46,7 @@ class CommonCenterDialog {
             cancelCallback: cancelCallback,
             dismissByCallBack: dismissByCallBack,
             width: width,
-      
+            marginTop: marginTop,
           );
         });
   }
@@ -61,6 +61,7 @@ class BaseDialog extends StatefulWidget {
   final String cancelButtonTitle;
   final VoidCallback okCallback;
   final VoidCallback cancelCallback;
+  final double marginTop;
   final bool dismissByCallBack;
   final double width;
 
@@ -74,6 +75,7 @@ class BaseDialog extends StatefulWidget {
     this.cancelButtonTitle = "取消",
     this.okCallback,
     this.cancelCallback,
+    this.marginTop,
     this.dismissByCallBack = true,
     this.width,
   }) : super(key: key);
@@ -117,6 +119,7 @@ class _BaseDialogState extends State<BaseDialog> {
           children: <Widget>[
             Container(
                 alignment: Alignment.center,
+                margin: EdgeInsets.only(top: widget.marginTop),
                 child: Column(children: <Widget>[
                   widget.title.isEmpty
                       ? Container()
