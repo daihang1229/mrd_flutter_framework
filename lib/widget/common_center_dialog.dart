@@ -1,0 +1,198 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-06-03 15:29:22
+/// FilePath: /mrd_flutter_framworks/lib/widget/common_center_dialog.dart
+/// Description: 
+///
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+class CommonCenterDialog {
+  /// title:标题
+  /// contentWidget:自定义内容widget;
+  /// content: 默认显示文字
+  /// okButtonTitle：确认按钮的文字，如果为空，则不显示这个按钮
+  /// cancelButtonTitle：取消按钮的文字，如果为空，则不显示这个按钮
+  /// okCallback：确认回调
+  /// cancelCallback：取消回调
+  /// dismissByCallBack 回调是否关闭界面
+  static Future show(
+    BuildContext context, {
+    String title: "",
+    String content: "",
+    Color contentColor,
+    Widget contentWidget,
+    String okButtonTitle: "确认",
+    String cancelButtonTitle: "取消",
+    final VoidCallback okCallback,
+    final VoidCallback cancelCallback,
+      bool dismissByCallBack = true,
+        double marginTop = 30,
+  }) {
+    return showDialog(
+        context: context??comNavigatorKey.currentContext,
+        builder: (BuildContext context) {
+          return BaseDialog(
+            title: title,
+            content: content,
+            contentColor:contentColor,
+            contentWidget: contentWidget,
+            okButtonTitle: okButtonTitle,
+            cancelButtonTitle: cancelButtonTitle,
+            okCallback: okCallback,
+            cancelCallback: cancelCallback,
+            dismissByCallBack:dismissByCallBack,
+              marginTop:marginTop,
+          );
+        });
+  }
+}
+
+class BaseDialog extends StatefulWidget {
+  final String title;
+  final Widget contentWidget;
+  final String content;
+  final Color contentColor;
+  final String okButtonTitle;
+  final String cancelButtonTitle;
+  final VoidCallback okCallback;
+  final VoidCallback cancelCallback;
+  final double marginTop;
+  final bool dismissByCallBack;
+
+  BaseDialog({
+    Key key,
+    this.title = "",
+    this.contentWidget,
+    this.content = "",
+    this.contentColor = const Color(0xFF646464),
+    this.okButtonTitle = "确认",
+    this.cancelButtonTitle = "取消",
+    this.okCallback,
+    this.cancelCallback,
+    this.marginTop,
+    this.dismissByCallBack = true,
+  }) : super(key: key);
+
+  createState() => _BaseDialogState();
+}
+
+class _BaseDialogState extends State<BaseDialog> {
+  @override
+  Widget build(BuildContext context) {
+    return MediaQuery(
+      data: MediaQueryData(),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 0,
+          sigmaY: 0,
+        ),
+        child: Container(
+          color: Colors.black.withAlpha(0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              _createDialog(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _createDialog() {
+    return Container(
+      width: MediaQuery.of(context).size.width * 0.75,
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
+        color: Color(0xFFFFFFFF),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Container(
+                alignment: Alignment.center,
+                margin: EdgeInsets.only(top: widget.marginTop, left: 30, right: 30),
+                child: Column(children: <Widget>[
+                  widget.title.isEmpty
+                      ? Container()
+                      : Text(
+                          widget.title,
+                          style: TextStyle(fontSize: 15, color: Color(0xFF323232), fontWeight: FontWeight.w500),
+                        ),
+                  widget.contentWidget == null
+                      ? Container(
+                          alignment: Alignment.center,
+                          margin: EdgeInsets.only(top: 10, bottom: 26),
+                          child: Text(
+                            "${widget.content}",
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: widget.contentColor,
+                            ),
+                          ),
+                        )
+                      : widget.contentWidget
+                ])),
+            Container(
+              color: Color(0xFFE6E6E6),
+              height: 0.5,
+            ),
+            Row(
+              children: <Widget>[
+                     widget.cancelButtonTitle.getNotNull.isEmpty
+                    ? Container()
+                    : Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            if(widget.dismissByCallBack) Navigator.of(context).pop(false);
+                            if (widget.cancelCallback != null) {
+                              widget.cancelCallback();
+                            }
+                          },
+                          child: Container(
+                              alignment: Alignment.center,
+                              height: 50,
+                              child: Text(
+                                widget.cancelButtonTitle,
+                                style: TextStyle(fontSize: 17, color: Color(0xFF646464)),
+                              )),
+                        ),
+                      ),
+                (widget.okButtonTitle.getNotNull.isEmpty || widget.cancelButtonTitle.getNotNull.isEmpty)
+                    ? Container()
+                    : Container(
+                        color: Color(0xFFE6E6E6),
+                        width: 0.5,
+                        height: 50,
+                      ),
+                widget.okButtonTitle.getNotNull.isEmpty
+                    ? Container()
+                    : Expanded(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            if(widget.dismissByCallBack) Navigator.of(context).pop(true);
+                            if (widget.okCallback != null) {
+                              widget.okCallback();
+                            }
+                          },
+                          child: Container(
+                              alignment: Alignment.center,
+                              height: 50,
+                              child: Text(
+                                widget.okButtonTitle,
+                                style: TextStyle(fontSize: 17, color: Color(0xFFF51616)),
+                              )),
+                        ),
+                      ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
