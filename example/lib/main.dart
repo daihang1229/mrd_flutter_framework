@@ -140,14 +140,21 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           Container(height: 10),
           InkWell(
-            child: Text('分页的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('分页的mvvm 1倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestListPage());
             },
           ),
            Container(height: 10),
           InkWell(
-            child: Text('可以控制失败和成功按钮的mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('可以控制失败和成功按钮的mvvm 2倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestList1Page());
+            },
+          ),
+             Container(height: 10),
+          InkWell(
+            child: Text('可以控制失败和成功按钮的mvvm 3倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestList1Page());
             },

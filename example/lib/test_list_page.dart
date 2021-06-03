@@ -45,6 +45,9 @@ class _TestListPageState extends JpatBasePageState<TestListPage, TestListPageVM>
         });
   }
 
+ @override
+  // TODO: implement textScaleFactor
+  double get textScaleFactor => 1.0;
   @override
   // TODO: implement showBottomBar
   bool get showBottomBar => true;

@@ -46,6 +46,9 @@ class _TestList1PageState extends JpatBasePageState<TestList1Page, TestList1Page
     return '分页demo';
   }
 
+ @override
+  // TODO: implement textScaleFactor
+  double get textScaleFactor => 2.0;
   @override
   TestList1PageVM initModel() {
     // TODO: implement initModel
@@ -66,8 +69,8 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
     }
     time == 0 ? time = 1 : time = 0;
 
-    // updatePage(dataList);//正常
-    updatePage(null,errorInfo: JpatFetchDataError(message: '失败',type:JpatFetchDataErrorType.fetchFailed));
+    updatePage(dataList);//正常
+    // updatePage(null,errorInfo: JpatFetchDataError(message: '失败',type:JpatFetchDataErrorType.fetchFailed));
   }
 
 
