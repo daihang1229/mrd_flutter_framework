@@ -8,7 +8,7 @@ import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
 import 'package:bot_toast/bot_toast.dart';
-import 'package:event_bus/event_bus.dart';
+import 'package:flustars/flustars.dart';
 import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -19,15 +19,14 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:mrd_flutter_framworks/base/config.dart';
-import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
-import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
+
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
@@ -48,6 +47,8 @@ part 'package:mrd_flutter_framworks/constant/base_config.dart';
 
 part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
 
+part 'package:mrd_flutter_framworks/log/logger.dart';
+
 part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
 
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
@@ -67,7 +68,6 @@ part 'package:mrd_flutter_framworks/util/double_utils.dart';
 
 part 'package:mrd_flutter_framworks/util/duration_util.dart';
 
-
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 
 part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
@@ -85,6 +85,8 @@ part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
+
+part 'package:mrd_flutter_framworks/widget/base_state_with_textScale.dart';
 
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_divider.dart';
@@ -114,5 +116,3 @@ part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
-
-part 'package:mrd_flutter_framworks/log/logger.dart';

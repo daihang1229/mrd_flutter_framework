@@ -18,11 +18,11 @@ mixin CommonChannel {
   static int developModeType;
   static String clientVersion;
   static String filesPath;
+  static double textScale;
   static Map<dynamic, dynamic> personinfo;
 
   static initCommonParams() async {
     //在这里同步日志初始化
-
     try {
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
@@ -80,14 +80,29 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
 
+      textScale = CacheUtil.instance.getTextScale();
+      if (textScale == null || textScale == 0) {
+        //保存字体大小的倍数
+        textScale =
+            SpUtil.getBool(CacheUtil.TEXT_SCALE_IS_LARGE, defValue: false) ? BaseConfigArgs.TEXT_SCALE_LARGE : BaseConfigArgs.TEXT_SCALE_STANDARD;
+        CacheUtil.instance.putCache(CacheUtil.TEXT_SCALE, textScale);
+      }
+
       JpatLogger.initialize(
-        '京驿货车', //app名称
-        disableLog: false, //是否禁用
-        hideFlag: false, //隐藏前后分割线
-        hideTag: false, //隐藏 Tag，仅打印日志
-        online: developModeType==2, //是否线上环境
-        maxLength: 1000, //最长字符后换行，默认是1000
-        callback: LogCallback(), //日志的回调
+        //app名称
+        '京驿货车',
+        //是否禁用
+        disableLog: false,
+        //隐藏前后分割线
+        hideFlag: false,
+        //隐藏 Tag，仅打印日志
+        hideTag: false,
+        //是否线上环境
+        online: developModeType == 2,
+        //最长字符后换行，默认是1000
+        maxLength: 1000,
+        //日志的回调
+        callback: LogCallback(),
       );
     } on PlatformException catch (e) {
       logE(e.message);

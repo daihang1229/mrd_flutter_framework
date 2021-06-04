@@ -22,6 +22,8 @@ class CacheUtil {
   static const String PERSONINFO = "person_info";
   static const String FILES_PATH = "files_path";
   static const String VERSION_NAME = "version_name";
+  static const String TEXT_SCALE = "text_scale";
+  static const String TEXT_SCALE_IS_LARGE = "text_scale_is_large";
 
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
 
@@ -91,5 +93,12 @@ class CacheUtil {
       return _commonParamCache[VERSION_NAME];
     }
     return "";
+  }
+
+  double getTextScale() {
+    if (_commonParamCache.containsKey(TEXT_SCALE)) {
+      return _commonParamCache[TEXT_SCALE];
+    }
+    return BaseConfigArgs.TEXT_SCALE_STANDARD;
   }
 }
