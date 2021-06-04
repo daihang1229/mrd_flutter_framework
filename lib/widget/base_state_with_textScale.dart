@@ -6,7 +6,7 @@
 ///
 part of jd.mrd_flutter_frameworks;
 
-abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T> {
+abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T> with AutomaticKeepAliveClientMixin {
   /*
    * 字体像素比，默认1.0，可以在全局状态管理设置，实现大小字体的适配
    */
@@ -23,9 +23,12 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseStat
       child: buildBodyWidget(context),
     );
   }
+
+  @protected
+  bool get wantKeepAlive => true;
 }
 
-abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T> {
+abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T> with AutomaticKeepAliveClientMixin {
   /*
    * 字体像素比，默认1.0，可以在全局状态管理设置，实现大小字体的适配
    */
@@ -42,4 +45,7 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> ext
       child: buildBodyWidget(context),
     );
   }
+
+  @protected
+  bool get wantKeepAlive => true;
 }
