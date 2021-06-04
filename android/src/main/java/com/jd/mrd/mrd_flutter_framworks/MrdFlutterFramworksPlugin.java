@@ -16,7 +16,6 @@ import androidx.core.app.NotificationManagerCompat;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
-import com.jd.feedback.FeedbackActivity;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
@@ -407,6 +406,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, image == null ? "" : image));
                     mActivity.startActivity(Intent.createChooser(intent, "分享图片"));
                     result.success(true);
+                    break;
+                case "restartApp":
+                    Intent i = mActivity.getPackageManager().getLaunchIntentForPackage(mActivity.getPackageName());
+                    if (i == null) {
+                        result.success(false);
+                    } else {
+                        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        mActivity.startActivity(i);
+                        System.exit(0);
+                        result.success(true);
+                    }
                     break;
                 default:
                     result.notImplemented();
@@ -833,7 +843,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } else {
             list.add(imagePath);
         }
-        FeedbackSDK.launch(mActivity,list);
+        FeedbackSDK.launch(mActivity, list);
         result.success(true);
     }
 
