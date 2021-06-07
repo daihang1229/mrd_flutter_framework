@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:provider/provider.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -10,9 +11,10 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 ///MrdBasePage
 
 abstract class MrdBasePage extends JpatBasePage {
-  MrdBasePage({Key key,params}) : super(key: key,params: params);
+  MrdBasePage({Key key, params}) : super(key: key, params: params);
 }
-abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState{
+
+abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState {
   @override
   void initState() {
     super.initState();
@@ -24,4 +26,7 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
     CommonChannel.trackEndPage(this.runtimeType.toString());
     super.dispose();
   }
+
+  @override
+  double get textScaleFactor => Provider.of<TextScaleProvider>(context).textScale;
 }
