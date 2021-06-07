@@ -199,6 +199,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(CommonBase.getCarrierCode() == null ? "" : CommonBase.getCarrierCode());
                     }
                     break;
+                case "getCarrierName":
+                    if (isTest) {
+                        result.success("运输3F管控CYS");
+                    } else {
+                        result.success(CommonBase.getCarrierName() == null ? "" : CommonBase.getCarrierName());
+                    }
+                    break;
                 //获取84坐标系  没有地址名称
                 case "getLocationInfoWGS84":
                     requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
