@@ -25,6 +25,7 @@ import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 import 'package:package_info/package_info.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
 /**bloc*/
@@ -42,6 +43,8 @@ part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
 part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 
 part 'package:mrd_flutter_framworks/common/extension_compat.dart';
+
+part 'package:mrd_flutter_framworks/common/text_scale_provider.dart';
 
 part 'package:mrd_flutter_framworks/constant/base_config.dart';
 

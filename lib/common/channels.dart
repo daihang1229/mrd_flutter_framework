@@ -18,7 +18,6 @@ mixin CommonChannel {
   static int developModeType;
   static String clientVersion;
   static String filesPath;
-  static double textScale;
   static Map<dynamic, dynamic> personinfo;
 
   static initCommonParams() async {
@@ -78,14 +77,6 @@ mixin CommonChannel {
           clientVersion = pi?.version;
         }
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
-      }
-
-      textScale = CacheUtil.instance.getTextScale();
-      if (textScale == null || textScale == 0) {
-        //保存字体大小的倍数
-        textScale =
-            SpUtil.getBool(CacheUtil.TEXT_SCALE_IS_LARGE, defValue: false) ? BaseConfigArgs.TEXT_SCALE_LARGE : BaseConfigArgs.TEXT_SCALE_STANDARD;
-        CacheUtil.instance.putCache(CacheUtil.TEXT_SCALE, textScale);
       }
 
       JpatLogger.initialize(

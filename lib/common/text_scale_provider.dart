@@ -1,0 +1,54 @@
+part of jd.mrd_flutter_frameworks;
+
+class TextScaleProvider with ChangeNotifier {
+  //sp存值
+  static const String TEXT_SCALE = "text_scale";
+
+  //默认字体
+  static const double TEXT_SCALE_DEFAULT = TEXT_SCALE_LARGE;
+
+  //标准字体
+  static const double TEXT_SCALE_STANDARD = 1.0;
+
+  //大字体
+  static const double TEXT_SCALE_LARGE = 1.2;
+
+  double _textScale;
+
+  double get textScale => _textScale;
+
+  // 设置初始化字体大小
+  TextScaleProvider() {
+    _save(SpUtil.getDouble(TEXT_SCALE));
+  }
+
+  //修改字体大小
+  changeTextScale(double textScale) {
+    _save(textScale);
+    notifyListeners();
+  }
+
+  //保存数据
+  _save(double textScale) {
+    if (textScale == null || textScale == 0.0) {
+      textScale = TEXT_SCALE_DEFAULT;
+    }
+    SpUtil.putDouble(TEXT_SCALE, textScale);
+    _textScale = textScale;
+  }
+
+  //获取字体释义
+  String getTextScaleDefinition() {
+    if (_textScale == TEXT_SCALE_STANDARD) {
+      return "标准字体";
+    } else if (_textScale == TEXT_SCALE_LARGE) {
+      return "大字体";
+    }
+    if (TEXT_SCALE_DEFAULT == TEXT_SCALE_STANDARD) {
+      return "标准字体";
+    } else if (TEXT_SCALE_DEFAULT == TEXT_SCALE_LARGE) {
+      return "大字体";
+    }
+    return "";
+  }
+}
