@@ -14,7 +14,7 @@ abstract class MrdBasePage extends JpatBasePage {
   MrdBasePage({Key key, params}) : super(key: key, params: params);
 }
 
-abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState {
+abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
   @override
   void initState() {
     super.initState();
