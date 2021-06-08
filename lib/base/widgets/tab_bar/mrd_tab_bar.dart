@@ -32,7 +32,7 @@ class MrdTabBar extends StatelessWidget {
               //it begins here
               indicatorHeight: 3.w,
               indicatorColor: Colours.bg_ffff483d,
-              indicatorSize: JpatMD2IndicatorSize.full //3 different modes tiny-normal-full
+              indicatorSize: model.indicatorSize //3 different modes tiny-normal-full
               ),
           unselectedLabelColor: Colours.bg_ff888888,
           labelColor: Colours.bg_ffff483d,
@@ -58,6 +58,7 @@ class MrdTabBar extends StatelessWidget {
 class MrdTabBarViewModel extends JpatBaseStateModel {
   TabController tabController;
   bool isScrollable; //是否可滑动
+  JpatMD2IndicatorSize indicatorSize; //宽度
   List<SCTabBarItemViewModel> tabs;
   int curIndex = 0;
 
@@ -70,7 +71,8 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     tabController.addListener(_handlerPageChange);
   }
 
-  MrdTabBarViewModel({@required this.tabController, @required this.tabs, this.onChange, this.isScrollable = false});
+  MrdTabBarViewModel(
+      {@required this.tabController, @required this.tabs, this.onChange, this.isScrollable = false, this.indicatorSize = JpatMD2IndicatorSize.full});
 
   ///点击切换界面，更新tag的选择状态
   void changePage(int position) async {
