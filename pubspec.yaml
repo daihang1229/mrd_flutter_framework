@@ -28,7 +28,13 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
       ref: v0.1.2
-  #渐变色按钮
+
+    #tab
+  jpat_tab_indicator:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_tab_indicator.git
+      ref: stable
+      #渐变色按钮
   jpat_linear_gradient_button:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_linear_gradient_button.git
@@ -123,13 +129,10 @@ dependencies:
   # 图片加载和保存 https://pub.dev/packages/image
   image: 2.1.19
 
-
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
   build_runner: ^1.9.0
-
 
 # The following section is specific to Flutter.
 flutter:
