@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2020-03-24 10:55:18
+/// 2020-07-23 11:09:20
+/// FilePath: /individual_driver/lib/utils/index.dart
+/// Description: 方便引入
+///
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-06-07 14:27:01
+/// FilePath: /individual_driver/lib/widget/car_owner/name_car_widget.dart
+/// Description:
+///
+class NameCarWidgert extends StatelessWidget {
+  final String name; //名字
+  final String phone; //电话
+  final bool needBg; //是否需要渐变色背景
+  const NameCarWidgert({
+    Key key,
+    @required this.name,
+    @required this.phone,
+    this.needBg = true,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 2.w),
+      decoration: needBg
+          ? BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Color(0x33ff483d),
+                  Color(0xfffffff),
+                ],
+              ),
+            )
+          : null,
+      child: Row(
+          mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: 15.w),
+            child: Text(
+              name.getNotNull,
+              style: TextStyle(
+                color: Colours.text_ff404040,
+                fontSize: FontSize.font_sp16,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4.w),
+            child: Container(
+              color: Colours.bg_ffF5D7D3,
+            ),
+          ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              launchURL(phone: phone.getNotNull);
+            },
+            child: Row(
+              children: [
+                Text(
+                  phone.getNotNull,
+                  style: TextStyle(
+                    fontSize: FontSize.font_sp13,
+                    color: Colours.text_ff888888,
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.w),
+                  child: JPatImage.loadImageFromFileOrResource(
+                    'resources/phone.png',
+                    package: 'individual_driver',
+                    width: 26.w,
+                    height: 26.w,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  ///
+  /// description: 拨打电话[phone]是电话号码
+  ///
+  static void launchURL({String phone}) async {
+    if (phone == null || phone.isEmpty) {
+      ToastUtils.openToast("电话号码为空");
+      return;
+    }
+    String url = 'tel:' + phone;
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      throw 'Could not launch $url';
+    }
+  }
+}
