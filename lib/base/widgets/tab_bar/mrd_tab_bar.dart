@@ -117,15 +117,15 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
 
 ///tabBar item 内容
 class SCTabBarItemViewModel {
+  ///标签文字部分内容
   String tagContent;
 
-  ///标签文字部分内容
+  ///标签是否选择
   bool tagSelect;
 
-  ///标签是否选择
+  ///标签显示的数量
   int tagNum;
 
-  ///标签显示的数量
   String id;
 
   ///界面显示的内容格式
