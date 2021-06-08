@@ -134,6 +134,11 @@ dependencies:
   # 图片加载和保存 https://pub.dev/packages/image
   image: 2.1.19
 
+dependency_overrides:
+  jpat_flutter_base_pkg:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-Basic/jpat_flutter_base_pkg.git
+      ref: stable
 dev_dependencies:
   flutter_test:
     sdk: flutter
