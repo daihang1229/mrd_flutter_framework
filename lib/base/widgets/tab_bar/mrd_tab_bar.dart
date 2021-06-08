@@ -130,6 +130,6 @@ class SCTabBarItemViewModel {
 
   ///界面显示的内容格式
   String getContent() {
-    return "$tagContent·$tagNum";
+    return "$tagContent";
   }
 }
