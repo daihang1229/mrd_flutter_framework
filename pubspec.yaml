@@ -28,13 +28,18 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
       ref: v0.1.2
-
-    #tab
+  #tab
   jpat_tab_indicator:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_tab_indicator.git
       ref: stable
-      #渐变色按钮
+  #tab
+  jpat_tab_scaffold:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_tab_scaffold.git
+      ref: stable
+
+  #渐变色按钮
   jpat_linear_gradient_button:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_linear_gradient_button.git
