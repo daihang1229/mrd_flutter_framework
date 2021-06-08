@@ -27,7 +27,7 @@ class MrdTabBar extends StatelessWidget {
           // labelPadding: EdgeInsets.only(left: 20.0.w, right: 0.0.w),
           //  indicatorPadding: EdgeInsets.only(left: 50.0.w, right: 0.0.w),
           controller: model.tabController,
-          isScrollable: false,
+          isScrollable: model.isScrollable,
           indicator: JpatMD2Indicator(
               //it begins here
               indicatorHeight: 3.w,
@@ -57,6 +57,7 @@ class MrdTabBar extends StatelessWidget {
 ///tabBar viewModel  更新item选中
 class MrdTabBarViewModel extends JpatBaseStateModel {
   TabController tabController;
+  bool isScrollable; //是否可滑动
   List<SCTabBarItemViewModel> tabs;
   int curIndex = 0;
 
@@ -69,7 +70,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     tabController.addListener(_handlerPageChange);
   }
 
-  MrdTabBarViewModel({@required this.tabController, @required this.tabs, this.onChange});
+  MrdTabBarViewModel({@required this.tabController, @required this.tabs, this.onChange, this.isScrollable = false});
 
   ///点击切换界面，更新tag的选择状态
   void changePage(int position) async {
