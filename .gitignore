@@ -1,5 +1,6 @@
 # Miscellaneous
 *.class
+*.lock
 *.log
 *.pyc
 *.swp
@@ -33,6 +34,7 @@ build/
 **/android/.gradle
 **/android/captures/
 **/android/gradlew
+**/android/.settings/
 **/android/gradlew.bat
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
@@ -56,6 +58,7 @@ build/
 **/ios/.generated/
 **/ios/Flutter/App.framework
 **/ios/Flutter/Flutter.framework
+**/ios/Flutter/flutter_export_environment.sh
 **/ios/Flutter/Generated.xcconfig
 **/ios/Flutter/app.flx
 **/ios/Flutter/app.zip
@@ -69,9 +72,10 @@ build/
 !**/ios/**/default.pbxuser
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
-/pubspec.lock
-/example/pubspec.lock
-/example/.flutter-plugins
+/example/ios/.symlinks/plugins/
+/example/ios/Flutter/.last_build_id
 /example/.flutter-plugins-dependencies
-/example/.flutter-plugins-dependencies~origin_master
-/pubspec.lock~origin_master
+/example/pubspec.lock
+/pubspec.lock
+/example/ios/Podfile.lock
+/.gradle/
