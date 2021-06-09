@@ -86,7 +86,10 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/flutter_screenshot_callback.git
       ref: master
-
+  jpat_pop_window:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
+      ref: stable
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.3
   # https://pub.flutter-io.cn/packages/package_info
