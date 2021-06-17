@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-24 10:55:18
 /// 2020-07-23 11:09:20
-/// FilePath: /individual_driver/lib/utils/index.dart
+/// FilePath: /mrd_flutter_framworks/lib/common_business/widgets/name_car_widget.dart
 /// Description: 方便引入
 ///
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-06-07 14:27:01
@@ -42,7 +44,7 @@ class NameCarWidgert extends StatelessWidget {
             )
           : null,
       child: Row(
-          mainAxisSize: MainAxisSize.min,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
             padding: EdgeInsets.only(left: 15.w),
@@ -92,7 +94,6 @@ class NameCarWidgert extends StatelessWidget {
     );
   }
 
-
   ///
   /// description: 拨打电话[phone]是电话号码
   ///
@@ -105,7 +106,7 @@ class NameCarWidgert extends StatelessWidget {
     if (await canLaunch(url)) {
       await launch(url);
     } else {
-      throw 'Could not launch $url';
+      logE('Could not launch $url', needCallInfo: true, isCallSuper: true);
     }
   }
 }
