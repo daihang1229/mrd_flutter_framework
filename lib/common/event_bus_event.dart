@@ -120,6 +120,6 @@ class UpdateMeunDialogShowStateEvent extends EventBusEvent<dynamic> {
   UpdateMeunDialogShowStateEvent({String id, dynamic data}) : super(id, data);
 }
 
-class CarOwnerChangeQuoting extends EventBusEvent<EventSinkBean> {
-  CarOwnerChangeQuoting({String id, EventSinkBean data}) : super(id, data);
+class CarOwnerChangeQuotingEvent extends EventBusEvent<EventSinkBean> {
+  CarOwnerChangeQuotingEvent({String id, EventSinkBean data}) : super(id, data);
 }
