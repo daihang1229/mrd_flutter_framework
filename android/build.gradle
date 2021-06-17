@@ -67,7 +67,7 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         implementation "androidx.multidex:multidex:2.0.1"
-        implementation "com.jd.mrd.android.logistics:jd_logistics_base:1.4.9"
+        implementation "com.jd.mrd.android.logistics:jd_logistics_base:1.5.8"
         implementation 'pub.devrel:easypermissions:3.0.0'
     }
 }
