@@ -106,7 +106,7 @@ class NameCarWidgert extends StatelessWidget {
     if (await canLaunch(url)) {
       await launch(url);
     } else {
-      logE('Could not launch $url', needCallInfo: true, isCallSuper: true);
+      logE('Could not launch $url', needCallInfo: true);
     }
   }
 }
