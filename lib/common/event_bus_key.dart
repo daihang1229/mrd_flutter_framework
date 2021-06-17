@@ -70,4 +70,7 @@ class EventBusKey {
 
   // 全国货源提货距离、招投记录全部的弹窗是否展示
   static final String meunDialogShowState = 'meunDialogShowState';
+
+  // 车老板筛选
+  static final String carOwnerChangeQuoting = 'carOwnerChangeQuoting';
 }

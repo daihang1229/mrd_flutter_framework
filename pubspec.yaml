@@ -53,8 +53,8 @@ dependencies:
   #日期选择
   jpat_date_picker:
     git:
-      url: https://coding.jd.com/driverapp_project/jpat_date_picker.git
-      ref: master
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_date_picker.git
+      ref: stable
 
   #选择保存并上传的库  原git地址https://github.com/Samoy/image_save
   image_save:
