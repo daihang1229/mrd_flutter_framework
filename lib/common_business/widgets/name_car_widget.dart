@@ -97,7 +97,7 @@ class NameCarWidgert extends StatelessWidget {
   ///
   /// description: 拨打电话[phone]是电话号码
   ///
-  static void launchURL({String phone}) async {
+  void launchURL({String phone}) async {
     if (phone == null || phone.isEmpty) {
       ToastUtils.openToast("电话号码为空");
       return;
