@@ -27,12 +27,11 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_webview_page.git
       ref: stable
-    ##jpat_flutter_plate_keyboard
-  jpat_flutter_plate_keyboard:
+  ##带有历史记录的搜索页面
+  jpat_search_history_page:
     git:
-      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_flutter_plate_keyboard.git
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_search_history_page.git
       ref: stable
-
   #状态管理
   jpat_flutter_state_manage:
     git:
