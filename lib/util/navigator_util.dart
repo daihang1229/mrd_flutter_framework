@@ -2,58 +2,52 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
 /// FilePath: /mrd_flutter_framworks/lib/util/navigator_util.dart
-/// Description: 
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
+
 ///https://juejin.im/post/5be2d6546fb9a049be5cf6d5
 class NavigatorUtil {
   ///push新的page入栈
-  static Future pushPage(BuildContext context, Widget page,
-      {String routeSettingName}) {
-    if (context == null || page == null) return null;
-    return Navigator.push(
-        context,
-        cupertino.CupertinoPageRoute<void>(
-            settings: RouteSettings(name: routeSettingName),
-            builder: (ctx) => page));
+  static Future pushPage(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
+    if (page == null) return null;
+    return Navigator.push(context ?? comNavigatorKey.currentContext,
+        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
+
   ///push新的page入栈，并关闭掉当前页面
-  static Future pushReplacement(BuildContext context, Widget page,
-      {String routeSettingName}) {
-    return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(
-        settings: RouteSettings(name: routeSettingName),
-        builder: (ctx) => page));
+  static Future pushReplacement(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
+    return Navigator.of(context).pushReplacement(
+        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
+
   ///pop掉栈中所有的页面，并打开新的指定page
-  static Future pushAndRemoveUntil(BuildContext context, Widget page,
-      {String routeSettingName}) {
+  static Future pushAndRemoveUntil(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
     return Navigator.of(context).pushAndRemoveUntil(
-        cupertino.CupertinoPageRoute<void>(
-            settings: RouteSettings(name: routeSettingName),
-            builder: (ctx) => page),
+        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page),
         (cupertino.Route<dynamic> route) => false);
   }
 
   ///从深层次界面再次回到指定的page
-  static void popUntilToSpecifyPage(BuildContext context,String pageIdentifying) {
+  static void popUntilToSpecifyPage(BuildContext context, String pageIdentifying) {
     Navigator.popUntil(context, ModalRoute.withName(pageIdentifying));
   }
 
   ///从深层次界面回到主界面
   static void popUntilToMain(BuildContext context) {
-     popUntilToSpecifyPage(context, "/");
+    popUntilToSpecifyPage(context, "/");
   }
-  
-//pop 
-  static pop(BuildContext context,{Object obj}) async{
-    if(context == null)return;
+
+//pop
+  static pop(BuildContext context, {Object obj}) async {
+    if (context == null) return;
     var navigatorState = Navigator.of(context);
-    if(navigatorState == null) return;
-    logD("pop  ${navigatorState.canPop()}",needCallInfo: false);
-    if(navigatorState.canPop()){
+    if (navigatorState == null) return;
+    logD("pop  ${navigatorState.canPop()}", needCallInfo: false);
+    if (navigatorState.canPop()) {
       navigatorState.pop(obj);
-    }else{
-      logD("pop 不能canPop",needCallInfo: false);
+    } else {
+      logD("pop 不能canPop", needCallInfo: false);
       //
     }
   }
