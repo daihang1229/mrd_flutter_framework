@@ -27,6 +27,12 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_webview_page.git
       ref: stable
+    ##jpat_flutter_plate_keyboard
+  jpat_flutter_plate_keyboard:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_flutter_plate_keyboard.git
+      ref: stable
+
   #状态管理
   jpat_flutter_state_manage:
     git:
