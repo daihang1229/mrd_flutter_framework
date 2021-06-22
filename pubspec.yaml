@@ -22,7 +22,11 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: master
-
+  ##webview
+  jpat_webview_page:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_webview_page.git
+      ref: stable
   #状态管理
   jpat_flutter_state_manage:
     git:
@@ -60,12 +64,6 @@ dependencies:
   image_save:
     git:
       url: https://coding.jd.com/driverapp_project/flutter_image_save.git
-      ref: master
-
-  #webView库  原git地址 https://github.com/flutter/plugins/tree/master/packages/webview_flutter
-  webview_flutter:
-    git:
-      url: https://coding.jd.com/driverapp_project/webview_flutter.git
       ref: master
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
@@ -110,8 +108,6 @@ dependencies:
   encrypt: 4.1.0
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
   flutter_screenutil: 4.0.2+2
-  #https://pub.flutter-io.cn/packages/flutter_html
-  flutter_html: 0.11.1
   #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
   barcode_flutter: 1.1.2
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
