@@ -46,6 +46,7 @@ Widget createCommonTitleCenterAppBar(String title,
     Color bgColor,
     PreferredSizeWidget appBarBottom,
     double titleLeft = 0.0,
+    bool hasBackStr = true, //是否有返回字
     List<Widget> actions = const []}) {
   if (cor == null) {
     cor = Colours.text_ff404040;
@@ -70,6 +71,7 @@ Widget createCommonTitleCenterAppBar(String title,
     titleLeft: titleLeft,
     actions: actions,
     appBarBottom: appBarBottom,
+    hasBackStr: hasBackStr,
   );
 }
 
