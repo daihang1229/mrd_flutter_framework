@@ -22,15 +22,20 @@ class NameCarWidgert extends StatelessWidget {
   final String name; //名字
   final String phone; //电话
   final bool needBg; //是否需要渐变色背景
-  const NameCarWidgert({
+  double leftPadding; //左边距
+  NameCarWidgert({
     Key key,
     @required this.name,
     @required this.phone,
     this.needBg = true,
+    this.leftPadding,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    if (leftPadding == null) {
+      leftPadding = 15.w;
+    }
     return Container(
       padding: EdgeInsets.symmetric(vertical: 2.w),
       decoration: needBg
@@ -47,7 +52,7 @@ class NameCarWidgert extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: 15.w),
+            padding: EdgeInsets.only(left: leftPadding),
             child: Text(
               name.getNotNull,
               style: TextStyle(
