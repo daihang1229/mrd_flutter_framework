@@ -73,4 +73,7 @@ class EventBusKey {
 
   // 车老板筛选
   static final String carOwnerChangeQuoting = 'carOwnerChangeQuoting';
+
+  //车老板车队关系列表刷新
+  static final String fleetRelationListRefresh = 'fleetRelationListRefresh';
 }
