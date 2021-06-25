@@ -64,15 +64,12 @@ class Colours {
   static const Color bg_fffb613F = Color(0xFFFB613F);
   static const Color bg_33ff483d = Color(0x33FF483D);
   static const Color bg_ffF5D7D3 = Color(0xFFF5D7D3);
-<<<<<<< HEAD
   static const Color bg_fff05741 = Color(0XFFF05741);
   static const Color bg_ffe9e9e9 = Color(0XFFE9E9E9);
   static const Color bg_ff3c6ef0 = Color(0XFF3C6EF0);
   static const Color bg_fff9f7f7 = Color(0XFFF9F7F7);
-=======
   static const Color bg_FFE8E6E6 = Color(0xFFE8E6E6);
 
->>>>>>> 1de1364 (人和姓名)
   ///背景颜色end
 
   ///字体颜色start
