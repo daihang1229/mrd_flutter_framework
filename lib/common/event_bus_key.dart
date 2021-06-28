@@ -76,4 +76,7 @@ class EventBusKey {
 
   //车老板车队关系列表刷新
   static final String fleetRelationListRefresh = 'fleetRelationListRefresh';
+
+  //车老板车认证首页刷新
+  static final String carOwnerAttestationRefresh = 'carOwnerAttestationRefresh';
 }
