@@ -127,3 +127,8 @@ class CarOwnerChangeQuotingEvent extends EventBusEvent<EventSinkBean> {
 class CarOwnerFleetRelationsEvent extends EventBusEvent<EventSinkBean> {
   CarOwnerFleetRelationsEvent({String id, EventSinkBean data}) : super(id, data);
 }
+
+/// 车老板认证首页loaddata
+class CarOwnerAttestationEvent extends EventBusEvent<EventSinkBean> {
+  CarOwnerAttestationEvent({String id, EventSinkBean data}) : super(id, data);
+}
