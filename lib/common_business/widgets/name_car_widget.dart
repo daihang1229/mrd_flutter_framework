@@ -18,12 +18,12 @@ import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 /// FilePath: /individual_driver/lib/widget/car_owner/name_car_widget.dart
 /// Description:
 ///
-class NameCarWidgert extends StatelessWidget {
+class NameCarWidget extends StatelessWidget {
   final String name; //名字
   final String phone; //电话
   final bool needBg; //是否需要渐变色背景
   double leftPadding; //左边距
-  NameCarWidgert({
+  NameCarWidget({
     Key key,
     @required this.name,
     @required this.phone,
@@ -68,32 +68,34 @@ class NameCarWidgert extends StatelessWidget {
               color: Colours.bg_ffF5D7D3,
             ),
           ),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              launchURL(phone: phone.getNotNull);
-            },
-            child: Row(
-              children: [
-                Text(
-                  phone.getNotNull,
-                  style: TextStyle(
-                    fontSize: FontSize.font_sp13,
-                    color: Colours.text_ff888888,
+          phone.getNotNull.isEmpty
+              ? Container()
+              : GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    launchURL(phone: phone.getNotNull);
+                  },
+                  child: Row(
+                    children: [
+                      Text(
+                        phone.getNotNull,
+                        style: TextStyle(
+                          fontSize: FontSize.font_sp13,
+                          color: Colours.text_ff888888,
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 4.w),
+                        child: JPatImage.loadImageFromFileOrResource(
+                          'resources/phone.png',
+                          package: 'individual_driver',
+                          width: 26.w,
+                          height: 26.w,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4.w),
-                  child: JPatImage.loadImageFromFileOrResource(
-                    'resources/phone.png',
-                    package: 'individual_driver',
-                    width: 26.w,
-                    height: 26.w,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
