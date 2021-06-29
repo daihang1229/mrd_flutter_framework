@@ -418,6 +418,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(true);
                     }
                     break;
+                //获取是否是否开启推送声音
+                case "spGetOpenPushVoice":
+                    Map<String, Integer> m = new HashMap<>();
+                    m.put("isOpenPushVoice", CommonBase.isOpenPushVoice() ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
+                    result.success(m);
+                    break;
+                //设置是否开启推送声音
+                case "spSetOpenPushVoice":
+                    int isOpenPushVoice = call.argument("isOpenPushVoice");
+                    CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
+                    result.success(true);
+                    break;
                 default:
                     result.notImplemented();
                     break;
