@@ -1,3 +1,4 @@
+///
 part of jd.mrd_flutter_frameworks;
 
 class TextScaleProvider with ChangeNotifier {
@@ -20,6 +21,14 @@ class TextScaleProvider with ChangeNotifier {
   // 设置初始化字体大小
   TextScaleProvider() {
     _save(SpUtil.getDouble(TEXT_SCALE));
+  }
+
+  /// 获取不随系统大小改变而变
+  Widget getNoChangeSize(BuildContext context, Widget child) {
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
+      child: child,
+    );
   }
 
   //修改字体大小
