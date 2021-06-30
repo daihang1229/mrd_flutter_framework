@@ -24,7 +24,7 @@ class TextScaleProvider with ChangeNotifier {
   }
 
   /// 获取不随系统大小改变而变
-  Widget getNoChangeSize(BuildContext context, Widget child) {
+  Widget getNoChangeSizeWidget(BuildContext context, Widget child) {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
       child: child,
