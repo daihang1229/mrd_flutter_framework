@@ -79,4 +79,11 @@ class EventBusKey {
 
   //车老板车认证首页刷新
   static final String carOwnerAttestationRefresh = 'carOwnerAttestationRefresh';
+
+  // 刷新消息未读数
+  static final String refreshMessageUnReadCount = 'refreshMessageUnReadCount';
+  // 刷新任务列表
+  static final String refreshTaskList = 'resfreshTaskList';
+//刷新结算列表
+  static final String refreshSettleList = 'resfreshSettleList';
 }
