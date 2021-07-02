@@ -132,3 +132,18 @@ class CarOwnerFleetRelationsEvent extends EventBusEvent<EventSinkBean> {
 class CarOwnerAttestationEvent extends EventBusEvent<EventSinkBean> {
   CarOwnerAttestationEvent({String id, EventSinkBean data}) : super(id, data);
 }
+
+// 消息未读数
+class RefreshMessageUnReadCountEvent extends EventBusEvent<EventSinkBean> {
+  RefreshMessageUnReadCountEvent({EventSinkBean data}) : super(EventBusKey.refreshMessageUnReadCount, data);
+}
+
+//刷新任务列表
+class RefreshTaskListEvent extends EventBusEvent<EventSinkBean> {
+  RefreshTaskListEvent({EventSinkBean data}) : super(EventBusKey.refreshTaskList, data);
+}
+
+//刷新结算列表
+class RefreshSettleListEvent extends EventBusEvent<EventSinkBean> {
+  RefreshSettleListEvent({EventSinkBean data}) : super(EventBusKey.refreshSettleList, data);
+}
