@@ -1,18 +1,26 @@
 part of jd.mrd_flutter_frameworks;
 
 class BaseConfigArgs {
-  //    //0 测试  1 预发  2正式
+  //0 测试  1 预发  2正式  3 回归测试
   static const int APP_ID = 980;
+  static const int DEVELOP_MODE_TYPE_TEST = 0;
+  static const int DEVELOP_MODE_TYPE_UAT = 1;
+  static const int DEVELOP_MODE_TYPE_ONLINE = 2;
+  static const int DEVELOP_MODE_TYPE_RETURN_TEST = 3;
 
   static bool isTest() {
-    return CommonChannel.developModeType == 0;
+    return CommonChannel.developModeType == DEVELOP_MODE_TYPE_TEST;
   }
 
   static bool isPre() {
-    return CommonChannel.developModeType == 1;
+    return CommonChannel.developModeType == DEVELOP_MODE_TYPE_UAT;
   }
 
   static bool isOnline() {
-    return CommonChannel.developModeType == 2;
+    return CommonChannel.developModeType == DEVELOP_MODE_TYPE_ONLINE;
+  }
+
+  static bool isReturnTest() {
+    return CommonChannel.developModeType == DEVELOP_MODE_TYPE_RETURN_TEST;
   }
 }

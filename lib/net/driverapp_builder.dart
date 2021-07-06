@@ -13,9 +13,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
-        .setNetworkType(CommonChannel.developModeType == CommonChannel.DEVELOP_MODE_TYPE_RETURN_TEST
-            ? CommonChannel.DEVELOP_MODE_TYPE_TEST
-            : CommonChannel.developModeType) //如果是回归测试环境，使用测试环境的域名
+        .setNetworkType(BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType) //如果是回归测试环境，使用测试环境的域名
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion)
         .setIsPostJson(true)
