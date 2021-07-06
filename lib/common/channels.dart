@@ -7,8 +7,10 @@
 part of jd.mrd_flutter_frameworks;
 
 mixin CommonChannel {
-//  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
-  static const int DEVELOP_MODE_TEST_TYPE = 0;
+  static const int DEVELOP_MODE_TYPE_TEST = 0;
+  static const int DEVELOP_MODE_TYPE_UAT = 1;
+  static const int DEVELOP_MODE_TYPE_ONLINE = 2;
+  static const int DEVELOP_MODE_TYPE_RETURN_TEST = 3;
   static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
   static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
@@ -30,7 +32,7 @@ mixin CommonChannel {
       }
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
-        if (developModeType == DEVELOP_MODE_TEST_TYPE) {
+        if (developModeType == DEVELOP_MODE_TYPE_TEST) {
           pin = await COMMON_CHANNEL.invokeMethod("getPin");
         } else {
           pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
