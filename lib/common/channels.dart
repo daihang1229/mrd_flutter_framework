@@ -6,6 +6,13 @@
 ///
 part of jd.mrd_flutter_frameworks;
 
+enum WXScene {
+  WXSceneSession, // 0,   /**< 聊天界面    */
+  WXSceneTimeline, // 1,   /**< 朋友圈     */
+  WXSceneFavorite, // 2,   /**< 收藏       */
+  WXSceneSpecifiedSession, // 3,   /**< 指定联系人  */
+  WXSceneState, // 4,   /**< 状态  */
+}
 mixin CommonChannel {
   static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
   static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
@@ -152,6 +159,23 @@ mixin CommonChannel {
       }
       args["track_event_key"] = trackEventKey;
       dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
+  static weChatShareWebpageUrl(String webpageUrl,
+      {String title = '', String description = '', String thumb = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
+    try {
+      Map<String, dynamic> args = {
+        "webpageUrl": webpageUrl,
+        "title": title,
+        "description": description,
+        "thumbData": thumb,
+        "mediaTagName": mediaTagName,
+        "scene": scene.index.toString(),
+      };
+      dynamic result = await COMMON_CHANNEL.invokeMethod("weChatShareWebpageUrl", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
