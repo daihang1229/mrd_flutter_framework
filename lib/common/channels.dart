@@ -167,13 +167,12 @@ mixin CommonChannel {
   }
 
   static weChatShareWebpageUrl(String webpageUrl,
-      {String title = '', String description = '', String thumb = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
+      {String title = '', String description = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
     try {
       Map<String, dynamic> args = {
         "webpageUrl": webpageUrl,
         "title": title,
         "description": description,
-        "thumbData": thumb,
         "mediaTagName": mediaTagName,
         "scene": scene.index.toString(),
       };
