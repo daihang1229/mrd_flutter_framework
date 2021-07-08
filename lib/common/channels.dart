@@ -28,7 +28,9 @@ mixin CommonChannel {
       }
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
-        if (developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_TEST) {
+        if (developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_TEST ||
+                developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_RETURN_TEST //回归和测试都穿真实的pin
+            ) {
           pin = await COMMON_CHANNEL.invokeMethod("getPin");
         } else {
           pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
