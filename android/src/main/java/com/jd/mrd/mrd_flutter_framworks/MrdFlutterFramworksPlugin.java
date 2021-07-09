@@ -30,6 +30,7 @@ import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
+import com.jd.mrd.jdhelp.base.util.WxShareUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
@@ -428,6 +429,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "spSetOpenPushVoice":
                     int isOpenPushVoice = call.argument("isOpenPushVoice");
                     CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
+                    result.success(true);
+                    break;
+                //分享网页
+                case "weChatShareWebpageUrl":
+                    HashMap<String, Object> arguments = call.arguments();
+                    String webpageUrl = (String) arguments.get("webpageUrl");
+                    String title = (String) arguments.get("title");
+                    String description = (String) arguments.get("description");
+                    int scene = (int) arguments.get("scene");
+                    WxShareUtils.shareWeb(webpageUrl, title, description, scene);
                     result.success(true);
                     break;
                 default:
