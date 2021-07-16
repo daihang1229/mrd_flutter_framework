@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:url_launcher/url_launcher.dart';
-
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-24 10:55:18
@@ -10,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// Description: 方便引入
 ///
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -78,7 +77,7 @@ class NameCarWidget extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        phone.getNotNull,
+                        _formatPhone(phone.getNotNull),
                         style: TextStyle(
                           fontSize: FontSize.font_sp13,
                           color: Colours.text_ff888888,
@@ -114,6 +113,15 @@ class NameCarWidget extends StatelessWidget {
       await launch(url);
     } else {
       logE('Could not launch $url', needCallInfo: true);
+    }
+  }
+
+  //手机号加*
+  String _formatPhone(String phone) {
+    if (phone.length > 7) {
+      return phone.replaceFirst(RegExp(r'\d{4}'), '****', 3);
+    } else {
+      return phone;
     }
   }
 }
