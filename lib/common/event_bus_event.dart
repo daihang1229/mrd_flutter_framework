@@ -112,6 +112,7 @@ class DriverAppNativeToFlutterEvent extends EventBusEvent<EventSinkBean> {
 ///招投记录标题显示与隐藏
 class RecommendGoodsListTopShowStateEvent extends EventBusEvent<dynamic> {
   static bool titleOffStage = false;
+
   RecommendGoodsListTopShowStateEvent({String id, dynamic data}) : super(id, data);
 }
 
@@ -124,6 +125,7 @@ class CarOwnerChangeQuotingEvent extends EventBusEvent<EventSinkBean> {
   CarOwnerChangeQuotingEvent({String id, EventSinkBean data}) : super(id, data);
 }
 
+///车老板车队关系列表刷新
 class CarOwnerFleetRelationsEvent extends EventBusEvent<EventSinkBean> {
   CarOwnerFleetRelationsEvent({String id, EventSinkBean data}) : super(id, data);
 }
@@ -146,4 +148,9 @@ class RefreshTaskListEvent extends EventBusEvent<EventSinkBean> {
 //刷新结算列表
 class RefreshSettleListEvent extends EventBusEvent<EventSinkBean> {
   RefreshSettleListEvent({EventSinkBean data}) : super(EventBusKey.refreshSettleList, data);
+}
+
+///车老板-我的钱包数据刷新
+class CarOwnerWalletEvent extends EventBusEvent<EventSinkBean> {
+  CarOwnerWalletEvent({String id, EventSinkBean data}) : super(id, data);
 }

@@ -82,8 +82,13 @@ class EventBusKey {
 
   // 刷新消息未读数
   static final String refreshMessageUnReadCount = 'refreshMessageUnReadCount';
+
   // 刷新任务列表
   static final String refreshTaskList = 'resfreshTaskList';
-//刷新结算列表
+
+  //刷新结算列表
   static final String refreshSettleList = 'resfreshSettleList';
+
+  //车老板-我的钱包数据刷新
+  static final String refreshCarOwnerWalletList = 'refreshCarOwnerWalletList';
 }
