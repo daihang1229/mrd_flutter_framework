@@ -437,8 +437,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     String webpageUrl = (String) arguments.get("webpageUrl");
                     String title = (String) arguments.get("title");
                     String description = (String) arguments.get("description");
-                    int scene = (int) arguments.get("scene");
-                    WxShareUtils.shareWeb(webpageUrl, title, description, scene);
+                    String scene = (String) arguments.get("scene");
+                    WxShareUtils.shareWeb(webpageUrl, title, description, Integer.parseInt(scene != null ? scene : "0"));
                     result.success(true);
                     break;
                 default:
