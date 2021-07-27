@@ -36,10 +36,6 @@ part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
 
-part 'package:mrd_flutter_framworks/common/event_bus_event.dart';
-
-part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
-
 part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 
 part 'package:mrd_flutter_framworks/common/extension_compat.dart';
