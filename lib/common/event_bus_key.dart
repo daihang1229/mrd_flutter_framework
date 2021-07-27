@@ -91,4 +91,7 @@ class EventBusKey {
 
   //车老板-我的钱包数据刷新
   static final String refreshCarOwnerWalletList = 'refreshCarOwnerWalletList';
+
+  //开启定时上传定位
+  static final String startUploadAddress = 'startUploadAddress';
 }

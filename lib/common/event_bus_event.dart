@@ -154,3 +154,9 @@ class RefreshSettleListEvent extends EventBusEvent<EventSinkBean> {
 class CarOwnerWalletEvent extends EventBusEvent<EventSinkBean> {
   CarOwnerWalletEvent({String id, EventSinkBean data}) : super(id, data);
 }
+
+///上传定位监听
+class UploadAddressEvent extends EventBusEvent<EventSinkBean> {
+  UploadAddressEvent({String id, EventSinkBean data}) : super(id, data);
+}
+
