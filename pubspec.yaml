@@ -5,7 +5,7 @@ author:
 homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
 
 environment:
-  sdk: ">=2.8.0 <3.0.0"
+  sdk: ">=2.10.0 <3.0.0"
 
 dependencies:
   flutter:
@@ -35,7 +35,7 @@ dependencies:
   jpat_flutter_state_manage:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
-      ref: stable
+      ref: stable-nullsafety
   #tab
   jpat_tab_indicator:
     git:
@@ -45,7 +45,7 @@ dependencies:
   jpat_tab_scaffold:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_tab_scaffold.git
-      ref: stable
+      ref: stable-nullsafety
 
   #渐变色按钮
   jpat_linear_gradient_button:
@@ -99,7 +99,7 @@ dependencies:
   # https://pub.flutter-io.cn/packages/package_info
   package_info: 0.4.3+4
   # https://github.com/peng8350/flutter_pulltorefresh
-  pull_to_refresh: 1.6.2
+  pull_to_refresh: 2.0.0
   #https://pub.flutter-io.cn/packages/flutter_swiper
   flutter_swiper: 1.1.6
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
