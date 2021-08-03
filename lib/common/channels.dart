@@ -80,6 +80,24 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
 
+
+      JpatLogger.initialize(
+        //app名称
+        '京管家',
+        //是否禁用
+        disableLog: false,
+        //隐藏前后分割线
+        hideFlag: false,
+        //隐藏 Tag，仅打印日志
+        hideTag: false,
+        //是否线上环境
+        online: developModeType == 2,
+        //最长字符后换行，默认是1000
+        maxLength: 1000,
+        //日志的回调
+        // callback: LogCallback(),
+      );
+
     } on PlatformException catch (e) {
       print(e.message);
     }

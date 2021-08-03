@@ -33,10 +33,13 @@ import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
+import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
 part 'package:mrd_flutter_framworks/res/colors.dart';
+
+part 'package:mrd_flutter_framworks/log/logger.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
