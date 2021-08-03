@@ -223,6 +223,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                     result.success(account);
                     break;
+                case "getFilesPath":
+                    String path;
+                    if (mActivity != null) {
+                        path = mActivity.getFilesDir().getAbsolutePath();
+                    } else {
+                        path = "";
+                    }
+                    result.success(path);
+                    break;
                 case "getPhoneType":
                     result.success(Build.MODEL);
                     break;
@@ -294,7 +303,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 //                            map.put("personalRealName", dto.personalRealName);
 //                            map.put("personalRealMobile", dto.personalRealMobile);
 //                            map.put("phoneNumber", dto.phoneNumber);
-                        }
+                    }
 //                    }
 //                    result.success(map);
                     break;
@@ -308,7 +317,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     result.success(map);
                     break;
                 }
-                
+
                 case "getDeviceInfo":
                     getDeviceInfo(result);
                     break;
@@ -494,7 +503,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     @Override
     public void onListen(Object o, EventChannel.EventSink eventSink) {
-       
+
     }
 
     @Override
