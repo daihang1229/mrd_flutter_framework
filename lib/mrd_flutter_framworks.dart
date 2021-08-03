@@ -34,6 +34,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
+import '';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
@@ -75,6 +77,7 @@ part 'package:mrd_flutter_framworks/util/map_utils.dart';
 
 part 'package:mrd_flutter_framworks/util/jd_constants.dart';
 
+
 /**common*/
 part 'package:mrd_flutter_framworks/common/channels.dart';
 
@@ -85,6 +88,8 @@ part 'package:mrd_flutter_framworks/common/funcs.dart';
 part 'package:mrd_flutter_framworks/common/event_bus_event.dart';
 
 part 'package:mrd_flutter_framworks/common/event_bus_key.dart';
+
+part 'package:mrd_flutter_framworks/constant/base_config.dart';
 
 /**widget*/
 part 'package:mrd_flutter_framworks/widget/common_dialog.dart';
@@ -110,8 +115,6 @@ part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
 
 part 'package:mrd_flutter_framworks/net/net_work_string.dart';
-
-part 'package:mrd_flutter_framworks/constant/base_config.dart';
 
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 
