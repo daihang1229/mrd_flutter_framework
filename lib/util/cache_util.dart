@@ -23,6 +23,7 @@ class CacheUtil {
   static const String _CARRIER_NAME_KEY = "carrier_name_key";
   static const String PERSONINFO = "person_info";
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
+  static const String FILES_PATH = "files_path";
 
   CacheUtil._internal();
 
@@ -99,6 +100,13 @@ class CacheUtil {
       return _commonParamCache[_CARRIER_NAME_KEY];
     }
     return null;
+  }
+
+  String getFilesPath() {
+    if (_commonParamCache.containsKey(FILES_PATH)) {
+      return _commonParamCache[FILES_PATH];
+    }
+    return "";
   }
 
 }

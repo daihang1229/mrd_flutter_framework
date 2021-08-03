@@ -17,6 +17,7 @@ mixin CommonChannel {
   static String clientVersion;
   static String carrierCode;
   static String carrierName;
+  static String filesPath;
   static Map<dynamic, dynamic> personinfo;
 
   static initCommonParams() async {
@@ -71,6 +72,12 @@ mixin CommonChannel {
       if(carrierName == null || carrierName.isEmpty){
         carrierName = await COMMON_CHANNEL.invokeMethod("getCarrierName");
         CacheUtil.instance.putCarrierName(carrierName);
+      }
+
+      filesPath = CacheUtil.instance.getFilesPath();
+      if (filesPath == null || filesPath.isEmpty) {
+        filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
+        CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
 
     } on PlatformException catch (e) {
