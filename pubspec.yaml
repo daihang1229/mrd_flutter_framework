@@ -116,6 +116,11 @@ dependencies:
   # URL 启动
   url_launcher: ^5.4.1
 
+  # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
+  flutter_image_compress: 0.7.0
+  # 图片加载和保存 https://pub.dev/packages/image
+  image: 2.1.19
+
   jpat_flutter_state_manage:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
