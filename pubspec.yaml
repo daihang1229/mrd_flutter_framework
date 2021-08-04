@@ -29,7 +29,7 @@ dependencies:
   image_picker:
     git:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-      ref: cella_driver
+      ref: v0.3.0_3
 
   #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
   flutter_cupertino_date_picker:
