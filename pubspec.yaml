@@ -5,7 +5,7 @@ author:
 homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
 
 environment:
-  sdk: ">=2.10.0 <3.0.0"
+  sdk: ">=2.12.0 <3.0.0"
 
 dependencies:
   flutter:
@@ -15,22 +15,22 @@ dependencies:
   image_picker:
     git:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-      ref: cella_driver
+      ref: cella_driver_nullsafety
   #目前里面集成了flutter_network，event_bus,为了解决image_picker里面引用framework的问题
   jdl_flutter_base:
     git:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
-      ref: master
+      ref: stable-nullsafety
   #webview
   jpat_webview_page:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_webview_page.git
-      ref: stable
+      ref: stable-nullsafety
   #带有历史记录的搜索页面
   jpat_search_history_page:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_search_history_page.git
-      ref: stable
+      ref: stable-nullsafety
   #状态管理
   jpat_flutter_state_manage:
     git:
@@ -40,7 +40,7 @@ dependencies:
   jpat_tab_indicator:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_tab_indicator.git
-      ref: stable
+      ref: stable-nullsafety
   #tab
   jpat_tab_scaffold:
     git:
@@ -51,24 +51,19 @@ dependencies:
   jpat_linear_gradient_button:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_linear_gradient_button.git
-      ref: v0.1.0
-  #参照url_launch，添加在弹框前的权限检测。
-  url_launcher:
-    git:
-      url: https://coding.jd.com/flutter_mrd/url_launcher.git
-      ref: driverapp_v1.0.8
+      ref: stable-nullsafety
 
   #日期选择
   jpat_date_picker:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_date_picker.git
-      ref: stable
+      ref: stable-nullsafety
 
-  #选择保存并上传的库  原git地址https://github.com/Samoy/image_save
-  image_save:
-    git:
-      url: https://coding.jd.com/driverapp_project/flutter_image_save.git
-      ref: master
+  # #选择保存并上传的库  原git地址https://github.com/Samoy/image_save 没用到
+  # image_save:
+  #   git:
+  #     url: https://coding.jd.com/driverapp_project/flutter_image_save.git
+  #     ref: master
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
@@ -77,27 +72,29 @@ dependencies:
       url: http://pub.jd.com
     version: 2.0.0+5
 
-  #申请权限 https://github.com/Baseflow/flutter-permission-handler
+  # #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler:
     git:
-      url: https://coding.jd.com/driverapp_project/permission_handler.git
-      ref: master
+      url: https://coding.jd.com/Jpat-Flutter-Third/permission_handler.git
+      ref: stable-nullsafety
 
-  # flutter_screenshot_callback: 0.0.5+6
+  # flutter_screenshot_callback: 0.0.7
   flutter_screenshot_callback:
     git:
       url: https://coding.jd.com/driverapp_project/flutter_screenshot_callback.git
-      ref: master
+      ref: stable-nullsafety
 
   # 类似Android的popWindow
   jpat_pop_window:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
-      ref: stable
+      ref: stable-nullsafety
+
+  url_launcher: 6.0.9
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.4-nullsafety.0
   # https://pub.flutter-io.cn/packages/package_info
-  package_info: 0.4.3+4
+  package_info: 2.0.2
   # https://github.com/peng8350/flutter_pulltorefresh
   pull_to_refresh: 2.0.0
   #https://pub.flutter-io.cn/packages/flutter_swiper
@@ -110,9 +107,11 @@ dependencies:
   # 工具类 https://github.com/Sky24n/flustars
   flustars: 2.0.1
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
-  flutter_screenutil: 4.0.2+2
-  #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
-  barcode_flutter: 1.1.2
+  flutter_screenutil: 5.0.0+2
+  # #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
+  # barcode_flutter: 1.1.2
+  #条形码生成器  https://pub.flutter-io.cn/packages/barcode_widget
+  barcode_widget: 2.0.1
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.2.0-nullsafety.0
   #https://pub.flutter-io.cn/packages/city_pickers
@@ -133,7 +132,8 @@ dependencies:
   flutter_image_compress: 1.0.0
   # 图片加载和保存 https://pub.dev/packages/image
   image: 3.0.2
-
+dependency_overrides:
+  meta: 1.4.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
