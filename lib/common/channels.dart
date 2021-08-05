@@ -19,6 +19,7 @@ mixin CommonChannel {
   static String carrierName;
   static String filesPath;
   static Map<dynamic, dynamic> personinfo;
+  static String accountName;
 
   static initCommonParams() async {
     try {
@@ -78,6 +79,11 @@ mixin CommonChannel {
       if (filesPath == null || filesPath.isEmpty) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
+      }
+      accountName = CacheUtil.instance.getAccountName();
+      if(accountName?.isNotEmpty != true){
+        accountName = await COMMON_CHANNEL.invokeMethod("getAccountName");
+        CacheUtil.instance.putAccountName(accountName);
       }
 
 

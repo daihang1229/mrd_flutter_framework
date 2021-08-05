@@ -324,6 +324,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "getFeedbackCount":
                     getFeedbackStatistics(result);
                     break;
+                case "getAccountName":
+                    if (isTest) {
+                        result.success(testPin);
+                    } else {
+                        result.success(CommonBase.getAccountName() == null ? "" : CommonBase.getAccountName());
+                    }
+                    break;
                 default:
                     result.notImplemented();
                     break;

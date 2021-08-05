@@ -24,6 +24,8 @@ class CacheUtil {
   static const String PERSONINFO = "person_info";
   Map<String, dynamic> _commonParamCache = <String, dynamic>{};
   static const String FILES_PATH = "files_path";
+  static const String ACCOUNT_NAME_KEY = "account_name_key";
+
 
   CacheUtil._internal();
 
@@ -107,6 +109,17 @@ class CacheUtil {
       return _commonParamCache[FILES_PATH];
     }
     return "";
+  }
+
+  void putAccountName(String name) {
+    _commonParamCache[ACCOUNT_NAME_KEY] = name;
+  }
+
+  String getAccountName() {
+    if (_commonParamCache.containsKey(ACCOUNT_NAME_KEY)) {
+      return _commonParamCache[ACCOUNT_NAME_KEY];
+    }
+    return null;
   }
 
 }
