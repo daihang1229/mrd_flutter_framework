@@ -66,11 +66,11 @@ dependencies:
   #     ref: master
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
-  # stone_flutter_code_scanner:
-  #   hosted:
-  #     name: stone_flutter_code_scanner
-  #     url: http://pub.jd.com
-  #   version: 2.0.0+5
+  stone_flutter_code_scanner:
+    hosted:
+      name: stone_flutter_code_scanner
+      url: http://pub.jd.com
+    version: 2.0.0+5
 
   # #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler:
