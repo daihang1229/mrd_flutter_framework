@@ -1,4 +1,5 @@
 part of jd.mrd_flutter_frameworks;
+
 class DriverAppBaseHttpCallBack implements HttpCallBack {
   HttpCallBack subCallback;
   DriverAppBaseHttpCallBack(this.subCallback);
@@ -9,7 +10,7 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
   }
 
   @override
-  void onError(Exception exception, String msg, String tag) {
+  void onError(Exception? exception, String msg, String tag) {
     subCallback.onError(exception, NetWorkString.NETWORK_LOG_OVERFLOW, tag);
   }
 

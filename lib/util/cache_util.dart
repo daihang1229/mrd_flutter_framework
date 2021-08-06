@@ -5,7 +5,7 @@ class CacheUtil {
 
   static CacheUtil get instance => _getInstance();
 
-  static CacheUtil _instance;
+  static late CacheUtil _instance;
 
   static CacheUtil _getInstance() {
     if (_instance == null) {
@@ -27,21 +27,21 @@ class CacheUtil {
 
   CacheUtil._internal();
 
-  String getPin() {
+  String? getPin() {
     if (_commonParamCache.containsKey(PIN_KEY)) {
       return _commonParamCache[PIN_KEY];
     }
     return null;
   }
 
-  int getDevelopModeType() {
+  int? getDevelopModeType() {
     if (_commonParamCache.containsKey(DEVELOP_MODE_TYPE)) {
       return _commonParamCache[DEVELOP_MODE_TYPE];
     }
     return null;
   }
 
-  String getA2() {
+  String? getA2() {
     if (_commonParamCache.containsKey(A2_KEY)) {
       return _commonParamCache[A2_KEY];
     }
@@ -52,7 +52,7 @@ class CacheUtil {
     _commonParamCache[key] = value;
   }
 
-  String getAccount() {
+  String? getAccount() {
     if (_commonParamCache.containsKey(ACCOUNT_KEY)) {
       return _commonParamCache[ACCOUNT_KEY];
     }
@@ -65,14 +65,14 @@ class CacheUtil {
     }
   }
 
-  String getTruthPin() {
+  String? getTruthPin() {
     if (_commonParamCache.containsKey(TRUTH_PIN_KEY)) {
       return _commonParamCache[TRUTH_PIN_KEY];
     }
     return null;
   }
 
-  Map<dynamic, dynamic> getPersoninfo() {
+  Map<dynamic, dynamic>? getPersoninfo() {
     if (_commonParamCache.containsKey(PERSONINFO)) {
       return _commonParamCache[PERSONINFO];
     }

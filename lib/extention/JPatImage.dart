@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/lib/extention/JPatImage.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 class JPatImage {
@@ -5,18 +11,18 @@ class JPatImage {
 
   static Widget loadImageFromFileOrResource(
     String name, {
-    double width,
-    double height,
+    double? width,
+    double? height,
     AlignmentGeometry alignment = Alignment.center,
-    BoxFit fit,
+    BoxFit? fit,
     String package = "individual_driver",
   }) {
     //只有Android 加此判断
     if (Platform.isIOS) {
       return Image.asset(name, width: width, height: height, alignment: alignment, fit: fit, package: package);
     }
-    if (filesPath == null || filesPath.isEmpty) {
-      filesPath = CommonChannel.filesPath;
+    if (filesPath.isEmpty) {
+      filesPath = CommonChannel.filesPath.getNotNull;
     }
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在
@@ -27,8 +33,8 @@ class JPatImage {
           filebBuilder: (context, snapshot, file) {
             return Image.file(
               file,
-              width: snapshot.data.width / 2,
-              height: snapshot.data.height / 2,
+              width: snapshot.data != null ? snapshot.data!.width / 2 : null,
+              height: snapshot.data != null ? snapshot.data!.height / 2 : null,
               alignment: alignment,
               fit: fit,
             );
@@ -64,7 +70,7 @@ class JPatImage {
       return AssetImage(name, package: package);
     }
     if (filesPath == null || filesPath.isEmpty) {
-      filesPath = CommonChannel.filesPath;
+      filesPath = CommonChannel.filesPath.getNotNull;
     }
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在

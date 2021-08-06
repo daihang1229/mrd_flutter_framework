@@ -6,9 +6,9 @@ part of jd.mrd_flutter_frameworks;
 class JDCommonThreeBtnDialog extends Dialog {
   String _title;
   String _content;
-  Function _firstBtnCallBack;
-  Function _secondBtnCallBack;
-  Function _thirdBtnCallBack;
+  GestureTapCallback? _firstBtnCallBack;
+  GestureTapCallback? _secondBtnCallBack;
+  GestureTapCallback? _thirdBtnCallBack;
   String firstBtnText;
   String secondBtnText;
   String thirdBtnText;
@@ -18,7 +18,7 @@ class JDCommonThreeBtnDialog extends Dialog {
   bool clickBackGroundDismiss;
 
   JDCommonThreeBtnDialog(this._title, this._content, this._firstBtnCallBack, this._secondBtnCallBack, this._thirdBtnCallBack,
-      {Key key,
+      {Key? key,
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',
       this.thirdBtnText = '取消',

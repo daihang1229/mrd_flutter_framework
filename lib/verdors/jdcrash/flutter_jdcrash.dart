@@ -13,15 +13,15 @@ class FlutterJDCrash {
   ///异常上报
   static void postCatchedException<T>(
     T callback(), {
-    FlutterExceptionHandler handler, //异常捕捉，用于自定义打印异常
-    String filterRegExp, //异常上报过滤正则，针对message
+    FlutterExceptionHandler? handler, //异常捕捉，用于自定义打印异常
+    String? filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
     bool _isDebug = false;
     assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
-      Zone.current.handleUncaughtError(details.exception, details.stack);
+      Zone.current.handleUncaughtError(details.exception, details.stack!);
     };
     Isolate.current.addErrorListener(RawReceivePort((dynamic pair) {
       var isolateError = pair as List<dynamic>;
@@ -83,7 +83,7 @@ class FlutterJDCrash {
   ///上报自定义异常信息，data为文本附件
   ///Android 错误分析=>跟踪数据=>extraMessage.txt
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
-  static Future<Null> uploadException({@required String message, @required String detail}) async {
+  static Future<Null> uploadException({required String message, required String detail}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);

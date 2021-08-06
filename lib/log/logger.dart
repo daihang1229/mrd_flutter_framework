@@ -1,5 +1,3 @@
-
-
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-28 16:02:28
@@ -11,7 +9,7 @@ part of jd.mrd_flutter_frameworks;
 class Logger {
   static JpatLogger logger = JpatLogger.getLogger('driverapp');
 
-   static void uploadTodayLog() {
+  static void uploadTodayLog() {
     if (BaseConfigArgs.isOnline()) {
       CommonChannel.COMMON_CHANNEL.invokeMethod('logXUploadTodayLog');
     }
@@ -23,6 +21,7 @@ class Logger {
     }
   }
 }
+
 void logI(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -44,6 +43,7 @@ void logI(
     isCallSuper: isCallSuper,
   );
 }
+
 void logD(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -65,6 +65,7 @@ void logD(
     isCallSuper: isCallSuper,
   );
 }
+
 void logV(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -86,6 +87,7 @@ void logV(
     isCallSuper: isCallSuper,
   );
 }
+
 void logW(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -107,6 +109,7 @@ void logW(
     isCallSuper: isCallSuper,
   );
 }
+
 void logE(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -131,27 +134,27 @@ void logE(
 
 class LogCallback implements JpatLogCallback {
   @override
-  void logD(String message, String appTag, String moduleTag, {Map args}) {
-     CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": appTag, "msg": message});
+  void logD(String message, String appTag, String moduleTag, {Map? args}) {
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
-  void logE(String message, String appTag, String moduleTag, {Map args}) {
-   CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
+  void logE(String message, String appTag, String moduleTag, {Map? args}) {
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
-  void logI(String message, String appTag, String moduleTag, {Map args}) {
-   CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
+  void logI(String message, String appTag, String moduleTag, {Map? args}) {
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
-  void logV(String message, String appTag, String moduleTag, {Map args}) {
+  void logV(String message, String appTag, String moduleTag, {Map? args}) {
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
-  void logW(String message, String appTag, String moduleTag, {Map args}) {
-   CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
+  void logW(String message, String appTag, String moduleTag, {Map? args}) {
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
   }
 }

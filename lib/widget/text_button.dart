@@ -10,9 +10,9 @@ typedef void OnTapHandler();
 
 class TextButton extends StatefulWidget {
   final String textContent;
-  final OnTapHandler onTapHandler;
+  final OnTapHandler? onTapHandler;
 
-  TextButton({this.textContent, this.onTapHandler, Key key}) : super(key: key);
+  TextButton({this.textContent = '', this.onTapHandler, Key? key}) : super(key: key);
 
   @override
   TextButtonState createState() => TextButtonState();
@@ -20,7 +20,7 @@ class TextButton extends StatefulWidget {
 
 class TextButtonState extends State<TextButton> {
   void _handleTap() {
-    widget.onTapHandler();
+    if (widget.onTapHandler != null) widget.onTapHandler!();
   }
 
   Widget build(BuildContext context) {

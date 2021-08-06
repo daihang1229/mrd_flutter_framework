@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-24 10:55:18
 /// 2020-07-23 11:09:20
-/// FilePath: /individual_driver/lib/utils/index.dart
+/// FilePath: /mrd_flutter_framworks/lib/common_business/widgets/start_end_place_widget.dart
 /// Description: 方便引入
 ///
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
@@ -26,15 +26,15 @@ class StartEndPlaceWidget extends StatelessWidget {
   final Color endColor;
   final String topStr;
   final String bottomStr;
-  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry? padding;
   const StartEndPlaceWidget({
-    Key key,
-    @required this.startStr,
-    @required this.startBottomStr,
-    @required this.endStr,
-    @required this.endBottomStr,
-    @required this.topStr,
-    @required this.bottomStr,
+    Key? key,
+    required this.startStr,
+    required this.startBottomStr,
+    required this.endStr,
+    required this.endBottomStr,
+    required this.topStr,
+    required this.bottomStr,
     this.padding,
     this.startColor = Colours.text_ff404040,
     this.endColor = Colours.text_ff404040,

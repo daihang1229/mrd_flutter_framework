@@ -16,6 +16,7 @@ import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
+
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
@@ -23,12 +24,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return FLUTTER_SCREENUTIL.ScreenUtilInit(
       designSize: Size(375, 812), //按照
-      child: MaterialApp(
-        localizationsDelegates: [
-        GlobalCupertinoLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate
-      ],
+      builder: () => MaterialApp(
+        localizationsDelegates: [GlobalCupertinoLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
         navigatorKey: comNavigatorKey,
         //调用BotToastInit
         builder: BotToastInit(),
@@ -145,14 +142,14 @@ class _MyHomePageState extends State<MyHomePage> {
               NavigatorUtil.pushPage(context, TestListPage());
             },
           ),
-           Container(height: 10),
+          Container(height: 10),
           InkWell(
             child: Text('可以控制失败和成功按钮的mvvm 2倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestList1Page());
             },
           ),
-             Container(height: 10),
+          Container(height: 10),
           InkWell(
             child: Text('可以控制失败和成功按钮的mvvm 3倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {

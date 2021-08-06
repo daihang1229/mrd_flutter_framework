@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-06-02 17:49:53
+/// FilePath: /mrd_flutter_framworks/lib/util/jd_dialog_common_utils.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 ///公用的弹框
@@ -5,21 +11,21 @@ class JDDialogCommonUtils {
   static void showCommontDialog(
     BuildContext context,
     String content, {
-    RichText contentRichWidget,
-    String title,
+    RichText? contentRichWidget,
+    String? title,
     String btn1String = "取消",
     String btn2String = "确定",
-    Function btn1Event,
-    Function btn2Event,
+    Function? btn1Event,
+    Function? btn2Event,
     bool showLeftBtn = true,
-    Widget titleWidget,
-    Widget contentWidget,
+    Widget? titleWidget,
+    Widget? contentWidget,
     bool btn1EventFunctionWithContext = false,
     bool btn2EventFunctionWithContext = false,
     bool barrierDismissible = true,
   }) {
-    context = comNavigatorKey.currentContext;
-    String _title = StringUtils.checkStringEmpty(title);
+    context = comNavigatorKey.currentContext!;
+    String _title = title.getNotNull;
     String _content = StringUtils.checkStringEmpty(content);
     showDialog(
         context: context,
@@ -98,7 +104,7 @@ class JDDialogCommonUtils {
   }
 
   static void showCommonThreeBtnDialog(
-      BuildContext context, String title, String content, Function firstBtnCallBack, Function secondBtnCallBack, Function thirdBtnCallBack,
+      BuildContext context, String title, String content, Function()? firstBtnCallBack, Function()? secondBtnCallBack, Function()? thirdBtnCallBack,
       {String firstBtnText = '批量',
       String secondBtnText = '仅此单',
       String thirdBtnText = '取消',

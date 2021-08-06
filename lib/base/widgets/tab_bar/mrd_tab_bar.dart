@@ -15,7 +15,7 @@ import '../../../mrd_flutter_framworks.dart';
 
 class MrdTabBar extends StatelessWidget {
   final MrdTabBarViewModel model;
-  MrdTabBar({@required this.model});
+  MrdTabBar({required this.model});
   @override
   Widget build(BuildContext context) {
     return JpatBaseScopeWidget<MrdTabBarViewModel>(
@@ -64,7 +64,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
 
   ///当前索引id
   ///索引变化监听
-  final ValueChanged<int> onChange;
+  final ValueChanged<int>? onChange;
   int lastTime = 0;
   init(params) {
     super.init(params);
@@ -72,7 +72,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
   }
 
   MrdTabBarViewModel(
-      {@required this.tabController, @required this.tabs, this.onChange, this.isScrollable = false, this.indicatorSize = JpatMD2IndicatorSize.full});
+      {required this.tabController, required this.tabs, this.onChange, this.isScrollable = false, this.indicatorSize = JpatMD2IndicatorSize.full});
 
   ///点击切换界面，更新tag的选择状态
   void changePage(int position) async {
@@ -100,7 +100,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
   ///点击切换界面，更新tag的选择状态
   void changeTab(int position) {
     curIndex = position;
-    if (onChange != null) onChange(position);
+    if (onChange != null) onChange!(position);
     // fireEvent(ReceiveClearItemSelectEvent(null));
     tabs?.forEach((element) {
       if (tabs.indexOf(element) == position) {
@@ -121,15 +121,15 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
 ///tabBar item 内容
 class SCTabBarItemViewModel {
   ///标签文字部分内容
-  String tagContent;
+  String? tagContent;
 
   ///标签是否选择
-  bool tagSelect;
+  bool? tagSelect;
 
   ///标签显示的数量
-  int tagNum;
+  int? tagNum;
 
-  String id;
+  String? id;
 
   ///界面显示的内容格式
   String getContent() {

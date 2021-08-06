@@ -9,11 +9,11 @@ part of jd.mrd_flutter_frameworks;
 ///通用appBar
 createCommonAppBar(
   String title, {
-  VoidCallback onBack,
-  Color color,
-  PreferredSizeWidget appBarBottom,
+  VoidCallback? onBack,
+  Color? color,
+  PreferredSizeWidget? appBarBottom,
   Color bgColor = const Color(0xffffffff),
-  double fontSize,
+  double? fontSize,
   bool centerTitle = false,
   List<Widget> actions = const [],
 }) {
@@ -36,15 +36,15 @@ createCommonAppBar(
 
 ///通用title居中显示的appBar
 Widget createCommonTitleCenterAppBar(String title,
-    {VoidCallback onBack,
-    Color cor,
-    double fontSize,
+    {VoidCallback? onBack,
+    Color? cor,
+    double? fontSize,
     bool centerTitle = false,
     Brightness brightness = Brightness.light,
     String bgImage = 'resources/back_btn_icon.png',
     String bgImagePackage = 'individual_driver',
-    Color bgColor,
-    PreferredSizeWidget appBarBottom,
+    Color? bgColor,
+    PreferredSizeWidget? appBarBottom,
     double titleLeft = 0.0,
     bool hasBackStr = true, //是否有返回字
     List<Widget> actions = const []}) {
