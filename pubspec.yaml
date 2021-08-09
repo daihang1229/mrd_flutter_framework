@@ -70,7 +70,7 @@ dependencies:
     hosted:
       name: stone_flutter_code_scanner
       url: http://pub.jd.com
-    version: 2.0.0+5
+    version: 4.0.0
 
   # #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler:
@@ -88,6 +88,10 @@ dependencies:
   jpat_pop_window:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
+      ref: stable-nullsafety
+  jpat_flutter_mpass_crash:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-mPass/jpat_flutter_mpass_crash.git
       ref: stable-nullsafety
 
   extended_nested_scroll_view: 4.0.0
