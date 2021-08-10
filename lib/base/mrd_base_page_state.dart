@@ -37,7 +37,7 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
       onBack: () {
         JpatNavigatorUtil.pop(context);
       },
-    ) as PreferredSizeWidget;
+    );
   }
 
   @override

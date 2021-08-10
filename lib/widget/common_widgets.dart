@@ -7,7 +7,7 @@
 part of jd.mrd_flutter_frameworks;
 
 ///通用appBar
-createCommonAppBar(
+PreferredSizeWidget createCommonAppBar(
   String title, {
   VoidCallback? onBack,
   Color? color,
@@ -35,7 +35,7 @@ createCommonAppBar(
 }
 
 ///通用title居中显示的appBar
-Widget createCommonTitleCenterAppBar(String title,
+PreferredSizeWidget createCommonTitleCenterAppBar(String title,
     {VoidCallback? onBack,
     Color? cor,
     double? fontSize,
