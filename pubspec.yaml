@@ -16,26 +16,31 @@ dependencies:
     git:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
       ref: cella_driver_nullsafety
+
   #目前里面集成了flutter_network，event_bus,为了解决image_picker里面引用framework的问题
   jdl_flutter_base:
     git:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
+
   #webview
   jpat_webview_page:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_webview_page.git
       ref: stable-nullsafety
+
   #带有历史记录的搜索页面
   jpat_search_history_page:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_search_history_page.git
       ref: stable-nullsafety
+
   #状态管理
   jpat_flutter_state_manage:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
       ref: stable-nullsafety
+
   #tab
   jpat_tab_indicator:
     git:
@@ -58,12 +63,6 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_date_picker.git
       ref: stable-nullsafety
-
-  # #选择保存并上传的库  原git地址https://github.com/Samoy/image_save 没用到
-  # image_save:
-  #   git:
-  #     url: https://coding.jd.com/driverapp_project/flutter_image_save.git
-  #     ref: master
 
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
@@ -113,8 +112,6 @@ dependencies:
   flustars: 2.0.1
   #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
   flutter_screenutil: 5.0.0+2
-  # #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
-  # barcode_flutter: 1.1.2
   #条形码生成器  https://pub.flutter-io.cn/packages/barcode_widget
   barcode_widget: 2.0.1
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
@@ -137,8 +134,11 @@ dependencies:
   flutter_image_compress: 1.0.0
   # 图片加载和保存 https://pub.dev/packages/image
   image: 3.0.2
+
+#解决 Publishable packages can't have git dependencies 警告
+publish_to: none
 dependency_overrides:
-  meta: 1.4.0
+  meta: 1.7.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
