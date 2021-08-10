@@ -138,7 +138,7 @@ dependencies:
 #解决 Publishable packages can't have git dependencies 警告
 publish_to: none
 dependency_overrides:
-  meta: 1.7.0
+  meta: 1.4.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
