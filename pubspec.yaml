@@ -101,7 +101,6 @@ dependencies:
   package_info: 2.0.2
   # https://github.com/peng8350/flutter_pulltorefresh
   pull_to_refresh: 2.0.0
-  #https://pub.flutter-io.cn/packages/flutter_swiper
   #https://github.com/lianyagang/flutter_swiper_null_safety
   flutter_swiper_null_safety: 1.0.2
   #https://github.com/GanZhiXiong/gzx_dropdown_menu
