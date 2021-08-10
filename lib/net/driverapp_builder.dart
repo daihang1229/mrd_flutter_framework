@@ -7,29 +7,30 @@
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
-  DriverAppWLWgHttpBuilder({StartCall start, Error error, Success success, Failure failure, Complete complete, WLWGError wlwgError})
+  DriverAppWLWgHttpBuilder({StartCall? start, Error? error, Success? success, Failure? failure, Complete? complete, WLWGError? wlwgError})
       : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
-        .setNetworkType(BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType) //如果是回归测试环境，使用测试环境的域名
+        .setNetworkType(
+            BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType.getNotNull) //如果是回归测试环境，使用测试环境的域名
         .setSuccessCode(1)
-        .setClientVersion(CommonChannel.clientVersion)
+        .setClientVersion(CommonChannel.clientVersion!)
         .setIsPostJson(true)
         .mHttpParams
         .interceptors
-        ?.add(DriverAppLogInterceptor());
+        .add(DriverAppLogInterceptor());
   }
 
-  static Failure wrapFailure(Failure failure) {
+  static Failure? wrapFailure(Failure? failure) {
     if (failure == null) {
       //兼容之前使用callback的方式
       return null;
     }
-    return (BaseResponse response) {
+    return (BaseResponse? response) {
       if (failure != null) {
-        if (response.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
+        if (response!.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
           //网关发生错误
           response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
         }
@@ -38,12 +39,13 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     };
   }
 
-  static Error wrapError(Error error) {
+  static Error? wrapError(Error? error) {
     if (error == null) {
       //兼容之前使用callback的方式
       return null;
     }
-    return (StringResponse response, String msg) {
+
+    return (Response? response, String msg) {
       if (error != null) {
         msg = NetWorkString.fixOverflowChar(msg);
         error(response, msg);
@@ -51,8 +53,8 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     };
   }
 
-  static WLWGError wrapWlwgError(WLWGError wlwgError) {
-    return (WLWgErrorReponse wlWgErrorReponse) {
+  static WLWGError? wrapWlwgError(WLWGError? wlwgError) {
+    return (WLWgErrorResponse? wlWgErrorReponse) {
       if (wlWgErrorReponse != null && 143 == wlWgErrorReponse.code) {
         CommonChannel.logout(promptLoginStateInvalid: true);
       }
@@ -60,16 +62,5 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         wlwgError(wlWgErrorReponse);
       }
     };
-  }
-
-  @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(HttpCallBack callBack) {
-    return super.setCallBack(DriverAppBaseHttpCallBack(callBack));
-  }
-
-  @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setPath(String path) {
-    super.setPath(path);
-    return setTag(path);
   }
 }

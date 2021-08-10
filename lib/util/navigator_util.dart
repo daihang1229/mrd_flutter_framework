@@ -9,20 +9,20 @@ part of jd.mrd_flutter_frameworks;
 ///https://juejin.im/post/5be2d6546fb9a049be5cf6d5
 class NavigatorUtil {
   ///push新的page入栈
-  static Future pushPage(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
-    if (page == null) return null;
-    return Navigator.push(context ?? comNavigatorKey.currentContext,
+  static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
+    if (page == null) return Future.value(null);
+    return Navigator.push(context ?? comNavigatorKey.currentContext!,
         cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
 
   ///push新的page入栈，并关闭掉当前页面
-  static Future pushReplacement(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
+  static Future pushReplacement(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
     return Navigator.of(context).pushReplacement(
         cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
 
   ///pop掉栈中所有的页面，并打开新的指定page
-  static Future pushAndRemoveUntil(BuildContext context, Widget page, {String routeSettingName, Object arguments}) {
+  static Future pushAndRemoveUntil(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
     return Navigator.of(context).pushAndRemoveUntil(
         cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page),
         (cupertino.Route<dynamic> route) => false);
@@ -39,7 +39,7 @@ class NavigatorUtil {
   }
 
 //pop
-  static pop(BuildContext context, {Object obj}) async {
+  static pop(BuildContext context, {Object? obj}) async {
     if (context == null) return;
     var navigatorState = Navigator.of(context);
     if (navigatorState == null) return;

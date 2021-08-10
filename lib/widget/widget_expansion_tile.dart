@@ -51,7 +51,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成只有一行文字的item样式widget集合
    */
   static List<Widget> getOnlyTitleItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = List();
+    List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -66,7 +66,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成只有一行文字的item且无分隔线样式widget集合
    */
   static List<Widget> getOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = List();
+    List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -81,7 +81,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成有圆点只有一行文字的item样式widget集合
    */
   static List<Widget> getDotOnlyTitleItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = List();
+    List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -96,7 +96,7 @@ class JDWLExpansion extends StatefulWidget {
    * 生成有圆点只有一行文字的item样式widget集合
    */
   static List<Widget> getDotOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
-    List<Widget> itemList = List();
+    List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
       return itemList;
     }
@@ -397,9 +397,9 @@ class JDExpansionTile extends StatefulWidget {
   /// the tile to reveal or hide the [children]. The [initiallyExpanded] property must
   /// be non-null.
   const JDExpansionTile({
-    Key key,
+    Key? key,
     this.leading,
-    @required this.title,
+    required this.title,
     this.backgroundColor,
     this.onExpansionChanged,
     this.children = const <Widget>[],
@@ -411,7 +411,7 @@ class JDExpansionTile extends StatefulWidget {
   /// A widget to display before the title.
   ///
   /// Typically a [CircleAvatar] widget.
-  final Widget leading;
+  final Widget? leading;
 
   /// The primary content of the list item.
   ///
@@ -423,7 +423,7 @@ class JDExpansionTile extends StatefulWidget {
   /// When the tile starts expanding, this function is called with the value
   /// true. When the tile starts collapsing, this function is called with
   /// the value false.
-  final ValueChanged<bool> onExpansionChanged;
+  final ValueChanged<bool>? onExpansionChanged;
 
   /// The widgets that are displayed when the tile expands.
   ///
@@ -431,10 +431,10 @@ class JDExpansionTile extends StatefulWidget {
   final List<Widget> children;
 
   /// The color to display behind the sublist when expanded.
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// A widget to display instead of a rotating arrow icon.
-  final Widget trailing;
+  final Widget? trailing;
 
   /// Specifies if the list tile is initially expanded (true) or collapsed (false, the default).
   final bool initiallyExpanded;
@@ -453,13 +453,13 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
   final ColorTween _iconColorTween = ColorTween();
   final ColorTween _backgroundColorTween = ColorTween();
 
-  AnimationController _controller;
-  Animation<double> _iconTurns;
-  Animation<double> _heightFactor;
-  Animation<Color> _borderColor;
-  Animation<Color> _headerColor;
-  Animation<Color> _iconColor;
-  Animation<Color> _backgroundColor;
+  late AnimationController _controller;
+  late Animation<double> _iconTurns;
+  late Animation<double> _heightFactor;
+  late Animation<Color?> _borderColor;
+  late Animation<Color?> _headerColor;
+  late Animation<Color?> _iconColor;
+  late Animation<Color?> _backgroundColor;
 
   bool _isExpanded = false;
 
@@ -499,10 +499,10 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
       }
       PageStorage.of(context)?.writeState(context, _isExpanded);
     });
-    if (widget.onExpansionChanged != null) widget.onExpansionChanged(_isExpanded);
+    if (widget.onExpansionChanged != null) widget.onExpansionChanged!(_isExpanded);
   }
 
-  Widget _buildChildren(BuildContext context, Widget child) {
+  Widget _buildChildren(BuildContext context, Widget? child) {
 //    final Color borderSideColor = _borderColor.value ?? Colors.transparent;
     final Color borderSideColor = Color(0xffEEEEEE); //边框颜色
 //    final Color titleColor = _headerColor.value;
@@ -574,7 +574,7 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
     final ThemeData theme = Theme.of(context);
     _borderColorTween..end = theme.dividerColor;
     _headerColorTween
-      ..begin = theme.textTheme.subhead.color
+      ..begin = theme.textTheme.subtitle1!.color
       ..end = theme.accentColor;
 //    _iconColorTween
 //      ..begin = theme.unselectedWidgetColor

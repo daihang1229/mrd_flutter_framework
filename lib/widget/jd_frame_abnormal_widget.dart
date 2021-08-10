@@ -1,15 +1,20 @@
 part of jd.mrd_flutter_frameworks;
 
 class JdFrameAbnormalWidget extends StatelessWidget {
-  final OnTapHandler onTapHandler;
+  final OnTapHandler? onTapHandler;
   final String text;
   final String buttonText;
-  final String imagePath;
+  final String? imagePath;
   final String imagePackage;
   final double topPadding;
 
   const JdFrameAbnormalWidget(
-      {this.onTapHandler, this.text = '暂无数据', this.buttonText, this.imagePath, this.imagePackage = 'mrd_flutter_framworks', this.topPadding = 0});
+      {this.onTapHandler,
+      this.text = '暂无数据',
+      this.buttonText = '',
+      this.imagePath,
+      this.imagePackage = 'mrd_flutter_framworks',
+      this.topPadding = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +32,13 @@ class JdFrameAbnormalWidget extends StatelessWidget {
             Widget _widget = Container();
             switch (index) {
               case 0:
-                _widget = StringUtils.checkStringEmpty(imagePath).isEmpty
+                _widget = imagePath.getNotNull.isEmpty
                     ? Container()
                     : Container(
                         width: MediaQuery.of(context).size.width,
                         height: 200.0.w,
                         child: Image.asset(
-                          StringUtils.checkStringEmpty(imagePath),
+                          imagePath.getNotNull,
                           package: imagePackage,
                           height: 200.0.w,
                         ),

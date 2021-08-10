@@ -14,13 +14,13 @@ class TextScaleProvider with ChangeNotifier {
   //大字体
   static const double TEXT_SCALE_LARGE = 1.2;
 
-  double _textScale;
+  double _textScale = TEXT_SCALE_DEFAULT;
 
   double get textScale => _textScale;
 
   // 设置初始化字体大小
   TextScaleProvider() {
-    _save(SpUtil.getDouble(TEXT_SCALE));
+    _save(SpUtil.getDouble(TEXT_SCALE)!);
   }
 
   /// 获取不随系统大小改变而变

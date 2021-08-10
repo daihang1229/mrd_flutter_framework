@@ -7,7 +7,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class JDBaseFrameDto<T> {
-  UIState _uiState;
+  late UIState _uiState;
 
   UIState get uiState => _uiState;
 
@@ -17,9 +17,9 @@ class JDBaseFrameDto<T> {
 
   bool get showButton => _showButton;
 
-  T data;
+  T? data;
 
-  JDBaseFrameDto(this._uiState, {@required this.data});
+  JDBaseFrameDto(this._uiState, {required this.data});
 
   JDBaseFrameDto.init() {
     _uiState = UIState.STATE_LOADING;
@@ -58,7 +58,7 @@ class JDBaseFrameDto<T> {
     }
   }
 
-  void showMessageNoImageWidget({@required String message, bool showButton = true}) {
+  void showMessageNoImageWidget({required String message, bool showButton = true}) {
     this.message = message;
     this._showButton = showButton;
     _uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;

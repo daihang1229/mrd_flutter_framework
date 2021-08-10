@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/lib/widget/jd_base_frame.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 enum UIState {
@@ -47,7 +53,7 @@ class JDBaseFrame {
   UIState uiState = UIState.STATE_LOADING;
   String message = '';
   bool showButton = true;
-  int requestMode;
+  int? requestMode;
 
   JDBaseFrame(this.myState, this.onTapHandler,
       {this.noDataText = JDConstants.frame_no_data_text,
@@ -191,7 +197,7 @@ class JDBaseFrame {
         return LoadingTranslucenceWidget(contentWidget);
         break;
     }
-    return null;
+    return Container();
   }
 
   void setupWithDto(JDBaseFrameDto dto) {

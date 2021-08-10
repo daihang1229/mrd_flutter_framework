@@ -7,18 +7,18 @@ import 'package:url_launcher/url_launcher.dart';
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-06-07 14:27:01
-/// FilePath: /individual_driver/lib/widget/car_owner/name_car_widget.dart
+/// FilePath: /mrd_flutter_framworks/lib/common_business/widgets/name_car_widget.dart
 /// Description:
 ///
 class NameCarWidget extends StatelessWidget {
   final String name; //名字
   final String phone; //电话
   final bool needBg; //是否需要渐变色背景
-  double leftPadding; //左边距
+  double? leftPadding; //左边距
   NameCarWidget({
-    Key key,
-    @required this.name,
-    @required this.phone,
+    Key? key,
+    required this.name,
+    required this.phone,
     this.needBg = true,
     this.leftPadding,
   }) : super(key: key);
@@ -44,7 +44,7 @@ class NameCarWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: leftPadding),
+            padding: EdgeInsets.only(left: leftPadding!),
             child: Text(
               name.getNotNull,
               style: TextStyle(
@@ -96,7 +96,7 @@ class NameCarWidget extends StatelessWidget {
   ///
   /// description: 拨打电话[phone]是电话号码
   ///
-  void launchURL({String phone}) async {
+  void launchURL({String? phone}) async {
     if (phone == null || phone.isEmpty) {
       ToastUtils.openToast("电话号码为空");
       return;

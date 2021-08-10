@@ -19,9 +19,9 @@ abstract class AbstractBaseBloc {
 /// 外部调用第一页不要做[resultList.clear()]操作，[dealCurrentPage]里已经做了，否则会影响结果
 ///
 mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
-  int currentPage;
+  int currentPage = -1;
   int pageSize = 15;
-  int totalPage;
+  int totalPage = 0;
   int replacePage = -1; //要替换的某一页
 
 //刷新某一页
@@ -36,11 +36,11 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
     logD('点击的页数==$replacePage');
   }
 
-///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据
-///最终[resultList]是给用户用的
-  void dealCurrentPage(List<T> resultList, List<T> responseList) {
+  ///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据
+  ///最终[resultList]是给用户用的
+  void dealCurrentPage(List<T>? resultList, List<T> responseList) {
     if (resultList == null) {
-      resultList = List();
+      resultList = [];
     }
     if (replacePage == -1) {
       if (currentPage == 1) {
@@ -66,9 +66,9 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
 
 class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
   BlocProvider({
-    Key key,
-    @required this.child,
-    @required this.bloc,
+    Key? key,
+    required this.child,
+    required this.bloc,
     this.userDispose: true,
   }) : super(key: key);
 
@@ -81,8 +81,8 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
 
   static T of<T extends AbstractBaseBloc>(BuildContext context) {
     final type = _typeOf<_BlocProviderInheritedWidget<T>>();
-    _BlocProviderInheritedWidget<T> inheritedWidget = context.ancestorInheritedElementForWidgetOfExactType(type)?.widget;
-    return inheritedWidget?.bloc;
+    _BlocProviderInheritedWidget<T> inheritedWidget = context.getElementForInheritedWidgetOfExactType()?.widget as _BlocProviderInheritedWidget<T>;
+    return inheritedWidget.bloc;
   }
 
   static Type _typeOf<T>() => T;
@@ -108,9 +108,9 @@ class _BlocProviderInheritedWidget<T extends AbstractBaseBloc> extends Inherited
   final T bloc;
 
   _BlocProviderInheritedWidget({
-    Key key,
-    @required this.bloc,
-    @required Widget child,
+    Key? key,
+    required this.bloc,
+    required Widget child,
   }) : super(key: key, child: child);
 
   @override

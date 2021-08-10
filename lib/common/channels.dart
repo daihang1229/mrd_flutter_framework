@@ -16,14 +16,14 @@ enum WXScene {
 mixin CommonChannel {
   static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
   static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
-  static String pin;
-  static String truthPin;
-  static String a2;
-  static String account;
-  static int developModeType;
-  static String clientVersion;
-  static String filesPath;
-  static Map<dynamic, dynamic> personinfo;
+  static String? pin;
+  static String? truthPin;
+  static String? a2;
+  static String? account;
+  static int? developModeType;
+  static String? clientVersion;
+  static String? filesPath;
+  static Map<dynamic, dynamic>? personinfo;
 
   static initCommonParams() async {
     //在这里同步日志初始化
@@ -34,7 +34,7 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
       pin = CacheUtil.instance.getPin();
-      if (pin == null || pin.isEmpty) {
+      if (pin.getNotNull.isEmpty) {
         if (developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_TEST ||
                 developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_RETURN_TEST //回归和测试都穿真实的pin
             ) {
@@ -46,42 +46,42 @@ mixin CommonChannel {
       }
 
       a2 = CacheUtil.instance.getA2();
-      if (a2 == null || a2.isEmpty) {
+      if (a2.getNotNull.isEmpty) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
         CacheUtil.instance.putCache(CacheUtil.A2_KEY, a2);
       }
 
       account = CacheUtil.instance.getAccount();
-      if (account == null || account.isEmpty) {
+      if (account.getNotNull.isEmpty) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
         CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
       }
 
       truthPin = CacheUtil.instance.getTruthPin();
-      if (truthPin == null || truthPin.isEmpty) {
+      if (truthPin.getNotNull.isEmpty) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
         CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY, truthPin);
       }
 
       personinfo = CacheUtil.instance.getPersoninfo();
-      if (personinfo == null || personinfo.isEmpty) {
+      if (personinfo.getNotNull.isEmpty) {
         personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
         CacheUtil.instance.putCache(CacheUtil.PERSONINFO, personinfo);
       }
 
       filesPath = CacheUtil.instance.getFilesPath();
-      if (filesPath == null || filesPath.isEmpty) {
+      if (filesPath == null || filesPath.getNotNull.isEmpty) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
 
       clientVersion = CacheUtil.instance.getVersionName();
-      if (clientVersion == null || clientVersion.isEmpty) {
+      if (clientVersion.getNotNull.isEmpty) {
         if (Platform.isAndroid) {
           clientVersion = await COMMON_CHANNEL.invokeMethod("getVersionName");
         } else {
           PackageInfo pi = await PackageInfo.fromPlatform();
-          clientVersion = pi?.version;
+          clientVersion = pi.version;
         }
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
@@ -141,7 +141,7 @@ mixin CommonChannel {
     }
   }
 
-  static router(String action, {Map<String, dynamic> args}) async {
+  static router(String action, {Map<String, dynamic>? args}) async {
     try {
       if (args == null) {
         args = {};
@@ -154,7 +154,7 @@ mixin CommonChannel {
     }
   }
 
-  static track(String trackEventKey, {Map<String, dynamic> args}) async {
+  static track(String trackEventKey, {Map<String, dynamic>? args}) async {
     try {
       if (args == null) {
         args = {};
@@ -232,10 +232,10 @@ mixin CommonChannel {
     return result;
   }
 
-  static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function onError, void onDone(), bool cancelOnError}) {
+  static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function? onError, void onDone()?, bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
-      Map map = json.decode(origin);
+      Map<String, dynamic> map = json.decode(origin);
       onData(EventSinkBean.fromJson(map));
     }, onError: onError);
   }

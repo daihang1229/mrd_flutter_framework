@@ -22,23 +22,24 @@ class CommonCenterDialog {
     BuildContext context, {
     String title: "",
     String content: "",
-    Color contentColor,
-    Widget contentWidget,
+    Color? contentColor,
+    Widget? contentWidget,
     String okButtonTitle: "确认",
     String cancelButtonTitle: "取消",
-    final VoidCallback okCallback,
-    final VoidCallback cancelCallback,
+    final VoidCallback? okCallback,
+    final VoidCallback? cancelCallback,
     bool dismissByCallBack = true,
-    double width,
+    double? width,
     double marginTop = 30,
   }) {
+    if (context == null) context = comNavigatorKey.currentContext!;
     return showDialog(
-        context: context ?? comNavigatorKey.currentContext,
+        context: context,
         builder: (BuildContext context) {
           return BaseDialog(
             title: title,
             content: content,
-            contentColor: contentColor,
+            contentColor: contentColor ?? const Color(0xFF646464),
             contentWidget: contentWidget,
             okButtonTitle: okButtonTitle,
             cancelButtonTitle: cancelButtonTitle,
@@ -54,19 +55,19 @@ class CommonCenterDialog {
 
 class BaseDialog extends StatefulWidget {
   final String title;
-  final Widget contentWidget;
+  final Widget? contentWidget;
   final String content;
   final Color contentColor;
   final String okButtonTitle;
   final String cancelButtonTitle;
-  final VoidCallback okCallback;
-  final VoidCallback cancelCallback;
+  final VoidCallback? okCallback;
+  final VoidCallback? cancelCallback;
   final double marginTop;
   final bool dismissByCallBack;
-  final double width;
+  final double? width;
 
   BaseDialog({
-    Key key,
+    Key? key,
     this.title = "",
     this.contentWidget,
     this.content = "",
@@ -75,7 +76,7 @@ class BaseDialog extends StatefulWidget {
     this.cancelButtonTitle = "取消",
     this.okCallback,
     this.cancelCallback,
-    this.marginTop,
+    required this.marginTop,
     this.dismissByCallBack = true,
     this.width,
   }) : super(key: key);
@@ -139,7 +140,7 @@ class _BaseDialogState extends State<BaseDialog> {
                             ),
                           ),
                         )
-                      : widget.contentWidget
+                      : widget.contentWidget!
                 ])),
             Container(
               color: Color(0xFFE6E6E6),
@@ -155,7 +156,7 @@ class _BaseDialogState extends State<BaseDialog> {
                           onTap: () {
                             if (widget.dismissByCallBack) Navigator.of(context).pop(false);
                             if (widget.cancelCallback != null) {
-                              widget.cancelCallback();
+                              widget.cancelCallback!();
                             }
                           },
                           child: Container(
@@ -182,7 +183,7 @@ class _BaseDialogState extends State<BaseDialog> {
                           onTap: () {
                             if (widget.dismissByCallBack) Navigator.of(context).pop(true);
                             if (widget.okCallback != null) {
-                              widget.okCallback();
+                              widget.okCallback!();
                             }
                           },
                           child: Container(
