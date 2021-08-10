@@ -31,7 +31,7 @@ createCommonAppBar(
     fontSize: fontSize,
     actions: actions,
     appBarBottom: appBarBottom,
-  );
+  ) as PreferredSizeWidget;
 }
 
 ///通用title居中显示的appBar
@@ -72,7 +72,7 @@ Widget createCommonTitleCenterAppBar(String title,
     actions: actions,
     appBarBottom: appBarBottom,
     hasBackStr: hasBackStr,
-  );
+  ) as PreferredSizeWidget;
 }
 
 ///分割线
