@@ -8,18 +8,18 @@ import 'dart:async';
 ///
 import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'dart:async';
-
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
+import 'package:http/http.dart';
+import 'package:jaguar_resty/jaguar_resty.dart';
 
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {
   @override
   FutureOr after(Response response) {
     List<String> messages = [];
-    messages.add("响应 url:" + response.request!.url.path);
+    messages.add("响应 url:" + response.request!.url.path.toString());
     messages.add("响应 response code:" + response.statusCode.toString());
-    messages.add("响应 response body:" + response.body);
+    messages.add("响应 response body:" + response.body.toString());
     logD(messages, needCallInfo: false);
     return null;
   }
@@ -30,7 +30,7 @@ class DriverAppLogInterceptor extends Interceptor {
     List<String> messages = [];
     messages.add("请求 head:" + route.getHeaders.toString());
     messages.add("请求 body Query:" + route.uri.getQuery.toString());
-    messages.add("请求 url:" + route.uri.url);
+    messages.add("请求 url:" + route.uri.url.toString());
     messages.add("请求 metadataMap:" + route.getMetadata.toString());
     messages.add("请求 cookice:" + route.getCookies.toString());
     if (route is MethodWithBody) {
