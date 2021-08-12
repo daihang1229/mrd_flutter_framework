@@ -4,7 +4,6 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:jpat_flutter_mpass_crash/jpat_flutter_mpass_crash.dart';
 
 class FlutterJDCrash {
   FlutterJDCrash._();
