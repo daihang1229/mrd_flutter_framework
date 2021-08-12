@@ -25,7 +25,7 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
   }
 
   @override
-  void onSuccessCallBack(BaseResponse response, String tag) {
+  void onSuccessCallBack(BaseResponse? response, String tag) {
     subCallback.onSuccessCallBack(response, tag);
   }
 }
