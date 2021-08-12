@@ -5,13 +5,13 @@ class CacheUtil {
 
   static CacheUtil get instance => _getInstance();
 
-  static late CacheUtil _instance;
+  static late CacheUtil? _instance;
 
   static CacheUtil _getInstance() {
     if (_instance == null) {
       _instance = CacheUtil._internal();
     }
-    return _instance;
+    return _instance!;
   }
 
   static const String PIN_KEY = "pin_key";
