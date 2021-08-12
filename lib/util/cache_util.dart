@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-08-11 20:03:46
+/// FilePath: /mrd_flutter_framworks/lib/util/cache_util.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 class CacheUtil {
@@ -5,7 +11,7 @@ class CacheUtil {
 
   static CacheUtil get instance => _getInstance();
 
-  static late CacheUtil? _instance;
+  static CacheUtil? _instance;
 
   static CacheUtil _getInstance() {
     if (_instance == null) {
