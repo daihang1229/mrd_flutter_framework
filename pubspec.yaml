@@ -88,10 +88,10 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
       ref: stable-nullsafety
-  jpat_flutter_mpass_crash:
-    git:
-      url: https://coding.jd.com/Jpat-Flutter-mPass/jpat_flutter_mpass_crash.git
-      ref: stable-nullsafety
+  # jpat_flutter_mpass_crash:
+  #   git:
+  #     url: https://coding.jd.com/Jpat-Flutter-mPass/jpat_flutter_mpass_crash.git
+  #     ref: stable-nullsafety
 
   # extended_nested_scroll_view: 4.0.0
   url_launcher: 6.0.9
