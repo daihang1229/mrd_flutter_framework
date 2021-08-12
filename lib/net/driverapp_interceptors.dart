@@ -19,7 +19,7 @@ class DriverAppLogInterceptor extends Interceptor {
     List<String> messages = [];
     messages.add("响应 url:" + response.request!.url.path.toString());
     messages.add("响应 response code:" + response.statusCode.toString());
-    messages.add("响应 response body:" + response.body.toString());
+    messages.add("响应 response body:" + response.body);
     logD(messages, needCallInfo: false);
     return null;
   }
@@ -34,7 +34,7 @@ class DriverAppLogInterceptor extends Interceptor {
     messages.add("请求 metadataMap:" + route.getMetadata.toString());
     messages.add("请求 cookice:" + route.getCookies.toString());
     if (route is MethodWithBody) {
-      messages.add("请求 body:" + route.getBody().toString());
+      messages.add("请求 body:" + route.getBody.toString());
     }
     logD(messages, needCallInfo: false);
     return null;
