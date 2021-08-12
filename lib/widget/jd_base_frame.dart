@@ -24,7 +24,7 @@ typedef void ErrorCallBack(var errorMessage);
 class JDBaseFrame {
   final State myState;
 
-  final OnTapHandler onTapHandler;
+  final OnTapHandler? onTapHandler;
 
   //无数据提示文字
   final String noDataText;
