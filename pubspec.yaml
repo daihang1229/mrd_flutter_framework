@@ -129,9 +129,9 @@ dependencies:
   #弹出各种widget  https://pub.flutter-io.cn/packages/bot_toast
   bot_toast: 4.0.1
   #日历  https://pub.flutter-io.cn/packages/table_calendar
-  table_calendar: 3.0.1
+  table_calendar: 3.0.2
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
-  flutter_image_compress: 1.0.0
+  flutter_image_compress: 1.1.0
   # 图片加载和保存 https://pub.dev/packages/image
   image: 3.0.2
 
