@@ -115,7 +115,7 @@ dependencies:
   barcode_widget: 2.0.1
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
   scrollable_positioned_list: 0.2.0-nullsafety.0
-  pull_to_refresh_notification: 2.2.0
+  # pull_to_refresh_notification: 2.2.0
   #https://pub.flutter-io.cn/packages/city_pickers
   city_pickers: 1.0.1
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
