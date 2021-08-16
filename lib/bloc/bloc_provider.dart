@@ -1,6 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
-abstract class AbstractBaseBloc {
+abstract class AbstractBaseBloc extends ChangeNotifier {
   Future getData({dynamic params, int page});
 
   Future onRefresh({dynamic params});
@@ -79,13 +79,16 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
   @override
   _BlocProviderState<T> createState() => _BlocProviderState<T>();
 
-  static T of<T extends AbstractBaseBloc>(BuildContext context) {
-    final type = _typeOf<_BlocProviderInheritedWidget<T>>();
-    _BlocProviderInheritedWidget<T> inheritedWidget = context.getElementForInheritedWidgetOfExactType()?.widget as _BlocProviderInheritedWidget<T>;
-    return inheritedWidget.bloc;
-  }
+  static T of<T extends AbstractBaseBloc>(
+    BuildContext context, {
+    bool listen = false,
+  }) {
+    return Provider.of<T>(context, listen: listen);
 
-  static Type _typeOf<T>() => T;
+    // final type = _typeOf<_BlocProviderInheritedWidget<T>>();
+    // _BlocProviderInheritedWidget<T> inheritedWidget = context.getElementForInheritedWidgetOfExactType()?.widget as _BlocProviderInheritedWidget<T>;
+    // return inheritedWidget.bloc;
+  }
 }
 
 class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<T>> {
@@ -97,22 +100,24 @@ class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<
 
   @override
   Widget build(BuildContext context) {
-    return _BlocProviderInheritedWidget<T>(
-      bloc: widget.bloc,
-      child: widget.child,
-    );
+    return ChangeNotifierProvider<T>.value(value: widget.bloc, child: widget.child);
+
+    // _BlocProviderInheritedWidget<T>(
+    //   bloc: widget.bloc,
+    //   child: widget.child,
+    // );
   }
 }
 
-class _BlocProviderInheritedWidget<T extends AbstractBaseBloc> extends InheritedWidget {
-  final T bloc;
+// class _BlocProviderInheritedWidget<T extends AbstractBaseBloc> extends InheritedWidget {
+//   final T bloc;
 
-  _BlocProviderInheritedWidget({
-    Key? key,
-    required this.bloc,
-    required Widget child,
-  }) : super(key: key, child: child);
+//   _BlocProviderInheritedWidget({
+//     Key? key,
+//     required this.bloc,
+//     required Widget child,
+//   }) : super(key: key, child: child);
 
-  @override
-  bool updateShouldNotify(InheritedWidget oldWidget) => false;
-}
+//   @override
+//   bool updateShouldNotify(InheritedWidget oldWidget) => false;
+// }

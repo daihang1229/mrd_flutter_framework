@@ -109,7 +109,7 @@ part 'package:mrd_flutter_framworks/widget/loading_translucence_widget.dart';
 
 part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
 
-// part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.dart';
+part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.dart';
 part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
