@@ -7,9 +7,16 @@
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
-  DriverAppWLWgHttpBuilder({StartCall? start, Error? error, Success? success, Failure? failure, Complete? complete, WLWGError? wlwgError})
-      : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
-    setAppId(BaseConfigArgs.APP_ID.toString())
+  DriverAppWLWgHttpBuilder({
+    StartCall? start,
+    Error? error,
+    Success? success,
+    Failure? failure,
+    Complete? complete,
+    WLWGError? wlwgError,
+    bool showLog = true,
+  }) : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
+    WLWgHttpBuilder<WLWgResponseAndBusinessBean> builder = setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
@@ -17,10 +24,9 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
             BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType.getNotNull) //如果是回归测试环境，使用测试环境的域名
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion!)
-        .setIsPostJson(true)
-        .mHttpParams
-        .interceptors
-        .add(DriverAppLogInterceptor());
+        .setIsPostJson(true);
+
+    if (showLog) builder.mHttpParams.interceptors.add(DriverAppLogInterceptor());
   }
 
   static Failure? wrapFailure(Failure? failure) {
