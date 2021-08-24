@@ -1,10 +1,12 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
@@ -246,6 +248,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     map.put("photo", getWriteReadPermissionIsOpen());
                     map.put("readPhoneState", getReadPhoneStateIsOpen());
                     map.put("notification", getNotificationIsOpen());
+                    result.success(map);
+                    break;
+                }
+                //gps权限是否打开
+                case "getGPSPermission": {
+                    Map<String, Boolean> map = new HashMap<>();
+                    map.put("gps", isOPenGPS());
                     result.success(map);
                     break;
                 }
@@ -769,6 +778,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
             }
+            if (!isOPenGPS()) {
+                openGPS();
+            }
             if (dialog != null) {
                 dialog.dismiss();
                 dialog = null;
@@ -951,6 +963,37 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         StackTraceElement[] elements = new StackTraceElement[elementList.size()];
         throwable.setStackTrace(elementList.toArray(elements));
         return throwable;
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @return true 表示开启
+     */
+    public static boolean isOPenGPS() {
+        LocationManager locationManager
+                = (LocationManager) mActivity.getSystemService(Context.LOCATION_SERVICE);
+        // 通过GPS卫星定位，定位级别可以精确到街（通过24颗卫星定位，在室外和空旷的地方定位准确、速度快）
+        boolean gps = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        // 通过WLAN或移动网络(3G/2G)确定的位置（也称作AGPS，辅助GPS定位。主要用于在室内或遮盖物（建筑群或茂密的深林等）密集的地方定位）
+        boolean network = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        return gps || network;
+    }
+
+    /**
+     * 强制帮用户打开GPS
+     */
+    public static void openGPS() {
+        Intent GPSIntent = new Intent();
+        GPSIntent.setClassName("com.android.settings",
+                "com.android.settings.widget.SettingsAppWidgetProvider");
+        GPSIntent.addCategory("android.intent.category.ALTERNATIVE");
+        GPSIntent.setData(Uri.parse("custom:3"));
+        try {
+            PendingIntent.getBroadcast(mActivity, 0, GPSIntent, 0).send();
+        } catch (PendingIntent.CanceledException e) {
+            e.printStackTrace();
+        }
     }
 
 }
