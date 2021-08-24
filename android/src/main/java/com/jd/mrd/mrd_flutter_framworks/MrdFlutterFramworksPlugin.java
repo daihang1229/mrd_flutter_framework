@@ -11,6 +11,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
@@ -88,6 +89,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private final static String UPLOAD_ADDRESS_OPEN = "1";
     private final static String UPLOAD_ADDRESS_CLOSE = "2";
+
+    private static final int REQUEST_CODE_LOCATION_SETTINGS = 100;
 
     /**
      * Plugin registration.
@@ -448,6 +451,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     String description = (String) arguments.get("description");
                     String scene = (String) arguments.get("scene");
                     WxShareUtils.shareWeb(webpageUrl, title, description, Integer.parseInt(scene != null ? scene : "0"));
+                    result.success(true);
+                    break;
+                //分享网页
+                case "jumpGPSSetting":
+                    jumpGPSSetting();
                     result.success(true);
                     break;
                 default:
@@ -994,6 +1002,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } catch (PendingIntent.CanceledException e) {
             e.printStackTrace();
         }
+    }
+
+    //跳转定位设置页面
+    public static void jumpGPSSetting() {
+        //跳转到设置页面让用户自己手动开启
+        Intent locationIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+        mActivity.startActivityForResult(locationIntent, REQUEST_CODE_LOCATION_SETTINGS);
     }
 
 }
