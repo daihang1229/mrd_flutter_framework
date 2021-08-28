@@ -789,8 +789,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (!isOPenGPS()) {
                 openGPS();
             }
-            if (dialog != null) {
-                dialog.dismiss();
+            try {
+                if ((dialog != null) && dialog.isShowing()) {
+                    dialog.dismiss();
+                }
+            } catch (Exception e) {
+                Log.e("dialog-dismiss", e.getMessage());
+            } finally {
                 dialog = null;
             }
             dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
