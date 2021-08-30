@@ -708,8 +708,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private static MRDDialog dialog;
-
     //获取定位--连续定位
     public static void requestLocation(int coordinateType, MethodCall call, Result result) {
         if (isTest) {
@@ -786,14 +784,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
             }
-            if (!isOPenGPS()) {
-                openGPS();
-            }
-            if (dialog != null) {
-                dialog.dismiss();
-                dialog = null;
-            }
-            dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "",
                     "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
