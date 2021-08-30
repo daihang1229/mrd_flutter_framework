@@ -786,9 +786,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
             }
-            if (!isOPenGPS()) {
-                openGPS();
-            }
             try {
                 if ((dialog != null) && dialog.isShowing()) {
                     dialog.dismiss();
