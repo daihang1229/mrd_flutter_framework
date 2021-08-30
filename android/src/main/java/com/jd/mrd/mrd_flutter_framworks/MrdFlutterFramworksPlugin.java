@@ -697,6 +697,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    private static MRDDialog dialog;
+
     private void uploadAddress(MethodCall call, Result result) {
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
@@ -784,7 +786,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
             }
-            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+            if (!isOPenGPS()) {
+                openGPS();
+            }
+            try {
+                if ((dialog != null) && dialog.isShowing()) {
+                    dialog.dismiss();
+                }
+            } catch (Exception e) {
+                Log.e("dialog-dismiss", e.getMessage());
+            } finally {
+                dialog = null;
+            }
+            dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "",
                     "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
