@@ -786,14 +786,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
             }
-            try {
-                if ((dialog != null) && dialog.isShowing()) {
-                    dialog.dismiss();
-                }
-            } catch (Exception e) {
-                Log.e("dialog-dismiss", e.getMessage());
-            } finally {
-                dialog = null;
+            //如果dialog还在显示，就不再重复显示
+            if (dialog != null && dialog.isShowing()) {
+                return;
             }
             dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
