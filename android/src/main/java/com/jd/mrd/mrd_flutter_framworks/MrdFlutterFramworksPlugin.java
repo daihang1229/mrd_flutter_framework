@@ -76,7 +76,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private int testDevelopModeType = 0; //0 测试  1 预发  2正式
     private String testPin = "tms4f";
-    private String testA2 = "AAJgNOUDAEDn8UTKZ-XBOmMZnOdCpVx_Jir4sdi9kIHp7NbDgLRERBDC96mj-arLSskDIkj08iTVjoa5MPxO93-ahlvkgGNL";
+    private String testA2 = "AAJg2r-SAEDK7WtWA9q5QD0cCmSCx3gGWCtDrQ1ZYcBiUzI865JC7dl8NlxtII7oh0ecARKkCZcsEcxAZ7vz8FqndDMqfpAx";
 
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
