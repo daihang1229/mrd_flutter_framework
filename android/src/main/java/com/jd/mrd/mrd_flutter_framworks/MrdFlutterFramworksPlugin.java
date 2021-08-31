@@ -697,6 +697,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    private static MRDDialog dialog;
+
     private void uploadAddress(MethodCall call, Result result) {
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
@@ -707,8 +709,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
-
-    private static MRDDialog dialog;
 
     //获取定位--连续定位
     public static void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -785,9 +785,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                 mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
                 return;
-            }
-            if (!isOPenGPS()) {
-                openGPS();
             }
             try {
                 if ((dialog != null) && dialog.isShowing()) {
