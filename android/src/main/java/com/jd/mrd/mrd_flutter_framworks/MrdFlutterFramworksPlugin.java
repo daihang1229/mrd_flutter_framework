@@ -697,8 +697,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private static MRDDialog dialog;
-
     private void uploadAddress(MethodCall call, Result result) {
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
@@ -709,6 +707,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
+
+    private static MRDDialog dialog;
+    private static MRDDialog dialog1;
 
     //获取定位--连续定位
     public static void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -806,7 +807,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
                             if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                                 // 打开权限设置页
-                                final MRDDialog dialog1 = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                //如果dialog还在显示，就不再重复显示
+                                if (dialog1 != null && dialog1.isShowing()) {
+                                    return;
+                                }
+                                dialog1 = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                                         mActivity,
                                         "",
                                         "请前往设置页面打开定位，不然会对执行任务有影响哦~",
