@@ -708,8 +708,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private static MRDDialog dialog;
-    private static MRDDialog dialog1;
+    private static MRDDialog requestPermissionDialog;
+    private static MRDDialog grantDialog;
 
     //获取定位--连续定位
     public static void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -788,17 +788,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             }
             //如果dialog还在显示，就不再重复显示
-            if (dialog != null && dialog.isShowing()) {
+            if (requestPermissionDialog != null && requestPermissionDialog.isShowing()) {
                 return;
             }
-            dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+            requestPermissionDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "",
                     "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
                     "",
                     "我知道了");
-            dialog.setOnRightButtonClickListener(v -> {
-                dialog.dismiss();
+            requestPermissionDialog.setOnRightButtonClickListener(v -> {
+                requestPermissionDialog.dismiss();
                 AndPermission.with(mActivity)
                         .runtime()
                         .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
@@ -808,17 +808,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                                 // 打开权限设置页
                                 //如果dialog还在显示，就不再重复显示
-                                if (dialog1 != null && dialog1.isShowing()) {
+                                if (grantDialog != null && grantDialog.isShowing()) {
                                     return;
                                 }
-                                dialog1 = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                                         mActivity,
                                         "",
                                         "请前往设置页面打开定位，不然会对执行任务有影响哦~",
                                         "",
                                         "我知道了");
-                                dialog1.setOnRightButtonClickListener(v1 -> {
-                                    dialog1.dismiss();
+                                grantDialog.setOnRightButtonClickListener(v1 -> {
+                                    grantDialog.dismiss();
                                     try {
                                         Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
                                         mActivity.startActivity(intent);
@@ -828,7 +828,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                 });
                                 //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
                                 if (!mActivity.isFinishing()) {
-                                    dialog1.show();
+                                    grantDialog.show();
                                 }
                             }
                             hashMap.put("code", 0);
@@ -838,7 +838,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             });
             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
             if (!mActivity.isFinishing()) {
-                dialog.show();
+                requestPermissionDialog.show();
             }
         } else {
             mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
