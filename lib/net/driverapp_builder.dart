@@ -16,7 +16,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     WLWGError? wlwgError,
     bool showLog = true,
   }) : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
-    WLWgHttpBuilder<WLWgResponseAndBusinessBean> builder = setAppId(BaseConfigArgs.APP_ID.toString())
+    setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
@@ -26,7 +26,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setClientVersion(CommonChannel.clientVersion!)
         .setIsPostJson(true);
 
-    if (showLog) builder.mHttpParams.interceptors.add(DriverAppLogInterceptor());
+    // if (showLog) builder.mHttpParams.interceptors.add(DriverAppLogInterceptor());
   }
 
   static Failure? wrapFailure(Failure? failure) {
