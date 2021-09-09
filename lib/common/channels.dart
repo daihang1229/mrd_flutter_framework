@@ -166,7 +166,7 @@ mixin CommonChannel {
     }
   }
 
-  static trackCustom(String trackEventKey, {Map<String, dynamic>? args}) async {
+  static trackCustom(String trackEventKey, {Map<String, String>? args}) async {
     try {
       if (args == null) {
         args = {};
