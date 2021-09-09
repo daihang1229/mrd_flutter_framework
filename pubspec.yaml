@@ -1,6 +1,6 @@
 name: mrd_flutter_framworks
 description: A new Flutter framworks.
-version: 3.9.0
+version: 4.0.0
 author:
 homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
 
@@ -69,7 +69,7 @@ dependencies:
     hosted:
       name: stone_flutter_code_scanner
       url: http://pub.jd.com
-    version: 4.0.1
+    version: 4.0.2
 
   # #申请权限 https://github.com/Baseflow/flutter-permission-handler
   permission_handler:
