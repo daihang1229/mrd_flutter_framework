@@ -172,7 +172,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      dynamic result = await COMMON_CHANNEL.invokeMethod("track_custom", args);
+      dynamic result = await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
