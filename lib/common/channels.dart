@@ -166,6 +166,18 @@ mixin CommonChannel {
     }
   }
 
+  static trackCustom(String trackEventKey, {Map<String, dynamic>? args}) async {
+    try {
+      if (args == null) {
+        args = {};
+      }
+      args["track_event_key"] = trackEventKey;
+      dynamic result = await COMMON_CHANNEL.invokeMethod("track_custom", args);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   static weChatShareWebpageUrl(String webpageUrl,
       {String title = '', String description = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
     try {
