@@ -311,6 +311,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "track":
                     track(call, result);
                     break;
+                case "trackCustom":
+                    trackCustom(call, result);
+                    break;
                 case "trackBeginPage":
                     trackPage(call, result, 1);
                     break;
@@ -531,6 +534,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             String track_event_key = (String) arguments.get("track_event_key");
 
             JDMaUtils.eventBuryPoint(track_event_key);
+        } catch (Exception e) {
+            e.printStackTrace();
+            result.success(false);
+            return;
+        }
+        result.success(true);
+    }
+
+    //自定义事件埋点
+    private void trackCustom(MethodCall call, Result result) {
+        try {
+            HashMap<String, String> arguments = call.arguments();
+            if (arguments.containsKey("track_event_key")) {
+                String track_event_key = arguments.get("track_event_key");
+                arguments.remove("track_event_key");
+                JDMaUtils.customEventBuryPoint(track_event_key, arguments);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
