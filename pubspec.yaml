@@ -139,7 +139,7 @@ dependencies:
   # dart:collection使集合的工作更容易 https://pub.flutter-io.cn/packages/collection
   collection: ^1.15.0-nullsafety.4
   # 解决wakelock报错的问题，所以固定版本
-  wakelock: 0.5.3
+  wakelock: 0.5.3+3
   # https://pub.flutter-io.cn/packages/flutter_bloc
   flutter_bloc: 7.1.0
 
