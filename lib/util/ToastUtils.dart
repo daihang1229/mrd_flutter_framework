@@ -10,8 +10,8 @@ class ToastUtils {
   static openToast(
     String? content, {
     VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align, //toastContent区域在MainContent区域的对齐
-    Duration? duration, //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+    AlignmentGeometry? align = const Alignment(0, 0.8), //toastContent区域在MainContent区域的对齐
+    Duration? duration = const Duration(seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
   }) async {
     if (content == null) {
       return;
