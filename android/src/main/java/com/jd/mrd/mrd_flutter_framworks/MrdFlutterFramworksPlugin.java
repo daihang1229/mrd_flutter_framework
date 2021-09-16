@@ -151,322 +151,278 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         String methodName = call.method;
-        if (methodName.startsWith("get")) {
-            switch (methodName) {
-                case "getDevelopModeType":
-                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
-                    break;
-                case "getPin":
-                    String pin;
-                    if (isTest) {
-                        pin = testPin;
-                    } else {
-                        pin = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getPin();
-                    }
-                    result.success(pin);
-                    break;
-                case "getVirtualPin":
-                    result.success("$12323$");
-                    break;
-                case "getA2":
-                    String a2;
-                    if (isTest) {
-                        a2 = testA2;
-                    } else {
-                        a2 = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getA2();
-                    }
-                    result.success(a2);
-                    break;
-                case "getLoginName":
-                    result.success(isTest ? "" : CommonBase.getLoginName());
-                    break;
-                case "getAccount":
-                    result.success(isTest ? testPin : CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-                    break;
-                //获取84坐标系  没有地址名称
-                case "getLocationInfoWGS84":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
-                    break;
-                //获取GCJ02坐标系 有地址名称
-                case "getLocationInfoGCJ02":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
-                    break;
-                case "getUserName":
-                    String account;
-                    if (isTest) {
-                        account = testPin;
-                    } else {
-                        account = LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount();
-                    }
-                    result.success(account);
-                    break;
-                case "getPhoneType":
-                    result.success(Build.MODEL);
-                    break;
-                case "getpersoninfo": {
-                    Map<String, Object> map = new HashMap<>();
-                    if (isTest) {
-                        map.put("carrierCode", "CR190927004861");
-                        map.put("carrierType", "CR190927004861");
-                        map.put("personalName", "fengtengxiao");
-                        map.put("personalIdCard", "130821********0627");
-                        map.put("personalMobile", "1368****362");
-                        map.put("vehicleNumber", "京B1231");
-                        map.put("vehicleNumberClear", "京B1231");
-                        map.put("headImg", "");
-                        map.put("verifyStatus", 30);
-                        map.put("dataSource", 9);
-                        map.put("personalRealName", "fengtengxiao");
-                        map.put("personalRealMobile", "15117979742");
-                        map.put("phoneNumber", "15117979742");
-                        map.put("bankStatus", 1);
-                        map.put("carrierRole", "1");
-                    } else {
-                        CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
-                        if (dto != null) {
-                            map.put("carrierCode", dto.carrierCode);
-                            map.put("carrierType", dto.carrierType != null ? dto.carrierType.toString() : "");
-                            map.put("personalName", dto.personalName);
-                            map.put("personalIdCard", dto.personalIdCard);
-                            map.put("personalMobile", dto.personalMobile);
-                            map.put("vehicleNumber", dto.vehicleNumber);
-                            map.put("vehicleNumberClear", dto.vehicleNumberClear);
-                            map.put("headImg", dto.headImg);
-                            map.put("verifyStatus", dto.verifyStatus != null ? dto.verifyStatus : -1);
-                            map.put("dataSource", dto.dataSource != null ? dto.dataSource : -1);
-                            map.put("bankStatus", dto.bankStatus != null ? dto.bankStatus : -1);
-                            map.put("personalRealName", dto.personalRealName);
-                            map.put("personalRealMobile", dto.personalRealMobile);
-                            map.put("phoneNumber", dto.phoneNumber);
-                            map.put("carrierRole", dto.carrierRole != null ? dto.carrierRole : "1");
-                        }
-                    }
-                    result.success(map);
-                    break;
-                }
-                case "getOSPrivacySetting": {
-                    Map<String, Integer> map = new HashMap<>();
-                    map.put("location", getLocationPermissionIsOpen());
-                    map.put("camera", getCameraPermissionIsOpen());
-                    map.put("photo", getWriteReadPermissionIsOpen());
-                    map.put("readPhoneState", getReadPhoneStateIsOpen());
-                    map.put("notification", getNotificationIsOpen());
-                    result.success(map);
-                    break;
-                }
-                //gps权限是否打开
-                case "getGPSPermission": {
-                    Map<String, Boolean> map = new HashMap<>();
-                    map.put("gps", isOPenGPS());
-                    result.success(map);
-                    break;
-                }
-                case "getInstalledMap": {
-                    Map<String, Boolean> map = new HashMap<>();
-                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
-                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
-                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
-                    result.success(map);
-                    break;
-                }
-                case "getDeviceInfo":
-                    getDeviceInfo(result);
-                    break;
-                case "getFeedbackCount":
-                    getFeedbackStatistics(result);
-                    break;
-                case "getFilesPath":
-                    String path;
-                    if (mActivity != null) {
-                        path = mActivity.getFilesDir().getAbsolutePath();
-                    } else {
-                        path = "";
-                    }
-                    result.success(path);
-                    break;
-                case "getVersionName":
-                    String versionName;
-                    if (mActivity != null) {
-                        versionName = CommonUtil.getAppVersionName(mActivity);
-                    } else {
-                        versionName = "3.1.00";
-                    }
-                    result.success(versionName);
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
-        } else if (methodName.startsWith("show")) {
-            if (methodName.equals("showToast")) {
-                String toastContent = call.argument("toastContent");
-                if (MrdApplication.getInstance() != null) {
-                    JDLToastUtils.show(toastContent);
-                }
-                result.success(true);
-            } else result.notImplemented();
-        } else if (methodName.startsWith("track")) {
-            if (isTest) return;
-            switch (methodName) {
-                case "track":
-                    track(call, result);
-                    break;
-                case "trackCustom":
-                    trackCustom(call, result);
-                    break;
-                case "trackBeginPage":
-                    trackPage(call, result, 1);
-                    break;
-                case "trackEndPage":
-                    trackPage(call, result, 2);
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
-        } else if (methodName.startsWith("logX")) {
-            //logX相关
+
+        //logX相关
+        if (methodName.startsWith("logX")) {
             String tag = call.argument("tag");
             String msg = call.argument("msg");
             switch (methodName) {
                 case "logXUploadTodayLog":
                     LogX.uploadLogManually();
                     result.success(true);
-                    break;
+                    return;
                 case "logXUploadLogManually":
                     String date = call.argument("date");
                     LogX.uploadLogManually(date);
                     result.success(true);
-                    break;
+                    return;
                 case "logXVerbose":
                     LogUtils.vWithTag(tag, msg);
                     result.success(true);
-                    break;
+                    return;
                 case "logXDebug":
                     LogUtils.dWithTag(tag, msg);
                     result.success(true);
-                    break;
+                    return;
                 case "logXInfo":
                     LogUtils.iWithTag(tag, msg);
                     result.success(true);
-                    break;
+                    return;
                 case "logXWarn":
                     LogUtils.wWithTag(tag, msg);
                     result.success(true);
-                    break;
+                    return;
                 case "logXError":
                     LogUtils.eWithTag(tag, msg);
                     result.success(true);
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
-        } else {//不常用的放最后
-            switch (methodName) {
-                case "router":
-                    router(call, result);
-                    break;
-                case "logout":
-                    if (!isTest) {
-                        logout(call, result);
-                    }
-                    break;
-                case "openFeedback":
-                    String path = call.argument("imagePath");
-                    openFeedbackPage(path, result);
-                    break;
-                case "checkAppVersions":
-                    JDUpgradeUtil.checkUpdate();
-                    result.success(true);
-                    break;
-                case "speak":
-                    speak(call, result);
-                    break;
-                case "speakStop":
-                    speakStop(call, result);
-                    break;
-                case "openPdf":
-                    String url = call.argument("url");
-                    openPdf(url, result);
-                    break;
-                case "openOSSettingPage":
-                    openOSSettingPage(result);
-                    break;
-                case "openMapPage":
-                    openMapPage(call, result);
-                    break;
-                case "uploadAddress":
-                    if (isTest) return;
-                    uploadAddress(call, result);
-                    break;
-                case "postCatchedException":
-                    //线上环境才开启
-                    if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online)
-                        return;
-                    String crashMessage = call.argument("crash_message");
-                    String crashDetail = call.argument("crash_detail");
-                    Map<String, String> map = new HashMap<>();
-                    JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
-                    break;
-                case "requestPermission":
-                    if (isTest) return;
-                    requestPermission(result);
-                    break;
-                case "shareToOtherApp":
-                    //分享
-                    //获取参数
-                    String image = call.argument("imagePath");
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("image/png");
-                    intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, image == null ? "" : image));
-                    mActivity.startActivity(Intent.createChooser(intent, "分享图片"));
-                    result.success(true);
-                    break;
-                case "restartApp":
-                    Intent i = mActivity.getPackageManager().getLaunchIntentForPackage(mActivity.getPackageName());
-                    if (i == null) {
-                        result.success(false);
-                    } else {
-                        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                        mActivity.startActivity(i);
-                        System.exit(0);
-                        result.success(true);
-                    }
-                    break;
-                //获取是否是否开启推送声音
-                case "spGetOpenPushVoice":
-                    Map<String, Integer> m = new HashMap<>();
-                    m.put("isOpenPushVoice", CommonBase.isOpenPushVoice() ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
-                    result.success(m);
-                    break;
-                //设置是否开启推送声音
-                case "spSetOpenPushVoice":
-                    int isOpenPushVoice = call.argument("isOpenPushVoice");
-                    CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
-                    result.success(true);
-                    break;
-                //分享网页
-                case "weChatShareWebpageUrl":
-                    HashMap<String, Object> arguments = call.arguments();
-                    String webpageUrl = (String) arguments.get("webpageUrl");
-                    String title = (String) arguments.get("title");
-                    String description = (String) arguments.get("description");
-                    String scene = (String) arguments.get("scene");
-                    WxShareUtils.shareWeb(webpageUrl, title, description, Integer.parseInt(scene != null ? scene : "0"));
-                    result.success(true);
-                    break;
-                //分享网页
-                case "jumpGPSSetting":
-                    jumpGPSSetting();
-                    result.success(true);
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
+                    return;
             }
         }
 
+        //埋点
+        if (methodName.startsWith("track")) {
+            if (isTest) return;
+            switch (methodName) {
+                case "track":
+                    track(call, result);
+                    return;
+                case "trackCustom":
+                    trackCustom(call, result);
+                    return;
+                case "trackBeginPage":
+                    trackPage(call, result, 1);
+                    return;
+                case "trackEndPage":
+                    trackPage(call, result, 2);
+                    return;
+            }
+        }
+
+        switch (methodName) {
+            case "getDevelopModeType":
+                result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
+                return;
+            case "getPin":
+                result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getPin());
+                return;
+            case "getVirtualPin":
+                result.success("$12323$");
+                return;
+            case "getA2":
+                result.success(isTest ? testA2 : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getA2());
+                return;
+            case "getLoginName":
+                result.success(isTest ? "" : CommonBase.getLoginName());
+                return;
+            case "getAccount":
+                result.success(isTest ? testPin : CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+                return;
+            //获取84坐标系  没有地址名称
+            case "getLocationInfoWGS84":
+                requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
+                return;
+            //获取GCJ02坐标系 有地址名称
+            case "getLocationInfoGCJ02":
+                requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
+                return;
+            case "getUserName":
+                result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
+                return;
+            case "getPhoneType":
+                result.success(Build.MODEL);
+                return;
+            case "getpersoninfo": {
+                Map<String, Object> map = new HashMap<>();
+                if (isTest) {
+                    map.put("carrierCode", "CR190927004861");
+                    map.put("carrierType", "CR190927004861");
+                    map.put("personalName", "fengtengxiao");
+                    map.put("personalIdCard", "130821********0627");
+                    map.put("personalMobile", "1368****362");
+                    map.put("vehicleNumber", "京B1231");
+                    map.put("vehicleNumberClear", "京B1231");
+                    map.put("headImg", "");
+                    map.put("verifyStatus", 30);
+                    map.put("dataSource", 9);
+                    map.put("personalRealName", "fengtengxiao");
+                    map.put("personalRealMobile", "15117979742");
+                    map.put("phoneNumber", "15117979742");
+                    map.put("bankStatus", 1);
+                    map.put("carrierRole", "1");
+                } else {
+                    CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
+                    if (dto != null) {
+                        map.put("carrierCode", dto.carrierCode);
+                        map.put("carrierType", dto.carrierType != null ? dto.carrierType.toString() : "");
+                        map.put("personalName", dto.personalName);
+                        map.put("personalIdCard", dto.personalIdCard);
+                        map.put("personalMobile", dto.personalMobile);
+                        map.put("vehicleNumber", dto.vehicleNumber);
+                        map.put("vehicleNumberClear", dto.vehicleNumberClear);
+                        map.put("headImg", dto.headImg);
+                        map.put("verifyStatus", dto.verifyStatus != null ? dto.verifyStatus : -1);
+                        map.put("dataSource", dto.dataSource != null ? dto.dataSource : -1);
+                        map.put("bankStatus", dto.bankStatus != null ? dto.bankStatus : -1);
+                        map.put("personalRealName", dto.personalRealName);
+                        map.put("personalRealMobile", dto.personalRealMobile);
+                        map.put("phoneNumber", dto.phoneNumber);
+                        map.put("carrierRole", dto.carrierRole != null ? dto.carrierRole : "1");
+                    }
+                }
+                result.success(map);
+                return;
+            }
+            case "getOSPrivacySetting": {
+                Map<String, Integer> map = new HashMap<>();
+                map.put("location", getLocationPermissionIsOpen());
+                map.put("camera", getCameraPermissionIsOpen());
+                map.put("photo", getWriteReadPermissionIsOpen());
+                map.put("readPhoneState", getReadPhoneStateIsOpen());
+                map.put("notification", getNotificationIsOpen());
+                result.success(map);
+                return;
+            }
+            //gps权限是否打开
+            case "getGPSPermission": {
+                Map<String, Boolean> map = new HashMap<>();
+                map.put("gps", isOPenGPS());
+                result.success(map);
+                return;
+            }
+            case "getInstalledMap": {
+                Map<String, Boolean> map = new HashMap<>();
+                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
+                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
+                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                result.success(map);
+                return;
+            }
+            case "getDeviceInfo":
+                getDeviceInfo(result);
+                return;
+            case "getFeedbackCount":
+                getFeedbackStatistics(result);
+                return;
+            case "getFilesPath":
+                result.success(mActivity == null ? "" : mActivity.getFilesDir().getAbsolutePath());
+                return;
+            case "getVersionName":
+                result.success(mActivity == null ? "3.9.0.0" : CommonUtil.getAppVersionName(mActivity));
+                return;
+            case "router":
+                router(call, result);
+                return;
+            case "logout":
+                if (isTest) return;
+                logout(call, result);
+                return;
+            case "openFeedback":
+                openFeedbackPage((String) (call.argument("imagePath")), result);
+                return;
+            case "checkAppVersions":
+                JDUpgradeUtil.checkUpdate();
+                result.success(true);
+                return;
+            case "speak":
+                speak(call, result);
+                return;
+            case "speakStop":
+                speakStop(call, result);
+                return;
+            case "openPdf":
+                String url = call.argument("url");
+                openPdf(url, result);
+                return;
+            case "openOSSettingPage":
+                openOSSettingPage(result);
+                return;
+            case "openMapPage":
+                openMapPage(call, result);
+                return;
+            case "uploadAddress":
+                if (isTest) return;
+                uploadAddress(call, result);
+                return;
+            case "postCatchedException":
+                //线上环境才开启
+                if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online)
+                    return;
+                String crashMessage = call.argument("crash_message");
+                String crashDetail = call.argument("crash_detail");
+                Map<String, String> map = new HashMap<>();
+                JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                return;
+            case "requestPermission":
+                if (isTest) return;
+                requestPermission(result);
+                return;
+            case "shareToOtherApp":
+                //分享
+                String image = call.argument("imagePath");
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("image/png");
+                intent.putExtra(Intent.EXTRA_STREAM, getMediaUriFromPath(mActivity, image == null ? "" : image));
+                mActivity.startActivity(Intent.createChooser(intent, "分享图片"));
+                result.success(true);
+                return;
+            case "restartApp":
+                Intent i = mActivity.getPackageManager().getLaunchIntentForPackage(mActivity.getPackageName());
+                if (i == null) {
+                    result.success(false);
+                    return;
+                }
+                i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                mActivity.startActivity(i);
+                System.exit(0);
+                result.success(true);
+                return;
+            //获取是否是否开启推送声音
+            case "spGetOpenPushVoice":
+                Map<String, Integer> m = new HashMap<>();
+                m.put("isOpenPushVoice", CommonBase.isOpenPushVoice() ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
+                result.success(m);
+                return;
+            //设置是否开启推送声音
+            case "spSetOpenPushVoice":
+                int isOpenPushVoice = call.argument("isOpenPushVoice");
+                CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
+                result.success(true);
+                return;
+            //分享网页
+            case "weChatShareWebpageUrl":
+                HashMap<String, Object> arguments = call.arguments();
+                String webpageUrl = (String) arguments.get("webpageUrl");
+                String title = (String) arguments.get("title");
+                String description = (String) arguments.get("description");
+                String scene = (String) arguments.get("scene");
+                WxShareUtils.shareWeb(webpageUrl, title, description, Integer.parseInt(scene != null ? scene : "0"));
+                result.success(true);
+                return;
+            //分享网页
+            case "jumpGPSSetting":
+                jumpGPSSetting();
+                result.success(true);
+                return;
+            case "showToast":
+                String toastContent = call.argument("toastContent");
+                if (MrdApplication.getInstance() != null) {
+                    JDLToastUtils.show(toastContent);
+                }
+                result.success(true);
+                return;
+        }
+
+        result.notImplemented();
     }
 
     /***

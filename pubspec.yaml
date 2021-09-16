@@ -95,7 +95,7 @@ dependencies:
       ref: stable-nullsafety
 
   # extended_nested_scroll_view: 4.0.0
-  url_launcher: 6.0.9
+  url_launcher: 6.0.10
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.4-nullsafety.0
   # https://pub.flutter-io.cn/packages/package_info
@@ -125,7 +125,7 @@ dependencies:
   #图片合并 https://pub.flutter-io.cn/packages/merge_images
   merge_images: 2.0.0-nullsafety
   #音频播放 https://pub.flutter-io.cn/packages/audioplayers
-  audioplayers: 0.19.1
+  audioplayers: 0.20.1
   #弹出各种widget  https://pub.flutter-io.cn/packages/bot_toast
   bot_toast: 4.0.1
   #日历  https://pub.flutter-io.cn/packages/table_calendar
@@ -133,13 +133,11 @@ dependencies:
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
   flutter_image_compress: 1.1.0
   # 图片加载和保存 https://pub.dev/packages/image
-  image: 3.0.2
+  image: 3.0.4
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 5.0.1
   # dart:collection使集合的工作更容易 https://pub.flutter-io.cn/packages/collection
   collection: ^1.15.0-nullsafety.4
-  # 解决wakelock报错的问题，所以固定版本
-  wakelock: 0.5.3+3
   # https://pub.flutter-io.cn/packages/flutter_bloc
   flutter_bloc: 7.1.0
 
