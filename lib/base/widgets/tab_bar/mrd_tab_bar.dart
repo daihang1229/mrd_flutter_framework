@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:jpat_tab_indicator/jpat_tab_indicator.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
-
 import '../../../mrd_flutter_framworks.dart';
 
 ///
@@ -102,7 +100,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     curIndex = position;
     if (onChange != null) onChange!(position);
     // fireEvent(ReceiveClearItemSelectEvent(null));
-    tabs?.forEach((element) {
+    tabs.forEach((element) {
       if (tabs.indexOf(element) == position) {
         element.tagSelect = true;
       } else {

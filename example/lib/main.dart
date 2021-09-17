@@ -77,7 +77,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   StreamSubscription streamSubscription;
 
-  String _platformVersion = 'Unknown';
+  // String _platformVersion = 'Unknown';
   JDBaseFrame jdBaseFrame;
 
   @override
@@ -105,9 +105,9 @@ class _MyHomePageState extends State<MyHomePage> {
     // setState to update our non-existent appearance.
     if (!mounted) return;
 
-    setState(() {
-      _platformVersion = platformVersion;
-    });
+    // setState(() {
+    //   _platformVersion = platformVersion;
+    // });
   }
 
   @override
