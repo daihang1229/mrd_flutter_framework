@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// FilePath: /mrd_flutter_framworks/lib/common_business/widgets/name_car_widget.dart
 /// Description:
 ///
+// ignore: must_be_immutable
 class NameCarWidget extends StatelessWidget {
   final String name; //名字
   final String phone; //电话

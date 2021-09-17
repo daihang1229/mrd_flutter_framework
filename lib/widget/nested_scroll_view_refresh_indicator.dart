@@ -91,10 +91,7 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
     this.notificationPredicate = nestedScrollViewScrollNotificationPredicate,
     this.semanticsLabel,
     this.semanticsValue,
-  })  : assert(child != null),
-        assert(onRefresh != null),
-        assert(notificationPredicate != null),
-        super(key: key);
+  }) : super(key: key);
 
   /// The widget below this widget in the tree.
   ///
@@ -332,7 +329,6 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     _mode = _RefreshIndicatorMode.snap;
     _positionController.animateTo(1.0 / _kDragSizeFactorLimit, duration: _kIndicatorSnapDuration).then<void>((void value) {
       if (mounted && _mode == _RefreshIndicatorMode.snap) {
-        assert(widget.onRefresh != null);
         setState(() {
           // Show the indeterminate progress indicator.
           _mode = _RefreshIndicatorMode.refresh;
@@ -340,16 +336,16 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
 
         final Future<void> refreshResult = widget.onRefresh();
         assert(() {
-          if (refreshResult == null)
-            FlutterError.reportError(FlutterErrorDetails(
-              exception: FlutterError('The onRefresh callback returned null.\n'
-                  'The RefreshIndicator onRefresh callback must return a Future.'),
-              // context: 'when calling onRefresh',
-              library: 'material library',
-            ));
+          // if (refreshResult == null)
+          //   FlutterError.reportError(FlutterErrorDetails(
+          //     exception: FlutterError('The onRefresh callback returned null.\n'
+          //         'The RefreshIndicator onRefresh callback must return a Future.'),
+          //     // context: 'when calling onRefresh',
+          //     library: 'material library',
+          //   ));
           return true;
         }());
-        if (refreshResult == null) return;
+        // if (refreshResult == null) return;
         refreshResult.whenComplete(() {
           if (mounted && _mode == _RefreshIndicatorMode.refresh) {
             completer.complete();

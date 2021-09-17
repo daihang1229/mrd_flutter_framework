@@ -1,7 +1,9 @@
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/test/mrd_flutter_framworks_test.dart
+/// Description:
+///
 void main() {
 //  const MethodChannel channel = MethodChannel('mrd_flutter_framworks');
 //

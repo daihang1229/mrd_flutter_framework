@@ -51,7 +51,7 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                         width: MediaQuery.of(context).size.width,
                         padding: EdgeInsets.only(left: 20.0.w, right: 20.0.w),
                         alignment: Alignment.topCenter,
-                        child: Text(text == null ? '接口返回异常' : StringUtils.checkStringEmpty(text),
+                        child: Text(StringUtils.checkStringEmpty(text),
                             style: TextStyle(
                               fontSize: FontSize.font_ssp12,
                               color: Colors.black45,

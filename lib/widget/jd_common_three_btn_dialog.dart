@@ -3,6 +3,7 @@ part of jd.mrd_flutter_frameworks;
 /**
  * 竖排三个按钮的dialog
  */
+// ignore: must_be_immutable
 class JDCommonThreeBtnDialog extends Dialog {
   String _title;
   String _content;
@@ -63,7 +64,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                   Container(
                     margin: EdgeInsets.only(top: 28.0.w),
                     child: Text(
-                      _title == null || _title.isEmpty ? '' : _title,
+                      _title.isEmpty ? '' : _title,
                       style: TextStyle(
                         fontSize: FontSize.font_sp16,
                         color: Colours.text_ff404040,
@@ -76,7 +77,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                       margin: EdgeInsets.only(top: 14.0.w, left: 15.0.w, right: 15.0.w),
                       alignment: Alignment.topCenter,
                       child: Text(
-                        _content == null || _content.isEmpty ? '' : _content,
+                        _content.isEmpty ? '' : _content,
                         style: TextStyle(
                           fontSize: FontSize.font_sp14,
                           color: Colours.text_ff404040,

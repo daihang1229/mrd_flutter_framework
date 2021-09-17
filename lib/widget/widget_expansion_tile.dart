@@ -3,6 +3,7 @@ part of jd.mrd_flutter_frameworks;
 /**
  * 手风琴折叠收起
  */
+// ignore: must_be_immutable
 class JDWLExpansion extends StatefulWidget {
   Widget title;
   List<Widget> item;
@@ -240,7 +241,7 @@ class JDWLExpansion extends StatefulWidget {
                 padding: const EdgeInsets.only(left: 15.0, right: 8.0),
                 child: Image.asset(
                   titleImagePath,
-                  package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
+                  package: titleImagePackage == '' ? null : titleImagePackage,
                   width: 24.0,
                   height: 24.0,
                 ),
@@ -301,7 +302,7 @@ class JDWLExpansion extends StatefulWidget {
                 padding: const EdgeInsets.only(left: 15.0, right: 8.0),
                 child: Image.asset(
                   titleImagePath,
-                  package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
+                  package: titleImagePackage == '' ? null : titleImagePackage,
                   width: 24.0,
                   height: 24.0,
                 ),
@@ -405,8 +406,7 @@ class JDExpansionTile extends StatefulWidget {
     this.children = const <Widget>[],
     this.trailing,
     this.initiallyExpanded = false,
-  })  : assert(initiallyExpanded != null),
-        super(key: key);
+  }) : super(key: key);
 
   /// A widget to display before the title.
   ///
@@ -456,10 +456,10 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
   late AnimationController _controller;
   late Animation<double> _iconTurns;
   late Animation<double> _heightFactor;
-  late Animation<Color?> _borderColor;
-  late Animation<Color?> _headerColor;
+  // late Animation<Color?> _borderColor;
+  // late Animation<Color?> _headerColor;
   late Animation<Color?> _iconColor;
-  late Animation<Color?> _backgroundColor;
+  // late Animation<Color?> _backgroundColor;
 
   bool _isExpanded = false;
 
@@ -469,10 +469,10 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
     _controller = AnimationController(duration: _kExpand, vsync: this);
     _heightFactor = _controller.drive(_easeInTween);
     _iconTurns = _controller.drive(_halfTween.chain(_easeInTween));
-    _borderColor = _controller.drive(_borderColorTween.chain(_easeOutTween));
-    _headerColor = _controller.drive(_headerColorTween.chain(_easeInTween));
+    // _borderColor = _controller.drive(_borderColorTween.chain(_easeOutTween));
+    // _headerColor = _controller.drive(_headerColorTween.chain(_easeInTween));
     _iconColor = _controller.drive(_iconColorTween.chain(_easeInTween));
-    _backgroundColor = _controller.drive(_backgroundColorTween.chain(_easeOutTween));
+    // _backgroundColor = _controller.drive(_backgroundColorTween.chain(_easeOutTween));
 
     _isExpanded = PageStorage.of(context)?.readState(context) ?? widget.initiallyExpanded;
     if (_isExpanded) _controller.value = 1.0;
@@ -504,9 +504,9 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
 
   Widget _buildChildren(BuildContext context, Widget? child) {
 //    final Color borderSideColor = _borderColor.value ?? Colors.transparent;
-    final Color borderSideColor = Color(0xffEEEEEE); //边框颜色
+    // final Color borderSideColor = Color(0xffEEEEEE); //边框颜色
 //    final Color titleColor = _headerColor.value;
-    final Color titleColor = Color(0xff333333);
+    // final Color titleColor = Color(0xff333333);
 
     return Container(
       color: Colors.white,

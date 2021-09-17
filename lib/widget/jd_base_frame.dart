@@ -71,6 +71,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_NO_DATE;
     });
@@ -80,6 +81,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_NET_ERROR;
     });
@@ -89,6 +91,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_CONTENT;
     });
@@ -98,6 +101,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_LOADING;
     });
@@ -109,6 +113,7 @@ class JDBaseFrame {
     }
 
     this.message = message;
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE;
     });
@@ -120,6 +125,7 @@ class JDBaseFrame {
     }
     this.message = message;
     this.showButton = showButton;
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
     });
@@ -129,7 +135,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
-
+// ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
     });
@@ -139,7 +145,6 @@ class JDBaseFrame {
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return contentWidget;
-        break;
       case UIState.STATE_NO_DATE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -148,7 +153,6 @@ class JDBaseFrame {
           imagePath: noDataImagePath,
           imagePackage: noDataImagePackage,
         );
-        break;
       case UIState.STATE_NO_DATA_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -156,7 +160,6 @@ class JDBaseFrame {
           imagePath: noDataImagePath,
           imagePackage: noDataImagePackage,
         );
-        break;
       case UIState.STATE_NET_ERROR:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -165,10 +168,8 @@ class JDBaseFrame {
           imagePath: netErrorImagePath,
           imagePackage: netErrorImagePackage,
         );
-        break;
       case UIState.STATE_LOADING:
         return LoadingWidget();
-        break;
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -177,7 +178,6 @@ class JDBaseFrame {
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
-        break;
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -185,19 +185,15 @@ class JDBaseFrame {
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
-        break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
           text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
           buttonText: this.showButton ? buttonText : "",
         );
-        break;
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
         return LoadingTranslucenceWidget(contentWidget);
-        break;
     }
-    return Container();
   }
 
   void setupWithDto(JDBaseFrameDto dto) {

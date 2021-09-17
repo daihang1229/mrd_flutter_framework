@@ -114,7 +114,6 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
         return LoadingTranslucenceWidget(contentWidget);
     }
-    return SizedBox.shrink();
   }
 
   void setupWithDto(JDBaseFrameDto dto) {
