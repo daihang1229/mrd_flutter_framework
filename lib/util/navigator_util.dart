@@ -39,7 +39,7 @@ class NavigatorUtil {
   }
 
 //pop
-  static pop(BuildContext context, {Object? obj}) async {
+  static pop(BuildContext? context, {Object? obj}) async {
     if (context == null) return;
     var navigatorState = Navigator.of(context);
     if (navigatorState == null) return;
