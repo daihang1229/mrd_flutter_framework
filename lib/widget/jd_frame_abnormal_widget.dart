@@ -62,7 +62,7 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                 _widget = StringUtils.checkStringEmpty(buttonText).isEmpty
                     ? Container()
                     : Container(
-                        child: TextButton(
+                        child: MRDTextButton(
                           textContent: StringUtils.checkStringEmpty(buttonText),
                           onTapHandler: onTapHandler,
                         ),
