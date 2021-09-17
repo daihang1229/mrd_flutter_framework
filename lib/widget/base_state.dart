@@ -27,7 +27,7 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
   void setState(f) {
     if (!mounted) return;
     super.setState(() {
-      if (f != null) f();
+      f();
     });
   }
 }
@@ -53,7 +53,7 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
   void setState(f) {
     if (!mounted) return;
     super.setState(() {
-      if (f != null) f();
+      f();
     });
   }
 }

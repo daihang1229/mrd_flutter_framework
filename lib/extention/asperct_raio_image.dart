@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-08-18 18:30:49
+/// FilePath: /mrd_flutter_framworks/lib/extention/asperct_raio_image.dart
+/// Description:
+///
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,6 +20,7 @@ typedef AsyncImageMemoryWidgetBuilder<T> = Widget Function(BuildContext context,
 enum AsperctRaioImageType { NETWORK, FILE, ASSET, MEMORY }
 
 //拿资源，文件，网络图片的宽高
+// ignore: must_be_immutable
 class AsperctRaioImage extends StatelessWidget {
   String? url;
   File? file;

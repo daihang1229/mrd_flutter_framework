@@ -32,7 +32,7 @@ class CommonCenterDialog {
     double? width,
     double marginTop = 30,
   }) {
-    if (context == null) context = comNavigatorKey.currentContext!;
+    context = comNavigatorKey.currentContext!;
     return showDialog(
         context: context,
         builder: (BuildContext context) {

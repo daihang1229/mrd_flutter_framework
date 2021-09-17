@@ -126,7 +126,7 @@ mixin CommonChannel {
   static openFeedback({String imagePath = ''}) async {
     try {
       logD('打开意见反馈', isCallSuper: true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("openFeedback", {'imagePath': imagePath});
+      await COMMON_CHANNEL.invokeMethod("openFeedback", {'imagePath': imagePath});
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -135,7 +135,9 @@ mixin CommonChannel {
   static requestPermission() async {
     try {
       logD('requestPermission 获取权限请求', isCallSuper: true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("requestPermission");
+      if (Platform.isAndroid) {
+        await COMMON_CHANNEL.invokeMethod("requestPermission");
+      }
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -148,7 +150,7 @@ mixin CommonChannel {
       }
       args["router_action"] = action;
       logD('打开原生页面router：$args', isCallSuper: true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("router", args);
+      await COMMON_CHANNEL.invokeMethod("router", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -160,7 +162,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      dynamic result = await COMMON_CHANNEL.invokeMethod("track", args);
+      await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -172,7 +174,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      dynamic result = await COMMON_CHANNEL.invokeMethod("trackCustom", args);
+      await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -188,7 +190,7 @@ mixin CommonChannel {
         "mediaTagName": mediaTagName,
         "scene": scene.index.toString(),
       };
-      dynamic result = await COMMON_CHANNEL.invokeMethod("weChatShareWebpageUrl", args);
+      await COMMON_CHANNEL.invokeMethod("weChatShareWebpageUrl", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -206,7 +208,7 @@ mixin CommonChannel {
     try {
       Map<String, dynamic> args = {};
       args["page_name"] = pageName;
-      dynamic result = await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
+      await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -218,7 +220,7 @@ mixin CommonChannel {
       args["text"] = text;
       args["businessCode"] = businessCode;
       logD('speak 播放语音：$args', isCallSuper: true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("speak", args);
+      await COMMON_CHANNEL.invokeMethod("speak", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -227,7 +229,7 @@ mixin CommonChannel {
   static speakStop() async {
     try {
       logD('speakStop 播放语音停止', isCallSuper: true);
-      dynamic result = await COMMON_CHANNEL.invokeMethod("speakStop", {});
+      await COMMON_CHANNEL.invokeMethod("speakStop", {});
     } on PlatformException catch (e) {
       logE(e.message);
     }

@@ -1,12 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-07 16:31:18
-/// FilePath: /jpat_flutter_state_manage/example/lib/test_page_state.dart
+/// FilePath: /mrd_flutter_framworks/example/lib/test_page_state.dart
 /// Description:
 ///
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
-import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
 
 class TestPage extends JpatBasePage {
   TestPage({queryParams}) : super(params: queryParams);

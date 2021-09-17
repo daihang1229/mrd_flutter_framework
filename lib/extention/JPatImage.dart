@@ -69,7 +69,7 @@ class JPatImage {
     if (Platform.isIOS) {
       return AssetImage(name, package: package);
     }
-    if (filesPath == null || filesPath.isEmpty) {
+    if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath.getNotNull;
     }
     File file = File(filesPath + '/flutterCare/' + name);

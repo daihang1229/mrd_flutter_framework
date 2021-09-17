@@ -66,9 +66,7 @@ class CacheUtil {
   }
 
   void cleanCache() {
-    if (_commonParamCache != null) {
-      _commonParamCache.clear();
-    }
+    _commonParamCache.clear();
   }
 
   String? getTruthPin() {

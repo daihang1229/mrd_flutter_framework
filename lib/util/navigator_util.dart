@@ -10,7 +10,6 @@ part of jd.mrd_flutter_frameworks;
 class NavigatorUtil {
   ///push新的page入栈
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
-    if (page == null) return Future.value(null);
     return Navigator.push(context ?? comNavigatorKey.currentContext!,
         cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
@@ -42,7 +41,6 @@ class NavigatorUtil {
   static pop(BuildContext? context, {Object? obj}) async {
     if (context == null) return;
     var navigatorState = Navigator.of(context);
-    if (navigatorState == null) return;
     logD("pop  ${navigatorState.canPop()}", needCallInfo: false);
     if (navigatorState.canPop()) {
       navigatorState.pop(obj);

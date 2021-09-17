@@ -35,13 +35,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
       return null;
     }
     return (BaseResponse? response) {
-      if (failure != null) {
-        if (response!.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
-          //网关发生错误
-          response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
-        }
-        failure(response);
+      if (response!.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
+        //网关发生错误
+        response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       }
+      failure(response);
     };
   }
 
@@ -52,10 +50,8 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     }
 
     return (Response? response, String msg) {
-      if (error != null) {
-        msg = NetWorkString.fixOverflowChar(msg);
-        error(response, msg);
-      }
+      msg = NetWorkString.fixOverflowChar(msg);
+      error(response, msg);
     };
   }
 

@@ -87,8 +87,8 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
 
   @override
   void dispose() {
+    tabController.removeListener(_handlerPageChange);
     super.dispose();
-    if (tabController != null) tabController.removeListener(_handlerPageChange);
   }
 
   _handlerPageChange() {

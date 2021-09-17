@@ -1,4 +1,10 @@
 ///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-08-18 18:30:49
+/// FilePath: /mrd_flutter_framworks/lib/common/text_scale_provider.dart
+/// Description:
+///
+///
 part of jd.mrd_flutter_frameworks;
 
 class TextScaleProvider with ChangeNotifier {
@@ -39,7 +45,7 @@ class TextScaleProvider with ChangeNotifier {
 
   //保存数据
   _save(double textScale) {
-    if (textScale == null || textScale == 0.0) {
+    if (textScale == 0.0) {
       textScale = TEXT_SCALE_DEFAULT;
     }
     SpUtil.putDouble(TEXT_SCALE, textScale);

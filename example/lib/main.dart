@@ -91,13 +91,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // Platform messages are asynchronous, so we initialize in an async method.
   Future<void> initPlatformState() async {
-    String platformVersion;
+    // String platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
 //      platformVersion = await MrdFlutterFramworks.platformVersion;
       print('====qiao===${CommonChannel.pin}===');
     } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
+      // platformVersion = 'Failed to get platform version.';
     }
 
     // If the widget was removed from the tree while the asynchronous platform
