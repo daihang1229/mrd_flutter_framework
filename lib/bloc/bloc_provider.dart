@@ -31,9 +31,9 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
 
 //点击某一行的时候要传入参数
   void clickPageWithIndex(int index) {
-    logD('点击的行数==$index');
+    logI('点击的行数==$index');
     replacePage = (index / pageSize).floor() + 1;
-    logD('点击的页数==$replacePage');
+    logI('点击的页数==$replacePage');
   }
 
   ///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据

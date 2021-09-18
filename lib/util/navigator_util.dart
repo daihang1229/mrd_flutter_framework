@@ -41,11 +41,11 @@ class NavigatorUtil {
   static pop(BuildContext? context, {Object? obj}) async {
     if (context == null) return;
     var navigatorState = Navigator.of(context);
-    logD("pop  ${navigatorState.canPop()}", needCallInfo: false);
+    logI("pop  ${navigatorState.canPop()}", needCallInfo: false);
     if (navigatorState.canPop()) {
       navigatorState.pop(obj);
     } else {
-      logD("pop 不能canPop", needCallInfo: false);
+      logI("pop 不能canPop", needCallInfo: false);
       //
     }
   }

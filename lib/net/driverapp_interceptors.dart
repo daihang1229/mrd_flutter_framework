@@ -21,7 +21,7 @@ class DriverAppLogInterceptor extends Interceptor {
     rp2.listen((messages) {
       // print("doWork message: $message");
       List<String> messs = messages as List<String>;
-      logD(messs, needCallInfo: false);
+      logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
     // 将新isolate中创建的SendPort发送到主isolate中用于通信
