@@ -156,8 +156,8 @@ mixin CommonChannel {
     }
   }
 
-  @Deprecated('''兼容子午线和奇点时老埋点id方法，新的埋点请用track_new方法。
-区别是track_new方法两个平台的id是一样的，track方法两个平台id不一样，奇点中间会多一个|''')
+  @Deprecated('''兼容子午线和奇点时老埋点id方法，新的埋点请用trackNew方法。
+区别是trackNew方法两个平台的id是一样的，track方法两个平台id不一样，奇点中间会多一个|''')
   static track(
     String trackEventKey, {
     required String pageName,
@@ -175,7 +175,7 @@ mixin CommonChannel {
     }
   }
 
-  static track_new(
+  static trackNew(
     String trackEventKey, {
     required String pageName,
     Map<String, dynamic>? args,
@@ -186,12 +186,14 @@ mixin CommonChannel {
       }
       args["track_event_key"] = trackEventKey;
       args["pageName"] = pageName;
-      await COMMON_CHANNEL.invokeMethod("track_new", args);
+      await COMMON_CHANNEL.invokeMethod("trackNew", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
   }
 
+  @Deprecated('''兼容子午线和奇点时老埋点id方法，新的埋点请用trackCustomNew方法。
+区别是trackCustomNew方法两个平台的id是一样的，track方法两个平台id不一样，奇点中间会多一个|''')
   static trackCustom(
     String trackEventKey, {
     required String pageName,
@@ -204,6 +206,23 @@ mixin CommonChannel {
       args["track_event_key"] = trackEventKey;
       args["pageName"] = pageName;
       await COMMON_CHANNEL.invokeMethod("trackCustom", args);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
+  static trackCustomNew(
+    String trackEventKey, {
+    required String pageName,
+    Map<String, String>? args,
+  }) async {
+    try {
+      if (args == null) {
+        args = {};
+      }
+      args["track_event_key"] = trackEventKey;
+      args["pageName"] = pageName;
+      await COMMON_CHANNEL.invokeMethod("trackCustomNew", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
