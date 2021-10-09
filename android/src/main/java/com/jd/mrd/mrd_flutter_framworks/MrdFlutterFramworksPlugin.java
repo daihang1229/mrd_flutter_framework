@@ -488,8 +488,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         try {
             HashMap<String, Object> arguments = call.arguments();
             String track_event_key = (String) arguments.get("track_event_key");
-
+            String page_name = (String) arguments.get("page_name");
+            //子午线
             JDMaUtils.eventBuryPoint(track_event_key);
+            //奇点
+            JDMaUtils.eventBuryPoint(track_event_key, page_name);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -504,8 +507,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, String> arguments = call.arguments();
             if (arguments.containsKey("track_event_key")) {
                 String track_event_key = arguments.get("track_event_key");
+                String page_name = (String) arguments.get("page_name");
                 arguments.remove("track_event_key");
+                arguments.remove("page_name");
+                //子午线
                 JDMaUtils.customEventBuryPoint(track_event_key, arguments);
+                //奇点
+                JDMaUtils.customEventBuryPoint(track_event_key, page_name, arguments);
             }
         } catch (Exception e) {
             e.printStackTrace();
