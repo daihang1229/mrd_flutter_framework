@@ -140,7 +140,6 @@ dependencies:
   collection: ^1.15.0-nullsafety.4
   # https://pub.flutter-io.cn/packages/flutter_bloc
   flutter_bloc: 7.3.0
-
 #解决 Publishable packages can't have git dependencies 警告
 publish_to: none
 dependency_overrides:
