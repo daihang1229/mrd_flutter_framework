@@ -156,24 +156,34 @@ mixin CommonChannel {
     }
   }
 
-  static track(String trackEventKey, {Map<String, dynamic>? args}) async {
+  static track(
+    String trackEventKey, {
+    required String pageName,
+    Map<String, dynamic>? args,
+  }) async {
     try {
       if (args == null) {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
+      args["pageName"] = pageName;
       await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
       logE(e.message);
     }
   }
 
-  static trackCustom(String trackEventKey, {Map<String, String>? args}) async {
+  static trackCustom(
+    String trackEventKey, {
+    required String pageName,
+    Map<String, String>? args,
+  }) async {
     try {
       if (args == null) {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
+      args["pageName"] = pageName;
       await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
