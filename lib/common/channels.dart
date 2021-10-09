@@ -166,7 +166,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      args["pageName"] = pageName;
+      args["page_name"] = pageName;
       await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -183,7 +183,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      args["pageName"] = pageName;
+      args["page_name"] = pageName;
       await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
