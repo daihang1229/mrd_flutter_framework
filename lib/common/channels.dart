@@ -158,7 +158,7 @@ mixin CommonChannel {
 
   static track(
     String trackEventKey, {
-    required String pageName,
+    String? pageName,
     Map<String, dynamic>? args,
   }) async {
     try {
@@ -166,7 +166,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      args["page_name"] = pageName;
+      args["page_name"] = pageName == null ? "individual_driver" : pageName;
       await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -175,7 +175,7 @@ mixin CommonChannel {
 
   static trackCustom(
     String trackEventKey, {
-    required String pageName,
+    String? pageName,
     Map<String, String>? args,
   }) async {
     try {
@@ -183,7 +183,7 @@ mixin CommonChannel {
         args = {};
       }
       args["track_event_key"] = trackEventKey;
-      args["page_name"] = pageName;
+      args["page_name"] = pageName == null ? "individual_driver" : pageName;
       await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
