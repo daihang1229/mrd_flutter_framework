@@ -88,11 +88,18 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/flutter_image_save.git
       ref: stable-nullsafety
+
   # 类似Android的popWindow
   jpat_pop_window:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
       ref: stable-nullsafety
+
+  # 获取ip
+  http_proxy:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-Third/http_proxy.git
+      ref: master
 
   # extended_nested_scroll_view: 4.0.0
   url_launcher: 6.0.10
