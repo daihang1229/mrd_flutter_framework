@@ -1,8 +1,8 @@
 name: mrd_flutter_framworks
 description: A new Flutter framworks.
 version: 4.1.0
-author:
 homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
+publish_to: "none"
 
 environment:
   sdk: ">=2.12.0 <3.0.0"
@@ -102,7 +102,7 @@ dependencies:
       ref: master
 
   # extended_nested_scroll_view: 4.0.0
-  url_launcher: 6.0.10
+  url_launcher: 6.0.12
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.4-nullsafety.0
   # https://pub.flutter-io.cn/packages/package_info
@@ -126,7 +126,7 @@ dependencies:
   #城市选择 https://pub.flutter-io.cn/packages/city_pickers
   city_pickers: 1.0.1
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
-  photo_view: 0.12.0
+  photo_view: 0.13.0
   #图片加载 https://pub.flutter-io.cn/packages/cached_network_image
   cached_network_image: 3.1.0
   #图片合并 https://pub.flutter-io.cn/packages/merge_images
@@ -140,21 +140,21 @@ dependencies:
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
   flutter_image_compress: 1.1.0
   # 图片加载和保存 https://pub.dev/packages/image
-  image: 3.0.4
+  image: 3.0.8
   # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
   encrypt: 5.0.1
   # dart:collection使集合的工作更容易 https://pub.flutter-io.cn/packages/collection
-  collection: ^1.15.0-nullsafety.4
+  collection: 1.15.0
   # https://pub.flutter-io.cn/packages/flutter_bloc
-  flutter_bloc: 7.3.0
+  flutter_bloc: 7.3.1
+
 #解决 Publishable packages can't have git dependencies 警告
-publish_to: none
 dependency_overrides:
   meta: 1.4.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: 2.0.6
+  build_runner: ^2.0.6
   flutter_lints: ^1.0.4
 
 # The following section is specific to Flutter.
