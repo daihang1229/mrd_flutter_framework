@@ -15,7 +15,7 @@ class TestPage extends JpatBasePage {
 
 class _TestPageState extends JpatBasePageState<TestPage, TestPageVM> {
   @override
-  Widget createBodyWidget(Widget noUpdateWidget) {
+  Widget createBodyWidget(Widget? noUpdateWidget) {
     return Column(
       children: [
         InkWell(

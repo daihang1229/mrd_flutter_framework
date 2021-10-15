@@ -12,10 +12,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart' as FLUTTER_SCREENUTIL;
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart' as LIFECYCLE;
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
-import 'package:mrd_flutter_framworks/base/config.dart';
 
 void main() => runApp(MyApp());
 
@@ -67,7 +67,7 @@ class _InitAppState extends State<InitApp> {
 }
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({Key key}) : super(key: key);
+  MyHomePage({Key? key}) : super(key: key);
   static final String name = "/";
 
   @override
@@ -75,10 +75,10 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  StreamSubscription streamSubscription;
+  StreamSubscription? streamSubscription;
 
   // String _platformVersion = 'Unknown';
-  JDBaseFrame jdBaseFrame;
+  late JDBaseFrame jdBaseFrame;
 
   @override
   void initState() {
@@ -115,7 +115,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // TODO: implement dispose
     super.dispose();
     if (streamSubscription != null) {
-      streamSubscription.cancel();
+      streamSubscription!.cancel();
     }
   }
 

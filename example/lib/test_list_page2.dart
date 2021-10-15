@@ -3,14 +3,15 @@ import 'dart:async';
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-07 18:01:36
-/// FilePath: /jpat_flutter_state_demo/example/lib/test_list_page.dart
+/// FilePath: /mrd_flutter_framworks/example/lib/test_list_page2.dart
 /// Description:
 ///
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
-import 'package:mrd_flutter_framworks_example/test_page_state.dart';
+
+import 'test_page_state.dart';
 
 class TestListPage2 extends JpatBasePage {
   TestListPage2({queryParams}) : super(params: queryParams);
@@ -21,7 +22,7 @@ class TestListPage2 extends JpatBasePage {
 
 class _TestListPage2State extends JpatBasePageState<TestListPage2, TestListPage2VM> {
   @override
-  Widget createBodyWidget(Widget noUpdateWidget) {
+  Widget createBodyWidget(Widget? noUpdateWidget) {
     return JpatComSmartFutureListWithConsumer<TestListPage2VM>(
         model: model,
         showBtnRefresh: true,
@@ -29,7 +30,7 @@ class _TestListPage2State extends JpatBasePageState<TestListPage2, TestListPage2
           return InkWell(
             onTap: () {
               model.clickPageWithIndex(index); //点击记录某一行
-              JpatNavigatorUtil.pushPage(context, TestPage()).then((value) {
+              JpatNavigatorUtil.pushPage(context, TestPage())!.then((value) {
                 if (value == true) model.onreloadReplacePage(); //刷新某一页
               });
             },
@@ -45,7 +46,7 @@ class _TestListPage2State extends JpatBasePageState<TestListPage2, TestListPage2
         });
   }
 
- @override
+  @override
   // TODO: implement textScaleFactor
   double get textScaleFactor => 3.0;
   @override
@@ -99,7 +100,7 @@ class _TestListPage2State extends JpatBasePageState<TestListPage2, TestListPage2
 class TestListPage2VM extends JpatBaseStateFutureRefreshListModel<ListModel> {
   int time = 0;
   @override
-  Future<List<ListModel>> loadData({int pageNum}) async {
+  Future<List<ListModel>> loadData({int? pageNum}) async {
     print('pageNum===$pageNum');
     Completer<List<ListModel>> completer = Completer<List<ListModel>>();
     Future<List<ListModel>> future = completer.future;
@@ -121,7 +122,7 @@ class TestListPage2VM extends JpatBaseStateFutureRefreshListModel<ListModel> {
 
   @override
   void showToast(JpatFetchDataError error) {
-    BotToast.showText(text: error.type == JpatFetchDataErrorType.noData ? '暂无数据' : error.message);
+    BotToast.showText(text: error.type == JpatFetchDataErrorType.noData ? '暂无数据' : error.message ?? '');
   }
 
   List<ListModel> mockData(int length) {

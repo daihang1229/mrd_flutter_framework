@@ -7,7 +7,10 @@
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
-import 'package:mrd_flutter_framworks_example/test_page_state.dart';
+
+import 'test_page_state.dart';
+// import 'package:mrd_flutter_framworks_example/test_page_state.dart';
+
 class TestList1Page extends JpatBasePage {
   TestList1Page({queryParams}) : super(params: queryParams);
 
@@ -17,22 +20,22 @@ class TestList1Page extends JpatBasePage {
 
 class _TestList1PageState extends JpatBasePageState<TestList1Page, TestList1PageVM> {
   @override
-  Widget createBodyWidget(Widget noUpdateWidget) {
+  Widget createBodyWidget(Widget? noUpdateWidget) {
     return JpatComSmartListWithConsumer<TestList1PageVM>(
         model: model,
         itemBuilder: (context, index) {
           return InkWell(
-            onTap: (){
-              model.clickPageWithIndex(index);//点击记录某一行
-              JpatNavigatorUtil.pushPage(context, TestPage()).then((value){
-                if(value == true) model.onreloadReplacePage();//刷新某一页
+            onTap: () {
+              model.clickPageWithIndex(index); //点击记录某一行
+              JpatNavigatorUtil.pushPage(context, TestPage())!.then((value) {
+                if (value == true) model.onreloadReplacePage(); //刷新某一页
               });
             },
             child: Container(
-            height: 100,
-            color: Colors.yellow,
-            child: Text("$index---${model.mList[index].groupNum}"),
-          ),
+              height: 100,
+              color: Colors.yellow,
+              child: Text("$index---${model.mList[index].groupNum}"),
+            ),
           );
           // return SCHomeForwardItemWidget(
           //   model: model.mList[index],
@@ -46,7 +49,7 @@ class _TestList1PageState extends JpatBasePageState<TestList1Page, TestList1Page
     return '分页demo';
   }
 
- @override
+  @override
   // TODO: implement textScaleFactor
   double get textScaleFactor => 2.0;
   @override
@@ -69,25 +72,20 @@ class TestList1PageVM extends ViewStateRefreshListModel<ListModel> {
     }
     time == 0 ? time = 1 : time = 0;
 
-    updatePage(dataList);//正常
+    updatePage(dataList); //正常
     // updatePage(null,errorInfo: JpatFetchDataError(message: '失败',type:JpatFetchDataErrorType.fetchFailed));
   }
 
-
   @override
-  loadData({int pageNum})async  {
+  loadData({int? pageNum}) async {
     print('page:$pageNum');
-      return  Future.delayed(Duration(seconds: 1),(){
-          mockData(15);
-      });
+    return Future.delayed(Duration(seconds: 1), () {
+      mockData(15);
+    });
   }
 
   @override
-  void showToast(JpatFetchDataError error) {
-    
-  }
-  
-  
+  void showToast(JpatFetchDataError? error) {}
 }
 
 class ListModel {
