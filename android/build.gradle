@@ -82,7 +82,7 @@ android {
     dependencies {
         compileOnly files('libs/flutter.jar')
         implementation "androidx.multidex:multidex:2.0.1"
-        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:4.1.0-SNAPSHOT'
+        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:4.1.0'
     }
 }
 
