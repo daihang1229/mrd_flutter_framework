@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-08-18 18:30:49
+/// FilePath: /mrd_flutter_framworks/lib/net/driverapp_base_callback.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 class DriverAppBaseHttpCallBack implements HttpCallBack {
@@ -25,7 +31,7 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
   }
 
   @override
-  void onSuccessCallBack(BaseResponse? response, String tag) {
+  void onSuccessCallBack(BaseResponse response, String tag) {
     subCallback.onSuccessCallBack(response, tag);
   }
 }
