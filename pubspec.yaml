@@ -1,6 +1,6 @@
 name: mrd_flutter_framworks
 description: A new Flutter framworks.
-version: 4.1.0
+version: 4.2.0
 homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
 publish_to: "none"
 
@@ -122,7 +122,7 @@ dependencies:
   #条形码生成器  https://pub.flutter-io.cn/packages/barcode_widget
   barcode_widget: 2.0.1
   #https://pub.flutter-io.cn/packages/scrollable_positioned_list
-  scrollable_positioned_list: 0.2.0-nullsafety.0
+  scrollable_positioned_list: 0.2.2
   #城市选择 https://pub.flutter-io.cn/packages/city_pickers
   city_pickers: 1.0.1
   #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
