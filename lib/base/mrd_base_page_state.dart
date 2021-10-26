@@ -13,7 +13,7 @@ import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
 ///MrdBasePage
 
 abstract class MrdBasePage extends JpatBasePage {
-  MrdBasePage({Key? key, params}) : super(key: key, params: params);
+  const MrdBasePage({Key? key, params}) : super(key: key, params: params);
 }
 
 abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
