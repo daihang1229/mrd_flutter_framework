@@ -19,6 +19,7 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
@@ -26,7 +27,6 @@ import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:package_info/package_info.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
@@ -47,8 +47,6 @@ part 'package:mrd_flutter_framworks/constant/base_config.dart';
 part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
 
 part 'package:mrd_flutter_framworks/log/logger.dart';
-
-part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
 
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 
@@ -109,6 +107,7 @@ part 'package:mrd_flutter_framworks/widget/loading_translucence_widget.dart';
 part 'package:mrd_flutter_framworks/widget/loading_widget.dart';
 
 part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.dart';
+
 part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
