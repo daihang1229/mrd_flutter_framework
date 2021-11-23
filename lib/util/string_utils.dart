@@ -3,13 +3,6 @@
 /// Date: 2021-06-02 17:49:53
 /// FilePath: /mrd_flutter_framworks/lib/util/string_utils.dart
 /// Description:
-///
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2021-06-02 17:49:53
-/// FilePath: /mrd_flutter_framworks/lib/util/string_utils.dart
-/// Description:
-///
 part of jd.mrd_flutter_frameworks;
 
 class StringUtils {
@@ -21,7 +14,7 @@ class StringUtils {
   }
 
   ///大陆手机号码11位数，匹配格式：前三位固定格式+后8位任意数
-  ///曾泽表达式
+  ///正则表达式
   static bool isChinaPhoneLegal(String str) {
     return new RegExp('^(?:(?:\\+|00)86)?1\\d{10}\$').hasMatch(str);
   }
