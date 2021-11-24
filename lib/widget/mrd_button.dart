@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -19,7 +19,7 @@ enum MrdButtonType {
   primaryType, //填充背景色色：Red渐变色，文字#FFFFFF；不可用状态为#C8C8C8
   secondaryType, //有边框：字体颜色#FF483D,边框红色；不可用边框颜色：#E6E6E6；字体#C8C8C8
   assistType, // 有边框：字体颜色#646464，边框#C8C8C8；不可用状态默#E6E6E6；字体#C8C8C8
-  diyType, //其他类型返回widget
+  diyType, //自定义类型返回widget
 }
 
 class MrdButton extends StatelessWidget {
@@ -32,163 +32,142 @@ class MrdButton extends StatelessWidget {
   final bool enable; //是否可点击
   final EdgeInsetsGeometry? padding; //代码里默认成了 EdgeInsets.only(left: 8.w, right: 8.w),
   final Widget? diyButton; //自定义类型
-
+  final String mtaPageName; //埋点的页面名称
+  final String mtaKey; //埋点的key
+  final Color? leftGradientColor; //渐变背景色
+  final Color? rightGradientColor; //渐变背景色
+  final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
   const MrdButton({
     Key? key,
-    this.title = '',
     required this.onTap,
+    required this.mtaPageName,
+    required this.mtaKey,
+    this.title = '',
     this.buttonType = MrdButtonType.primaryType,
     this.sizeType = MrdButtonSizeType.sizeBig,
     this.margin = EdgeInsets.zero,
     this.padding,
     this.enable = true,
     this.diyButton,
+    this.leftGradientColor,
+    this.rightGradientColor,
+    this.needFollowLargeFont = false,
     this.width,
   })  : assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
           'buttonType为[MrdButtonType.diyType] diyButton不能为空',
         ),
         assert(
-          (buttonType != MrdButtonType.diyType && title != '') || (buttonType == MrdButtonType.diyType),
+          (buttonType != MrdButtonType.diyType && title.length > 0) || (buttonType == MrdButtonType.diyType),
           'buttonType不为[MrdButtonType.diyType] title必须有值',
         ),
         super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    if (needFollowLargeFont) {
+      return _content();
+    }
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
-      child: buttonType == MrdButtonType.primaryType
-          ? _primaryButton()
-          : buttonType == MrdButtonType.secondaryType
-              ? _secondaryTypeButton()
-              : buttonType == MrdButtonType.assistType
-                  ? _assistTypeButton()
-                  : buttonType == MrdButtonType.assistType
-                      ? GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: onTap,
-                          child: diyButton,
-                        )
-                      : Container(),
+      child: _content(),
     );
+  }
+
+  Widget _content() {
+    return buttonType == MrdButtonType.primaryType
+        ? _primaryButton()
+        : buttonType == MrdButtonType.secondaryType
+            ? _secondaryTypeButton()
+            : buttonType == MrdButtonType.assistType
+                ? _assistTypeButton()
+                : buttonType == MrdButtonType.diyType
+                    ? GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          CommonChannel.track(mtaPageName, pageName: mtaKey);
+                          onTap();
+                        },
+                        child: diyButton,
+                      )
+                    : Container();
   }
 
 //辅助按钮
   Widget _assistTypeButton() {
-    double height = 48.w;
-    double textSize = FontSize.font_sp18;
-    double? width;
-    EdgeInsetsGeometry paddingTemp = padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
-    switch (sizeType) {
-      case MrdButtonSizeType.sizeBig:
-        height = 48.w;
-        textSize = FontSize.font_sp18;
-        width = title.length > 4 ? null : 104.w;
-        break;
-      case MrdButtonSizeType.sizeMid:
-        height = 40.w;
-        textSize = FontSize.font_sp16;
-        width = title.length > 4 ? null : 96.w;
-        break;
-      case MrdButtonSizeType.sizeSmall:
-        height = 32.w;
-        textSize = FontSize.font_sp15;
-        width = title.length > 4 ? null : 92.w;
-        break;
-      default:
-    }
-
-    return JpatLinearGradientButton(
-      text: title,
-      height: height,
-      textSize: textSize,
-      padding: paddingTemp,
-      margin: margin,
-      borderRadius: 4.w,
-      borderWidth: 1,
-      borderColor: const Color(0xFFC8C8C8),
+    return _titleBtn(
       leftGradientColor: Colours.bg_white,
       rightGradientColor: Colours.bg_white,
       textColor: const Color(0xFF646464),
-      width: width,
-      onTap: onTap,
-      enable: enable,
       disEnableColor: Colours.bg_white,
+      textColorDisEnable: const Color(0xFFC8C8C8),
+      borderWidth: 1,
+      borderColor: const Color(0xFFC8C8C8),
       disEnableborderColor: const Color(0xFFC8C8C8),
       disEnableborderWidth: 1,
-      textColorDisEnable: const Color(0xFFC8C8C8),
     );
   }
 
 //次要按钮
   Widget _secondaryTypeButton() {
-    double height = 48.w;
-    double textSize = FontSize.font_sp18;
-    double? width;
-    EdgeInsetsGeometry paddingTemp = padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
-    switch (sizeType) {
-      case MrdButtonSizeType.sizeBig:
-        height = 48.w;
-        textSize = FontSize.font_sp18;
-        width = title.length > 4 ? null : 104.w;
-        break;
-      case MrdButtonSizeType.sizeMid:
-        height = 40.w;
-        textSize = FontSize.font_sp16;
-        width = title.length > 4 ? null : 96.w;
-        break;
-      case MrdButtonSizeType.sizeSmall:
-        height = 32.w;
-        textSize = FontSize.font_sp15;
-        width = title.length > 4 ? null : 92.w;
-        break;
-      default:
-    }
-
-    return JpatLinearGradientButton(
-      text: title,
-      height: height,
-      textSize: textSize,
-      padding: paddingTemp,
-      margin: margin,
-      borderRadius: 4.w,
-      borderWidth: 1,
-      borderColor: const Color(0xFFFF483D),
+    return _titleBtn(
       leftGradientColor: Colours.bg_white,
       rightGradientColor: Colours.bg_white,
       textColor: const Color(0xFFFF483D),
-      width: width,
-      onTap: onTap,
-      enable: enable,
       disEnableColor: Colours.bg_white,
+      textColorDisEnable: const Color(0xFFC8C8C8),
+      borderWidth: 1,
+      borderColor: const Color(0xFFFF483D),
       disEnableborderColor: const Color(0xFFC8C8C8),
       disEnableborderWidth: 1,
-      textColorDisEnable: const Color(0xFFC8C8C8),
     );
   }
 
 //主要按钮
   Widget _primaryButton() {
+    return _titleBtn(
+        leftGradientColor: leftGradientColor ?? const Color(0xFFFE3327),
+        rightGradientColor: rightGradientColor ?? const Color(0xFFFF6333),
+        textColor: Colors.white,
+        disEnableColor: const Color(0xFFC8C8C8),
+        textColorDisEnable: Colors.white);
+  }
+
+//主要按钮内容
+  Widget _titleBtn({
+    required Color leftGradientColor,
+    required Color rightGradientColor,
+    required Color textColor,
+    required Color disEnableColor,
+    required Color textColorDisEnable,
+    Color? disEnableborderColor,
+    Color? borderColor,
+    double borderWidth = 1,
+    double disEnableborderWidth = 1,
+  }) {
     double height = 48.w;
     double textSize = FontSize.font_sp18;
     double? width;
+    double borderRadius = 4.w;
     EdgeInsetsGeometry paddingTemp = padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
     switch (sizeType) {
       case MrdButtonSizeType.sizeBig:
         height = 48.w;
         textSize = FontSize.font_sp18;
-        width = title.length > 4 ? null : 104.w;
+        width = this.width ?? (title.length > 4 ? null : 104.w);
+        borderRadius = 4.w;
         break;
       case MrdButtonSizeType.sizeMid:
         height = 40.w;
         textSize = FontSize.font_sp16;
-        width = title.length > 4 ? null : 96.w;
+        width = this.width ?? (title.length > 4 ? null : 96.w);
+        borderRadius = 2.w;
         break;
       case MrdButtonSizeType.sizeSmall:
         height = 32.w;
         textSize = FontSize.font_sp15;
-        width = title.length > 4 ? null : 92.w;
+        width = this.width ?? (title.length > 4 ? null : 92.w);
+        borderRadius = 2.w;
         break;
       default:
     }
@@ -198,15 +177,22 @@ class MrdButton extends StatelessWidget {
       textSize: textSize,
       padding: paddingTemp,
       margin: margin,
-      borderRadius: 4.w,
-      leftGradientColor: const Color(0xFFFE3327),
-      rightGradientColor: const Color(0xFFFF6333),
-      textColor: Colors.white,
+      borderRadius: borderRadius,
+      borderColor: borderColor,
+      borderWidth: borderWidth,
+      leftGradientColor: leftGradientColor,
+      rightGradientColor: rightGradientColor,
+      textColor: textColor,
       width: width,
-      onTap: onTap,
+      onTap: () {
+        CommonChannel.track(mtaPageName, pageName: mtaKey);
+        onTap();
+      },
       enable: enable,
-      disEnableColor: const Color(0xFFC8C8C8),
-      textColorDisEnable: Colors.white,
+      disEnableColor: disEnableColor,
+      disEnableborderColor: disEnableborderColor,
+      disEnableborderWidth: disEnableborderWidth,
+      textColorDisEnable: textColorDisEnable,
     );
   }
 }
