@@ -155,7 +155,6 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				2B8560A7AC8446CFBA7BDDD1 /* [CP] Embed Pods Frameworks */,
 				A726D91B48517DFE12E1916C /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
@@ -218,24 +217,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		2B8560A7AC8446CFBA7BDDD1 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh",
-				"${PODS_ROOT}/../Flutter/Flutter.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Flutter.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -271,12 +252,59 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitPoseDetection/MLKitPoseDetectionFastResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitPoseDetectionCommon/MLKitPoseDetectionCommonResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognition/LatinOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitXenoCommon/MLKitXenoResources.bundle",
 				"${PODS_ROOT}/TZImagePickerController/TZImagePickerController/TZImagePickerController/TZImagePickerController.bundle",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/enhance.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/enhance@2x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/enhance@3x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flash.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flash@2x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flash@3x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flashUnavailable.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flashUnavailable@2x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/flashUnavailable@3x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/rotate.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/rotate@2x.png",
+				"${PODS_ROOT}/WeScan/WeScan/Assets/rotate@3x.png",
+				"${PODS_ROOT}/WeScan/WeScan/de.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/en.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/es-419.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/es.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/fr.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/hu.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/it.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/pl.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/pt-BR.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/pt-PT.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/ru.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/tr.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/zh-Hans.lproj/Localizable.strings",
+				"${PODS_ROOT}/WeScan/WeScan/zh-Hant.lproj/Localizable.strings",
 				"${PODS_CONFIGURATION_BUILD_DIR}/image_picker/flutter_image_pick.bundle",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLKitPoseDetectionFastResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLKitPoseDetectionCommonResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/LatinOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLKitXenoResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/TZImagePickerController.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/enhance.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/enhance@2x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/enhance@3x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flash.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flash@2x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flash@3x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flashUnavailable.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flashUnavailable@2x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flashUnavailable@3x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/rotate.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/rotate@2x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/rotate@3x.png",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Localizable.strings",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/flutter_image_pick.bundle",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -381,7 +409,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -463,7 +491,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -510,7 +538,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";

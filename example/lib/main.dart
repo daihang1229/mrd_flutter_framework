@@ -16,34 +16,42 @@ import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
+import 'test_button_page.dart';
+import 'package:provider/provider.dart';
 
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return FLUTTER_SCREENUTIL.ScreenUtilInit(
-      designSize: Size(375, 812), //按照
-      builder: () => MaterialApp(
-        localizationsDelegates: [GlobalCupertinoLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
-        navigatorKey: comNavigatorKey,
-        //调用BotToastInit
-        builder: BotToastInit(),
-        //注册路由观察者
-        supportedLocales: [
-          const Locale('zh', 'CN'),
-          const Locale('en', 'US'),
-        ],
-        locale: const Locale('zh', 'CN'),
-        navigatorObservers: [LIFECYCLE.routeObserver, BotToastNavigatorObserver()],
-        home: MyHomePage(),
-        theme: ThemeData(
-          primaryColor: Colors.red[100],
-          accentColor: Colors.redAccent[100],
-        ),
-        // navigatorObservers: [routeObserver],
-      ),
-    );
+    return MultiProvider(
+        providers: [ChangeNotifierProvider.value(value: TextScaleProvider())],
+        child: FLUTTER_SCREENUTIL.ScreenUtilInit(
+          designSize: Size(375, 812), //按照
+          builder: () => MaterialApp(
+            localizationsDelegates: [
+              GlobalCupertinoLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate
+            ],
+            navigatorKey: comNavigatorKey,
+            //调用BotToastInit
+            builder: BotToastInit(),
+            //注册路由观察者
+            supportedLocales: [
+              const Locale('zh', 'CN'),
+              const Locale('en', 'US'),
+            ],
+            locale: const Locale('zh', 'CN'),
+            navigatorObservers: [LIFECYCLE.routeObserver, BotToastNavigatorObserver()],
+            home: MyHomePage(),
+            theme: ThemeData(
+              primaryColor: Colors.red[100],
+              accentColor: Colors.redAccent[100],
+            ),
+            // navigatorObservers: [routeObserver],
+          ),
+        ));
   }
 }
 
@@ -154,6 +162,12 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Text('可以控制失败和成功按钮的mvvm 3倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestList1Page());
+            },
+          ),
+          InkWell(
+            child: Text('京驿按钮', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestButtonPage());
             },
           ),
         ]),
