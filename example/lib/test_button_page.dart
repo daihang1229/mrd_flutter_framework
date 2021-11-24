@@ -38,7 +38,7 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
               _line(height: 2, color: Colors.blue),
               MrdButton(
                   mtaPageName: '测试页面',
-                  mtaKey: '测试按钮',
+                  mtaKey: 'diy按钮',
                   buttonType: MrdButtonType.diyType,
                   diyButton: Container(
                     color: Colors.red,
@@ -48,6 +48,20 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
                   onTap: () {
                     logI('按钮显示');
                   }),
+              _line(height: 2, color: Colors.blue),
+              MrdBottomButton(
+                isAbsorbBottom: false,
+                buttonList: [
+                  MrdBottomButtonModel(
+                    mtaKey: '测试底部',
+                    mtaPageName: '测试页面',
+                    title: '非吸底部',
+                    onTap: () {
+                      logI('底部按钮点击');
+                    },
+                  ),
+                ],
+              )
             ],
           ),
         )),
