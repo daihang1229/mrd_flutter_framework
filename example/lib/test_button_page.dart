@@ -6,6 +6,7 @@ import 'package:mrd_flutter_framworks/widget/mrd_button.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/widget/mrd_bottom_button.dart';
+import 'package:mrd_flutter_framworks/widget/mrd_card_button.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -61,7 +62,37 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
                     },
                   ),
                 ],
-              )
+              ),
+              _line(height: 2, color: Colors.blue),
+              getRow(
+                button: MrdCardButton(
+                    mtaPageName: '卡片按钮主色',
+                    mtaKey: '测试按钮',
+                    title: '卡片按钮主色',
+                    onTap: () {
+                      logI('点击');
+                    }),
+              ),
+              getRow(
+                button: MrdCardButton(
+                    mtaPageName: '卡片按钮橙色色',
+                    cardButtonType: MrdCardButtonType.primaryOrangeType,
+                    mtaKey: '测试按钮',
+                    title: '片按钮橙色',
+                    onTap: () {
+                      logI('点击');
+                    }),
+              ),
+              getRow(
+                button: MrdCardButton(
+                    mtaPageName: '卡片按钮主色',
+                    cardButtonType: MrdCardButtonType.assistType,
+                    mtaKey: '测试按钮',
+                    title: '卡片按钮辅助色',
+                    onTap: () {
+                      logI('点击');
+                    }),
+              ),
             ],
           ),
         )),
@@ -303,7 +334,7 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
     );
   }
 
-  Column getRow({required MrdButton button}) {
+  Column getRow({required Widget button}) {
     return Column(
       children: [
         Row(
