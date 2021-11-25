@@ -22,6 +22,8 @@ class MrdCardButton extends StatelessWidget {
   final String mtaKey; //埋点的key
   final String title; //标题
   final MrdButtonSizeType sizeType; //大小类型
+  final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
+
   const MrdCardButton({
     Key? key,
     this.cardButtonType = MrdCardButtonType.primaryType,
@@ -30,11 +32,22 @@ class MrdCardButton extends StatelessWidget {
     required this.mtaKey,
     required this.title,
     this.enable = true,
+    this.needFollowLargeFont = false,
     this.sizeType = MrdButtonSizeType.sizeMid,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    if (needFollowLargeFont) {
+      return _content(context);
+    }
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
+      child: _content(context),
+    );
+  }
+
+  Widget _content(BuildContext context) {
     return MrdButton(
       sizeType: sizeType,
       enable: enable,
