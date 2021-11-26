@@ -60,7 +60,7 @@ class MrdBottomButton extends StatelessWidget {
       return _content(context);
     }
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
+      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
       child: _content(context),
     );
   }

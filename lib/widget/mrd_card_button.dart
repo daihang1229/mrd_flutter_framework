@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'mrd_button.dart';
 
 ///
@@ -42,7 +43,7 @@ class MrdCardButton extends StatelessWidget {
       return _content(context);
     }
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
+      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
       child: _content(context),
     );
   }
