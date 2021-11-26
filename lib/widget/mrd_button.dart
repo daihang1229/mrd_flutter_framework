@@ -78,7 +78,7 @@ class MrdButton extends StatelessWidget {
     required this.mtaKey,
     this.title = '',
     this.buttonType = MrdButtonType.primaryType,
-    this.sizeType = MrdButtonSizeType.sizeSmall,
+    this.sizeType = MrdButtonSizeType.sizeMid,
     this.margin = EdgeInsets.zero,
     this.padding,
     this.enable = true,
