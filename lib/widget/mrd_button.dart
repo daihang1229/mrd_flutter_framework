@@ -13,6 +13,7 @@ enum MrdButtonSizeType {
   sizeBig, //按钮高度48px，最小宽度104px，字体大小18px；建议最多4个字符，左右最小为8px；禁止按钮文字折行
   sizeMid, //按钮高度40px，最小宽度96px，字体大小16px；建议最多4个字符，左右8px；禁止按钮文字折行
   sizeSmall, //按钮高度32px，最小宽度92px，字体大小15px；建议最多4个字符，左右8px；禁止按钮文字折行
+  othter, //不满足请用这个
 } //大小类别分为大中小
 
 enum MrdButtonType {
@@ -36,6 +37,7 @@ class MrdButton extends StatelessWidget {
   final String mtaKey; //埋点的key
   final Color? leftGradientColor; //渐变背景色
   final Color? rightGradientColor; //渐变背景色
+  final double? textSize; //如果大中小不满足，可以自定义大小
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
   const MrdButton({
     Key? key,
@@ -52,6 +54,7 @@ class MrdButton extends StatelessWidget {
     this.leftGradientColor,
     this.rightGradientColor,
     this.needFollowLargeFont = false,
+    this.textSize,
     this.width,
   })  : assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
@@ -60,6 +63,42 @@ class MrdButton extends StatelessWidget {
         assert(
           (buttonType != MrdButtonType.diyType && title.length > 0) || (buttonType == MrdButtonType.diyType),
           'buttonType不为[MrdButtonType.diyType] title必须有值',
+        ),
+        assert(
+          (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
+          'sizeType[MrdButtonSizeType.othter] textSize不能为空',
+        ),
+        super(key: key);
+
+//老页面适配请用这个
+  const MrdButton.followLargeFont({
+    Key? key,
+    required this.onTap,
+    required this.mtaPageName,
+    required this.mtaKey,
+    this.title = '',
+    this.buttonType = MrdButtonType.primaryType,
+    this.sizeType = MrdButtonSizeType.sizeSmall,
+    this.margin = EdgeInsets.zero,
+    this.padding,
+    this.enable = true,
+    this.diyButton,
+    this.leftGradientColor,
+    this.rightGradientColor,
+    this.textSize,
+    this.width,
+  })  : needFollowLargeFont = true,
+        assert(
+          (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
+          'buttonType为[MrdButtonType.diyType] diyButton不能为空',
+        ),
+        assert(
+          (buttonType != MrdButtonType.diyType && title.length > 0) || (buttonType == MrdButtonType.diyType),
+          'buttonType不为[MrdButtonType.diyType] title必须有值',
+        ),
+        assert(
+          (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
+          'sizeType[MrdButtonSizeType.othter] textSize不能为空',
         ),
         super(key: key);
 
@@ -146,7 +185,7 @@ class MrdButton extends StatelessWidget {
     double disEnableborderWidth = 1,
   }) {
     double height = 48.w;
-    double textSize = FontSize.font_sp18;
+    double textSize = this.textSize ?? FontSize.font_sp18;
     double? width;
     double borderRadius = 4.w;
     EdgeInsetsGeometry paddingTemp = padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
@@ -166,6 +205,12 @@ class MrdButton extends StatelessWidget {
       case MrdButtonSizeType.sizeSmall:
         height = 32.w;
         textSize = FontSize.font_sp15;
+        width = this.width ?? (title.length > 4 ? null : 92.w);
+        borderRadius = 2.w;
+        break;
+      case MrdButtonSizeType.othter:
+        height = 32.w;
+        textSize = this.textSize!;
         width = this.width ?? (title.length > 4 ? null : 92.w);
         borderRadius = 2.w;
         break;
