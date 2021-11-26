@@ -111,14 +111,15 @@ class MrdBottomButton extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         color: Colours.bg_white,
         alignment: Alignment.center,
-        height: 60.w,
-        child: Container(
+        height: 60.w + MediaQuery.of(context).padding.bottom,
+        child: SafeArea(
+            child: Container(
           margin: EdgeInsets.symmetric(horizontal: 15.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: children,
           ),
-        ),
+        )),
       );
     }
 
