@@ -99,6 +99,7 @@ class MrdBottomButton extends StatelessWidget {
           mtaKey: model.mtaKey,
           title: model.title,
           width: width,
+          sizeType: model.sizeType,
           buttonType: model.buttonType,
         ));
       }
@@ -136,11 +137,13 @@ class MrdBottomButtonModel {
   final String mtaPageName; //埋点的页面名称
   final MrdButtonType buttonType; //按钮类别
   final String mtaKey; //埋点的key
+  final MrdButtonSizeType sizeType;
   MrdBottomButtonModel({
     this.title = '',
     required this.onTap,
     required this.mtaPageName,
     required this.mtaKey,
+    this.sizeType = MrdButtonSizeType.sizeBig,
     this.buttonType = MrdButtonType.primaryType,
     this.diyButton,
   });
