@@ -98,10 +98,8 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
         )),
         Column(
           children: [
-            SafeArea(
-              bottom: false,
-              child: _oneBottomBtn(),
-            )
+            _oneBottomBtn(),
+
             // _towBottomBtn(),
             // _oneImageAndButton(),
             // _towImageAndButton(),
