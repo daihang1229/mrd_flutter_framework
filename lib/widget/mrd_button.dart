@@ -124,7 +124,9 @@ class MrdButton extends StatelessWidget {
                     ? GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
-                          CommonChannel.track(mtaPageName, pageName: mtaKey);
+                          if (mtaKey.isNotEmpty) {
+                            CommonChannel.track(mtaPageName, pageName: mtaKey);
+                          }
                           onTap();
                         },
                         child: diyButton,
@@ -230,7 +232,10 @@ class MrdButton extends StatelessWidget {
       textColor: textColor,
       width: width,
       onTap: () {
-        CommonChannel.track(mtaPageName, pageName: mtaKey);
+        if (mtaKey.isNotEmpty) {
+          CommonChannel.track(mtaPageName, pageName: mtaKey);
+        }
+
         onTap();
       },
       enable: enable,
