@@ -111,6 +111,7 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
   Widget _oneBottomBtn() {
     return MrdBottomButton(
       isAbsorbBottom: true,
+      needFollowLargeFont: false,
       buttonList: [
         MrdBottomButtonModel(
           mtaKey: '测试底部',
@@ -242,6 +243,7 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
         getRow(
           button: MrdButton(
               mtaPageName: '测试页面',
+              needFollowLargeFont: true,
               mtaKey: '测试按钮',
               title: name,
               buttonType: buttonType,

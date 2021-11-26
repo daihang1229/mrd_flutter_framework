@@ -53,6 +53,7 @@ class MrdCardButton extends StatelessWidget {
       enable: enable,
       onTap: onTap,
       title: title,
+      needFollowLargeFont: needFollowLargeFont,
       buttonType: cardButtonType == MrdCardButtonType.assistType ? MrdButtonType.assistType : MrdButtonType.primaryType,
       leftGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFF8727) : null,
       rightGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFFA533) : null,

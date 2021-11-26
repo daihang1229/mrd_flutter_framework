@@ -75,6 +75,7 @@ class MrdBottomButton extends StatelessWidget {
           mtaPageName: model.mtaPageName,
           mtaKey: model.mtaKey,
           buttonType: model.buttonType,
+          needFollowLargeFont: needFollowLargeFont,
           diyButton: Container(
             child: model.diyButton,
             alignment: Alignment.center,
@@ -98,6 +99,7 @@ class MrdBottomButton extends StatelessWidget {
           mtaPageName: model.mtaPageName,
           mtaKey: model.mtaKey,
           title: model.title,
+          needFollowLargeFont: needFollowLargeFont,
           width: width,
           sizeType: model.sizeType,
           buttonType: model.buttonType,
