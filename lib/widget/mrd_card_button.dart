@@ -24,7 +24,7 @@ class MrdCardButton extends StatelessWidget {
   final String title; //标题
   final MrdButtonSizeType sizeType; //大小类型
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
-
+  final EdgeInsetsGeometry margin; //外边距 默认0
   const MrdCardButton({
     Key? key,
     this.cardButtonType = MrdCardButtonType.primaryType,
@@ -33,6 +33,7 @@ class MrdCardButton extends StatelessWidget {
     required this.mtaKey,
     required this.title,
     this.enable = true,
+    this.margin = EdgeInsets.zero,
     this.needFollowLargeFont = false,
     this.sizeType = MrdButtonSizeType.sizeMid,
   }) : super(key: key);
@@ -54,6 +55,7 @@ class MrdCardButton extends StatelessWidget {
       enable: enable,
       onTap: onTap,
       title: title,
+      margin: margin,
       needFollowLargeFont: needFollowLargeFont,
       buttonType: cardButtonType == MrdCardButtonType.assistType ? MrdButtonType.assistType : MrdButtonType.primaryType,
       leftGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFF8727) : null,
