@@ -12,7 +12,9 @@ import 'mrd_button.dart';
 enum MrdCardButtonType {
   primaryType, //主要按钮的红色
   primaryOrangeType, //主要按钮的橙色
+  secondaryType, //有边框：字体颜色#FF483D
   assistType, //辅助按钮类别
+
 }
 
 class MrdCardButton extends StatelessWidget {
@@ -57,7 +59,11 @@ class MrdCardButton extends StatelessWidget {
       title: title,
       margin: margin,
       needFollowLargeFont: needFollowLargeFont,
-      buttonType: cardButtonType == MrdCardButtonType.assistType ? MrdButtonType.assistType : MrdButtonType.primaryType,
+      buttonType: cardButtonType == MrdCardButtonType.assistType
+          ? MrdButtonType.assistType
+          : cardButtonType == MrdCardButtonType.secondaryType
+              ? MrdButtonType.secondaryType
+              : MrdButtonType.primaryType,
       leftGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFF8727) : null,
       rightGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFFA533) : null,
       mtaPageName: mtaPageName,
