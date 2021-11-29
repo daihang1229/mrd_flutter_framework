@@ -14,6 +14,7 @@ enum MrdBottomButtonType {
   twoButton, //有两个按钮的
   oneImageAndButton, //左边一个图片右边一个按钮的
   twoImageAndButton, //左边两个图片右边一个按钮的
+  twoImageAndTwoButton, //左边两个图片右边两个按钮的
 } //大小类别分为大中小
 
 ///
@@ -51,6 +52,11 @@ class MrdBottomButton extends StatelessWidget {
         assert(
           (buttonType == MrdBottomButtonType.twoImageAndButton && buttonList.length == 3) || (buttonType != MrdBottomButtonType.twoImageAndButton),
           'buttonType为[MrdBottomButtonType.twoImageAndButton] buttonList只能有3个',
+        ),
+        assert(
+          (buttonType == MrdBottomButtonType.twoImageAndTwoButton && buttonList.length == 4) ||
+              (buttonType != MrdBottomButtonType.twoImageAndTwoButton),
+          'buttonType为[MrdBottomButtonType.twoImageAndButton] buttonList只能有4个',
         ),
         super(key: key);
 
@@ -93,6 +99,8 @@ class MrdBottomButton extends StatelessWidget {
           width = 284.w;
         } else if (buttonType == MrdBottomButtonType.twoImageAndButton) {
           width = 223.w;
+        } else if (buttonType == MrdBottomButtonType.twoImageAndTwoButton) {
+          width = 107.w;
         }
         children.add(MrdButton(
           onTap: model.onTap,

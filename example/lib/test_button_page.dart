@@ -99,10 +99,10 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
         Column(
           children: [
             _oneBottomBtn(),
-
-            // _towBottomBtn(),
-            // _oneImageAndButton(),
-            // _towImageAndButton(),
+            _towBottomBtn(),
+            _oneImageAndButton(),
+            _towImageAndButton(),
+            _towImageAndTwoButton(),
           ],
         ),
       ],
@@ -217,6 +217,57 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
           mtaKey: '测试底部',
           mtaPageName: '测试页面',
           title: '确定',
+          onTap: () {
+            logI('底部按钮点击');
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _towImageAndTwoButton() {
+    return MrdBottomButton(
+      isAbsorbBottom: true,
+      buttonType: MrdBottomButtonType.twoImageAndTwoButton,
+      buttonList: [
+        MrdBottomButtonModel(
+          mtaKey: '测试底部左边',
+          mtaPageName: '测试页面',
+          buttonType: MrdButtonType.diyType,
+          diyButton: Container(
+            color: Colors.red,
+            width: 22.w,
+            height: 22.w,
+          ),
+          onTap: () {
+            logI('取消底部点击');
+          },
+        ),
+        MrdBottomButtonModel(
+          mtaKey: '测试底部左边',
+          mtaPageName: '测试页面',
+          buttonType: MrdButtonType.diyType,
+          diyButton: Container(
+            color: Colors.red,
+            width: 22.w,
+            height: 22.w,
+          ),
+          onTap: () {
+            logI('取消底部点击');
+          },
+        ),
+        MrdBottomButtonModel(
+          mtaKey: '测试底部',
+          mtaPageName: '测试页面',
+          title: '拒收',
+          onTap: () {
+            logI('底部按钮点击');
+          },
+        ),
+        MrdBottomButtonModel(
+          mtaKey: '测试底部',
+          mtaPageName: '测试页面',
+          title: '妥投',
           onTap: () {
             logI('底部按钮点击');
           },
