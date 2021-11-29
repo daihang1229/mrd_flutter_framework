@@ -37,27 +37,6 @@ class MrdBottomButton extends StatelessWidget {
           (buttonList.length > 0),
           'buttonList不能为空',
         ),
-        assert(
-          (buttonType == MrdBottomButtonType.oneButton && buttonList.length == 1) || (buttonType != MrdBottomButtonType.oneButton),
-          'buttonType为[MrdBottomButtonType.oneButton] buttonList只能有一个',
-        ),
-        assert(
-          (buttonType == MrdBottomButtonType.twoButton && buttonList.length == 2) || (buttonType != MrdBottomButtonType.twoButton),
-          'buttonType为[MrdBottomButtonType.twoButton] buttonList只能有2个',
-        ),
-        assert(
-          (buttonType == MrdBottomButtonType.oneImageAndButton && buttonList.length == 2) || (buttonType != MrdBottomButtonType.oneImageAndButton),
-          'buttonType为[MrdBottomButtonType.oneImageAndButton] buttonList只能有2个',
-        ),
-        assert(
-          (buttonType == MrdBottomButtonType.twoImageAndButton && buttonList.length == 3) || (buttonType != MrdBottomButtonType.twoImageAndButton),
-          'buttonType为[MrdBottomButtonType.twoImageAndButton] buttonList只能有3个',
-        ),
-        assert(
-          (buttonType == MrdBottomButtonType.twoImageAndTwoButton && buttonList.length == 4) ||
-              (buttonType != MrdBottomButtonType.twoImageAndTwoButton),
-          'buttonType为[MrdBottomButtonType.twoImageAndButton] buttonList只能有4个',
-        ),
         super(key: key);
 
   @override
