@@ -60,6 +60,7 @@ class MrdBottomButton extends StatelessWidget {
           mtaPageName: model.mtaPageName,
           mtaKey: model.mtaKey,
           buttonType: model.buttonType,
+          enable: model.enable,
           needFollowLargeFont: needFollowLargeFont,
           diyButton: Container(
             child: model.diyButton,
@@ -88,6 +89,7 @@ class MrdBottomButton extends StatelessWidget {
           title: model.title,
           needFollowLargeFont: needFollowLargeFont,
           width: width,
+          enable: model.enable,
           sizeType: model.sizeType,
           buttonType: model.buttonType,
         ));
@@ -128,6 +130,7 @@ class MrdBottomButtonModel {
   final MrdButtonType buttonType; //按钮类别
   final String mtaKey; //埋点的key
   final MrdButtonSizeType sizeType;
+  final bool enable; //是否可点击
   MrdBottomButtonModel({
     this.title = '',
     required this.onTap,
@@ -135,6 +138,7 @@ class MrdBottomButtonModel {
     required this.mtaKey,
     this.sizeType = MrdButtonSizeType.sizeBig,
     this.buttonType = MrdButtonType.primaryType,
+    this.enable = true,
     this.diyButton,
   });
 }

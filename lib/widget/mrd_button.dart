@@ -202,19 +202,19 @@ class MrdButton extends StatelessWidget {
         height = 40.w;
         textSize = FontSize.font_sp16;
         width = this.width ?? (title.length > 4 ? null : 96.w);
-        borderRadius = 2.w;
+        borderRadius = 4.w;
         break;
       case MrdButtonSizeType.sizeSmall:
         height = 32.w;
         textSize = FontSize.font_sp15;
         width = this.width ?? (title.length > 4 ? null : 92.w);
-        borderRadius = 2.w;
+        borderRadius = 4.w;
         break;
       case MrdButtonSizeType.othter:
         height = 32.w;
         textSize = this.textSize!;
         width = this.width ?? (title.length > 4 ? null : 92.w);
-        borderRadius = 2.w;
+        borderRadius = 4.w;
         break;
       default:
     }
