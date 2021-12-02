@@ -22,6 +22,11 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
+  #带有三角的popview
+  jpat_triangle_pop_view:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_triangle_pop_view.git
+      ref: stable-nullsafety
 
   #webview
   jpat_webview_page:

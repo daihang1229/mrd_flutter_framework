@@ -1,9 +1,3 @@
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2021-05-06 09:18:01
-/// FilePath: /mrd_flutter_framworks/lib/util/toast_utils.dart
-/// Description:
-///
 part of jd.mrd_flutter_frameworks;
 
 enum IconToastType {
@@ -19,7 +13,7 @@ const mrdLightLoading = SpinKitRing(
   lineWidth: 5,
 );
 
-//黑暗的的loading
+//暗色的的loading
 const mrdDarkLoading = SpinKitRing(
   color: Color.fromRGBO(0, 0, 0, 0.5),
   size: 35,
