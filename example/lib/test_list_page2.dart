@@ -10,17 +10,18 @@ import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
-
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'test_page_state.dart';
+import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
 
-class TestListPage2 extends JpatBasePage {
+class TestListPage2 extends MrdBasePage {
   TestListPage2({queryParams}) : super(params: queryParams);
 
   @override
   State<StatefulWidget> createState() => _TestListPage2State();
 }
 
-class _TestListPage2State extends JpatBasePageState<TestListPage2, TestListPage2VM> {
+class _TestListPage2State extends MrdBasePageState<TestListPage2, TestListPage2VM> {
   @override
   Widget createBodyWidget(Widget? noUpdateWidget) {
     return JpatComSmartFutureListWithConsumer<TestListPage2VM>(

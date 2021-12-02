@@ -44,5 +44,21 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
   }
 
   @override
+  Widget createLoadingWidget() {
+    return Column(
+      mainAxisSize: MainAxisSize.max,
+      children: <Widget>[
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.only(bottom: 50),
+            color: Colors.transparent,
+            child: mrdDarkLoading,
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
   double get textScaleFactor => Provider.of<TextScaleProvider>(context).textScale;
 }

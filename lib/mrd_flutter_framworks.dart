@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flustars/flustars.dart';
@@ -56,7 +57,7 @@ part 'package:mrd_flutter_framworks/res/colors.dart';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
-part 'package:mrd_flutter_framworks/util/ToastUtils.dart';
+part 'package:mrd_flutter_framworks/util/toast_utils.dart';
 
 /**util*/
 part 'package:mrd_flutter_framworks/util/cache_util.dart';

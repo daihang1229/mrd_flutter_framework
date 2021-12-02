@@ -6,14 +6,15 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
+import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
 
-class TestPage extends JpatBasePage {
+class TestPage extends MrdBasePage {
   TestPage({queryParams}) : super(params: queryParams);
   @override
   State<StatefulWidget> createState() => _TestPageState();
 }
 
-class _TestPageState extends JpatBasePageState<TestPage, TestPageVM> {
+class _TestPageState extends MrdBasePageState<TestPage, TestPageVM> {
   @override
   Widget createBodyWidget(Widget? noUpdateWidget) {
     return Column(

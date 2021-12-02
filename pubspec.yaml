@@ -170,3 +170,6 @@ flutter:
     - resources/data_wrong.png
     - resources/no_wifi.png
     - resources/button_to_top.png
+    - resources/warn.png
+    - resources/success.png
+    - resources/failure.png
