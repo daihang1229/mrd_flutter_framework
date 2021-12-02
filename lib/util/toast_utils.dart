@@ -6,6 +6,11 @@ enum IconToastType {
   warn,
 } //icon轻提示的类型
 
+enum FloatToastType {
+  hasClose, //有关闭按钮
+  normal, //普通
+} //openFloatToast的类型
+
 //亮色的的loading
 const mrdLightLoading = SpinKitRing(
   color: Color.fromRGBO(255, 255, 255, 0.5),
@@ -171,6 +176,7 @@ class ToastUtils {
   ///打开带有三角的浮层按钮
   static openFloatToast({
     required GlobalKey widgetKey, //globalKey
+    FloatToastType type = FloatToastType.normal,
     required BuildContext fromContext,
     required String content,
   }) {
@@ -189,6 +195,7 @@ class ToastUtils {
         widget: Container(
           height: popHeight,
           width: popWidth,
+          padding: cupertino.EdgeInsets.only(left: 15.w, right: 15.w, top: 7.w, bottom: 7.w),
           child: Row(
             children: [
               Text(
@@ -196,33 +203,27 @@ class ToastUtils {
                 style: toastTextStyle,
                 textAlign: TextAlign.center,
               ),
+              type == FloatToastType.normal
+                  ? const SizedBox.shrink()
+                  : GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      child: JPatImage.loadImageFromFileOrResource(
+                        'resources/success.png',
+                        package: 'mrd_flutter_framworks',
+                        width: 20.w,
+                        height: 20.w,
+                      ),
+                      onTap: () {
+                        JpatTrianglePopView.dismissPopupWindow();
+                      },
+                    ),
             ],
           ),
         ),
-
-        //  Column(
-        //   children: [
-        //     Text(
-        //       content,
-        //       style: toastTextStyle,
-        //       textAlign: TextAlign.center,
-        //     ),
-        //     InkWell(
-        //       child: Container(
-        //         height: 50,
-        //         width: 50,
-        //         color: Colors.red,
-        //       ),
-        //       onTap: () {
-        //         JpatTrianglePopView.dismissPopupWindow();
-        //       },
-        //     ),
-        //   ],
-        // ),
       ),
-      needItemCLikDismiss: false,
+      needItemClickDismiss: false,
       // dismissCallback: onDismiss,
-      bgDismiss: false,
+      bgDismiss: type == FloatToastType.normal,
     );
   }
 }
