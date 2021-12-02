@@ -25,6 +25,7 @@ class TestToastPage extends MrdBasePage {
 class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageVM> {
   // String _platformVersion = 'Unknown';
   late JDBaseFrame jdBaseFrame;
+  GlobalKey key = GlobalKey();
   @override
   void initState() {
     super.initState();
@@ -83,6 +84,18 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
                 Future.delayed(const Duration(seconds: 2), () {
                   ToastUtils.cloaseLoading();
                 });
+              },
+              needLine: false),
+          _line(height: 2, color: Colors.blue),
+          _buttonListByTypeAndName(
+              name: '三角提示',
+              buttonType: MrdButtonType.primaryType,
+              onTap: () {
+                ToastUtils.openFloatToast(
+                  widgetKey: key,
+                  fromContext: context,
+                  content: '一行的样式展示内容我的',
+                );
               },
               needLine: false),
         ],

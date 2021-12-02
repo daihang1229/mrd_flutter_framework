@@ -189,6 +189,15 @@ class ToastUtils {
         widget: Container(
           height: popHeight,
           width: popWidth,
+          child: Row(
+            children: [
+              Text(
+                content,
+                style: toastTextStyle,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
 
         //  Column(
