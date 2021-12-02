@@ -7,7 +7,7 @@ import 'dart:math' as math;
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-
+import 'package:jpat_triangle_pop_view/index.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flustars/flustars.dart';
 import 'package:flutter/cupertino.dart' as cupertino;

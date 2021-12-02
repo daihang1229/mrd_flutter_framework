@@ -19,6 +19,10 @@ const mrdDarkLoading = SpinKitRing(
   size: 35,
   lineWidth: 5,
 );
+//toast的文本样式
+const toastTextStyle = TextStyle(fontSize: 16, color: Colors.white);
+//toast的背景圆角
+const toastBorderRadius = BorderRadius.all(Radius.circular(4));
 
 ///普通文本的轻提示
 class ToastUtils {
@@ -36,10 +40,10 @@ class ToastUtils {
       text: content,
       onClose: onClose,
       contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
-      textStyle: const TextStyle(fontSize: 16, color: Colors.white),
+      textStyle: toastTextStyle,
       align: align,
       duration: duration,
-      borderRadius: const BorderRadius.all(Radius.circular(4)),
+      borderRadius: toastBorderRadius,
     ); //popup a text toast;
   }
 
@@ -63,7 +67,7 @@ class ToastUtils {
             padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
             decoration: const BoxDecoration(
               color: Color.fromRGBO(0, 0, 0, 0.7),
-              borderRadius: BorderRadius.all(Radius.circular(4)),
+              borderRadius: toastBorderRadius,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -85,7 +89,7 @@ class ToastUtils {
                         padding: cupertino.EdgeInsets.only(top: 4.w),
                         child: Text(
                           content.getNotNull,
-                          style: const TextStyle(fontSize: 16, color: Colors.white),
+                          style: toastTextStyle,
                           textAlign: TextAlign.center,
                         ),
                       )
@@ -121,7 +125,7 @@ class ToastUtils {
             padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
             decoration: const BoxDecoration(
               color: Color.fromRGBO(0, 0, 0, 0.7),
-              borderRadius: BorderRadius.all(Radius.circular(4)),
+              borderRadius: toastBorderRadius,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -136,7 +140,7 @@ class ToastUtils {
                         padding: cupertino.EdgeInsets.only(top: 4.w),
                         child: Text(
                           content.getNotNull,
-                          style: const TextStyle(fontSize: 16, color: Colors.white),
+                          style: toastTextStyle,
                           textAlign: TextAlign.center,
                         ),
                       )
@@ -162,5 +166,54 @@ class ToastUtils {
   ///导致CancelFunc方法没有执行到等等,导致用户点击不了app
   static closeAllLoading() {
     BotToast.closeAllLoading();
+  }
+
+  ///打开带有三角的浮层按钮
+  static openFloatToast({
+    required GlobalKey widgetKey, //globalKey
+    required BuildContext fromContext,
+    required String content,
+  }) {
+    Size size = content.computeParagraphSize(textStyle: toastTextStyle, minWidth: 100.w, maxWidth: 275.w);
+    double popHeight = size.height + 15.w;
+    double popWidth = size.width + 5.w;
+
+    JpatTrianglePopView.showTriangleView(
+      widgetKey: widgetKey,
+      fromContext: fromContext,
+      item: JpatTrianglePopItem(
+        itemHeight: popHeight,
+        itemWidth: popWidth,
+        borderRadius: toastBorderRadius,
+        itemClick: () {},
+        widget: Container(
+          height: popHeight,
+          width: popWidth,
+        ),
+
+        //  Column(
+        //   children: [
+        //     Text(
+        //       content,
+        //       style: toastTextStyle,
+        //       textAlign: TextAlign.center,
+        //     ),
+        //     InkWell(
+        //       child: Container(
+        //         height: 50,
+        //         width: 50,
+        //         color: Colors.red,
+        //       ),
+        //       onTap: () {
+        //         JpatTrianglePopView.dismissPopupWindow();
+        //       },
+        //     ),
+        //   ],
+        // ),
+      ),
+      needItemCLikDismiss: false,
+      // dismissCallback: onDismiss,
+      bgDismiss: false,
+    );
   }
 }
