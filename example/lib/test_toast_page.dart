@@ -41,24 +41,25 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
       child: Column(
         children: [
           _buttonListByTypeAndName(
-              name: '三角提示',
-              key: globleKey0,
-              buttonType: MrdButtonType.primaryType,
-              onTap: () {
-                ToastUtils.openFloatToast(
-                  widgetKey: globleKey0,
-                  fromContext: context,
-                  content: '我是正文我是正文我是正文我是正文最多支持两行样式',
-                );
-              },
-              needLine: true),
+            name: '三角提示',
+            key: globleKey0,
+            buttonType: MrdButtonType.primaryType,
+            onTap: () {
+              ToastUtils.openFloatToast(
+                widgetKey: globleKey0,
+                fromContext: context,
+                content: '我是正文我是正文我是正文我是正文最多支持两行样式',
+              );
+            },
+          ),
+          _line(height: 2, color: Colors.blue),
           _buttonListByTypeAndName(
-              name: '普通提示',
-              buttonType: MrdButtonType.primaryType,
-              onTap: () {
-                ToastUtils.openToast('复制成功');
-              },
-              needLine: false),
+            name: '普通提示',
+            buttonType: MrdButtonType.primaryType,
+            onTap: () {
+              ToastUtils.openToast('复制成功');
+            },
+          ),
           _line(height: 2, color: Colors.blue),
           _buttonListByTypeAndName(
               name: '成功icon提示',
@@ -79,40 +80,40 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
                 );
               }),
           _buttonListByTypeAndName(
-              name: '警告icon提示',
-              buttonType: MrdButtonType.primaryType,
-              onTap: () {
-                ToastUtils.openIconToast(
-                  toastType: IconToastType.warn,
-                  content: '警告',
-                );
-              },
-              needLine: false),
+            name: '警告icon提示',
+            buttonType: MrdButtonType.primaryType,
+            onTap: () {
+              ToastUtils.openIconToast(
+                toastType: IconToastType.warn,
+                content: '警告',
+              );
+            },
+          ),
           _line(height: 2, color: Colors.blue),
           _buttonListByTypeAndName(
-              name: 'loading打开',
-              buttonType: MrdButtonType.primaryType,
-              onTap: () {
-                ToastUtils.openLoadingToast();
-                Future.delayed(const Duration(seconds: 2), () {
-                  ToastUtils.cloaseLoading();
-                });
-              },
-              needLine: false),
+            name: 'loading打开',
+            buttonType: MrdButtonType.primaryType,
+            onTap: () {
+              ToastUtils.openLoadingToast();
+              Future.delayed(const Duration(seconds: 2), () {
+                ToastUtils.cloaseLoading();
+              });
+            },
+          ),
           _line(height: 2, color: Colors.blue),
           _buttonListByTypeAndName(
-              name: '三角有关闭提示',
-              key: globleKey1,
-              buttonType: MrdButtonType.primaryType,
-              onTap: () {
-                ToastUtils.openFloatToast(
-                  widgetKey: globleKey1,
-                  type: FloatToastType.hasClose,
-                  fromContext: context,
-                  content: '我是正文我是正',
-                );
-              },
-              needLine: false),
+            name: '三角有关闭提示',
+            key: globleKey1,
+            buttonType: MrdButtonType.primaryType,
+            onTap: () {
+              ToastUtils.openFloatToast(
+                widgetKey: globleKey1,
+                type: FloatToastType.hasClose,
+                fromContext: context,
+                content: '我是正文我是正',
+              );
+            },
+          ),
         ],
       ),
     ));
@@ -122,7 +123,6 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
     required String name,
     required MrdButtonType buttonType,
     required Function() onTap,
-    bool needLine = true,
     Key? key,
   }) {
     return Column(
@@ -137,7 +137,6 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
             onTap: onTap,
           ),
         ),
-        needLine ? _line() : const SizedBox.shrink(),
       ],
     );
   }
