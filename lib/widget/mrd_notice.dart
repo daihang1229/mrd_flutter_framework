@@ -200,7 +200,7 @@ class _MrdNoticeWiget extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        '查看更过',
+                        '查看更多',
                         overflow: TextOverflow.ellipsis,
                         style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                       ),
