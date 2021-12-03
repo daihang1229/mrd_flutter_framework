@@ -153,8 +153,6 @@ dependencies:
   # https://pub.flutter-io.cn/packages/flutter_bloc
   flutter_bloc: 7.3.1
 
-dependency_overrides:
-  decimal: "1.5.0"
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
   flutter_test:
