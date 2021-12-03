@@ -29,14 +29,14 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
     super.dispose();
   }
 
-  @protected
+  @override
   Widget createAppBar() {
     return JpatAppbarWidgets.jpatcreateCommonTitleCenterAppBar(
       getTitle(),
       fontSize: FontSize.font_ssp18,
       color: Colours.text_ff404040,
       bgColor: Colors.white,
-      hasBackStr: true,
+      hasBackStr: false,
       onBack: () {
         JpatNavigatorUtil.pop(context);
       },

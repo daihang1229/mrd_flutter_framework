@@ -46,17 +46,11 @@ PreferredSizeWidget createCommonTitleCenterAppBar(String title,
     Color? bgColor,
     PreferredSizeWidget? appBarBottom,
     double titleLeft = 0.0,
-    bool hasBackStr = true, //是否有返回字
+    bool hasBackStr = false, //是否有返回字
     List<Widget> actions = const []}) {
-  if (cor == null) {
-    cor = Colours.text_ff404040;
-  }
-  if (bgColor == null) {
-    bgColor = Colors.white;
-  }
-  if (fontSize == null) {
-    fontSize = FontSize.font_ssp18;
-  }
+  cor ??= Colours.text_ff404040;
+  bgColor ??= Colors.white;
+  fontSize ??= FontSize.font_ssp18;
   return JpatAppbarWidgets.jpatcreateCommonTitleCenterAppBar(
     title,
     onBack: onBack,
