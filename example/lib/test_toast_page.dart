@@ -25,7 +25,8 @@ class TestToastPage extends MrdBasePage {
 class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageVM> {
   // String _platformVersion = 'Unknown';
   late JDBaseFrame jdBaseFrame;
-  GlobalKey key = GlobalKey();
+  final GlobalKey globleKey0 = GlobalKey(debugLabel: 'globleKey0'); //listview的key
+  final GlobalKey globleKey1 = GlobalKey(debugLabel: 'globleKey1'); //listview的key
   @override
   void initState() {
     super.initState();
@@ -39,6 +40,18 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
     return jdBaseFrame.buidStateWidget(SingleChildScrollView(
       child: Column(
         children: [
+          _buttonListByTypeAndName(
+              name: '三角提示',
+              key: globleKey0,
+              buttonType: MrdButtonType.primaryType,
+              onTap: () {
+                ToastUtils.openFloatToast(
+                  widgetKey: globleKey0,
+                  fromContext: context,
+                  content: '我是正文我是正文我是正文我是正文最多支持两行样式',
+                );
+              },
+              needLine: true),
           _buttonListByTypeAndName(
               name: '普通提示',
               buttonType: MrdButtonType.primaryType,
@@ -88,13 +101,15 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
               needLine: false),
           _line(height: 2, color: Colors.blue),
           _buttonListByTypeAndName(
-              name: '三角提示',
+              name: '三角有关闭提示',
+              key: globleKey1,
               buttonType: MrdButtonType.primaryType,
               onTap: () {
                 ToastUtils.openFloatToast(
-                  widgetKey: key,
+                  widgetKey: globleKey1,
+                  type: FloatToastType.hasClose,
                   fromContext: context,
-                  content: '一行的样式展示内容我的',
+                  content: '我是正文我是正文我是正文我是正文最多支持两行样式',
                 );
               },
               needLine: false),
@@ -108,11 +123,13 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
     required MrdButtonType buttonType,
     required Function() onTap,
     bool needLine = true,
+    Key? key,
   }) {
     return Column(
       children: [
         getRow(
           button: MrdButton(
+            key: key,
             mtaPageName: '测试页面',
             mtaKey: '测试按钮',
             buttonType: buttonType,

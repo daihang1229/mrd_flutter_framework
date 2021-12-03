@@ -174,16 +174,20 @@ class ToastUtils {
   }
 
   ///打开带有三角的浮层按钮
+  ///
   static openFloatToast({
     required GlobalKey widgetKey, //globalKey
     FloatToastType type = FloatToastType.normal,
+    bool? bgDismiss, //默认FloatToastType.normal情况点击背景可以消失，其他不消失
     required BuildContext fromContext,
     required String content,
   }) {
+    bgDismiss ??= type == FloatToastType.normal;
     Size size = content.computeParagraphSize(textStyle: toastTextStyle, minWidth: 100.w, maxWidth: 275.w);
     double popHeight = size.height + 15.w;
-    double popWidth = size.width + 5.w;
-
+    double popWidth = size.width + 30.w;
+    logI('popHeight:$popHeight');
+    logI('popWidth:$popWidth');
     JpatTrianglePopView.showTriangleView(
       widgetKey: widgetKey,
       fromContext: fromContext,
@@ -195,13 +199,15 @@ class ToastUtils {
         widget: Container(
           height: popHeight,
           width: popWidth,
-          padding: cupertino.EdgeInsets.only(left: 15.w, right: 15.w, top: 7.w, bottom: 7.w),
+          padding: EdgeInsets.only(left: 15.w, right: 15.w, top: 7.w, bottom: 7.w),
           child: Row(
             children: [
-              Text(
-                content,
-                style: toastTextStyle,
-                textAlign: TextAlign.center,
+              Expanded(
+                child: Text(
+                  content,
+                  style: toastTextStyle,
+                  textAlign: TextAlign.center,
+                ),
               ),
               type == FloatToastType.normal
                   ? const SizedBox.shrink()
@@ -223,7 +229,7 @@ class ToastUtils {
       ),
       needItemClickDismiss: false,
       // dismissCallback: onDismiss,
-      bgDismiss: type == FloatToastType.normal,
+      bgDismiss: bgDismiss,
     );
   }
 }
