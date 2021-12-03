@@ -13,7 +13,7 @@ import '../../../mrd_flutter_framworks.dart';
 
 class MrdTabBar extends StatelessWidget {
   final MrdTabBarViewModel model;
-  MrdTabBar({required this.model});
+  const MrdTabBar({required this.model, Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return JpatBaseScopeWidget<MrdTabBarViewModel>(
@@ -34,11 +34,11 @@ class MrdTabBar extends StatelessWidget {
               ),
           unselectedLabelColor: Colours.bg_ff888888,
           labelColor: Colours.bg_ffff483d,
-          labelStyle: new TextStyle(
+          labelStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
-          unselectedLabelStyle: new TextStyle(
+          unselectedLabelStyle: const TextStyle(
             fontSize: 14,
             //  fontWeight: FontWeight.w600,
           ),
