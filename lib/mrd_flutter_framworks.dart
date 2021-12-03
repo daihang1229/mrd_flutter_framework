@@ -45,7 +45,7 @@ part 'package:mrd_flutter_framworks/common/text_scale_provider.dart';
 
 part 'package:mrd_flutter_framworks/constant/base_config.dart';
 
-part 'package:mrd_flutter_framworks/extention/JPatImage.dart';
+part 'package:mrd_flutter_framworks/extention/jpat_image.dart';
 
 part 'package:mrd_flutter_framworks/log/logger.dart';
 

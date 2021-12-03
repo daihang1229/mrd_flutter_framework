@@ -15,6 +15,7 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks_example/test_list1_page.dart';
 import 'package:mrd_flutter_framworks_example/test_list_page.dart';
+import 'package:mrd_flutter_framworks_example/test_notice_page.dart';
 import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 import 'package:mrd_flutter_framworks_example/test_toast_page.dart';
 import 'test_button_page.dart';
@@ -175,6 +176,12 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Text('京驿轻提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestToastPage());
+            },
+          ),
+          InkWell(
+            child: Text('京驿notice提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            onTap: () {
+              NavigatorUtil.pushPage(context, TestNoticePage());
             },
           ),
         ]),
