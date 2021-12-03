@@ -27,6 +27,11 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_triangle_pop_view.git
       ref: stable-nullsafety
+    #jpat_marquee 跑马灯
+  jpat_marquee:
+    git:
+      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_marquee.git
+      ref: stable-nullsafety
 
   #webview
   jpat_webview_page:
@@ -179,3 +184,6 @@ flutter:
     - resources/success.png
     - resources/failure.png
     - resources/delete_white_icon.png
+    - resources/orangeArrow.png
+    - resources/orangeClose.png
+    - resources/redClose.png
