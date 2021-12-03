@@ -70,6 +70,15 @@ class _TestNoticePageState extends MrdBasePageState<TestNoticePage, TestNoticePa
           noticeColorType: MrdNoticeColorType.red,
         ),
         _line(height: 1, color: Colors.blue),
+        MrdNotice(
+          tipContent: '查看更多描述文字描述文字描述文字描述244文字描述文字描述文字描述',
+          type: MrdNoticeType.showMore,
+          noticeColorType: MrdNoticeColorType.red,
+          gotoMore: () {
+            logI('按钮显示');
+          },
+        ),
+        _line(height: 1, color: Colors.blue),
         const MrdNotice(
           tipContent: '普通带有关闭文字描述文字描述文字描述文字描述244文字描述文字描述文字描述',
           noticeColorType: MrdNoticeColorType.red,

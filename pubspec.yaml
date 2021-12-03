@@ -185,5 +185,6 @@ flutter:
     - resources/failure.png
     - resources/delete_white_icon.png
     - resources/orangeArrow.png
+    - resources/redArrow.png
     - resources/orangeClose.png
     - resources/redClose.png

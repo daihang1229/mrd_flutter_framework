@@ -205,7 +205,7 @@ class _MrdNoticeWiget extends StatelessWidget {
                         style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                       ),
                       JPatImage.loadImageFromFileOrResource(
-                        noticeColorType == MrdNoticeColorType.orange ? 'resources/orangeArrow.png' : 'resources/orangeArrow.png',
+                        noticeColorType == MrdNoticeColorType.orange ? 'resources/orangeArrow.png' : 'resources/redArrow.png',
                         package: 'mrd_flutter_framworks',
                         width: 15.w,
                         height: 15.w,
