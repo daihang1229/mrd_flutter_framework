@@ -109,7 +109,7 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
                   widgetKey: globleKey1,
                   type: FloatToastType.hasClose,
                   fromContext: context,
-                  content: '我是正文我是正文我是正文我是正文最多支持两行样式',
+                  content: '我是正文我是正',
                 );
               },
               needLine: false),

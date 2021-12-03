@@ -178,3 +178,4 @@ flutter:
     - resources/warn.png
     - resources/success.png
     - resources/failure.png
+    - resources/delete_white_icon.png

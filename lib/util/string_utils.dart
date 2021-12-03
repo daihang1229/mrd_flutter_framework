@@ -16,6 +16,6 @@ class StringUtils {
   ///大陆手机号码11位数，匹配格式：前三位固定格式+后8位任意数
   ///正则表达式
   static bool isChinaPhoneLegal(String str) {
-    return new RegExp('^(?:(?:\\+|00)86)?1\\d{10}\$').hasMatch(str);
+    return RegExp('^(?:(?:\\+|00)86)?1\\d{10}\$').hasMatch(str);
   }
 }

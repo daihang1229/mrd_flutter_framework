@@ -213,11 +213,14 @@ class ToastUtils {
                   ? const SizedBox.shrink()
                   : GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      child: JPatImage.loadImageFromFileOrResource(
-                        'resources/success.png',
-                        package: 'mrd_flutter_framworks',
-                        width: 20.w,
-                        height: 20.w,
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 6.w),
+                        child: JPatImage.loadImageFromFileOrResource(
+                          'resources/delete_white_icon.png',
+                          package: 'mrd_flutter_framworks',
+                          width: 20.w,
+                          height: 20.w,
+                        ),
                       ),
                       onTap: () {
                         JpatTrianglePopView.dismissPopupWindow();
