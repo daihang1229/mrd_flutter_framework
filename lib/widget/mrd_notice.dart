@@ -40,6 +40,7 @@ class MrdNotice extends StatelessWidget {
   final bool hasClose; //是否需要关闭
   final Widget? leading; //左边的内容，可加入图片
   final VoidCallback? gotoMore; //更多点击，
+  final String? moreText; //查看更多字样替换 默认是'查看更多'
   const MrdNotice({
     Key? key,
     required this.tipContent,
@@ -47,8 +48,13 @@ class MrdNotice extends StatelessWidget {
     this.noticeColorType = MrdNoticeColorType.orange,
     this.hasClose = false,
     this.gotoMore,
+    this.moreText,
     this.leading,
-  }) : super(key: key);
+  })  : assert(
+          (type == MrdNoticeType.showMore && gotoMore != null) || (type != MrdNoticeType.showMore),
+          'type[MrdNoticeType.showMore] gotoMore不能为空',
+        ),
+        super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +66,7 @@ class MrdNotice extends StatelessWidget {
         leading: leading,
         hasClose: false,
         gotoMore: gotoMore,
+        moreText: moreText,
       );
     }
     return _MrdCloseWidget(
@@ -68,6 +75,7 @@ class MrdNotice extends StatelessWidget {
       noticeColorType: noticeColorType,
       leading: leading,
       gotoMore: gotoMore,
+      moreText: moreText,
     );
   }
 }
@@ -79,6 +87,7 @@ class _MrdCloseWidget extends StatefulWidget {
   final MrdNoticeType type; //类别
   final Widget? leading; //左边的内容，可加入图片
   final VoidCallback? gotoMore; //更多点击，
+  final String? moreText; //查看更多字样替换 默认是'查看更多'
   const _MrdCloseWidget({
     Key? key,
     required this.tipContent,
@@ -86,6 +95,7 @@ class _MrdCloseWidget extends StatefulWidget {
     this.noticeColorType = MrdNoticeColorType.orange,
     this.gotoMore,
     this.leading,
+    this.moreText,
   }) : super(key: key);
 
   @override
@@ -110,6 +120,7 @@ class __MrdCloseWidgetState extends State<_MrdCloseWidget> {
       leading: widget.leading,
       hasClose: true,
       gotoMore: widget.gotoMore,
+      moreText: widget.moreText,
       closeCallBack: () {
         setState(() {
           _hasClosed = true;
@@ -128,6 +139,7 @@ class _MrdNoticeWiget extends StatelessWidget {
   final VoidCallback? closeCallBack;
   final Widget? leading; //左边的内容，可加入图片
   final VoidCallback? gotoMore; //更多点击，
+  final String? moreText; //显示更多
   const _MrdNoticeWiget({
     Key? key,
     required this.tipContent,
@@ -136,12 +148,14 @@ class _MrdNoticeWiget extends StatelessWidget {
     this.hasClose = false,
     this.leading,
     this.closeCallBack,
+    this.moreText,
     this.gotoMore,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     bool isMarquee = type == MrdNoticeType.marquee;
+
     return Container(
       color: noticeColorType == MrdNoticeColorType.orange ? _orangeBgColor : _redBgColor,
       padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 5.w),
@@ -200,7 +214,7 @@ class _MrdNoticeWiget extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        '查看更多',
+                        moreText ?? '查看更多',
                         overflow: TextOverflow.ellipsis,
                         style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                       ),
