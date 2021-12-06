@@ -9,7 +9,49 @@ part of jd.mrd_flutter_frameworks;
 ///格式bg/text_色值  Color(小写的色值)
 class Colours {
   ///背景颜色start
-  static const Color bg_white = Colors.white;
+  static const Color bg_white = Color(0xffffffff);
+  static const Color bg_black = Color(0xff000000);
+
+  ///京驿红，主色调
+  static const Color bg_main = Color(0xffff483d);
+
+  /// Red1：京驿红，常用于线性描边按钮/选中字体色
+  /// 渐变色：用于主要核心操作按钮  Red1---Red2
+  /// Red3：常用于按钮选中底色或者提示颜色
+  static const Color bg_red1 = bg_main;
+  static const Color bg_red2 = Color(0xffff631f);
+  static const Color bg_red3 = Color(0xfffbefee);
+  /// Blue1：用于链接文字
+  /// bule渐变色：常用于提示性icon  Blue1---Blue2
+  /// Blue3：常用于提示信息背景色板
+  static const Color bg_blue1 = Color(0xff448ee3);
+  static const Color bg_blue2 = Color(0xff58a3f8);
+  static const Color bg_blue3 = Color(0xffecf3fc);
+
+  /// Green1：已完成/通过/成功提示
+  /// Green渐变色：常用于提示性icon  Green1---Green2
+  /// Green3：常用于提示信息背景色
+  static const Color bg_green1 = Color(0xff26a872);
+  static const Color bg_green2 = Color(0xff4ed3ab);
+  static const Color bg_green3 = Color(0xffe9f6f1);
+
+  /// Orange1：用于提示性文字信息
+  /// Orange渐变色：常用于提示性icon  Orange1---Orange2
+  /// Orange2：常用于提示信息背景色
+  static const Color bg_orange1 = Color(0xfffa7b14);
+  static const Color bg_orange2 = Color(0xffffa533);
+  static const Color bg_orange3 = Color(0xfffef1e7);
+
+  /// Black1/Black2：常用于标题/大标题;back-2替换
+  /// Black3：常用于段落、表单标题、列表内容等
+  /// Black4：常用于次要信息、辅助文案
+  /// Black5：用于提示性文字，按钮描边
+  static const Color bg_black1 = Color(0xff323232);
+  static const Color bg_black2 = Color(0xff404040);
+  static const Color bg_black3 = Color(0xff646464);
+  static const Color bg_black4 = Color(0xff888888);
+  static const Color bg_black5 = Color(0xffC8C8C8);
+
   static const Color bg_fff6f6f6 = Color(0xfff6f6f6);
   static const Color bg_fff9f9f9 = Color(0xfff9f9f9);
   static const Color bg_ffd9d9d9 = Color(0xffd9d9d9);
@@ -127,6 +169,43 @@ class Colours {
   static const Color text_ff3c6ef0 = Color(0XFF3C6EF0);
   static const Color text_fff9f7f7 = Color(0XFFF9F7F7);
   static const Color text_ccccccff = Color(0xCCCCCCFF);
+
+  /// Red1：京驿红，常用于线性描边按钮/选中字体色
+  /// 渐变色：用于主要核心操作按钮  Red1---Red2
+  /// Red3：常用于按钮选中底色或者提示颜色
+  static const Color text_red1 = bg_main;
+  static const Color text_red2 = Color(0xffff631f);
+  static const Color text_red3 = Color(0xfffbefee);
+  /// Blue1：用于链接文字
+  /// bule渐变色：常用于提示性icon  Blue1---Blue2
+  /// Blue3：常用于提示信息背景色板
+  static const Color text_blue1 = Color(0xff448ee3);
+  static const Color text_blue2 = Color(0xff58a3f8);
+  static const Color text_blue3 = Color(0xffecf3fc);
+
+  /// Green1：已完成/通过/成功提示
+  /// Green渐变色：常用于提示性icon  Green1---Green2
+  /// Green3：常用于提示信息背景色
+  static const Color text_green1 = Color(0xff26a872);
+  static const Color text_green2 = Color(0xff4ed3ab);
+  static const Color text_green3 = Color(0xffe9f6f1);
+
+  /// Orange1：用于提示性文字信息
+  /// Orange渐变色：常用于提示性icon  Orange1---Orange2
+  /// Orange2：常用于提示信息背景色
+  static const Color text_orange1 = Color(0xfffa7b14);
+  static const Color text_orange2 = Color(0xffffa533);
+  static const Color text_orange3 = Color(0xfffef1e7);
+
+  /// Black1/Black2：常用于标题/大标题;back-2替换
+  /// Black3：常用于段落、表单标题、列表内容等
+  /// Black4：常用于次要信息、辅助文案
+  /// Black5：用于提示性文字，按钮描边
+  static const Color text_black1 = Color(0xff323232);
+  static const Color text_black2 = Color(0xff404040);
+  static const Color text_black3 = Color(0xff646464);
+  static const Color text_black4 = Color(0xff888888);
+  static const Color text_black5 = Color(0xffC8C8C8);
 
   ///字体颜色end
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 ///
@@ -139,12 +139,12 @@ class MrdButton extends StatelessWidget {
     return _titleBtn(
       leftGradientColor: Colours.bg_white,
       rightGradientColor: Colours.bg_white,
-      textColor: const Color(0xFF646464),
+      textColor: Colours.text_black3,
       disEnableColor: Colours.bg_white,
-      textColorDisEnable: const Color(0xFFC8C8C8),
+      textColorDisEnable: Colours.text_black5,
       borderWidth: 1,
-      borderColor: const Color(0xFFC8C8C8),
-      disEnableborderColor: const Color(0xFFC8C8C8),
+      borderColor: Colours.bg_black5,
+      disEnableborderColor: Colours.bg_black5,
       disEnableborderWidth: 1,
     );
   }
@@ -154,12 +154,12 @@ class MrdButton extends StatelessWidget {
     return _titleBtn(
       leftGradientColor: Colours.bg_white,
       rightGradientColor: Colours.bg_white,
-      textColor: const Color(0xFFFF483D),
+      textColor: Colours.text_red1,
       disEnableColor: Colours.bg_white,
-      textColorDisEnable: const Color(0xFFC8C8C8),
+      textColorDisEnable: Colours.text_black5,
       borderWidth: 1,
-      borderColor: const Color(0xFFFF483D),
-      disEnableborderColor: const Color(0xFFC8C8C8),
+      borderColor: Colours.bg_red1,
+      disEnableborderColor: Colours.bg_black5,
       disEnableborderWidth: 1,
     );
   }
@@ -167,11 +167,11 @@ class MrdButton extends StatelessWidget {
 //主要按钮
   Widget _primaryButton() {
     return _titleBtn(
-        leftGradientColor: leftGradientColor ?? const Color(0xFFFE3327),
-        rightGradientColor: rightGradientColor ?? const Color(0xFFFF6333),
-        textColor: Colors.white,
-        disEnableColor: const Color(0xFFC8C8C8),
-        textColorDisEnable: Colors.white);
+        leftGradientColor: leftGradientColor ?? Colours.bg_red1,
+        rightGradientColor: rightGradientColor ?? Colours.bg_red2,
+        textColor: Colours.text_white,
+        disEnableColor: Colours.bg_black5,
+        textColorDisEnable: Colours.text_white);
   }
 
 //主要按钮内容
