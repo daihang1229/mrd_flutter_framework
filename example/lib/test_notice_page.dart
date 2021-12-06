@@ -27,11 +27,11 @@ class _TestNoticePageState extends MrdBasePageState<TestNoticePage, TestNoticePa
   Widget createBodyWidget(Widget? noUpdateWidget) {
     return Column(
       children: [
-        const MrdNotice(
+         MrdNotice(
           tipContent: '普通文字描述文字描述文字描述文字描述244文字描述文字描述文字描述',
         ),
         _line(height: 1, color: Colors.blue),
-        const MrdNotice(
+         MrdNotice(
           tipContent: '普通带有关闭文字描述文字描述文字描述文字描述244文字描述文字描述文字描述',
           hasClose: true,
         ),
@@ -65,7 +65,7 @@ class _TestNoticePageState extends MrdBasePageState<TestNoticePage, TestNoticePa
           },
         ),
         _line(height: 2, color: Colors.purple),
-        const MrdNotice(
+         MrdNotice(
           tipContent: '警告文字描述文字描述文字描述文字描述244文字描述文字描述文字描述',
           noticeColorType: MrdNoticeColorType.red,
         ),
@@ -79,7 +79,7 @@ class _TestNoticePageState extends MrdBasePageState<TestNoticePage, TestNoticePa
           },
         ),
         _line(height: 1, color: Colors.blue),
-        const MrdNotice(
+         MrdNotice(
           tipContent: '普通带有关闭文字描述文字描述文字描述文字描述244文字描述文字描述文字描述',
           noticeColorType: MrdNoticeColorType.red,
           hasClose: true,
