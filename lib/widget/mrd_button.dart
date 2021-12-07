@@ -137,10 +137,10 @@ class MrdButton extends StatelessWidget {
 //辅助按钮
   Widget _assistTypeButton() {
     return _titleBtn(
-      leftGradientColor: Colours.bgWhite,
-      rightGradientColor: Colours.bgWhite,
+      leftGradientColor: Colours.bg_white,
+      rightGradientColor: Colours.bg_white,
       textColor: Colours.textBlack3,
-      disEnableColor: Colours.bgWhite,
+      disEnableColor: Colours.bg_white,
       textColorDisEnable: Colours.textBlack5,
       borderWidth: 1,
       borderColor: Colours.bgBlack5,
@@ -152,10 +152,10 @@ class MrdButton extends StatelessWidget {
 //次要按钮
   Widget _secondaryTypeButton() {
     return _titleBtn(
-      leftGradientColor: Colours.bgWhite,
-      rightGradientColor: Colours.bgWhite,
+      leftGradientColor: Colours.bg_white,
+      rightGradientColor: Colours.bg_white,
       textColor: Colours.textRed1,
-      disEnableColor: Colours.bgWhite,
+      disEnableColor: Colours.bg_white,
       textColorDisEnable: Colours.textBlack5,
       borderWidth: 1,
       borderColor: Colours.bgRed1,

@@ -9,7 +9,7 @@ part of jd.mrd_flutter_frameworks;
 ///格式bg/text_色值  Color(小写的色值)
 class Colours {
   ///背景颜色start
-  static const Color bgWhite = Color(0xffffffff);
+  static const Color bg_white = Color(0xffffffff);
   static const Color bgBlack = Color(0xff000000);
 
   ///京驿红，主色调
