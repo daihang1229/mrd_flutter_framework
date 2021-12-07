@@ -48,8 +48,8 @@ class JDCommonThreeBtnDialog extends Dialog {
           ),
           Center(
             child: Container(
-              decoration: ShapeDecoration(
-                color: Colours.bg_white,
+              decoration: const ShapeDecoration(
+                color: Colours.bgWhite,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(
                     Radius.circular(8.0),

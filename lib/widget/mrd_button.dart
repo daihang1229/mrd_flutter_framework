@@ -137,14 +137,14 @@ class MrdButton extends StatelessWidget {
 //辅助按钮
   Widget _assistTypeButton() {
     return _titleBtn(
-      leftGradientColor: Colours.bg_white,
-      rightGradientColor: Colours.bg_white,
-      textColor: Colours.text_black3,
-      disEnableColor: Colours.bg_white,
-      textColorDisEnable: Colours.text_black5,
+      leftGradientColor: Colours.bgWhite,
+      rightGradientColor: Colours.bgWhite,
+      textColor: Colours.textBlack3,
+      disEnableColor: Colours.bgWhite,
+      textColorDisEnable: Colours.textBlack5,
       borderWidth: 1,
-      borderColor: Colours.bg_black5,
-      disEnableborderColor: Colours.bg_black5,
+      borderColor: Colours.bgBlack5,
+      disEnableborderColor: Colours.bgBlack5,
       disEnableborderWidth: 1,
     );
   }
@@ -152,14 +152,14 @@ class MrdButton extends StatelessWidget {
 //次要按钮
   Widget _secondaryTypeButton() {
     return _titleBtn(
-      leftGradientColor: Colours.bg_white,
-      rightGradientColor: Colours.bg_white,
-      textColor: Colours.text_red1,
-      disEnableColor: Colours.bg_white,
-      textColorDisEnable: Colours.text_black5,
+      leftGradientColor: Colours.bgWhite,
+      rightGradientColor: Colours.bgWhite,
+      textColor: Colours.textRed1,
+      disEnableColor: Colours.bgWhite,
+      textColorDisEnable: Colours.textBlack5,
       borderWidth: 1,
-      borderColor: Colours.bg_red1,
-      disEnableborderColor: Colours.bg_black5,
+      borderColor: Colours.bgRed1,
+      disEnableborderColor: Colours.bgBlack5,
       disEnableborderWidth: 1,
     );
   }
@@ -167,10 +167,10 @@ class MrdButton extends StatelessWidget {
 //主要按钮
   Widget _primaryButton() {
     return _titleBtn(
-        leftGradientColor: leftGradientColor ?? Colours.bg_red1,
-        rightGradientColor: rightGradientColor ?? Colours.bg_red2,
+        leftGradientColor: leftGradientColor ?? Colours.bgRed1,
+        rightGradientColor: rightGradientColor ?? Colours.bgRed2,
         textColor: Colours.text_white,
-        disEnableColor: Colours.bg_black5,
+        disEnableColor: Colours.bgBlack5,
         textColorDisEnable: Colours.text_white);
   }
 

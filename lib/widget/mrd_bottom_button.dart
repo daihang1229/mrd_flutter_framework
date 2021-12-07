@@ -98,7 +98,7 @@ class MrdBottomButton extends StatelessWidget {
     if (isAbsorbBottom) {
       return Container(
         width: MediaQuery.of(context).size.width,
-        color: Colours.bg_white,
+        color: Colours.bgWhite,
         alignment: Alignment.center,
         height: 60.w + MediaQuery.of(context).padding.bottom,
         child: SafeArea(
