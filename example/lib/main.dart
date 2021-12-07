@@ -136,50 +136,50 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         title: const Text('Plugin example app'),
       ),
-      body: Container(
+      body: SizedBox(
         width: MediaQuery.of(context).size.width,
         child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
           InkWell(
-            child: Text('测试单个mvvm', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('测试单个mvvm', textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestPage());
             },
           ),
           Container(height: 10),
           InkWell(
-            child: Text('分页的mvvm 1倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('分页的mvvm 1倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestListPage());
             },
           ),
           Container(height: 10),
           InkWell(
-            child: Text('可以控制失败和成功按钮的mvvm 2倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('可以控制失败和成功按钮的mvvm 2倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestList1Page());
             },
           ),
           Container(height: 10),
           InkWell(
-            child: Text('可以控制失败和成功按钮的mvvm 3倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('可以控制失败和成功按钮的mvvm 3倍', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestList1Page());
             },
           ),
           InkWell(
-            child: Text('京驿按钮', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('京驿按钮', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestButtonPage());
             },
           ),
           InkWell(
-            child: Text('京驿轻提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('京驿轻提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestToastPage());
             },
           ),
           InkWell(
-            child: Text('京驿notice提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.text_ffff483d)),
+            child: Text('京驿notice提示', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colours.textRed1)),
             onTap: () {
               NavigatorUtil.pushPage(context, TestNoticePage());
             },

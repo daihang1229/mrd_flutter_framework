@@ -29,11 +29,11 @@ class MrdTabBar extends StatelessWidget {
           indicator: JpatMD2Indicator(
               //it begins here
               indicatorHeight: 3.w,
-              indicatorColor: Colours.bg_ffff483d,
+              indicatorColor: Colours.bgRed1,
               indicatorSize: model.indicatorSize //3 different modes tiny-normal-full
               ),
-          unselectedLabelColor: Colours.bg_ff888888,
-          labelColor: Colours.bg_ffff483d,
+          unselectedLabelColor: Colours.bgBlack4,
+          labelColor: Colours.bgRed1,
           labelStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
@@ -42,7 +42,7 @@ class MrdTabBar extends StatelessWidget {
             fontSize: 14,
             //  fontWeight: FontWeight.w600,
           ),
-          indicatorColor: Colours.bg_ffff483d,
+          indicatorColor: Colours.bgRed1,
           indicatorSize: TabBarIndicatorSize.label,
           onTap: model.onChange,
         );
@@ -64,6 +64,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
   ///索引变化监听
   final ValueChanged<int>? onChange;
   int lastTime = 0;
+  @override
   init(params) {
     super.init(params);
     tabController.addListener(_handlerPageChange);
@@ -100,13 +101,13 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     curIndex = position;
     if (onChange != null) onChange!(position);
     // fireEvent(ReceiveClearItemSelectEvent(null));
-    tabs.forEach((element) {
+    for (var element in tabs) {
       if (tabs.indexOf(element) == position) {
         element.tagSelect = true;
       } else {
         element.tagSelect = false;
       }
-    });
+    }
     notifyListeners();
   }
 

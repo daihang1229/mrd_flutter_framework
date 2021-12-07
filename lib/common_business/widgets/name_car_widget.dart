@@ -26,17 +26,15 @@ class NameCarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (leftPadding == null) {
-      leftPadding = 15.w;
-    }
+    leftPadding ??= 15.w;
     return Container(
       padding: EdgeInsets.symmetric(vertical: 2.w),
       decoration: needBg
-          ? BoxDecoration(
+          ? const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   Color(0x33ff483d),
-                  Color(0xfffffff),
+                  Color(0xffffffff),
                 ],
               ),
             )
@@ -49,7 +47,7 @@ class NameCarWidget extends StatelessWidget {
             child: Text(
               name.getNotNull,
               style: TextStyle(
-                color: Colours.text_ff404040,
+                color: Colours.textBlack2,
                 fontSize: FontSize.font_sp16,
                 fontWeight: FontWeight.w500,
               ),
@@ -74,7 +72,7 @@ class NameCarWidget extends StatelessWidget {
                         _formatPhone(phone.getNotNull),
                         style: TextStyle(
                           fontSize: FontSize.font_sp13,
-                          color: Colours.text_ff888888,
+                          color: Colours.textBlack4,
                         ),
                       ),
                       Padding(

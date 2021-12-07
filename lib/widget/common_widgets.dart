@@ -17,12 +17,8 @@ PreferredSizeWidget createCommonAppBar(
   bool centerTitle = false,
   List<Widget> actions = const [],
 }) {
-  if (color == null) {
-    color = Colours.text_ff404040;
-  }
-  if (fontSize == null) {
-    fontSize = FontSize.font_ssp16;
-  }
+  color ??= Colours.textBlack2;
+  fontSize ??= FontSize.font_ssp16;
   return JpatAppbarWidgets.createJpatCommonAppBar(
     title,
     onBack: onBack,
@@ -48,7 +44,7 @@ PreferredSizeWidget createCommonTitleCenterAppBar(String title,
     double titleLeft = 0.0,
     bool hasBackStr = false, //是否有返回字
     List<Widget> actions = const []}) {
-  cor ??= Colours.text_ff404040;
+  cor ??= Colours.textBlack2;
   bgColor ??= Colors.white;
   fontSize ??= FontSize.font_ssp18;
   return JpatAppbarWidgets.jpatcreateCommonTitleCenterAppBar(
@@ -76,7 +72,7 @@ createDividerLine({
   double top = 0.0,
   double bottom = 0.0,
 }) {
-  return new Container(
+  return Container(
     margin: EdgeInsets.only(
       left: left,
       right: right,
@@ -85,6 +81,6 @@ createDividerLine({
     ),
     height: 0.5,
     width: double.infinity,
-    color: Color.fromRGBO(0, 0, 0, 0.15),
+    color: const Color.fromRGBO(0, 0, 0, 0.15),
   );
 }

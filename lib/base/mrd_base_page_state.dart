@@ -20,12 +20,12 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
   @override
   void initState() {
     super.initState();
-    CommonChannel.trackBeginPage(this.runtimeType.toString());
+    CommonChannel.trackBeginPage(runtimeType.toString());
   }
 
   @override
   void dispose() {
-    CommonChannel.trackEndPage(this.runtimeType.toString());
+    CommonChannel.trackEndPage(runtimeType.toString());
     super.dispose();
   }
 
@@ -34,7 +34,7 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
     return JpatAppbarWidgets.jpatcreateCommonTitleCenterAppBar(
       getTitle(),
       fontSize: FontSize.font_ssp18,
-      color: Colours.text_ff404040,
+      color: Colours.textBlack2,
       bgColor: Colors.white,
       hasBackStr: false,
       onBack: () {

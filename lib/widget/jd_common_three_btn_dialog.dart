@@ -23,9 +23,9 @@ class JDCommonThreeBtnDialog extends Dialog {
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',
       this.thirdBtnText = '取消',
-      this.firstBtnColor = Colours.text_ffff483d,
-      this.secondBtnColor = Colours.text_ffff483d,
-      this.thirdBtnColor = Colours.text_ff646464,
+      this.firstBtnColor = Colours.textRed1,
+      this.secondBtnColor = Colours.textRed1,
+      this.thirdBtnColor = Colours.textBlack3,
       this.clickBackGroundDismiss = true})
       : super(key: key);
 
@@ -67,7 +67,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                       _title.isEmpty ? '' : _title,
                       style: TextStyle(
                         fontSize: FontSize.font_sp16,
-                        color: Colours.text_ff404040,
+                        color: Colours.textBlack2,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -80,7 +80,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                         _content.isEmpty ? '' : _content,
                         style: TextStyle(
                           fontSize: FontSize.font_sp14,
-                          color: Colours.text_ff404040,
+                          color: Colours.textBlack2,
                         ),
                       ),
                     ),
@@ -96,7 +96,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                         firstBtnText,
                         style: TextStyle(
                           fontSize: FontSize.font_sp16,
-//                      color: Colours.text_ffff483d,
+//                      color: Colours.textRed1,
                           color: firstBtnColor,
                           fontWeight: FontWeight.bold,
                         ),

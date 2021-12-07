@@ -36,8 +36,8 @@ class StartEndPlaceWidget extends StatelessWidget {
     required this.topStr,
     required this.bottomStr,
     this.padding,
-    this.startColor = Colours.text_ff404040,
-    this.endColor = Colours.text_ff404040,
+    this.startColor = Colours.textBlack2,
+    this.endColor = Colours.textBlack2,
   }) : super(key: key);
 
   @override
@@ -67,37 +67,35 @@ class StartEndPlaceWidget extends StatelessWidget {
           Expanded(
               child: Align(
             alignment: Alignment.center,
-            child: Container(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 10.0.w),
-                    child: Text(
-                      startStr.getNotNull,
-                      style: TextStyle(
-                        fontSize: FontSize.font_ssp16,
-                        color: startColor,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Padding(
+                  padding: EdgeInsets.only(bottom: 10.0.w),
+                  child: Text(
+                    startStr.getNotNull,
+                    style: TextStyle(
+                      fontSize: FontSize.font_ssp16,
+                      color: startColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Offstage(
+                  offstage: startBotStr.isEmpty,
+                  child: Text(
+                    startBotStr,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: FontSize.font_ssp13,
+                      color: startColor,
                     ),
                   ),
-                  Offstage(
-                    offstage: startBotStr.isEmpty,
-                    child: Text(
-                      startBotStr,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: FontSize.font_ssp13,
-                        color: startColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           )),
           Padding(
@@ -111,7 +109,7 @@ class StartEndPlaceWidget extends StatelessWidget {
                     topStr.getNotNull,
                     style: TextStyle(
                       fontSize: FontSize.font_ssp12,
-                      color: Colours.text_ff888888,
+                      color: Colours.textBlack4,
                     ),
                   ),
                 ),
@@ -131,7 +129,7 @@ class StartEndPlaceWidget extends StatelessWidget {
                     bottomStr.getNotNull,
                     style: TextStyle(
                       fontSize: FontSize.font_ssp12,
-                      color: Colours.text_ff888888,
+                      color: Colours.textBlack4,
                     ),
                   ),
                 ),
@@ -161,15 +159,12 @@ class StartEndPlaceWidget extends StatelessWidget {
                 ),
                 Offstage(
                   offstage: endBottomStr.getNotNull.isEmpty,
-                  child: Container(
-                    // padding: EdgeInsets.only(right: 10.0.w),
-                    child: Text(
-                      endBottomStr.getNotNull,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: FontSize.font_ssp13,
-                        color: endColor,
-                      ),
+                  child: Text(
+                    endBottomStr.getNotNull,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: FontSize.font_ssp13,
+                      color: endColor,
                     ),
                   ),
                 ),

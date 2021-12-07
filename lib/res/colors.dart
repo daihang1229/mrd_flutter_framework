@@ -13,12 +13,12 @@ class Colours {
   static const Color bgBlack = Color(0xff000000);
 
   ///京驿红，主色调
-  static const Color bgMain = Color(0xffff483d);
+  static const Color main = Color(0xffff483d);
 
   /// Red1：京驿红，常用于线性描边按钮/选中字体色
   /// 渐变色：用于主要核心操作按钮  Red1---Red2
   /// Red3：常用于按钮选中底色或者提示颜色
-  static const Color bgRed1 = bgMain;
+  static const Color bgRed1 = main;
   static const Color bgRed2 = Color(0xffff631f);
   static const Color bgRed3 = Color(0xfffbefee);
 
@@ -63,9 +63,8 @@ class Colours {
   static const Color bg_ffe3eefb = Color(0xffe3eefb);
   static const Color bg_ffe34d44 = Color(0xffe34d44);
   static const Color bg_ffff643f = Color(0xffff643f);
-  static const Color bg_ffff483d = Color(0xffff483d);
+  static const Color bg_ffff483d = main;
   static const Color bg_fff4f4f4 = Color(0xfff4f4f4);
-  static const Color bg_ff888888 = Color(0xff888888);
   static const Color bg_ff555555 = Color(0xff555555);
   static const Color bg_ffebf1ff = Color(0xffebf1ff);
   static const Color bg_33000000 = Color(0x33000000);
@@ -81,7 +80,6 @@ class Colours {
   static const Color bg_ffe7ebef = Color(0xffE7EBEF);
   static const Color bg_ffcccccc = Color(0xFFcccccc);
   static const Color bg_66000000 = Color(0x66000000);
-  static const Color bg_ff404040 = Color(0xff404040);
   static const Color bg_99000000 = Color(0x99000000);
   static const Color bg_ffd8d8d8 = Color(0xffd8d8d8);
   static const Color bg_99F6F6F6 = Color(0x99F6F6F6);
@@ -99,7 +97,6 @@ class Colours {
   static const Color bg_fffff4db = Color(0xffFFF4DB);
   static const Color bg_ffffe6d5 = Color(0xffFFE6D5);
   static const Color bg_fffff1eb = Color(0xffFFF1EB);
-  static const Color bg_fffbefee = Color(0xffFBEFEE);
   static const Color bg_ff979797 = Color(0xff979797);
   static const Color bg_ffe1251b = Color(0xffE1251B);
   static const Color bg_ffdedede = Color(0xffDEDEDE);
@@ -117,23 +114,18 @@ class Colours {
   ///背景颜色end
 
   ///字体颜色start
-  static const Color text_white = Colors.white;
-  static const Color text_ffff483d = Color(0xffff483d);
+  static const Color text_white = Color(0xffffffff);
   static const Color text_fff9dbda = Color(0xfff9dbda);
   static const Color text_ff4d88ff = Color(0xff4d88ff);
-  static const Color text_ff404040 = Color(0xff404040);
-  static const Color text_ff888888 = Color(0xff888888);
   static const Color text_ffcccccc = Color(0xffcccccc);
   static const Color text_ff84460f = Color(0xff84460f);
   static const Color text_ff965e2c = Color(0xff965e2c);
-  static const Color text_ff448ee3 = Color(0xff448ee3);
   static const Color text_ffffe787 = Color(0xffffe787);
   static const Color text_ffcebbe4 = Color(0xffcebbe4);
   static const Color text_fff2dab7 = Color(0xfff2dab7);
   static const Color text_ffff9249 = Color(0xffff9249);
   static const Color text_ffb5b5b5 = Color(0xffb5b5b5);
   static const Color text_ffb69660 = Color(0xffb69660);
-  static const Color text_fffbefee = Color(0xfffbefee);
   static const Color text_fff0250f = Color(0xfff0250f);
   static const Color text_fffff4b6 = Color(0xfffff4b6);
   static const Color text_ffffcbb5 = Color(0xffffcbb5);
@@ -149,20 +141,17 @@ class Colours {
   static const Color text_ffececec = Color(0xffececec);
   static const Color text_00000000 = Color(0x00000000);
   static const Color text_ff333333 = Color(0xFF333333);
-  static const Color text_ff646464 = Color(0xFF646464);
   static const Color text_ff1c1c1c = Color(0xff1c1c1c);
   static const Color text_ff707084 = Color(0xff707084);
   static const Color text_ffe49b00 = Color(0xffE49B00);
   static const Color text_ffffe6d5 = Color(0xffFFE6D5);
   static const Color text_ffb56d39 = Color(0xffB56D39);
-  static const Color text_ff323232 = Color(0xff323232);
   static const Color text_ff936733 = Color(0xff936733);
   static const Color text_ff6b0801 = Color(0xff6B0801);
   static const Color text_ffbfbfbf = Color(0xffBFBFBF);
   static const Color text_ff969696 = Color(0xff969696);
   static const Color text_ffe1251b = Color(0xffE1251B);
   static const Color text_ff6236ff = Color(0xff6236FF);
-  static const Color text_ffc8c8c8 = Color(0XFFC8C8C8);
   static const Color text_ff999999 = Color(0XFF999999);
   static const Color text_ff666666 = Color(0XFF666666);
   static const Color text_fff05741 = Color(0XFFF05741);
@@ -174,7 +163,7 @@ class Colours {
   /// Red1：京驿红，常用于线性描边按钮/选中字体色
   /// 渐变色：用于主要核心操作按钮  Red1---Red2
   /// Red3：常用于按钮选中底色或者提示颜色
-  static const Color textRed1 = bgMain;
+  static const Color textRed1 = main;
   static const Color textRed2 = Color(0xffff631f);
   static const Color textRed3 = Color(0xfffbefee);
 
