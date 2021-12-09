@@ -66,6 +66,8 @@ import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.wjlogin_sdk.common.WJLoginHelper;
 
+import com.jingdong.lib.operation.JdOMSdk;
+
 /**
  * MrdFlutterFramworksPlugin
  */
@@ -418,6 +420,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (MrdApplication.getInstance() != null) {
                     JDLToastUtils.show(toastContent);
                 }
+                result.success(true);
+                return;
+            case "closeApp":
+                JdOMSdk.onAppExiting(mActivity);
                 result.success(true);
                 return;
         }
