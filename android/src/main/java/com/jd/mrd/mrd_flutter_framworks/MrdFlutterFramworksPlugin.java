@@ -37,8 +37,10 @@ import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jd.sentry.Sentry;
 import com.jingdong.lib.operation.JdOMSdk;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
+import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
 import com.yanzhenjie.permission.AndPermission;
@@ -534,6 +536,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
         UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+        //清除信息
+        JDUpgrade.updateUserId("");
+        JdCrashReport.updateUserId("");
+        JdOMSdk.getConfig().updateUserId("");
+        com.jd.mrd.location.LocationManager.setupUserId("");
+        Sentry.updateAccountId("");
         result.success(true);
     }
 
