@@ -51,7 +51,10 @@ class Colours {
   static const Color bgBlack2 = Color(0xff404040);
   static const Color bgBlack3 = Color(0xff646464);
   static const Color bgBlack4 = Color(0xff888888);
-  static const Color bgBlack5 = Color(0xffC8C8C8);
+  static const Color bgBlack5 = Color(0xffc8c8c8);
+  static const Color bgBlack6 = Color(0xffe9e9e9);
+  static const Color bgBlack7 = Color(0xfff4f4f4);
+  static const Color bgBlack8 = Color(0xfff9f9f9);
 
   static const Color bg_fff6f6f6 = Color(0xfff6f6f6);
   static const Color bg_fff9f9f9 = Color(0xfff9f9f9);
@@ -208,6 +211,9 @@ class Colours {
   static const Color textBlack3 = Color(0xff646464);
   static const Color textBlack4 = Color(0xff888888);
   static const Color textBlack5 = Color(0xffC8C8C8);
+  static const Color textBlack6 = Color(0xffe9e9e9);
+  static const Color textBlack7 = Color(0xfff4f4f4);
+  static const Color textBlack8 = Color(0xfff9f9f9);
 
-  ///字体颜色end
+///字体颜色end
 }
