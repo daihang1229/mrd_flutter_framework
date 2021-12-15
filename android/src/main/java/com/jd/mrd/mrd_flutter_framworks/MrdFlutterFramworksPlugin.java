@@ -95,6 +95,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public static final int COORDINATE_TYPE_WGS84 = 0;
     //火星坐标系
     public static final int COORDINATE_TYPE_GCJ02 = 1;
+    //获取定位地址
+    public static final int COORDINATE_TYPE_ADDRESS = 2;
 
     /**
      * Plugin registration.
@@ -238,6 +240,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             //获取GCJ02坐标系 有地址名称   火星坐标
             case "getLocationInfoGCJ02":
                 requestLocation(COORDINATE_TYPE_GCJ02, call, result);
+                return;
+            //获取定位的地址
+            case "getLocationInfoWithAddress":
+                requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
                 return;
             //后台定时上传定位，开启或者关闭
             case "uploadAddress":
@@ -759,7 +765,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (openDialog) {
             if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
                 //单次定位
-                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+                if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                    com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+                } else {
+                    com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+                }
                 return;
             }
             //如果dialog还在显示，就不再重复显示
@@ -777,7 +787,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 AndPermission.with(mActivity)
                         .runtime()
                         .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
-                        .onGranted(p1 -> com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener))
+                        .onGranted(p1 -> {
+                            //单次定位
+                            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+                            } else {
+                                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+                            }
+                        })
                         .onDenied(p1 -> {
                             // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
                             if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
@@ -816,7 +833,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 requestPermissionDialog.show();
             }
         } else {
-            com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+            //单次定位
+            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+            } else {
+                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+            }
         }
     }
 
