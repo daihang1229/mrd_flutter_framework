@@ -25,7 +25,9 @@ abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel> ext
   }) : super(key: key, model: model);
   @override
   Widget createLoadingWidget() {
-    return SizedBox(
+    return Container(
+        margin: loadingMargin,
+        padding: loadingPadding,
         width: loadingWidgetWidth,
         height: loadingWidgetHeight,
         child: Center(
@@ -38,42 +40,51 @@ abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel> ext
 
   @override
   Widget createEmptyWidget() {
-    return JpatBaseErrorContentWidget(
-      model.initLoadData,
-      child: _errorWidget(
-        icon: JpatConstant.frame_no_data_image_path,
-        operateName: '点击刷新',
-        package: Config.PACKAGE_MRD,
-        errorMsg: model.errorMessage.getNotNull.isEmpty ? '暂无数据' : model.errorMessage,
-      ),
-    );
+    return Container(
+        margin: loadingMargin,
+        padding: loadingPadding,
+        child: JpatBaseErrorContentWidget(
+          model.initLoadData,
+          child: _errorWidget(
+            icon: JpatConstant.frame_no_data_image_path,
+            operateName: '点击刷新',
+            package: Config.PACKAGE_MRD,
+            errorMsg: model.errorMessage.getNotNull.isEmpty ? '暂无数据' : model.errorMessage,
+          ),
+        ));
   }
 
   @override
   Widget createErrorWidget() {
-    return JpatBaseErrorContentWidget(
-      model.initLoadData,
-      child: _errorWidget(
-        icon: JpatConstant.frame_wrong_data_image_path,
-        operateName: '点击刷新',
-        package: Config.PACKAGE_MRD,
-        errorMsg: model.errorMessage,
-      ),
-    );
+    return Container(
+        margin: loadingMargin,
+        padding: loadingPadding,
+        child: JpatBaseErrorContentWidget(
+          model.initLoadData,
+          child: _errorWidget(
+            icon: JpatConstant.frame_wrong_data_image_path,
+            operateName: '点击刷新',
+            package: Config.PACKAGE_MRD,
+            errorMsg: model.errorMessage,
+          ),
+        ));
   }
 
   @override
   Widget createErrorNoNetWidget() {
     return Builder(builder: (context) {
-      return JpatBaseErrorContentWidget(
-        model.initLoadData,
-        child: _errorWidget(
-          icon: JpatConstant.frame_net_error_image_path,
-          operateName: '点击刷新',
-          package: Config.PACKAGE_MRD,
-          errorMsg: model.errorMessage,
-        ),
-      );
+      return Container(
+          margin: loadingMargin,
+          padding: loadingPadding,
+          child: JpatBaseErrorContentWidget(
+            model.initLoadData,
+            child: _errorWidget(
+              icon: JpatConstant.frame_net_error_image_path,
+              operateName: '点击刷新',
+              package: Config.PACKAGE_MRD,
+              errorMsg: model.errorMessage,
+            ),
+          ));
     });
   }
 
