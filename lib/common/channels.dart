@@ -276,6 +276,12 @@ mixin CommonChannel {
     return barcode;
   }
 
+  static toExceptionRegister() async {
+    try {
+      OLD_COMMON_CHANNEL.invokeMethod("toExceptionRegister");
+    } on PlatformException {}
+  }
+
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
 //   return COMMON_EVENT
