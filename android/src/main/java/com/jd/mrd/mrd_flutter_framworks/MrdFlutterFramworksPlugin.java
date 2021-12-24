@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.widget.Toast;
 
@@ -17,29 +16,9 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
-import com.alibaba.fastjson.JSON;
-import com.google.gson.Gson;
-//import com.jd.feedback.FeedbackActivity;
-//import com.jd.feedback.FeedbackSDK;
-//import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
-//import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
-import com.jd.mrd.jdhelp.base.util.CommonUtil;
-//import com.jd.mrd.jdhelp.base.util.JDMaUtils;
-//import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
-//
-//import com.jd.mrd.jdhelp.base.util.TTSUtil;
-//import com.jd.mrd.jdhelp.base.util.ToastUtil;
-import com.jd.mrd.jdhelp.base.util.UUIDUtil;
-//import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
-import com.jd.mrd.permission.JDPermissionInfos;
-import com.jd.mrd.permission.JDPermissionRequest;
-import com.jingdong.sdk.jdcrashreport.JdCrashReport;
-import com.tencent.map.geolocation.TencentLocation;
-import com.tencent.map.geolocation.TencentLocationListener;
-import com.tencent.map.geolocation.TencentLocationManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -205,14 +184,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     } else {
                         result.success(CommonBase.getCarrierName() == null ? "" : CommonBase.getCarrierName());
                     }
-                    break;
-                //获取84坐标系  没有地址名称
-                case "getLocationInfoWGS84":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
-                    break;
-                //获取GCJ02坐标系 有地址名称
-                case "getLocationInfoGCJ02":
-                    requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
                     break;
                 case "getUserName":
                     String account;
@@ -612,91 +583,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    //获取定位--连续定位
-    public static void requestLocation(int coordinateType, MethodCall call, Result result) {
-        if (isTest) {
-            HashMap<String, Object> hashMap = new HashMap<>();
-            hashMap.put("code", 1);
-            hashMap.put("lat", 39.90);
-            hashMap.put("lng", 116.38);
-            hashMap.put("address", "北京天安门");
-            result.success(hashMap);
-            return;
-        }
-        HashMap<String, Object> arguments = call.arguments();
-        if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
-            IS_FIRST_HINT_LOCATION_DIALOG = (boolean) arguments.get("openDialog");
-        }
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
-        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02
-        mLocationManager.setCoordinateType(coordinateType);
-        mLocationManager.triggerCodeGuarder(true);
-
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationListener tencentLocationListener = new TencentLocationListener() {
-            @Override
-            public void onLocationChanged(TencentLocation location, int error, String s) {
-                if (error == TencentLocation.ERROR_OK) {
-                    double latitude = location.getLatitude();
-                    double longitude = location.getLongitude();
-                    // 定位成功
-                    if (latitude == 0 || longitude == 0) {
-                        hashMap.put("code", 0);
-                    } else {
-                        hashMap.put("code", 1);
-                        hashMap.put("lat", latitude);
-                        hashMap.put("lng", longitude);
-                        hashMap.put("address", location.getAddress());
-                    }
-                } else {
-                    hashMap.put("code", 0);
-                }
-                mLocationManager.removeUpdates(this);
-                result.success(hashMap);
-            }
-
-            @Override
-            public void onStatusUpdate(String s, int i, String s1) {
-                if (TencentLocationListener.CELL.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_DENIED) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else if (TencentLocationListener.GPS.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_DISABLED) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else if (TencentLocationListener.WIFI.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_LOCATION_SWITCH_OFF) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else {
-                    mLocationManager.removeUpdates(this);
-                    hashMap.put("code", 0);
-                    result.success(hashMap);
-                }
-            }
-        };
-        if (IS_FIRST_HINT_LOCATION_DIALOG) {
-            IS_FIRST_HINT_LOCATION_DIALOG = false;
-            JDPermissionRequest.getInstance().setActivity(mActivity).setPermissions(JDPermissionInfos.PERMISSIONS_LOCATION)
-                    .setDeniedAction(o -> {
-//                        ToastUtil.text(mActivity, "请打开定位，不然会对执行任务有影响哦~", Toast.LENGTH_SHORT);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    })
-                    .setGrantedAction(o -> {
-                        mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
-                    }).start();
-        } else {
-            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
-        }
-    }
 
 
     private void openFeedbackPage(Result result) {
