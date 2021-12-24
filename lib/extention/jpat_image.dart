@@ -16,6 +16,7 @@ class JPatImage {
     AlignmentGeometry alignment = Alignment.center,
     BoxFit? fit,
     String package = "individual_driver",
+    ImageRepeat repeat = ImageRepeat.noRepeat,
   }) {
     //只有Android 加此判断
     if (Platform.isIOS) {
@@ -37,6 +38,7 @@ class JPatImage {
               height: snapshot.data != null ? snapshot.data!.height / 2 : null,
               alignment: alignment,
               fit: fit,
+              repeat: repeat,
             );
           },
         );
@@ -47,6 +49,7 @@ class JPatImage {
         height: height,
         alignment: alignment,
         fit: fit,
+        repeat: repeat,
       );
     } else {
       return Image.asset(
@@ -56,6 +59,7 @@ class JPatImage {
         alignment: alignment,
         fit: fit,
         package: package,
+        repeat: repeat,
       );
     }
   }
