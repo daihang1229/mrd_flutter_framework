@@ -249,7 +249,7 @@ mixin CommonChannel {
     bool result = false;
     try {
       logI('logout 登录退出', isCallSuper: true);
-      result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+      await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
       logE(e.message);
     }
