@@ -1,7 +1,6 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
 import android.app.Activity;
-import android.app.PendingIntent;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -9,7 +8,6 @@ import android.database.Cursor;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -24,7 +22,6 @@ import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
-import com.jd.mrd.jdhelp.base.uploadLocation.UpLoadLocationUtils;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
@@ -34,16 +31,18 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
+import com.jd.mrd.location.JDLocation;
+import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jd.sentry.Sentry;
+import com.jingdong.lib.operation.JdOMSdk;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
+import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
-import com.tencent.map.geolocation.TencentLocation;
-import com.tencent.map.geolocation.TencentLocationListener;
-import com.tencent.map.geolocation.TencentLocationManager;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -65,8 +64,6 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
 import jd.wjlogin_sdk.common.WJLoginHelper;
-
-import com.jingdong.lib.operation.JdOMSdk;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -93,6 +90,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
     private static final int REQUEST_CODE_LOCATION_SETTINGS = 100;
+
+    //GPS坐标系
+    public static final int COORDINATE_TYPE_WGS84 = 0;
+    //火星坐标系
+    public static final int COORDINATE_TYPE_GCJ02 = 1;
+    //获取定位地址
+    public static final int COORDINATE_TYPE_ADDRESS = 2;
 
     /**
      * Plugin registration.
@@ -229,13 +233,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getAccount":
                 result.success(isTest ? testPin : CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 return;
-            //获取84坐标系  没有地址名称
+            //获取84坐标系  没有地址名称  gps定位
             case "getLocationInfoWGS84":
-                requestLocation(TencentLocationManager.COORDINATE_TYPE_WGS84, call, result);
+                requestLocation(COORDINATE_TYPE_WGS84, call, result);
                 return;
-            //获取GCJ02坐标系 有地址名称
+            //获取GCJ02坐标系 有地址名称   火星坐标
             case "getLocationInfoGCJ02":
-                requestLocation(TencentLocationManager.COORDINATE_TYPE_GCJ02, call, result);
+                requestLocation(COORDINATE_TYPE_GCJ02, call, result);
+                return;
+            //获取定位的地址
+            case "getLocationInfoWithAddress":
+                requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
+                return;
+            //后台定时上传定位，开启或者关闭
+            case "uploadAddress":
+                if (isTest) return;
+                uploadAddress(call, result);
                 return;
             case "getUserName":
                 result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
@@ -350,10 +363,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "openMapPage":
                 openMapPage(call, result);
-                return;
-            case "uploadAddress":
-                if (isTest) return;
-                uploadAddress(call, result);
                 return;
             case "postCatchedException":
                 //线上环境才开启
@@ -533,6 +542,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, Object> arguments = call.arguments();
         boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
         UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+        //清除信息
+        JDUpgrade.updateUserId("");
+        JdCrashReport.updateUserId("");
+        JdOMSdk.getConfig().updateUserId("");
+        com.jd.mrd.location.LocationManager.setupUserId("");
+        Sentry.updateAccountId("");
         result.success(true);
     }
 
@@ -691,20 +706,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
         if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-            UpLoadLocationUtils.startLocationAndUpload(true);
+            //连续定位
+            com.jd.mrd.location.LocationManager.enableForegroundLocation("京驿货车", "小驿将持续为您服务", null, R.drawable.app_icon, null);
         } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-            UpLoadLocationUtils.startLocationAndUpload(false);
+            com.jd.mrd.location.LocationManager.disableForegroundLocation();
         }
         result.success(true);
     }
 
-    private static MRDDialog requestPermissionDialog;
-    private static MRDDialog grantDialog;
+    private MRDDialog requestPermissionDialog;
+    private MRDDialog grantDialog;
+    private JdLocationListener locationListener;
 
-    //获取定位--连续定位
-    public static void requestLocation(int coordinateType, MethodCall call, Result result) {
+    //单次定位
+    public void requestLocation(int coordinateType, MethodCall call, Result result) {
+        HashMap<String, Object> hashMap = new HashMap<>();
         if (isTest) {
-            HashMap<String, Object> hashMap = new HashMap<>();
             hashMap.put("code", 1);
             hashMap.put("lat", 39.90);
             hashMap.put("lng", 116.38);
@@ -717,64 +734,42 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
             openDialog = (boolean) arguments.get("openDialog");
         }
-        TencentLocationManager mLocationManager = TencentLocationManager.getInstance(MrdApplication.getInstance().getApplicationContext());
-        // 设置坐标系为 gcj-02, 缺省坐标为 gcj-02
-        mLocationManager.setCoordinateType(coordinateType);
-        mLocationManager.triggerCodeGuarder(true);
-
-        final HashMap<String, Object> hashMap = new HashMap<>();
-        TencentLocationListener tencentLocationListener = new TencentLocationListener() {
+        locationListener = new JdLocationListener() {
             @Override
-            public void onLocationChanged(TencentLocation location, int error, String s) {
-                if (error == TencentLocation.ERROR_OK) {
-                    double latitude = location.getLatitude();
-                    double longitude = location.getLongitude();
-                    // 定位成功
-                    if (latitude == 0 || longitude == 0) {
-                        hashMap.put("code", 0);
-                    } else {
-                        hashMap.put("code", 1);
-                        hashMap.put("lat", latitude);
-                        hashMap.put("lng", longitude);
-                        hashMap.put("address", location.getAddress());
-                    }
-                } else {
-                    hashMap.put("code", 0);
+            public void locationSuccess(@NonNull JDLocation jdLocation) {
+                //定位成功
+                if (coordinateType == COORDINATE_TYPE_WGS84) {
+                    jdLocation.setupGpsType();
                 }
-                mLocationManager.removeUpdates(this);
+                double latitude = jdLocation.getLatitude();
+                double longitude = jdLocation.getLongitude();
+                // 定位成功
+                if (latitude == 0 || longitude == 0) {
+                    hashMap.put("code", 0);
+                } else {
+                    hashMap.put("code", 1);
+                    hashMap.put("lat", latitude);
+                    hashMap.put("lng", longitude);
+                    hashMap.put("address", jdLocation.getAddress());
+                }
                 result.success(hashMap);
             }
 
             @Override
-            public void onStatusUpdate(String s, int i, String s1) {
-                if (TencentLocationListener.CELL.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_DENIED) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else if (TencentLocationListener.GPS.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_DISABLED) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else if (TencentLocationListener.WIFI.equals(s)) {
-                    if (i == TencentLocationListener.STATUS_LOCATION_SWITCH_OFF) {
-                        mLocationManager.removeUpdates(this);
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
-                    }
-                } else {
-                    mLocationManager.removeUpdates(this);
-                    hashMap.put("code", 0);
-                    result.success(hashMap);
-                }
+            public void locationFailed() {
+                //定位失败
+                hashMap.put("code", 0);
+                result.success(hashMap);
             }
         };
         if (openDialog) {
             if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
-                mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
+                //单次定位
+                if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                    com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+                } else {
+                    com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+                }
                 return;
             }
             //如果dialog还在显示，就不再重复显示
@@ -792,7 +787,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 AndPermission.with(mActivity)
                         .runtime()
                         .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
-                        .onGranted(p1 -> mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper()))
+                        .onGranted(p1 -> {
+                            //单次定位
+                            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+                            } else {
+                                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+                            }
+                        })
                         .onDenied(p1 -> {
                             // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
                             if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
@@ -831,7 +833,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 requestPermissionDialog.show();
             }
         } else {
-            mLocationManager.requestSingleFreshLocation(null, tencentLocationListener, Looper.getMainLooper());
+            //单次定位
+            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+            } else {
+                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+            }
         }
     }
 
@@ -980,27 +987,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         return gps || network;
     }
 
-    /**
-     * 强制帮用户打开GPS
-     */
-    public static void openGPS() {
-        Intent GPSIntent = new Intent();
-        GPSIntent.setClassName("com.android.settings",
-                "com.android.settings.widget.SettingsAppWidgetProvider");
-        GPSIntent.addCategory("android.intent.category.ALTERNATIVE");
-        GPSIntent.setData(Uri.parse("custom:3"));
-        try {
-            PendingIntent.getBroadcast(mActivity, 0, GPSIntent, 0).send();
-        } catch (PendingIntent.CanceledException e) {
-            e.printStackTrace();
-        }
-    }
-
     //跳转定位设置页面
     public static void jumpGPSSetting() {
         //跳转到设置页面让用户自己手动开启
         Intent locationIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
         mActivity.startActivityForResult(locationIntent, REQUEST_CODE_LOCATION_SETTINGS);
     }
-
 }
