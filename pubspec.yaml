@@ -81,12 +81,6 @@ dependencies:
       url: http://pub.jd.com
     version: 4.0.3
 
-  # #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  permission_handler:
-    git:
-      url: https://coding.jd.com/Jpat-Flutter-Third/permission_handler.git
-      ref: stable-nullsafety
-
   # flutter_screenshot_callback: 0.0.7
   flutter_screenshot_callback:
     git:
@@ -104,12 +98,6 @@ dependencies:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_pop_window.git
       ref: stable-nullsafety
-
-  #  # 获取ip
-  #  http_proxy:
-  #    git:
-  #      url: https://coding.jd.com/Jpat-Flutter-Third/http_proxy.git
-  #      ref: master
 
   #https://pub.flutter-io.cn/packages/url_launcher
   url_launcher: 6.0.17
@@ -159,6 +147,8 @@ dependencies:
   flutter_bloc: 7.3.1
   # 轮播效果 https://pub.flutter-io.cn/packages/carousel_slider
   carousel_slider: 4.0.0
+  # 权限相关 https://pub.flutter-io.cn/packages/permission_handler
+  permission_handler: 8.3.0
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
