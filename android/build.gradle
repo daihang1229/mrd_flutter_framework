@@ -10,20 +10,13 @@ buildscript {
         }
     }
     repositories {
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        google()
+        mavenCentral()
         maven { url "http://artifactory.jd.com/libs-releases-local/" }
         maven { url "http://artifactory.jd.com/libs-snapshots-local/" }
-        maven {
-            url "http://artifactory.jd.com/libs-releases"
-        }
-        maven {
-            url "http://artifactory.jd.com/libs-snapshots"
-        }
+        maven { url "http://artifactory.jd.com/libs-releases" }
+        maven { url "http://artifactory.jd.com/libs-snapshots" }
         maven { url "https://jitpack.io" }
-        maven { url 'https://maven.google.com' }
-        mavenCentral()
-        google()
     }
 
     dependencies {
@@ -40,23 +33,13 @@ rootProject.allprojects {
     }
 
     repositories {
-        maven {
-            url 'http://download.flutter.io'
-        }
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        google()
+        mavenCentral()
         maven { url "http://artifactory.jd.com/libs-releases-local/" }
         maven { url "http://artifactory.jd.com/libs-snapshots-local/" }
-        maven {
-            url "http://artifactory.jd.com/libs-releases"
-        }
-        maven {
-            url "http://artifactory.jd.com/libs-snapshots"
-        }
+        maven { url "http://artifactory.jd.com/libs-releases" }
+        maven { url "http://artifactory.jd.com/libs-snapshots" }
         maven { url "https://jitpack.io" }
-        maven { url 'https://maven.google.com' }
-        mavenCentral()
-        google()
     }
 }
 
