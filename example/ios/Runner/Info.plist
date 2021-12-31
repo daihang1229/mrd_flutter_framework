@@ -41,5 +41,17 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+    <key>NSCameraUsageDescription</key>
+    <string>需要扫描二维码或拍照，是否允许打开相机</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>应用将使用您的当前位置为运单按距离排序。</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>京驿想访问您的定位权限。为您推荐附近合适的货源以及校验必要的在途节点</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>京驿想访问您的定位权限。为您推荐附近合适的货源以及校验必要的在途节点</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>需要保存照片到相册，是否允许</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>需要访问相册用于上传照片，是否允许访问相册</string>
 </dict>
 </plist>
