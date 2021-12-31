@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class TestPage extends MrdBasePage {
   TestPage({queryParams}) : super(params: queryParams);
@@ -51,6 +52,10 @@ class TestPageVM extends JpatBaseStateModel {
   void initLoadData() async {
     super.initLoadData();
     setLoading();
+    await Permission.location.request();
+    var status = await Permission.locationWhenInUse.status;
+    print(status);
+
     await Future.delayed(Duration(seconds: 1));
     setSuccess();
   }
