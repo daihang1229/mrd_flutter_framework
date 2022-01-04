@@ -39,6 +39,8 @@ class MrdButton extends StatelessWidget {
   final Color? rightGradientColor; //渐变背景色
   final double? textSize; //如果大中小不满足，可以自定义大小
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
+  /// 阴影颜色 不传不显示
+  final Color? shadowColor;
   const MrdButton({
     Key? key,
     required this.onTap,
@@ -50,6 +52,7 @@ class MrdButton extends StatelessWidget {
     this.margin = EdgeInsets.zero,
     this.padding,
     this.enable = true,
+    this.shadowColor,
     this.diyButton,
     this.leftGradientColor,
     this.rightGradientColor,
@@ -86,6 +89,7 @@ class MrdButton extends StatelessWidget {
     this.leftGradientColor,
     this.rightGradientColor,
     this.textSize,
+    this.shadowColor,
     this.width,
   })  : needFollowLargeFont = true,
         assert(
@@ -227,6 +231,7 @@ class MrdButton extends StatelessWidget {
       borderRadius: borderRadius,
       borderColor: borderColor,
       borderWidth: borderWidth,
+      shadowColor: shadowColor,
       leftGradientColor: leftGradientColor,
       rightGradientColor: rightGradientColor,
       textColor: textColor,
