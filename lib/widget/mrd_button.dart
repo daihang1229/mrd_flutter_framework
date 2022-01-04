@@ -39,6 +39,15 @@ class MrdButton extends StatelessWidget {
   final Color? rightGradientColor; //渐变背景色
   final double? textSize; //如果大中小不满足，可以自定义大小
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
+  /// 阴影颜色 不传不显示
+  final Color? shadowColor;
+
+  /// x、y轴阴影大小
+  final double offsetX;
+  final double offsetY;
+
+  /// 阴影的虚化效果大小
+  final double blurRadius;
   const MrdButton({
     Key? key,
     required this.onTap,
@@ -50,11 +59,15 @@ class MrdButton extends StatelessWidget {
     this.margin = EdgeInsets.zero,
     this.padding,
     this.enable = true,
+    this.shadowColor,
     this.diyButton,
     this.leftGradientColor,
     this.rightGradientColor,
     this.needFollowLargeFont = false,
     this.textSize,
+    this.blurRadius = 4.0,
+    this.offsetX = 1.0,
+    this.offsetY = 1.0,
     this.width,
   })  : assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
@@ -86,7 +99,11 @@ class MrdButton extends StatelessWidget {
     this.leftGradientColor,
     this.rightGradientColor,
     this.textSize,
+    this.shadowColor,
     this.width,
+    this.blurRadius = 4.0,
+    this.offsetX = 1.0,
+    this.offsetY = 1.0,
   })  : needFollowLargeFont = true,
         assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
@@ -227,6 +244,10 @@ class MrdButton extends StatelessWidget {
       borderRadius: borderRadius,
       borderColor: borderColor,
       borderWidth: borderWidth,
+      shadowColor: shadowColor,
+      offsetX: offsetX,
+      offsetY: offsetY,
+      blurRadius: blurRadius,
       leftGradientColor: leftGradientColor,
       rightGradientColor: rightGradientColor,
       textColor: textColor,
