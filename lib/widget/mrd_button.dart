@@ -139,12 +139,12 @@ class MrdButton extends StatelessWidget {
     return _titleBtn(
       leftGradientColor: Colours.bg_white,
       rightGradientColor: Colours.bg_white,
-      textColor: Colours.textBlack3,
+      textColor: Colours.textBlack1,
       disEnableColor: Colours.bg_white,
-      textColorDisEnable: Colours.textBlack5,
+      textColorDisEnable: Colours.textBlack3,
       borderWidth: 1,
-      borderColor: Colours.bgBlack5,
-      disEnableborderColor: Colours.bgBlack5,
+      borderColor: Colours.bgBlack6,
+      disEnableborderColor: Colours.bgBlack6,
       disEnableborderWidth: 1,
     );
   }
