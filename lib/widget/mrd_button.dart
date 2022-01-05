@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:common_utils/src/text_util.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -52,7 +54,7 @@ class MrdButton extends StatelessWidget {
     Key? key,
     required this.onTap,
     required this.mtaPageName,
-    required this.mtaKey,
+    this.mtaKey = '',
     this.title = '',
     this.buttonType = MrdButtonType.primaryType,
     this.sizeType = MrdButtonSizeType.sizeBig,
@@ -235,8 +237,9 @@ class MrdButton extends StatelessWidget {
         break;
       default:
     }
+
     return JpatLinearGradientButton(
-      text: title,
+      text: title.length == 2 ? '${TextUtil.formatDigitPatternEnd(title, digit: 1)}}' : title,
       height: height,
       textSize: textSize,
       padding: paddingTemp,
@@ -253,10 +256,9 @@ class MrdButton extends StatelessWidget {
       textColor: textColor,
       width: width,
       onTap: () {
-        if (mtaKey.isNotEmpty) {
-          CommonChannel.track(mtaPageName, pageName: mtaKey);
+        if (mtaPageName.isNotEmpty) {
+          CommonChannel.track(mtaPageName, pageName: mtaKey.isEmpty ? title : mtaKey);
         }
-
         onTap();
       },
       enable: enable,
