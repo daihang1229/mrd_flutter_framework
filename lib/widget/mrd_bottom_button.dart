@@ -62,12 +62,7 @@ class MrdBottomButton extends StatelessWidget {
           buttonType: model.buttonType,
           enable: model.enable,
           needFollowLargeFont: needFollowLargeFont,
-          diyButton: Container(
-            child: model.diyButton,
-            alignment: Alignment.center,
-            width: 52.w,
-            height: 52.w,
-          ),
+          diyButton: model.diyButton,
         ));
       } else {
         double width = 345.w;
