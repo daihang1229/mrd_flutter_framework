@@ -36,6 +36,7 @@ import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
+import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.sentry.Sentry;
 import com.jingdong.lib.operation.JdOMSdk;
@@ -102,6 +103,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
+        //platView
+        registrar.platformViewRegistry().registerViewFactory("mrd_anchor_points_map", new MapMarkerViewFactory());
+
         mActivity = registrar.activity();
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
@@ -114,7 +118,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     /// FlutterPlugin 的两个 方法
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
-        Log.e("onAttachedToEngine", "onAttachedToEngine");
+        //platView
+        flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
+                new MapMarkerViewFactory());
+
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(this);
