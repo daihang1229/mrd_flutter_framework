@@ -89,7 +89,7 @@ public class MapMarkerViewFactory extends PlatformViewFactory {
 
         // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
         tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLngZoom(new LatLng(userLat, userLng), 12));
+                .newLatLngZoom(new LatLng(userLat, userLng), 11));
 
         return mapMarkerView;
     }
