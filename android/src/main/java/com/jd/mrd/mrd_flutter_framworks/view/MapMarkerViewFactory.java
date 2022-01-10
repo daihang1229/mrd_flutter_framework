@@ -28,19 +28,17 @@ public class MapMarkerViewFactory extends PlatformViewFactory {
 
     @Override
     public PlatformView create(Context context, int viewId, Object args) {
-        Map<?, ?> map = (Map<?, ?>) args;
+        Map<String, Double> map = (Map<String, Double>) args;
         //用户坐标
-        double userLat = (double) map.get("userLat");
-        double userLng = (double) map.get("userLng");
+        double userLat = map.get("userLat");
+        double userLng = map.get("userLng");
         //网点坐标
-        double noteLat = (double) map.get("noteLat");
-        double noteLng = (double) map.get("noteLng");
+        double noteLat = map.get("noteLat");
+        double noteLng = map.get("noteLng");
         //半径
-        double radius = (double) map.get("radius");
+        double radius = map.get("radius");
         //距离
-        double distance = (double) map.get("distance");
-        //是否显示完全包括用户定位和锚点定位
-        boolean isContainAll = (boolean) map.get("isContainAll");
+        double distance = map.get("distance");
 
         MapMarkerView mapMarkerView = new MapMarkerView(context);
         MapView view = (MapView) mapMarkerView.getView();
