@@ -107,7 +107,20 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
     }
 
     @Override
+    public void onFlutterViewAttached(View flutterView) {
+        PlatformView.super.onFlutterViewAttached(flutterView);
+        mapView.onResume();
+    }
+
+    @Override
+    public void onFlutterViewDetached() {
+        PlatformView.super.onFlutterViewDetached();
+        mapView.onPause();
+    }
+
+    @Override
     public void dispose() {
+        mapView.onStop();
         activity.getApplication().unregisterActivityLifecycleCallbacks(this);
         activity = null;
     }
