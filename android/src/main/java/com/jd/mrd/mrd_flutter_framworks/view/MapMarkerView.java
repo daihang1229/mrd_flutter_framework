@@ -12,7 +12,6 @@ import com.tencent.tencentmap.mapsdk.maps.MapView;
 import com.tencent.tencentmap.mapsdk.maps.TencentMap;
 import com.tencent.tencentmap.mapsdk.maps.UiSettings;
 import com.tencent.tencentmap.mapsdk.maps.model.BitmapDescriptorFactory;
-import com.tencent.tencentmap.mapsdk.maps.model.Circle;
 import com.tencent.tencentmap.mapsdk.maps.model.CircleOptions;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.tencent.tencentmap.mapsdk.maps.model.Marker;
@@ -25,8 +24,12 @@ import io.flutter.plugin.platform.PlatformView;
 
 public class MapMarkerView implements PlatformView, Application.ActivityLifecycleCallbacks {
     private final MapView mapView;
+    private Activity activity;
 
-    MapMarkerView(Context context, Object params) {
+    MapMarkerView(Activity activity, Context context, Object params) {
+        this.activity = activity;
+        //绑定生命周期
+        activity.getApplication().registerActivityLifecycleCallbacks(this);
         Map<String, Object> map = (Map<String, Object>) params;
         //用户坐标
         Object value = map.get("userLat");
@@ -84,7 +87,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         circleOptions.strokeWidth(1);
         // 可点击性
         circleOptions.clickable(false);
-        Circle circle = tencentMap.addCircle(circleOptions);
+        tencentMap.addCircle(circleOptions);
 
         //围栏中心点
         Marker noteMarker = tencentMap.addMarker(new MarkerOptions(notePosition));
@@ -105,7 +108,8 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
     @Override
     public void dispose() {
-
+        activity.getApplication().unregisterActivityLifecycleCallbacks(this);
+        activity = null;
     }
 
     @Override
@@ -120,17 +124,23 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
     @Override
     public void onActivityResumed(Activity activity) {
-        mapView.onResume();
+        if (activity == this.activity) {
+            mapView.onResume();
+        }
     }
 
     @Override
     public void onActivityPaused(Activity activity) {
-        mapView.onPause();
+        if (activity == this.activity) {
+            mapView.onPause();
+        }
     }
 
     @Override
     public void onActivityStopped(Activity activity) {
-        mapView.onStop();
+        if (activity == this.activity) {
+            mapView.onStop();
+        }
     }
 
     @Override
@@ -140,6 +150,8 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
     @Override
     public void onActivityDestroyed(Activity activity) {
-        mapView.onDestroy();
+        if (activity == this.activity) {
+            mapView.onDestroy();
+        }
     }
 }

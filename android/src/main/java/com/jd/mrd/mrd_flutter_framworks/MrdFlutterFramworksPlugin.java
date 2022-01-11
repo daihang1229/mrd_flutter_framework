@@ -100,14 +100,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //获取定位地址
     public static final int COORDINATE_TYPE_ADDRESS = 2;
 
+    private FlutterPluginBinding flutterPluginBinding;
+
     /**
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
-        //platView
-        registrar.platformViewRegistry().registerViewFactory("mrd_anchor_points_map", new MapMarkerViewFactory());
-
         mActivity = registrar.activity();
+        //platView
+        registrar.platformViewRegistry().registerViewFactory("mrd_anchor_points_map", new MapMarkerViewFactory(mActivity));
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
@@ -118,11 +119,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     /// FlutterPlugin 的两个 方法
     @Override
-    public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
-        //platView
-        flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
-                new MapMarkerViewFactory());
-
+    public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+        flutterPluginBinding = binding;
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(this);
@@ -134,8 +132,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     @Override
     public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
         mActivity = activityPluginBinding.getActivity();
+        //platView
+        flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
+                new MapMarkerViewFactory(mActivity));
         Log.e("onAttachedToActivity", "onAttachedToActivity");
-
     }
 
     @Override
