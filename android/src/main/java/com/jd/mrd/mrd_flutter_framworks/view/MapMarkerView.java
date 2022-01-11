@@ -27,17 +27,23 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
     private final MapView mapView;
 
     MapMarkerView(Context context, Object params) {
-        Map<String, Double> map = (Map<String, Double>) params;
+        Map<String, Object> map = (Map<String, Object>) params;
         //用户坐标
-        double userLat = map.get("userLat");
-        double userLng = map.get("userLng");
+        Object value = map.get("userLat");
+        double userLat = value == null ? 0 : Double.parseDouble(value.toString());
+        value = map.get("userLng");
+        double userLng = value == null ? 0 : Double.parseDouble(value.toString());
         //网点坐标
-        double noteLat = map.get("noteLat");
-        double noteLng = map.get("noteLng");
+        value = map.get("noteLat");
+        double noteLat = value == null ? 0 : Double.parseDouble(value.toString());
+        value = map.get("noteLng");
+        double noteLng = value == null ? 0 : Double.parseDouble(value.toString());
         //半径
-        double radius = map.get("radius");
+        value = map.get("radius");
+        double radius = value == null ? 0 : Double.parseDouble(value.toString());
         //距离
-        double distance = map.get("distance");
+        value = map.get("distance");
+        double distance = value == null ? 0 : Double.parseDouble(value.toString());
         mapView = new MapView(context);
         TencentMap tencentMap = mapView.getMap();
         //设置当前位置可见
