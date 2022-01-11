@@ -14,6 +14,7 @@ import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.tencent.tencentmap.mapsdk.maps.model.Marker;
 import com.tencent.tencentmap.mapsdk.maps.model.MarkerOptions;
 
+import java.text.NumberFormat;
 import java.util.Map;
 
 import io.flutter.plugin.common.StandardMessageCodec;
@@ -28,7 +29,11 @@ public class MapMarkerViewFactory extends PlatformViewFactory {
 
     @Override
     public PlatformView create(Context context, int viewId, Object args) {
+        MapMarkerView mapMarkerView = new MapMarkerView(context);
         Map<String, Double> map = (Map<String, Double>) args;
+        if (map == null) {
+            return mapMarkerView;
+        }
         //用户坐标
         double userLat = map.get("userLat");
         double userLng = map.get("userLng");
@@ -40,7 +45,7 @@ public class MapMarkerViewFactory extends PlatformViewFactory {
         //距离
         double distance = map.get("distance");
 
-        MapMarkerView mapMarkerView = new MapMarkerView(context);
+
         MapView view = (MapView) mapMarkerView.getView();
         TencentMap tencentMap = view.getMap();
         //设置当前位置可见
@@ -58,7 +63,9 @@ public class MapMarkerViewFactory extends PlatformViewFactory {
         LatLng userPosition = new LatLng(userLat, userLng);
         MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
         //通过MarkerOptions配置
-        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + distance + "米" : "您在运营区内");//标注的InfoWindow的内容
+        NumberFormat nf = NumberFormat.getNumberInstance();
+        nf.setMaximumFractionDigits(2);
+        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + nf.format(distance) + "米" : "您在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
         //显示信息窗口
