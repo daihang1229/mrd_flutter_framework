@@ -66,7 +66,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //通过MarkerOptions配置
         NumberFormat nf = NumberFormat.getNumberInstance();
         nf.setMaximumFractionDigits(2);
-        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + nf.format(distance) + "米" : "您在运营区内");//标注的InfoWindow的内容
+        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + (distance > 1000 ? nf.format(distance / 1000) + "千米" : nf.format(distance) + "米") : "您在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
         //显示信息窗口
