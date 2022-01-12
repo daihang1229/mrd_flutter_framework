@@ -13,14 +13,12 @@ import com.tencent.tencentmap.mapsdk.maps.TencentMap;
 import com.tencent.tencentmap.mapsdk.maps.UiSettings;
 import com.tencent.tencentmap.mapsdk.maps.model.BitmapDescriptorFactory;
 import com.tencent.tencentmap.mapsdk.maps.model.CircleOptions;
-import com.tencent.tencentmap.mapsdk.maps.model.IOverlay;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
+import com.tencent.tencentmap.mapsdk.maps.model.LatLngBounds;
 import com.tencent.tencentmap.mapsdk.maps.model.Marker;
 import com.tencent.tencentmap.mapsdk.maps.model.MarkerOptions;
 
 import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.platform.PlatformView;
@@ -97,17 +95,13 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //隐藏信息窗口
         noteMarker.hideInfoWindow();
 
-        // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
+        // 将地图视野移动到用户所在区域
+        double latS = Math.min(userLat, noteLat);
+        double latL = Math.max(userLat, noteLat);
+        double lngS = Math.min(userLng, noteLng);
+        double lngL = Math.max(userLng, noteLng);
         tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLng(new LatLng((userLat + noteLat) / 2, (userLng + noteLng) / 2)));
-
-        List<IOverlay> overlays = new ArrayList<>();
-        overlays.add(userMarker);
-        overlays.add(noteMarker);
-        tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
-                tencentMap.calculateZoomToSpanLevel(
-                        overlays, null,
-                        100, 100, 100, 100)));
+                .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 100));
     }
 
 
