@@ -26,12 +26,13 @@ class MrdBottomButton extends StatelessWidget {
   final List<MrdBottomButtonModel> buttonList;
   final bool isAbsorbBottom; //是否吸底
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
-
+  final BuildContext? pageContext;
   const MrdBottomButton({
     Key? key,
     this.buttonType = MrdBottomButtonType.oneButton,
     this.needFollowLargeFont = false,
     this.isAbsorbBottom = true,
+    this.pageContext,
     required this.buttonList,
   })  : assert(
           (buttonList.length > 0),
@@ -95,10 +96,14 @@ class MrdBottomButton extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         color: Colours.bg_white,
         alignment: Alignment.center,
-        height: 60.w + MediaQuery.of(context).padding.bottom,
+        height: 60.w + MediaQuery.of(pageContext ?? context).padding.bottom,
         child: SafeArea(
             child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 15.w),
+          margin: EdgeInsets.only(
+            left: 15.w,
+            right: 15.w,
+            bottom: 8.w,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: children,
