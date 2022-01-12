@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
 
 import com.jd.mrd.mrd_flutter_framworks.R;
@@ -13,11 +14,14 @@ import com.tencent.tencentmap.mapsdk.maps.TencentMap;
 import com.tencent.tencentmap.mapsdk.maps.UiSettings;
 import com.tencent.tencentmap.mapsdk.maps.model.BitmapDescriptorFactory;
 import com.tencent.tencentmap.mapsdk.maps.model.CircleOptions;
+import com.tencent.tencentmap.mapsdk.maps.model.IOverlay;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.tencent.tencentmap.mapsdk.maps.model.Marker;
 import com.tencent.tencentmap.mapsdk.maps.model.MarkerOptions;
 
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.platform.PlatformView;
@@ -99,6 +103,17 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
         tencentMap.moveCamera(CameraUpdateFactory
                 .newLatLngZoom(new LatLng(userLat, userLng), 11));
+
+        //延时0.5s
+        new Handler().postDelayed(() -> {
+            List<IOverlay> overlays = new ArrayList<>();
+            overlays.add(userMarker);
+            overlays.add(noteMarker);
+            tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
+                    tencentMap.calculateZoomToSpanLevel(
+                            overlays, null,
+                            50, 50, 50, 50)));
+        }, 500);
     }
 
 
