@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 
 import com.jd.mrd.mrd_flutter_framworks.R;
@@ -99,19 +98,15 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         noteMarker.hideInfoWindow();
 
         // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
+        List<IOverlay> overlays = new ArrayList<>();
+        overlays.add(userMarker);
+        overlays.add(noteMarker);
+        tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
+                tencentMap.calculateZoomToSpanLevel(
+                        overlays, null,
+                        100, 100, 100, 100)));
         tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLngZoom(new LatLng(userLat, userLng), 11));
-
-        //延时0.5s
-        new Handler().postDelayed(() -> {
-            List<IOverlay> overlays = new ArrayList<>();
-            overlays.add(userMarker);
-            overlays.add(noteMarker);
-            tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
-                    tencentMap.calculateZoomToSpanLevel(
-                            overlays, null,
-                            100, 100, 100, 100)));
-        }, 1000);
+                .newLatLng(new LatLng((userLat + noteLat) / 2, (userLng + noteLng) / 2)));
     }
 
 
