@@ -58,8 +58,6 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         tencentMap.setMyLocationEnabled(false);
         //设置
         UiSettings uiSettings = tencentMap.getUiSettings();
-        //指南针
-        uiSettings.setCompassEnabled(true);
         //比例尺
         uiSettings.setScaleViewEnabled(true);
         //支持缩放
@@ -100,10 +98,6 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //隐藏信息窗口
         noteMarker.hideInfoWindow();
 
-        // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
-        tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLngZoom(new LatLng(userLat, userLng), 11));
-
         //延时0.5s
         new Handler().postDelayed(() -> {
             List<IOverlay> overlays = new ArrayList<>();
@@ -112,7 +106,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
             tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
                     tencentMap.calculateZoomToSpanLevel(
                             overlays, null,
-                            50, 50, 50, 50)));
+                            100, 100, 100, 100)));
         }, 500);
     }
 
