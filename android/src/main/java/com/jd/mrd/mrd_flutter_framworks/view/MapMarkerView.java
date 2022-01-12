@@ -98,6 +98,9 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         noteMarker.hideInfoWindow();
 
         // 将地图视野移动到用户所在区域，指定了经纬度和缩放级别
+        tencentMap.moveCamera(CameraUpdateFactory
+                .newLatLng(new LatLng((userLat + noteLat) / 2, (userLng + noteLng) / 2)));
+
         List<IOverlay> overlays = new ArrayList<>();
         overlays.add(userMarker);
         overlays.add(noteMarker);
@@ -105,8 +108,6 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
                 tencentMap.calculateZoomToSpanLevel(
                         overlays, null,
                         100, 100, 100, 100)));
-        tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLng(new LatLng((userLat + noteLat) / 2, (userLng + noteLng) / 2)));
     }
 
 
