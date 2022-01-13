@@ -19,7 +19,9 @@ class DriverAppLogInterceptor extends Interceptor {
   static doWork(SendPort port1) {
     ReceivePort rp2 = ReceivePort();
     SendPort port2 = rp2.sendPort;
+    print('网络环境doWork1===${CommonChannel.developModeType}');
     rp2.listen((messages) {
+      print('网络环境doWork2===${CommonChannel.developModeType}');
       // print("doWork message: $message");
       List<String> messs = messages as List<String>;
       logI(messs, needCallInfo: false);
@@ -37,32 +39,13 @@ class DriverAppLogInterceptor extends Interceptor {
 
     Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
     rp.listen((message) {
+      print('网络环境doWork3===${CommonChannel.developModeType}');
       if (message[0] == 0) {
         port2 = message[1];
         List<String> messages = [];
         messages.add("响应 url:" + response.request!.url.path.toString());
         messages.add("响应 response code:" + response.statusCode.toString());
         messages.add("响应 response body:" + response.body);
-        port2!.send(messages);
-      } else {
-        newIsolate.kill();
-      }
-    });
-    return null;
-  }
-
-  FutureOr test(String response) async {
-    ReceivePort rp = ReceivePort();
-    SendPort port1 = rp.sendPort;
-    SendPort? port2;
-
-    Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
-    rp.listen((message) {
-      if (message[0] == 0) {
-        port2 = message[1];
-        List<String> messages = [];
-        messages.add("响应 url:" + response);
-
         port2!.send(messages);
       } else {
         newIsolate.kill();
@@ -81,6 +64,7 @@ class DriverAppLogInterceptor extends Interceptor {
 
     Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
     rp.listen((message) {
+      print('网络环境doWork4===${CommonChannel.developModeType}');
       if (message[0] == 0) {
         port2 = message[1];
         List<String> messages = [];
