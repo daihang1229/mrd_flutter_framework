@@ -34,7 +34,7 @@ class MrdBottomButton extends StatelessWidget {
     Key? key,
     this.buttonType = MrdBottomButtonType.oneButton,
     this.needFollowLargeFont = false,
-    this.isAbsorbBottom = true,
+    this.isAbsorbBottom = false,
     this.pageContext,
     required this.buttonList,
   })  : assert(
@@ -119,7 +119,8 @@ class MrdBottomButton extends StatelessWidget {
     }
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.w),
+      color: Colours.bg_white,
+      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.w),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: children,
