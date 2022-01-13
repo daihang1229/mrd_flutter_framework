@@ -160,21 +160,25 @@ class LogCallback implements JpatLogCallback {
 
   @override
   void logE(String message, String appTag, String moduleTag, {Map? args}) {
+    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logI(String message, String appTag, String moduleTag, {Map? args}) {
+    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logV(String message, String appTag, String moduleTag, {Map? args}) {
+    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logW(String message, String appTag, String moduleTag, {Map? args}) {
+    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
   }
 }
