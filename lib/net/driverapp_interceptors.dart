@@ -10,7 +10,6 @@ import 'dart:isolate';
 import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
-import 'package:http/http.dart';
 import 'package:jaguar_resty/jaguar_resty.dart';
 
 //日志拦截器
@@ -20,7 +19,10 @@ class DriverAppLogInterceptor extends Interceptor {
     SendPort port2 = rp2.sendPort;
     rp2.listen((messages) {
       // print("doWork message: $message");
-      List<String> messs = messages as List<String>;
+      Map<String, dynamic> messageSend = messages as Map<String, dynamic>;
+      bool online = messageSend['online'];
+      List<String> messs = messageSend['data'] as List<String>;
+      // Logger.init(online: online);
       logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
@@ -33,16 +35,20 @@ class DriverAppLogInterceptor extends Interceptor {
     ReceivePort rp = ReceivePort();
     SendPort port1 = rp.sendPort;
     SendPort? port2;
-
     Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
     rp.listen((message) {
       if (message[0] == 0) {
         port2 = message[1];
+
         List<String> messages = [];
         messages.add("响应 url:" + response.request!.url.path.toString());
         messages.add("响应 response code:" + response.statusCode.toString());
         messages.add("响应 response body:" + response.body);
-        port2!.send(messages);
+        Map<String, dynamic> messageSend = {
+          'online': CommonChannel.developModeType == 2,
+          'data': messages,
+        };
+        port2!.send(messageSend);
       } else {
         newIsolate.kill();
       }
@@ -71,7 +77,11 @@ class DriverAppLogInterceptor extends Interceptor {
         if (route is MethodWithBody) {
           messages.add("请求 body:" + route.getBody.toString());
         }
-        port2!.send(messages);
+        Map<String, dynamic> messageSend = {
+          'online': CommonChannel.developModeType == 2,
+          'data': messages,
+        };
+        port2!.send(messageSend);
       } else {
         newIsolate.kill();
       }

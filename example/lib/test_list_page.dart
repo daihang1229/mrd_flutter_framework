@@ -13,6 +13,7 @@ import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
 import 'package:mrd_flutter_framworks/base/mrd_base_page_state.dart';
 import 'test_page_state.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/net/driverapp_interceptors.dart';
 
 class TestListPage extends MrdBasePage {
   TestListPage({queryParams}) : super(params: queryParams);
@@ -63,7 +64,8 @@ class _TestListPageState extends MrdBasePageState<TestListPage, TestListPageVM> 
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () async {
-          debugPrint('点击');
+          DriverAppLogInterceptor t = DriverAppLogInterceptor();
+          t.test('哈哈');
         },
         child: Container(
           width: 250.0,

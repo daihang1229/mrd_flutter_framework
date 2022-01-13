@@ -20,8 +20,16 @@ import 'package:mrd_flutter_framworks_example/test_page_state.dart';
 import 'package:mrd_flutter_framworks_example/test_toast_page.dart';
 import 'test_button_page.dart';
 import 'package:provider/provider.dart';
+import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 
-void main() => runApp(MyApp());
+Future<void> main() async {
+  await _initAsync();
+  return runApp(MyApp());
+}
+
+Future _initAsync() async {
+  Logger.init(online: false);
+}
 
 class MyApp extends StatelessWidget {
   @override

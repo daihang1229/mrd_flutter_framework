@@ -97,6 +97,10 @@ class _TestToastPageState extends MrdBasePageState<TestToastPage, TestToastPageV
               ToastUtils.openLoadingToast();
               Future.delayed(const Duration(seconds: 2), () {
                 ToastUtils.cloaseLoading();
+                ToastUtils.openLoadingToast();
+                Future.delayed(const Duration(seconds: 2), () {
+                  ToastUtils.cloaseLoading();
+                });
               });
             },
           ),
