@@ -4,6 +4,8 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/mrd_bottom_button.dart
 /// Description:
 ///
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
@@ -96,14 +98,17 @@ class MrdBottomButton extends StatelessWidget {
       return Container(
         width: MediaQuery.of(context).size.width,
         color: Colours.bg_white,
+        // color: Color.fromRGBO(Random().nextInt(256), Random().nextInt(256), Random().nextInt(256), 1),
         alignment: Alignment.center,
-        height: 60.w + MediaQuery.of(pageContext ?? comNavigatorKey.currentContext!).padding.bottom,
+        height: 64.w + MediaQuery.of(pageContext ?? comNavigatorKey.currentContext!).padding.bottom,
         child: SafeArea(
             child: Container(
+          alignment: Alignment.topCenter,
           margin: EdgeInsets.only(
             left: 15.w,
             right: 15.w,
-            bottom: 8.w,
+            top: 8.w,
+            // bottom: 8.w,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -114,7 +119,7 @@ class MrdBottomButton extends StatelessWidget {
     }
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15.w),
+      margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.w),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: children,

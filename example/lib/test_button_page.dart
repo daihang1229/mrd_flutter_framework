@@ -98,11 +98,11 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
         )),
         Column(
           children: [
-            _oneBottomBtn(),
             _towBottomBtn(),
             _oneImageAndButton(),
             _towImageAndButton(),
             _towImageAndTwoButton(),
+            _oneBottomBtn(),
           ],
         ),
       ],
@@ -110,19 +110,22 @@ class _TestButtonPageState extends MrdBasePageState<TestButtonPage, TestButtonPa
   }
 
   Widget _oneBottomBtn() {
-    return MrdBottomButton(
-      isAbsorbBottom: true,
-      needFollowLargeFont: false,
-      buttonList: [
-        MrdBottomButtonModel(
-          mtaKey: '测试底部',
-          mtaPageName: '测试页面',
-          title: '底部',
-          onTap: () {
-            logI('底部按钮点击');
-          },
-        ),
-      ],
+    return Container(
+      color: Colors.blue,
+      child: MrdBottomButton(
+        isAbsorbBottom: true,
+        needFollowLargeFont: false,
+        buttonList: [
+          MrdBottomButtonModel(
+            mtaKey: '测试底部',
+            mtaPageName: '测试页面',
+            title: '底部',
+            onTap: () {
+              logI('底部按钮点击');
+            },
+          ),
+        ],
+      ),
     );
   }
 
