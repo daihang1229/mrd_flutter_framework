@@ -6,6 +6,7 @@
 ///
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'mrd_button.dart';
 
@@ -96,7 +97,7 @@ class MrdBottomButton extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         color: Colours.bg_white,
         alignment: Alignment.center,
-        height: 60.w + MediaQuery.of(pageContext ?? context).padding.bottom,
+        height: 60.w + MediaQuery.of(pageContext ?? comNavigatorKey.currentContext!).padding.bottom,
         child: SafeArea(
             child: Container(
           margin: EdgeInsets.only(
