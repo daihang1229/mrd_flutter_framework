@@ -85,7 +85,8 @@ mixin CommonChannel {
         }
         CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
       }
-      Logger.init(developModeType: developModeType);
+
+      Logger.init(online: developModeType == 2);
     } on PlatformException catch (e) {
       logE(e.message);
     }

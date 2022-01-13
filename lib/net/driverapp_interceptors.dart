@@ -7,6 +7,7 @@ import 'dart:isolate';
 /// FilePath: /mrd_flutter_framworks/lib/net/driverapp_interceptors.dart
 /// Description: 京驿货车的日志拦截器
 ///
+import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jaguar_resty/jaguar_resty.dart';
@@ -19,9 +20,9 @@ class DriverAppLogInterceptor extends Interceptor {
     rp2.listen((messages) {
       // print("doWork message: $message");
       Map<String, dynamic> messageSend = messages as Map<String, dynamic>;
-      int? developModeType = messageSend['developModeType'];
+      bool online = messageSend['online'];
       List<String> messs = messageSend['data'] as List<String>;
-      Logger.init(developModeType: developModeType);
+      // Logger.init(online: online);
       logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
@@ -44,7 +45,7 @@ class DriverAppLogInterceptor extends Interceptor {
         messages.add("响应 response code:" + response.statusCode.toString());
         messages.add("响应 response body:" + response.body);
         Map<String, dynamic> messageSend = {
-          'developModeType': CommonChannel.developModeType,
+          'online': CommonChannel.developModeType == 2,
           'data': messages,
         };
         port2!.send(messageSend);
@@ -77,7 +78,7 @@ class DriverAppLogInterceptor extends Interceptor {
           messages.add("请求 body:" + route.getBody.toString());
         }
         Map<String, dynamic> messageSend = {
-          'developModeType': CommonChannel.developModeType,
+          'online': CommonChannel.developModeType == 2,
           'data': messages,
         };
         port2!.send(messageSend);

@@ -7,9 +7,10 @@
 part of jd.mrd_flutter_frameworks;
 
 class Logger {
-  static JpatLogger logger = JpatLogger.getLogger('driverapp');
-  static init({required int? developModeType}) {
-    CommonChannel.developModeType == developModeType;
+  static JpatLogger logger = JpatLogger.getLogger(
+    'driverapp',
+  );
+  static init({required bool online}) {
     // print('执行了');
     JpatLogger.initialize(
       //app名称
@@ -21,7 +22,7 @@ class Logger {
       //隐藏 Tag，仅打印日志
       hideTag: false,
       //是否线上环境
-      online: developModeType == 2,
+      online: online,
       //最长字符后换行，默认是1000
       maxLength: 1000,
       //日志的回调
@@ -160,25 +161,21 @@ class LogCallback implements JpatLogCallback {
 
   @override
   void logE(String message, String appTag, String moduleTag, {Map? args}) {
-    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logI(String message, String appTag, String moduleTag, {Map? args}) {
-    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logV(String message, String appTag, String moduleTag, {Map? args}) {
-    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logW(String message, String appTag, String moduleTag, {Map? args}) {
-    WidgetsFlutterBinding.ensureInitialized();
     CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
   }
 }
