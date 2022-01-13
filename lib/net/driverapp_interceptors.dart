@@ -7,23 +7,21 @@ import 'dart:isolate';
 /// FilePath: /mrd_flutter_framworks/lib/net/driverapp_interceptors.dart
 /// Description: 京驿货车的日志拦截器
 ///
-import 'package:jaguar_resty/interceptor/interceptors.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
-import 'package:http/http.dart';
 import 'package:jaguar_resty/jaguar_resty.dart';
-import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {
   static doWork(SendPort port1) {
     ReceivePort rp2 = ReceivePort();
     SendPort port2 = rp2.sendPort;
-    print('网络环境doWork1===${CommonChannel.developModeType}');
     rp2.listen((messages) {
-      print('网络环境doWork2===${CommonChannel.developModeType}');
       // print("doWork message: $message");
-      List<String> messs = messages as List<String>;
+      Map<String, dynamic> messageSend = messages as Map<String, dynamic>;
+      bool online = messageSend['online'];
+      List<String> messs = messageSend['data'] as List<String>;
+      Logger.init(online: online);
       logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
@@ -36,17 +34,20 @@ class DriverAppLogInterceptor extends Interceptor {
     ReceivePort rp = ReceivePort();
     SendPort port1 = rp.sendPort;
     SendPort? port2;
-
     Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
     rp.listen((message) {
-      print('网络环境doWork3===${CommonChannel.developModeType}');
       if (message[0] == 0) {
         port2 = message[1];
+
         List<String> messages = [];
         messages.add("响应 url:" + response.request!.url.path.toString());
         messages.add("响应 response code:" + response.statusCode.toString());
         messages.add("响应 response body:" + response.body);
-        port2!.send(messages);
+        Map<String, dynamic> messageSend = {
+          'online': CommonChannel.developModeType == 2,
+          'data': messages,
+        };
+        port2!.send(messageSend);
       } else {
         newIsolate.kill();
       }
@@ -64,7 +65,6 @@ class DriverAppLogInterceptor extends Interceptor {
 
     Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
     rp.listen((message) {
-      print('网络环境doWork4===${CommonChannel.developModeType}');
       if (message[0] == 0) {
         port2 = message[1];
         List<String> messages = [];
@@ -76,7 +76,11 @@ class DriverAppLogInterceptor extends Interceptor {
         if (route is MethodWithBody) {
           messages.add("请求 body:" + route.getBody.toString());
         }
-        port2!.send(messages);
+        Map<String, dynamic> messageSend = {
+          'online': CommonChannel.developModeType == 2,
+          'data': messages,
+        };
+        port2!.send(messageSend);
       } else {
         newIsolate.kill();
       }

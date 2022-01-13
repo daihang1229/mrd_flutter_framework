@@ -7,21 +7,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class Logger {
-  static JpatLogger logger = JpatLogger.getLogger(
-    'driverapp',
-    appTag: '京驿货车',
-    disableLog: false,
-    //隐藏前后分割线
-    hideFlag: false,
-    //隐藏 Tag，仅打印日志
-    hideTag: false,
-    //是否线上环境
-    online: CommonChannel.developModeType == 2,
-    //最长字符后换行，默认是1000
-    maxLength: 1000,
-    //日志的回调
-    callback: LogCallback(),
-  );
+  static JpatLogger logger = JpatLogger.getLogger('driverapp');
   static init({required bool online}) {
     // print('执行了');
     JpatLogger.initialize(
