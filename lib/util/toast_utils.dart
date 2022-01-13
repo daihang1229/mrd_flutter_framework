@@ -149,7 +149,14 @@ class ToastUtils {
                           textAlign: TextAlign.center,
                         ),
                       )
-                    : const SizedBox.shrink()
+                    : Padding(
+                        padding: cupertino.EdgeInsets.only(top: 4.w),
+                        child: const Text(
+                          '',
+                          style: toastTextStyle,
+                          textAlign: TextAlign.center,
+                        ),
+                      )
               ],
             ),
           );
