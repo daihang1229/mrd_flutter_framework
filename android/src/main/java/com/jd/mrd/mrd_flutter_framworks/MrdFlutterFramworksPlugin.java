@@ -745,6 +745,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         locationListener = new JdLocationListener() {
             @Override
             public void locationSuccess(@NonNull JDLocation jdLocation) {
+                hashMap.clear();
                 //定位成功
                 if (coordinateType == COORDINATE_TYPE_WGS84) {
                     jdLocation.setupGpsType();
@@ -766,6 +767,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             @Override
             public void locationFailed() {
                 //定位失败
+                hashMap.clear();
                 hashMap.put("code", 0);
                 result.success(hashMap);
             }
