@@ -19,9 +19,9 @@ class DriverAppLogInterceptor extends Interceptor {
     rp2.listen((messages) {
       // print("doWork message: $message");
       Map<String, dynamic> messageSend = messages as Map<String, dynamic>;
-      bool online = messageSend['online'];
+      int? developModeType = messageSend['developModeType'];
       List<String> messs = messageSend['data'] as List<String>;
-      Logger.init(online: online);
+      Logger.init(developModeType: developModeType);
       logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
@@ -44,7 +44,7 @@ class DriverAppLogInterceptor extends Interceptor {
         messages.add("响应 response code:" + response.statusCode.toString());
         messages.add("响应 response body:" + response.body);
         Map<String, dynamic> messageSend = {
-          'online': CommonChannel.developModeType == 2,
+          'developModeType': CommonChannel.developModeType,
           'data': messages,
         };
         port2!.send(messageSend);
@@ -77,7 +77,7 @@ class DriverAppLogInterceptor extends Interceptor {
           messages.add("请求 body:" + route.getBody.toString());
         }
         Map<String, dynamic> messageSend = {
-          'online': CommonChannel.developModeType == 2,
+          'developModeType': CommonChannel.developModeType,
           'data': messages,
         };
         port2!.send(messageSend);

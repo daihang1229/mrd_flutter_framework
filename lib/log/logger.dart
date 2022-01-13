@@ -8,7 +8,8 @@ part of jd.mrd_flutter_frameworks;
 
 class Logger {
   static JpatLogger logger = JpatLogger.getLogger('driverapp');
-  static init({required bool online}) {
+  static init({required int? developModeType}) {
+    CommonChannel.developModeType == developModeType;
     // print('执行了');
     JpatLogger.initialize(
       //app名称
@@ -20,7 +21,7 @@ class Logger {
       //隐藏 Tag，仅打印日志
       hideTag: false,
       //是否线上环境
-      online: online,
+      online: developModeType == 2,
       //最长字符后换行，默认是1000
       maxLength: 1000,
       //日志的回调
