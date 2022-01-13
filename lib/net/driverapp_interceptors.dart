@@ -17,7 +17,7 @@ import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {
   static doWork(SendPort port1) {
-    Logger.init(online: false);
+    Logger.init(online: CommonChannel.developModeType == 2);
     ReceivePort rp2 = ReceivePort();
     SendPort port2 = rp2.sendPort;
     rp2.listen((messages) {
