@@ -34,7 +34,7 @@ class MrdBottomButton extends StatelessWidget {
     Key? key,
     this.buttonType = MrdBottomButtonType.oneButton,
     this.needFollowLargeFont = false,
-    this.isAbsorbBottom = false,
+    this.isAbsorbBottom = true,
     this.pageContext,
     required this.buttonList,
   })  : assert(
