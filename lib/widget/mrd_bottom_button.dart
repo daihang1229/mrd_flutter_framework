@@ -4,12 +4,12 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/mrd_bottom_button.dart
 /// Description:
 ///
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+
 import 'mrd_button.dart';
 
 enum MrdBottomButtonType {
@@ -30,6 +30,7 @@ class MrdBottomButton extends StatelessWidget {
   final bool isAbsorbBottom; //是否吸底
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
   final BuildContext? pageContext;
+
   const MrdBottomButton({
     Key? key,
     this.buttonType = MrdBottomButtonType.oneButton,

@@ -34,20 +34,20 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         Map<String, Object> map = (Map<String, Object>) params;
         //用户坐标
         Object value = map.get("userLat");
-        double userLat = value == null ? 0 : Double.parseDouble(value.toString());
+        double userLat = value == null ? 0.0 : Double.parseDouble(value.toString());
         value = map.get("userLng");
-        double userLng = value == null ? 0 : Double.parseDouble(value.toString());
+        double userLng = value == null ? 0.0 : Double.parseDouble(value.toString());
         //网点坐标
         value = map.get("noteLat");
-        double noteLat = value == null ? 0 : Double.parseDouble(value.toString());
+        double noteLat = value == null ? 0.0 : Double.parseDouble(value.toString());
         value = map.get("noteLng");
-        double noteLng = value == null ? 0 : Double.parseDouble(value.toString());
+        double noteLng = value == null ? 0.0 : Double.parseDouble(value.toString());
         //半径
         value = map.get("radius");
-        double radius = value == null ? 0 : Double.parseDouble(value.toString());
+        double radius = value == null ? 0.0 : Double.parseDouble(value.toString());
         //距离
         value = map.get("distance");
-        double distance = value == null ? 0 : Double.parseDouble(value.toString());
+        double distance = value == null ? 0.0 : Double.parseDouble(value.toString());
         distance = distance - radius;
         mapView = new MapView(context);
         TencentMap tencentMap = mapView.getMap();
@@ -124,7 +124,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
     @Override
     public void dispose() {
-        mapView.onStop();
+        mapView.onDestroy();
         activity.getApplication().unregisterActivityLifecycleCallbacks(this);
         activity = null;
     }
