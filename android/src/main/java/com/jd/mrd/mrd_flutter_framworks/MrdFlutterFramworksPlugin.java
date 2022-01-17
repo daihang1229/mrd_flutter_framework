@@ -725,6 +725,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private MRDDialog requestPermissionDialog;
     private MRDDialog grantDialog;
     private JdLocationListener locationListener;
+    private static int count = 0;
 
     //单次定位
     public void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -745,7 +746,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         locationListener = new JdLocationListener() {
             @Override
             public void locationSuccess(@NonNull JDLocation jdLocation) {
-                hashMap.clear();
                 //定位成功
                 if (coordinateType == COORDINATE_TYPE_WGS84) {
                     jdLocation.setupGpsType();
@@ -761,94 +761,89 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     hashMap.put("lng", longitude);
                     hashMap.put("address", jdLocation.getAddress());
                 }
-                result.success(hashMap);
+                if (count > 0) {
+                    result.success(hashMap);
+                }
             }
 
             @Override
             public void locationFailed() {
                 //定位失败
-                hashMap.clear();
                 hashMap.put("code", 0);
-                result.success(hashMap);
+                if (count > 0) {
+                    result.success(hashMap);
+                }
             }
         };
-        if (openDialog) {
-            if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
-                //单次定位
-                if (coordinateType == COORDINATE_TYPE_ADDRESS) {
-                    com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
-                } else {
-                    com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
-                }
-                return;
-            }
-            //如果dialog还在显示，就不再重复显示
-            if (requestPermissionDialog != null && requestPermissionDialog.isShowing()) {
-                return;
-            }
-            requestPermissionDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
-                    mActivity,
-                    "",
-                    "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
-                    "",
-                    "我知道了");
-            requestPermissionDialog.setOnRightButtonClickListener(v -> {
-                requestPermissionDialog.dismiss();
-                AndPermission.with(mActivity)
-                        .runtime()
-                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
-                        .onGranted(p1 -> {
-                            //单次定位
-                            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
-                                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
-                            } else {
-                                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+        if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+            startLocation(coordinateType);
+            return;
+        }
+        if (!openDialog) {
+            return;
+        }
+        //如果dialog还在显示，就不再重复显示
+        if (requestPermissionDialog != null && requestPermissionDialog.isShowing()) {
+            return;
+        }
+        requestPermissionDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                mActivity,
+                "",
+                "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
+                "",
+                "我知道了");
+        requestPermissionDialog.setOnRightButtonClickListener(v -> {
+            requestPermissionDialog.dismiss();
+            AndPermission.with(mActivity)
+                    .runtime()
+                    .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
+                    .onGranted(p1 -> startLocation(coordinateType))
+                    .onDenied(p1 -> {
+                        // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
+                        if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+                            // 打开权限设置页
+                            //如果dialog还在显示，就不再重复显示
+                            if (grantDialog != null && grantDialog.isShowing()) {
+                                return;
                             }
-                        })
-                        .onDenied(p1 -> {
-                            // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
-                            if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
-                                // 打开权限设置页
-                                //如果dialog还在显示，就不再重复显示
-                                if (grantDialog != null && grantDialog.isShowing()) {
-                                    return;
+                            grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                    mActivity,
+                                    "",
+                                    "请前往设置页面打开定位，不然会对执行任务有影响哦~",
+                                    "",
+                                    "我知道了");
+                            grantDialog.setOnRightButtonClickListener(v1 -> {
+                                grantDialog.dismiss();
+                                try {
+                                    Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                                    mActivity.startActivity(intent);
+                                } catch (Exception e) {
+                                    JDLToastUtils.show("打开系统界面失败");
                                 }
-                                grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
-                                        mActivity,
-                                        "",
-                                        "请前往设置页面打开定位，不然会对执行任务有影响哦~",
-                                        "",
-                                        "我知道了");
-                                grantDialog.setOnRightButtonClickListener(v1 -> {
-                                    grantDialog.dismiss();
-                                    try {
-                                        Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
-                                        mActivity.startActivity(intent);
-                                    } catch (Exception e) {
-                                        JDLToastUtils.show("打开系统界面失败");
-                                    }
-                                });
-                                //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
-                                if (!mActivity.isFinishing()) {
-                                    grantDialog.show();
-                                }
+                            });
+                            //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+                            if (!mActivity.isFinishing()) {
+                                grantDialog.show();
                             }
-                            hashMap.put("code", 0);
-                            result.success(hashMap);
-                        })
-                        .start();
-            });
-            //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
-            if (!mActivity.isFinishing()) {
-                requestPermissionDialog.show();
-            }
+                        }
+                        hashMap.put("code", 0);
+                        result.success(hashMap);
+                    })
+                    .start();
+        });
+        //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
+        if (!mActivity.isFinishing()) {
+            requestPermissionDialog.show();
+        }
+    }
+
+    private void startLocation(int coordinateType) {
+        count = count + 1;
+        //单次定位
+        if (coordinateType == COORDINATE_TYPE_ADDRESS) {
+            com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
         } else {
-            //单次定位
-            if (coordinateType == COORDINATE_TYPE_ADDRESS) {
-                com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
-            } else {
-                com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
-            }
+            com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
         }
     }
 
