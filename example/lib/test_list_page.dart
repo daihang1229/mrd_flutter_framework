@@ -65,7 +65,7 @@ class _TestListPageState extends MrdBasePageState<TestListPage, TestListPageVM> 
         behavior: HitTestBehavior.opaque,
         onTap: () async {
           DriverAppLogInterceptor t = DriverAppLogInterceptor();
-          t.test('哈哈');
+          // t.test('哈哈');
         },
         child: Container(
           width: 250.0,
