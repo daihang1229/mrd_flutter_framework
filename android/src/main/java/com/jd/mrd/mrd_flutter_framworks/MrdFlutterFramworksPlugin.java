@@ -762,6 +762,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     hashMap.put("address", jdLocation.getAddress());
                 }
                 if (count > 0) {
+                    count = count - 1;
                     result.success(hashMap);
                 }
             }
@@ -771,6 +772,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 //定位失败
                 hashMap.put("code", 0);
                 if (count > 0) {
+                    count = count - 1;
                     result.success(hashMap);
                 }
             }
