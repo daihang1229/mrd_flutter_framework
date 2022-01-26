@@ -144,7 +144,10 @@ class MrdButton extends StatelessWidget {
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           if (mtaKey.isNotEmpty) {
-                            CommonChannel.track(mtaPageName, pageName: mtaKey);
+                            CommonChannel.track(
+                              mtaKey,
+                              pageName: mtaPageName,
+                            );
                           }
                           onTap();
                         },
@@ -257,7 +260,10 @@ class MrdButton extends StatelessWidget {
       width: width,
       onTap: () {
         if (mtaPageName.isNotEmpty) {
-          CommonChannel.track(mtaPageName, pageName: mtaKey.isEmpty ? title : mtaKey);
+          CommonChannel.track(
+            mtaKey.isEmpty ? title : mtaKey,
+            pageName: mtaPageName,
+          );
         }
         onTap();
       },
