@@ -3,10 +3,8 @@ part of jd.mrd_flutter_frameworks;
 mixin CommonChannel {
 //  static const COMMON_CHANNEL = MethodChannel("com.delivery/common_param");
   static const int DEVELOP_MODE_TEST_TYPE = 0;
-  static const MethodChannel COMMON_CHANNEL =
-      const MethodChannel('mrd_flutter_framworks');
-  static const MethodChannel OLD_COMMON_CHANNEL =
-  const MethodChannel('com.delivery/common_param');
+  static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
+  static const MethodChannel OLD_COMMON_CHANNEL = const MethodChannel('com.delivery/common_param');
 
 // static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String pin;
@@ -25,10 +23,8 @@ mixin CommonChannel {
     try {
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
-        developModeType =
-            await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance
-            .putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
+        developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
+        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
       pin = CacheUtil.instance.getPin();
       if (pin == null || pin.isEmpty) {
@@ -70,7 +66,7 @@ mixin CommonChannel {
         CacheUtil.instance.putCarrierCode(carrierCode);
       }
       carrierName = CacheUtil.instance.getCarrierName();
-      if(carrierName == null || carrierName.isEmpty){
+      if (carrierName == null || carrierName.isEmpty) {
         carrierName = await COMMON_CHANNEL.invokeMethod("getCarrierName");
         CacheUtil.instance.putCarrierName(carrierName);
       }
@@ -81,11 +77,10 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
       accountName = CacheUtil.instance.getAccountName();
-      if(accountName?.isNotEmpty != true){
+      if (accountName?.isNotEmpty != true) {
         accountName = await COMMON_CHANNEL.invokeMethod("getAccountName");
         CacheUtil.instance.putAccountName(accountName);
       }
-
 
       JpatLogger.initialize(
         //app名称
@@ -103,7 +98,6 @@ mixin CommonChannel {
         //日志的回调
         // callback: LogCallback(),
       );
-
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -111,20 +105,9 @@ mixin CommonChannel {
 
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
-  static openWebViewActivity(String url,
-      {String title = "",
-      bool isNeedLogin = false,
-      bool isShowDisclaimer = false,
-      String pageId = ""}) async {
-    Map<String, dynamic> args = {
-      'url': url,
-      'title': title,
-      "isNeedLogin": isNeedLogin,
-      "isShowDisclaimer": isShowDisclaimer,
-      "pageId": pageId
-    };
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
-        args: args);
+  static openWebViewActivity(String url, {String title = "", bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+    Map<String, dynamic> args = {'url': url, 'title': title, "isNeedLogin": isNeedLogin, "isShowDisclaimer": isShowDisclaimer, "pageId": pageId};
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   static openFeedback() async {
@@ -171,8 +154,7 @@ mixin CommonChannel {
     try {
       Map<String, dynamic> args = {};
       args["page_name"] = pageName;
-      dynamic result = await COMMON_CHANNEL.invokeMethod(
-          startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
+      dynamic result = await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -200,8 +182,7 @@ mixin CommonChannel {
   static Future logout({bool promptLoginStateInvalid = false}) async {
     bool result = false;
     try {
-      result = await COMMON_CHANNEL.invokeMethod(
-          "logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+      result = await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -210,8 +191,7 @@ mixin CommonChannel {
 
   static putCommonLineJson(String json) async {
     try {
-      dynamic result = await COMMON_CHANNEL
-          .invokeMethod("putCommonLineJson", <String, String>{"json": json});
+      dynamic result = await COMMON_CHANNEL.invokeMethod("putCommonLineJson", <String, String>{"json": json});
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -239,8 +219,7 @@ mixin CommonChannel {
 
   static changeUserRole(int roleCode) async {
     try {
-      dynamic result = await COMMON_CHANNEL
-          .invokeMethod("changeUserRole", <String, int>{"roleCode": roleCode});
+      dynamic result = await COMMON_CHANNEL.invokeMethod("changeUserRole", <String, int>{"roleCode": roleCode});
     } on PlatformException catch (e) {
       print(e.message);
     }
@@ -258,9 +237,7 @@ mixin CommonChannel {
 
     if (value is String) {
       String stringValue = value as String;
-      value = (stringValue == null || stringValue.length == 0)
-          ? defaultValue
-          : stringValue as T;
+      value = (stringValue == null || stringValue.length == 0) ? defaultValue : stringValue as T;
     } else {
       value ??= defaultValue;
     }
@@ -279,6 +256,20 @@ mixin CommonChannel {
   static toExceptionRegister() async {
     try {
       OLD_COMMON_CHANNEL.invokeMethod("toExceptionRegister");
+    } on PlatformException {}
+  }
+
+  static Future<String> getUserSiteCode() async {
+    String barcode = "";
+    try {
+      barcode = await COMMON_CHANNEL.invokeMethod("getUserSiteCode");
+    } on PlatformException {}
+    return barcode;
+  }
+
+  static sendBossPackaging(String json) async {
+    try {
+      COMMON_CHANNEL.invokeMethod("sendBossPackaging", <String, String>{"result": json});
     } on PlatformException {}
   }
 
