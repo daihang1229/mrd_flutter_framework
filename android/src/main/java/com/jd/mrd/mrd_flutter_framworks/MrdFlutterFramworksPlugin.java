@@ -302,6 +302,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(CommonBase.getAccountName() == null ? "" : CommonBase.getAccountName());
                     }
                     break;
+                case "getUserSiteCode":
+                    if (isTest) {
+                        result.success("2918");
+                    } else {
+                        result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
+                    }
+                    break;
+                case "sendBossPackaging":
+
+                    break;
                 default:
                     result.notImplemented();
                     break;
@@ -582,7 +592,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
-
 
 
     private void openFeedbackPage(Result result) {
