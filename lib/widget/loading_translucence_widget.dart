@@ -20,9 +20,7 @@ class LoadingTranslucenceWidget extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(20.0.w),
             color: Colours.bg_33000000,
-            child: const Center(
-              child: mrdLightLoading,
-            ),
+            child: const Center(child: mrdDarkLoading),
           ),
         ],
       ),
