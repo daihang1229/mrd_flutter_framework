@@ -171,15 +171,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             String tag = call.argument("tag");
             String msg = call.argument("msg");
             switch (methodName) {
-                case "logXUploadTodayLog":
-                    LogX.uploadLogManually();
-                    result.success(true);
-                    return;
-                case "logXUploadLogManually":
-                    String date = call.argument("date");
-                    LogX.uploadLogManually(date);
-                    result.success(true);
-                    return;
                 case "logXVerbose":
                     LogUtils.vWithTag(tag, msg);
                     result.success(true);

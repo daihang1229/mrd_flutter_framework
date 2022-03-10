@@ -29,18 +29,6 @@ class Logger {
       callback: LogCallback(),
     );
   }
-
-  static void uploadTodayLog() {
-    if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL.invokeMethod('logXUploadTodayLog');
-    }
-  }
-
-  static void uploadLogManually(String date) {
-    if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL.invokeMethod('uploadLogManually', <String, String>{"date": date});
-    }
-  }
 }
 
 void logI(
