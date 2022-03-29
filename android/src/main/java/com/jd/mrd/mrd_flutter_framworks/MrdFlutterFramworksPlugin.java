@@ -33,7 +33,7 @@ import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
-import com.jd.mrd.jdhelp.base.util.LoginUtils;
+import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
