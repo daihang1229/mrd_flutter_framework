@@ -43,6 +43,12 @@ class Colours {
   static const Color bgOrange2 = Color(0xffffa533);
   static const Color bgOrange3 = Color(0xfffef1e7);
 
+  /// Pink1
+  /// Pink渐变色:  Pink1---Pink2
+  /// Pink2
+  static const Color bgPink1 = Color(0xffffdec3);
+  static const Color bgPink2 = Color(0xfff3f3f3);
+
   /// Black1/Black2：常用于标题/大标题;back-2替换
   /// Black3：常用于段落、表单标题、列表内容等
   /// Black4：常用于次要信息、辅助文案
@@ -111,7 +117,7 @@ class Colours {
   static const Color bg_33ff483d = Color(0x33FF483D);
   static const Color bg_ffF5D7D3 = Color(0xFFF5D7D3);
   static const Color bg_fff05741 = Color(0XFFF05741);
-  static const Color bg_ffe9e9e9 =bgBlack6;
+  static const Color bg_ffe9e9e9 = bgBlack6;
   static const Color bg_ff3c6ef0 = Color(0XFF3C6EF0);
   static const Color bg_fff9f7f7 = Color(0XFFF9F7F7);
   static const Color bg_FFE8E6E6 = Color(0xFFE8E6E6);
