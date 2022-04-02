@@ -26,6 +26,7 @@ class FontSize {
   static double font_sp21 = 21.sp;
   static double font_sp22 = 22.sp;
   static double font_sp23 = 23.sp;
+  static double font_sp24 = 24.sp;
   static double font_sp26 = 26.sp;
   static double font_sp32 = 32.sp;
   static double font_sp36 = 36.sp;
@@ -48,6 +49,7 @@ class FontSize {
   static double font_ssp21 = 21.sp;
   static double font_ssp22 = 22.sp;
   static double font_ssp23 = 23.sp;
+  static double font_ssp24 = 24.sp;
   static double font_ssp32 = 32.sp;
   static double font_ssp36 = 36.sp;
   static double font_ssp40 = 40.sp;
