@@ -147,7 +147,7 @@ dependencies:
   # 轮播效果 https://pub.flutter-io.cn/packages/carousel_slider
   carousel_slider: 4.0.0
   # 权限相关 https://pub.flutter-io.cn/packages/permission_handler
-  permission_handler: 8.1.6
+  permission_handler: 9.2.0
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
