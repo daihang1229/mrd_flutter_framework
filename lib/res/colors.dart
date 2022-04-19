@@ -41,7 +41,7 @@ class Colours {
   /// Orange2：常用于提示信息背景色
   static const Color bgOrange1 = Color(0xfffa7b14);
   static const Color bgOrange2 = Color(0xffffa533);
-  static const Color bgOrange3 = Color(0xfffef1e7);
+  static const Color bgOrange3 = Color(0xfffff5ed);
 
   /// Pink1
   /// Pink渐变色:  Pink1---Pink2
@@ -122,6 +122,7 @@ class Colours {
   static const Color bg_fff9f7f7 = Color(0XFFF9F7F7);
   static const Color bg_FFE8E6E6 = Color(0xFFE8E6E6);
   static const Color bg_ccccccff = Color(0xCCCCCCFF);
+  static const Color bg_fffff5ed = Color(0xFFFFF5ED);
 
   ///背景颜色end
 

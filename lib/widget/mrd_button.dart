@@ -41,6 +41,8 @@ class MrdButton extends StatelessWidget {
   final Color? rightGradientColor; //渐变背景色
   final double? textSize; //如果大中小不满足，可以自定义大小
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
+  final int maxTitleLength; //title类型最大长度，超过这个长度，按钮为104.w
+
   /// 阴影颜色 不传不显示
   final Color? shadowColor;
 
@@ -70,6 +72,7 @@ class MrdButton extends StatelessWidget {
     this.blurRadius = 4.0,
     this.offsetX = 1.0,
     this.offsetY = 1.0,
+    this.maxTitleLength = 4,
     this.width,
   })  : assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
@@ -106,6 +109,7 @@ class MrdButton extends StatelessWidget {
     this.blurRadius = 4.0,
     this.offsetX = 1.0,
     this.offsetY = 1.0,
+    this.maxTitleLength = 4,
   })  : needFollowLargeFont = true,
         assert(
           (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
@@ -217,25 +221,25 @@ class MrdButton extends StatelessWidget {
       case MrdButtonSizeType.sizeBig:
         height = 48.w;
         textSize = FontSize.font_sp18;
-        width = this.width ?? (title.length > 4 ? null : 104.w);
+        width = this.width ?? (title.length > maxTitleLength ? null : 104.w);
         borderRadius = 4.w;
         break;
       case MrdButtonSizeType.sizeMid:
         height = 40.w;
         textSize = FontSize.font_sp16;
-        width = this.width ?? (title.length > 4 ? null : 96.w);
+        width = this.width ?? (title.length > maxTitleLength ? null : 96.w);
         borderRadius = 4.w;
         break;
       case MrdButtonSizeType.sizeSmall:
         height = 32.w;
         textSize = FontSize.font_sp15;
-        width = this.width ?? (title.length > 4 ? null : 92.w);
+        width = this.width ?? (title.length > maxTitleLength ? null : 92.w);
         borderRadius = 4.w;
         break;
       case MrdButtonSizeType.othter:
         height = 32.w;
         textSize = this.textSize!;
-        width = this.width ?? (title.length > 4 ? null : 92.w);
+        width = this.width ?? (title.length > maxTitleLength ? null : 92.w);
         borderRadius = 4.w;
         break;
       default:
