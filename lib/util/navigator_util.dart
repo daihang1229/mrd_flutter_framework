@@ -44,7 +44,7 @@ class NavigatorUtil {
     if (context == null) return;
 
     if (context is StatefulElement) {
-      bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? false;
+      bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? true;
       if (canPop == false) return;
     }
     var navigatorState = Navigator.of(context);
