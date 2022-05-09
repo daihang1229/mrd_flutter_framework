@@ -20,11 +20,13 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
   @override
   void initState() {
     super.initState();
+    NavigatorUtil.navigatorMap[widget.toString()] = true;
     CommonChannel.trackBeginPage(runtimeType.toString());
   }
 
   @override
   void dispose() {
+    NavigatorUtil.navigatorMap[widget.toString()] = false;
     CommonChannel.trackEndPage(runtimeType.toString());
     super.dispose();
   }
@@ -38,7 +40,8 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
       bgColor: Colors.white,
       hasBackStr: false,
       onBack: () {
-        JpatNavigatorUtil.pop(context);
+        NavigatorUtil.pop(context);
+        // JpatNavigatorUtil.pop(context);
       },
     );
   }
