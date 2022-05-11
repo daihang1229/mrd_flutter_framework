@@ -8,6 +8,8 @@ part of jd.mrd_flutter_frameworks;
 
 ///https://juejin.im/post/5be2d6546fb9a049be5cf6d5
 class NavigatorUtil {
+  static Map<String, bool> navigatorMap = {};
+
   ///push新的page入栈
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
     return Navigator.push(context ?? comNavigatorKey.currentContext!,
@@ -40,8 +42,13 @@ class NavigatorUtil {
 //pop
   static pop(BuildContext? context, {Object? obj}) async {
     if (context == null) return;
+
+    if (context is StatefulElement) {
+      bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? true;
+      if (canPop == false) return;
+    }
     var navigatorState = Navigator.of(context);
-    logI("pop  ${navigatorState.canPop()}", needCallInfo: false);
+    logI("  pop  ${navigatorState.canPop()}  context:${context.widget}", needCallInfo: false);
     if (navigatorState.canPop()) {
       navigatorState.pop(obj);
     } else {
