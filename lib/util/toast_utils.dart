@@ -35,14 +35,14 @@ class ToastUtils {
     String? content, {
     VoidCallback? onClose, //toast消失时候的回调
     AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
-    Duration? duration = const Duration(seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+    Duration? duration, //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
   }) {
     if (content == null || content.isEmpty) {
       return;
     }
     logI(content, needCallInfo: false);
     //提示语超过10字，使用弹框
-    if (content.length > 10) {
+    if (content.length > 15) {
       JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content, showLeftBtn: false, btn2String: "好的", btn2Event: () {
         NavigatorUtil.pop(comNavigatorKey.currentContext!);
       });
@@ -53,7 +53,7 @@ class ToastUtils {
         contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
         textStyle: toastTextStyle,
         align: align,
-        duration: duration,
+        duration: duration ?? (content.length > 10 ? const Duration(seconds: 5) : const Duration(seconds: 3)),
         borderRadius: toastBorderRadius,
       ); //popup a text toast;
     }
