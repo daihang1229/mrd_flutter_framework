@@ -37,19 +37,26 @@ class ToastUtils {
     AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
     Duration? duration = const Duration(seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
   }) {
-    if (content == null) {
+    if (content == null || content.isEmpty) {
       return;
     }
     logI(content, needCallInfo: false);
-    BotToast.showText(
-      text: content,
-      onClose: onClose,
-      contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
-      textStyle: toastTextStyle,
-      align: align,
-      duration: duration,
-      borderRadius: toastBorderRadius,
-    ); //popup a text toast;
+    //提示语超过10字，使用弹框
+    if (content.length > 10) {
+      JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content, showLeftBtn: false, btn2String: "好的", btn2Event: () {
+        NavigatorUtil.pop(comNavigatorKey.currentContext!);
+      });
+    } else {
+      BotToast.showText(
+        text: content,
+        onClose: onClose,
+        contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
+        textStyle: toastTextStyle,
+        align: align,
+        duration: duration,
+        borderRadius: toastBorderRadius,
+      ); //popup a text toast;
+    }
   }
 
 ////打开带有icon的轻提示
@@ -108,6 +115,7 @@ class ToastUtils {
   }
 
   static CancelFunc? cancelFunc;
+
   ////打开loadding
   static openLoadingToast({
     String? content,
