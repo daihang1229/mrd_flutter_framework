@@ -52,7 +52,7 @@ dependencies:
   # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
   stone_flutter_code_scanner:
     git:
-      url: git@git.jd.com:wangzhiming26/stone_flutter_code_scanner.git
+      url: git@coding.jd.com:flutter_component/stone_flutter_code_scanner.git
       ref: jingguanjia_v2
 
   # #申请权限 https://github.com/Baseflow/flutter-permission-handler
