@@ -14,8 +14,8 @@ enum WXScene {
   WXSceneState, // 4,   /**< 状态  */
 }
 mixin CommonChannel {
-  static const MethodChannel COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
-  static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
+  static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
   static String? pin;
   static String? truthPin;
   static String? a2;
@@ -31,7 +31,7 @@ mixin CommonChannel {
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
         developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
+        CacheUtil.instance.putCache(CacheUtil.developModeType, developModeType);
       }
       pin = CacheUtil.instance.getPin();
       if (pin.getNotNull.isEmpty) {
@@ -42,37 +42,37 @@ mixin CommonChannel {
         // } else {
         pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
         // }
-        CacheUtil.instance.putCache(CacheUtil.PIN_KEY, pin);
+        CacheUtil.instance.putCache(CacheUtil.pinKey, pin);
       }
 
       a2 = CacheUtil.instance.getA2();
       if (a2.getNotNull.isEmpty) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
-        CacheUtil.instance.putCache(CacheUtil.A2_KEY, a2);
+        CacheUtil.instance.putCache(CacheUtil.a2Key, a2);
       }
 
       account = CacheUtil.instance.getAccount();
       if (account.getNotNull.isEmpty) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
-        CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
+        CacheUtil.instance.putCache(CacheUtil.accountKey, account);
       }
 
       truthPin = CacheUtil.instance.getTruthPin();
       if (truthPin.getNotNull.isEmpty) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY, truthPin);
+        CacheUtil.instance.putCache(CacheUtil.truthPinKey, truthPin);
       }
 
       personinfo = CacheUtil.instance.getPersoninfo();
       if (personinfo.getNotNull.isEmpty) {
         personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
-        CacheUtil.instance.putCache(CacheUtil.PERSONINFO, personinfo);
+        CacheUtil.instance.putCache(CacheUtil.personInfo, personinfo);
       }
 
       filesPath = CacheUtil.instance.getFilesPath();
       if (filesPath == null || filesPath.getNotNull.isEmpty) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
-        CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
+        CacheUtil.instance.putCache(CacheUtil.filesPath, filesPath);
       }
 
       clientVersion = CacheUtil.instance.getVersionName();
@@ -83,10 +83,14 @@ mixin CommonChannel {
           PackageInfo pi = await PackageInfo.fromPlatform();
           clientVersion = pi.version;
         }
-        CacheUtil.instance.putCache(CacheUtil.VERSION_NAME, clientVersion);
+        CacheUtil.instance.putCache(CacheUtil.versionName, clientVersion);
       }
 
-      Logger.init(online: developModeType == 2);
+      bool _isDebug = false;
+      assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+
+      //线上环境且不为debug模式，不打日志
+      Logger.init(online: developModeType == 2 && !_isDebug);
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -130,9 +134,7 @@ mixin CommonChannel {
 
   static router(String action, {Map<String, dynamic>? args}) async {
     try {
-      if (args == null) {
-        args = {};
-      }
+      args ??= {};
       args["router_action"] = action;
       logI('打开原生页面router：$args', isCallSuper: true);
       await COMMON_CHANNEL.invokeMethod("router", args);
@@ -147,11 +149,9 @@ mixin CommonChannel {
     Map<String, dynamic>? args,
   }) async {
     try {
-      if (args == null) {
-        args = {};
-      }
+      args ??= {};
       args["track_event_key"] = trackEventKey;
-      args["page_name"] = pageName == null ? "individual_driver" : pageName;
+      args["page_name"] = pageName ?? "individual_driver";
       await COMMON_CHANNEL.invokeMethod("track", args);
     } on PlatformException catch (e) {
       logE(e.message);
@@ -164,11 +164,9 @@ mixin CommonChannel {
     Map<String, String>? args,
   }) async {
     try {
-      if (args == null) {
-        args = {};
-      }
+      args ??= {};
       args["track_event_key"] = trackEventKey;
-      args["page_name"] = pageName == null ? "individual_driver" : pageName;
+      args["page_name"] = pageName ?? "individual_driver";
       await COMMON_CHANNEL.invokeMethod("trackCustom", args);
     } on PlatformException catch (e) {
       logE(e.message);
