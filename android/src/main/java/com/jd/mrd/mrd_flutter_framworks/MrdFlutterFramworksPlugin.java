@@ -42,7 +42,6 @@ import com.jd.sentry.Sentry;
 import com.jingdong.lib.operation.JdOMSdk;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
-import com.jingdong.sdk.talos.LogX;
 import com.jingdong.sdk.uuid.UUID;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
@@ -755,6 +754,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (count > 0) {
                     count = count - 1;
                     result.success(hashMap);
+                    LogUtils.eWithTag("定位所花时间================", (System.currentTimeMillis() - locationTimeStart) + "");
                 }
             }
 
@@ -830,8 +830,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    long locationTimeStart;
+
     private void startLocation(int coordinateType) {
         count = count + 1;
+        locationTimeStart = System.currentTimeMillis();
         //单次定位
         if (coordinateType == COORDINATE_TYPE_ADDRESS) {
             com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
