@@ -273,6 +273,20 @@ mixin CommonChannel {
     } on PlatformException {}
   }
 
+  static Future<String> getOrgList() async {
+    String barcode = "";
+    try {
+      barcode = await COMMON_CHANNEL.invokeMethod("getOrgList");
+    } on PlatformException {}
+    return barcode;
+  }
+
+  static sendVehicleCaseInfo(String json) async {
+    try {
+      COMMON_CHANNEL.invokeMethod("sendVehicleCaseInfo", <String, String>{"result": json});
+    } on PlatformException {}
+  }
+
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
 //   return COMMON_EVENT
