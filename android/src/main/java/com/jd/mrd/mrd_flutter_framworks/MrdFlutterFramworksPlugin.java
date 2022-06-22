@@ -306,7 +306,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) {
                         result.success("2918");
                     } else {
-                        result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
+      //                  result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
                     }
                     break;
                 case "sendBossPackaging":
@@ -648,3 +648,4 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 //        result.success(map);
     }
 }
+
