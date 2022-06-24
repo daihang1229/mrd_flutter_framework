@@ -287,6 +287,12 @@ mixin CommonChannel {
     } on PlatformException {}
   }
 
+  static callPhone(String phoneNo) async {
+    try {
+      COMMON_CHANNEL.invokeMethod("callPhone", <String, String>{"result": phoneNo});
+    } on PlatformException {}
+  }
+
 // static StreamSubscription listenEvent(void onData(EventSinkBean event),
 //     {Function onError, void onDone(), bool cancelOnError}) {
 //   return COMMON_EVENT
