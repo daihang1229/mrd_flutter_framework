@@ -7,6 +7,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.jd.mrd.mrd_flutter_framworks.R;
 import com.jd.mrd.mrd_flutter_framworks.bean.GisAreaCoordsDto;
 import com.tencent.tencentmap.mapsdk.maps.CameraUpdateFactory;
@@ -58,12 +60,9 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //是否在围栏内  1 是 2 否
         value = map.get("inAreaFlag");
         double inAreaFlag = value == null ? 0.0 : Double.parseDouble(value.toString());
-        //多边形顶点坐标集
-        List<GisAreaCoordsDto> gisAreaCoordsDtoList = (List<GisAreaCoordsDto>) map.get("gisAreaCoordsDtoList");
         //围栏形状 1-圆形，2-多边形
         value = map.get("areaShape");
         double areaShape = value == null ? 0.0 : Double.parseDouble(value.toString());
-
         if (areaShape == 1) {
             distance = distance - radius;
         }
@@ -92,6 +91,15 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
         //画围栏
         if (areaShape == 2) {
+            //多边形顶点坐标集
+            value = map.get("gisAreaCoordsDtoList");
+            if (value == null) {
+                return;
+            }
+            //json转换为list
+            Gson gson = new Gson();
+            List<GisAreaCoordsDto> gisAreaCoordsDtoList = gson.fromJson(value.toString(), new TypeToken<List<GisAreaCoordsDto>>() {
+            }.getType());
             //多边形围栏
             if (gisAreaCoordsDtoList == null) return;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
