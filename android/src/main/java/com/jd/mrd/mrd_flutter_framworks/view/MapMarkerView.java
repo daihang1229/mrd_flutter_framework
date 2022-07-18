@@ -3,10 +3,12 @@ package com.jd.mrd.mrd_flutter_framworks.view;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
 import com.jd.mrd.mrd_flutter_framworks.R;
+import com.jd.mrd.mrd_flutter_framworks.bean.GisAreaCoordsDto;
 import com.tencent.tencentmap.mapsdk.maps.CameraUpdateFactory;
 import com.tencent.tencentmap.mapsdk.maps.MapView;
 import com.tencent.tencentmap.mapsdk.maps.TencentMap;
@@ -17,8 +19,13 @@ import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLngBounds;
 import com.tencent.tencentmap.mapsdk.maps.model.Marker;
 import com.tencent.tencentmap.mapsdk.maps.model.MarkerOptions;
+import com.tencent.tencentmap.mapsdk.maps.model.Polygon;
+import com.tencent.tencentmap.mapsdk.maps.model.PolygonOptions;
 
 import java.text.NumberFormat;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.platform.PlatformView;
@@ -48,7 +55,18 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //距离
         value = map.get("distance");
         double distance = value == null ? 0.0 : Double.parseDouble(value.toString());
-        distance = distance - radius;
+        //是否在围栏内  1 是 2 否
+        value = map.get("inAreaFlag");
+        double inAreaFlag = value == null ? 0.0 : Double.parseDouble(value.toString());
+        //多边形顶点坐标集
+        List<GisAreaCoordsDto> gisAreaCoordsDtoList = (List<GisAreaCoordsDto>) map.get("gisAreaCoordsDtoList");
+        //围栏形状 1-圆形，2-多边形
+        value = map.get("areaShape");
+        double areaShape = value == null ? 0.0 : Double.parseDouble(value.toString());
+
+        if (areaShape == 1) {
+            distance = distance - radius;
+        }
         mapView = new MapView(context);
         TencentMap tencentMap = mapView.getMap();
         //设置当前位置可见
@@ -73,27 +91,51 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         userMarker.showInfoWindow();
 
         //画围栏
-        LatLng notePosition = new LatLng(noteLat, noteLng);
-        CircleOptions circleOptions = new CircleOptions();
-        // 圆心
-        circleOptions.center(notePosition);
-        // 半径
-        circleOptions.radius(radius);
-        // 圆的填充色
-        circleOptions.fillColor(distance > 0 ? 0x1AFF483D : 0x1A448EE3);
-        // 描边的颜色
-        circleOptions.strokeColor(distance > 0 ? 0xFFFF483D : 0xFF448EE3);
-        // 描边宽度
-        circleOptions.strokeWidth(1);
-        // 可点击性
-        circleOptions.clickable(false);
-        tencentMap.addCircle(circleOptions);
+        if (areaShape == 2) {
+            //多边形围栏
+            if (gisAreaCoordsDtoList == null) return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                Collections.sort(gisAreaCoordsDtoList, Comparator.comparingInt(o -> o.seq));
+            } else {
+                Collections.sort(gisAreaCoordsDtoList, (o1, o2) -> o1.seq - o2.seq);
+            }
 
-        //围栏中心点
-        Marker noteMarker = tencentMap.addMarker(new MarkerOptions(notePosition));
-        noteMarker.setInfoWindowEnable(false);
-        //隐藏信息窗口
-        noteMarker.hideInfoWindow();
+            PolygonOptions polygonOptions = new PolygonOptions();
+            for (int i = 0; i < gisAreaCoordsDtoList.size(); i++) {
+                //连接封闭图形的点
+                polygonOptions.add(new LatLng(gisAreaCoordsDtoList.get(i).lat, gisAreaCoordsDtoList.get(i).lng));
+            }
+            //添加多边形
+            Polygon polygon = tencentMap.addPolygon(polygonOptions);
+            //填充颜色
+            polygon.setFillColor(0x1AFF483D);
+            //边线颜色
+            polygon.setStrokeColor(0xFFFF483D);
+            //边线宽度
+            polygon.setStrokeWidth(1);
+        } else {
+            //圆形围栏
+            LatLng notePosition = new LatLng(noteLat, noteLng);
+            CircleOptions circleOptions = new CircleOptions();
+            // 圆心
+            circleOptions.center(notePosition);
+            // 半径
+            circleOptions.radius(radius);
+            // 圆的填充色
+            circleOptions.fillColor(distance > 0 ? 0x1AFF483D : 0x1A448EE3);
+            // 描边的颜色
+            circleOptions.strokeColor(distance > 0 ? 0xFFFF483D : 0xFF448EE3);
+            // 描边宽度
+            circleOptions.strokeWidth(1);
+            // 可点击性
+            circleOptions.clickable(false);
+            tencentMap.addCircle(circleOptions);
+            //围栏中心点
+            Marker noteMarker = tencentMap.addMarker(new MarkerOptions(notePosition));
+            noteMarker.setInfoWindowEnable(false);
+            //隐藏信息窗口
+            noteMarker.hideInfoWindow();
+        }
 
         // 将地图视野移动到用户所在区域
         double latS = Math.min(userLat, noteLat);
