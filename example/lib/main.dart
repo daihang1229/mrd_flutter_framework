@@ -89,7 +89,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     ///初始化字体颜色适配 按照设计稿 375配置
-    FLUTTER_SCREENUTIL.ScreenUtil.init(context, designSize: Size.fromWidth(375));
+    // FLUTTER_SCREENUTIL.ScreenUtil.init(context, designSize: Size.fromWidth(375));
 
     return Scaffold(
       appBar: AppBar(

@@ -35,7 +35,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
-import '';
+import 'package:provider/provider.dart';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
