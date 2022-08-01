@@ -154,7 +154,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^2.0.4
+  build_runner: ^2.1.4
 
 
 # The following section is specific to Flutter.
