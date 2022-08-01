@@ -123,8 +123,8 @@ dependencies:
   # https://pub.flutter-io.cn/packages/azlistview/versions
   azlistview: 2.0.0
 
-    # 汉字转拼音 https://pub.flutter-io.cn/packages/lpinyin/versions
-    lpinyin: 2.0.3
+  # 汉字转拼音 https://pub.flutter-io.cn/packages/lpinyin/versions
+  lpinyin: 2.0.3
 
 
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
