@@ -11,135 +11,33 @@ dependencies:
   flutter:
     sdk: flutter
 
-  flutter_network:
-    hosted:
-      name: flutter_network
-      url: http://pub.jd.com
-    version: 0.0.4+26
-
-
-  # https://github.com/crazecoder/flutter_bugly
-  # 升级了flutter注册方式
-  #  flutter_bugly:
-  #    git:
-  #      url: https://coding.jd.com/driverapp_project/jd_flutter_bugly.git
-  #      ref: master
-
-  #选择图片并上传的库 cella_driver里面有安全图片的上传
-#  image_picker:
-#    git:
-#      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-#      ref: cella_driver
-
-  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-  flutter_cupertino_date_picker:
+  #所有base库
+  jdl_flutter_base:
     git:
-      url: https://coding.jd.com/driverapp_project/flutter-cupertino-date-picker.git
-      ref: master
-
-  #选择图片并上传的库  原git地址https://github.com/Samoy/image_save
-  image_save:
-    git:
-      url: https://coding.jd.com/driverapp_project/flutter_image_save.git
-      ref: master
-
-  #webView库  原git地址 https://github.com/flutter/plugins/tree/master/packages/webview_flutter
-  webview_flutter:
-    git:
-      url: https://coding.jd.com/driverapp_project/webview_flutter.git
-      ref: master
-
-  # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
-  stone_flutter_code_scanner:
-    git:
-      url: git@coding.jd.com:flutter_component/stone_flutter_code_scanner.git
-      ref: jingguanjia_v2
-
-  # #申请权限 https://github.com/Baseflow/flutter-permission-handler
-  # permission_handler: 5.1.0+2
-  permission_handler:
-    git:
-      url: https://coding.jd.com/driverapp_project/permission_handler.git
-      ref: master
-
-  # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
-  #  stone_flutter_code_scanner:
-  #    hosted:
-  #      name: stone_flutter_code_scanner
-  #      url: http://pub.jd.com
-  #    version: 2.0.0+5
-
-  #https://pub.flutter-io.cn/packages/vibration
-  vibration: 1.7.3
-  # https://pub.flutter-io.cn/packages/event_bus
-  event_bus: 1.1.1
-  # https://pub.flutter-io.cn/packages/package_info
-  package_info: 0.4.3
-  #https://pub.flutter-io.cn/packages/flutter_swiper
-  flutter_swiper: 1.1.6
-  #https://github.com/GanZhiXiong/gzx_dropdown_menu
-  gzx_dropdown_menu: 2.1.0
-  #https://github.com/lukef/qr.flutter
-  qr_flutter: 3.2.0
-  # 工具类 https://github.com/Sky24n/common_utils
-  common_utils: 1.2.1
-  # 工具类 https://github.com/Sky24n/flustars
-  flustars: 0.3.3
-  #https://github.com/chenfanfang/flutter_tableview
-  flutter_tableview: 1.0.1
-  # rsa和aes加密 https://pub.flutter-io.cn/packages/encrypt
-  encrypt: 4.1.0
-  #屏幕适配 https://pub.flutter-io.cn/packages/flutter_screenutil
-  flutter_screenutil: 3.2.0
-  #https://pub.flutter-io.cn/packages/flutter_html
-  flutter_html: 0.11.1
-  #条形码生成器 https://pub.flutter-io.cn/packages/barcode_flutter
-  barcode_flutter: 1.1.2
-  #https://pub.flutter-io.cn/packages/scrollable_positioned_list
-  scrollable_positioned_list: 0.1.8
-  #https://pub.flutter-io.cn/packages/city_pickers
-  city_pickers: 0.2.0
-  #放大图片查看 https://pub.flutter-io.cn/packages/photo_view
-  photo_view: 0.9.2
-  #图片加载 https://pub.flutter-io.cn/packages/cached_network_image
-  # 图片加载
-  cached_network_image: ^2.0.0
-  #图片合并 https://pub.flutter-io.cn/packages/merge_images
-  merge_images: 1.0.3
-  #音频播放
-  audioplayers: 0.17.0
-  #数据库
-  sqflite: ^1.3.0
-  #地址
-  path: ^1.7.0
-  #参照url_launch，添加在弹框前的权限检测。
-  # URL 启动
-  url_launcher: ^5.4.1
-
-  # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
-#  flutter_image_compress: 0.7.0
-  # 图片加载和保存 https://pub.dev/packages/image
-#  image: 2.1.19
-
-  jpat_flutter_state_manage:
-    git:
-      url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
+      url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
-  jpat_flutter_dialog:
-    git:
-      url: https://coding.jd.com/Jpat-Flutter-UI/jpat_flutter_dialog.git
-      ref: stable
 
-  # 原项目：https://pub.flutter-io.cn/packages/table_calendar
-  table_calendar:
-    git:
-      url: https://coding.jd.com/driverapp_project/table_calendar.git
-      ref: master
+
+#  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
+#  flutter_cupertino_date_picker:
+#    git:
+#      url: https://coding.jd.com/driverapp_project/flutter-cupertino-date-picker.git
+#      ref: master
+#
+#  # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
+#  stone_flutter_code_scanner:
+#    git:
+#      url: git@coding.jd.com:flutter_component/stone_flutter_code_scanner.git
+#      ref: jingguanjia_v2
+
+
+#  #https://github.com/chenfanfang/flutter_tableview
+#  flutter_tableview: 1.0.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^1.9.0
+  build_runner: ^2.2.0
 
 
 # The following section is specific to Flutter.
