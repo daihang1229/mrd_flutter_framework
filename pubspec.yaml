@@ -140,6 +140,16 @@ dependencies:
       url: https://coding.jd.com/driverapp_project/table_calendar.git
       ref: master
 
+  toast:
+    git:
+      url: https://coding.jd.com/jdhelp_app/toast.git
+      ref: dev_nullsafe
+
+  jdhelp_res:
+    git:
+      url: https://coding.jd.com/jdhelp_app/jdhelp_res.git
+      ref: dev_nullsafe
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
