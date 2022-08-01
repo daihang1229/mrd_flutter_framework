@@ -109,7 +109,7 @@ dependencies:
   #音频播放 https://pub.flutter-io.cn/packages/audioplayers
   audioplayers: 0.20.1
   #数据库 https://pub.flutter-io.cn/packages/sqflite
-  sqflite: 2.0.3
+  sqflite: 2.0.1
   #地址 https://pub.flutter-io.cn/packages/path/versions
   path: 1.8.0
   #参照url_launch，添加在弹框前的权限检测。
