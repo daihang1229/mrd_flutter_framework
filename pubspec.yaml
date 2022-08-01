@@ -72,7 +72,7 @@ dependencies:
   #https://pub.flutter-io.cn/packages/vibration
   vibration: 1.7.3
   # https://pub.flutter-io.cn/packages/event_bus
-  event_bus: 1.1.1
+  event_bus: 2.0.0
   # https://pub.flutter-io.cn/packages/package_info
   package_info: 0.4.3
   #https://pub.flutter-io.cn/packages/flutter_swiper
