@@ -5,7 +5,7 @@ author:
 homepage: http://coding.jd.com/driverapp_project/mrd_flutter_framworks/
 
 environment:
-  sdk: ">=2.8.0 <3.0.0"
+  sdk: ">=2.12.0 <3.0.0"
 
 dependencies:
   flutter:
@@ -124,7 +124,7 @@ dependencies:
   jpat_flutter_state_manage:
     git:
       url: https://coding.jd.com/Jpat-Flutter-Architectur/jpat_flutter_state_manage.git
-      ref: stable
+      ref: stable-nullsafety
   jpat_flutter_dialog:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_flutter_dialog.git
