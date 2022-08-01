@@ -132,7 +132,7 @@ dependencies:
   jpat_flutter_dialog:
     git:
       url: https://coding.jd.com/Jpat-Flutter-UI/jpat_flutter_dialog.git
-      ref: stable
+      ref: develop_nullsafety
 
   # 原项目：https://pub.flutter-io.cn/packages/table_calendar
   table_calendar:
