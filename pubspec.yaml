@@ -115,6 +115,10 @@ dependencies:
   #参照url_launch，添加在弹框前的权限检测。
   # URL 启动
   url_launcher: ^5.4.1
+  # Toast
+  bot_toast: ^4.0.3
+  oktoast: ^3.1.5
+
 
   # 图片压缩 https://pub.dev/packages/flutter_image_compress/example
 #  flutter_image_compress: 0.7.0
@@ -135,6 +139,16 @@ dependencies:
     git:
       url: https://coding.jd.com/driverapp_project/table_calendar.git
       ref: master
+
+  toast:
+    git:
+      url: https://coding.jd.com/jdhelp_app/toast.git
+      ref: dev_nullsafe
+
+  jdhelp_res:
+    git:
+      url: https://coding.jd.com/jdhelp_app/jdhelp_res.git
+      ref: dev_nullsafe
 
 dev_dependencies:
   flutter_test:
