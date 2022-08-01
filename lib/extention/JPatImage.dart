@@ -5,17 +5,17 @@ class JPatImage {
 
   static Widget loadImageFromFileOrResource(
     String name, {
-    double width,
-    double height,
+    double? width,
+    double? height,
     AlignmentGeometry alignment = Alignment.center,
-    BoxFit fit,
+    BoxFit? fit,
     String package = "jdhelp_app",
   }) {
     //只有Android 加此判断
     if (Platform.isIOS) {
       return Image.asset(name, width: width, height: height, alignment: alignment, fit: fit, package: package);
     }
-    if (filesPath == null || filesPath.isEmpty) {
+    if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
     }
     File file = File(filesPath + '/flutterCare/' + name);
@@ -25,10 +25,14 @@ class JPatImage {
         return AsperctRaioImage.file(
           file,
           filebBuilder: (context, snapshot, file) {
+            Image? image = snapshot.data as material.Image?;
+            if(image == null){
+              return Container();
+            }
             return Image.file(
               file,
-              width: snapshot.data.width / 2,
-              height: snapshot.data.height / 2,
+              width: image.width! / 2,
+              height: image.height! / 2,
               alignment: alignment,
               fit: fit,
             );
@@ -63,7 +67,7 @@ class JPatImage {
     if (Platform.isIOS) {
       return AssetImage(name, package: package);
     }
-    if (filesPath == null || filesPath.isEmpty) {
+    if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath;
     }
     File file = File(filesPath + '/flutterCare/' + name);
