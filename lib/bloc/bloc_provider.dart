@@ -68,7 +68,7 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
   BlocProvider({
     Key? key,
     required this.child,
-    required this.bloc,
+    this.bloc,
     this.userDispose: true,
   }) : super(key: key);
 
