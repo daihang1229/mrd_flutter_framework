@@ -72,7 +72,7 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
     this.userDispose: true,
   }) : super(key: key);
 
-  final T bloc;
+  final T? bloc;
   final Widget child;
   final bool userDispose;
 
@@ -80,9 +80,9 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
   _BlocProviderState<T> createState() => _BlocProviderState<T>();
 
   static T of<T extends AbstractBaseBloc>(
-      BuildContext context, {
-        bool listen = false,
-      }) {
+    BuildContext context, {
+    bool listen = false,
+  }) {
     return Provider.of<T>(context, listen: listen);
 
     // final type = _typeOf<_BlocProviderInheritedWidget<T>>();
@@ -94,18 +94,16 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
 class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<T>> {
   @override
   void dispose() {
-    if (widget.userDispose) widget.bloc.dispose();
+    if (widget.userDispose && widget.bloc != null) widget.bloc!.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<T>.value(value: widget.bloc, child: widget.child);
-
-    // _BlocProviderInheritedWidget<T>(
-    //   bloc: widget.bloc,
-    //   child: widget.child,
-    // );
+    if (widget.bloc != null) {
+      return ChangeNotifierProvider<T>.value(value: widget.bloc!, child: widget.child);
+    }
+    return Container();
   }
 }
 
