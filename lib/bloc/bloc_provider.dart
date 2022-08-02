@@ -1,7 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
 abstract class AbstractBaseBloc extends ChangeNotifier {
-  Future? getData({dynamic params, int page});
+  Future? getData({dynamic params, int? page});
 
   Future? onRefresh({dynamic params});
 
