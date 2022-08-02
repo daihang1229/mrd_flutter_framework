@@ -1,11 +1,11 @@
 part of jd.mrd_flutter_frameworks;
 
 abstract class AbstractBaseBloc extends ChangeNotifier {
-  Future getData({dynamic params, int page});
+  Future? getData({dynamic params, int page});
 
-  Future onRefresh({dynamic params});
+  Future? onRefresh({dynamic params});
 
-  Future onLoadMore({dynamic params});
+  Future? onLoadMore({dynamic params});
 
   void dispose();
 }
@@ -25,7 +25,7 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
   int replacePage = -1; //要替换的某一页
 
 //刷新某一页
-  Future onreloadCurrentPage({dynamic params}) {
+  Future? onreloadCurrentPage({dynamic params}) {
     return getData(params: params, page: replacePage);
   }
 
