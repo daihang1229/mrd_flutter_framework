@@ -3,8 +3,7 @@ part of jd.mrd_flutter_frameworks;
 class NavigatorUtil {
   ///push新的page入栈
   static Future pushPage(BuildContext context, Widget page,
-      {String routeSettingName}) {
-    if (context == null || page == null) return null;
+      {String? routeSettingName}) {
     return Navigator.push(
         context,
         cupertino.CupertinoPageRoute<void>(
@@ -13,14 +12,14 @@ class NavigatorUtil {
   }
   ///push新的page入栈，并关闭掉当前页面
   static Future pushReplacement(BuildContext context, Widget page,
-      {String routeSettingName}) {
+      {String? routeSettingName}) {
     return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(
         settings: RouteSettings(name: routeSettingName),
         builder: (ctx) => page));
   }
   ///pop掉栈中所有的页面，并打开新的指定page
   static Future pushAndRemoveUntil(BuildContext context, Widget page,
-      {String routeSettingName}) {
+      {String? routeSettingName}) {
     return Navigator.of(context).pushAndRemoveUntil(
         cupertino.CupertinoPageRoute<void>(
             settings: RouteSettings(name: routeSettingName),

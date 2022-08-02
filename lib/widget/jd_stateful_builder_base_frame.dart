@@ -2,38 +2,38 @@ part of jd.mrd_flutter_frameworks;
 
 class JDStatefulBuilderBaseFrame {
   UIState uiState = UIState.STATE_LOADING;
-  StateSetter myState;
+  StateSetter? myState;
   String message = '';
   bool showButton = true;
-  int requestMode;
+  int? requestMode;
 
   void showNoDateWidget() {
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_NO_DATE;
     });
   }
 
   void showNetErrorWidget() {
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_NET_ERROR;
     });
   }
 
   void showContentWidget() {
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_CONTENT;
     });
   }
 
   void showLoadingWidget() {
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_LOADING;
     });
   }
 
   void showMessageWidget(String message) {
     this.message = message;
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_SHOW_MESSAGE;
     });
   }
@@ -41,13 +41,13 @@ class JDStatefulBuilderBaseFrame {
   void showMessageNoImageWidget(String message, bool showButton) {
     this.message = message;
     this.showButton = showButton;
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
     });
   }
 
   void showLoadingTranslucenceWidget() {
-    myState(() {
+    myState!(() {
       uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
     });
   }
@@ -58,7 +58,6 @@ class JDStatefulBuilderBaseFrame {
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return contentWidget;
-        break;
       case UIState.STATE_NO_DATE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -67,7 +66,7 @@ class JDStatefulBuilderBaseFrame {
           imagePath: JDConstants.frame_no_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
-        break;
+
       case UIState.STATE_NO_DATA_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -75,7 +74,7 @@ class JDStatefulBuilderBaseFrame {
           imagePath: JDConstants.frame_no_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
-        break;
+
       case UIState.STATE_NET_ERROR:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -84,10 +83,10 @@ class JDStatefulBuilderBaseFrame {
           imagePath: JDConstants.frame_net_error_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
-        break;
+
       case UIState.STATE_LOADING:
         return LoadingWidget();
-        break;
+
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -96,7 +95,7 @@ class JDStatefulBuilderBaseFrame {
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
-        break;
+
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -104,19 +103,17 @@ class JDStatefulBuilderBaseFrame {
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
-        break;
+
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
           text: StringUtils.checkStringEmpty(this.message).isEmpty ? JDConstants.frame_wrong_data_text : this.message,
           buttonText: this.showButton ? JDConstants.frame_button_text : "",
         );
-        break;
+
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
         return LoadingTranslucenceWidget(contentWidget);
-        break;
     }
-    return null;
   }
 
   void setupWithDto(JDBaseFrameDto dto) {

@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/lib/widget/jd_base_frame.dart
+/// Description:
+///
 part of jd.mrd_flutter_frameworks;
 
 enum UIState {
@@ -18,7 +24,7 @@ typedef void ErrorCallBack(var errorMessage);
 class JDBaseFrame {
   final State myState;
 
-  final OnTapHandler onTapHandler;
+  final OnTapHandler? onTapHandler;
 
   //无数据提示文字
   final String noDataText;
@@ -47,24 +53,25 @@ class JDBaseFrame {
   UIState uiState = UIState.STATE_LOADING;
   String message = '';
   bool showButton = true;
-  int requestMode;
+  int? requestMode;
 
   JDBaseFrame(this.myState, this.onTapHandler,
       {this.noDataText = JDConstants.frame_no_data_text,
-      this.wrongDataText = JDConstants.frame_wrong_data_text,
-      this.netErrorText = JDConstants.frame_net_error_text,
-      this.noDataImagePath = JDConstants.frame_no_data_image_path,
-      this.noDataImagePackage = JDConstants.frame_image_package,
-      this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
-      this.wrongDataImagePackage = JDConstants.frame_image_package,
-      this.netErrorImagePath = JDConstants.frame_net_error_image_path,
-      this.netErrorImagePackage = JDConstants.frame_image_package,
-      this.buttonText = JDConstants.frame_button_text});
+        this.wrongDataText = JDConstants.frame_wrong_data_text,
+        this.netErrorText = JDConstants.frame_net_error_text,
+        this.noDataImagePath = JDConstants.frame_no_data_image_path,
+        this.noDataImagePackage = JDConstants.frame_image_package,
+        this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
+        this.wrongDataImagePackage = JDConstants.frame_image_package,
+        this.netErrorImagePath = JDConstants.frame_net_error_image_path,
+        this.netErrorImagePackage = JDConstants.frame_image_package,
+        this.buttonText = JDConstants.frame_button_text});
 
   void showNoDateWidget() {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_NO_DATE;
     });
@@ -74,6 +81,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_NET_ERROR;
     });
@@ -83,6 +91,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_CONTENT;
     });
@@ -92,6 +101,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_LOADING;
     });
@@ -103,6 +113,7 @@ class JDBaseFrame {
     }
 
     this.message = message;
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE;
     });
@@ -114,6 +125,7 @@ class JDBaseFrame {
     }
     this.message = message;
     this.showButton = showButton;
+    // ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
     });
@@ -123,7 +135,7 @@ class JDBaseFrame {
     if (!myState.mounted) {
       return;
     }
-
+// ignore: invalid_use_of_protected_member
     myState.setState(() {
       uiState = UIState.STATE_SHOW_TRANSLUCENCE_LOADING;
     });
@@ -133,7 +145,6 @@ class JDBaseFrame {
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return contentWidget;
-        break;
       case UIState.STATE_NO_DATE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -142,7 +153,6 @@ class JDBaseFrame {
           imagePath: noDataImagePath,
           imagePackage: noDataImagePackage,
         );
-        break;
       case UIState.STATE_NO_DATA_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -150,7 +160,6 @@ class JDBaseFrame {
           imagePath: noDataImagePath,
           imagePackage: noDataImagePackage,
         );
-        break;
       case UIState.STATE_NET_ERROR:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -159,10 +168,8 @@ class JDBaseFrame {
           imagePath: netErrorImagePath,
           imagePackage: netErrorImagePackage,
         );
-        break;
       case UIState.STATE_LOADING:
         return LoadingWidget();
-        break;
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -171,7 +178,6 @@ class JDBaseFrame {
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
-        break;
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -179,19 +185,15 @@ class JDBaseFrame {
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
-        break;
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
           text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
           buttonText: this.showButton ? buttonText : "",
         );
-        break;
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
         return LoadingTranslucenceWidget(contentWidget);
-        break;
     }
-    return null;
   }
 
   void setupWithDto(JDBaseFrameDto dto) {

@@ -7,24 +7,24 @@ typedef void RequstHandler(dynamic d);
  */
 class EventBusUtils{
 
-  static Map<String,List<RequstHandler>> list;
+  static Map<String,List<RequstHandler>>? list;
 
   static Map<String,List<RequstHandler>> getInstance(){
     if(list == null) {
       list = Map();
     }
-    return list;
+    return list!;
   }
 
   static void register(String key,RequstHandler requstHandle) {
     if(!getInstance().containsKey(key)){
-      List<RequstHandler> requstHandlerList = List();
+      List<RequstHandler> requstHandlerList = [];
       requstHandlerList.add(requstHandle);
       getInstance().addAll({
         key:requstHandlerList
       });
     } else {
-      getInstance()[key].add(requstHandle);
+      getInstance()[key]?.add(requstHandle);
     }
   }
 
@@ -34,16 +34,16 @@ class EventBusUtils{
         key:requstHandleList
       });
     } else {
-      getInstance()[key].addAll(requstHandleList);
+      getInstance()[key]?.addAll(requstHandleList);
     }
   }
 
   static void unRegister(String key) {
     if(getInstance().containsKey(key)){
-      List<RequstHandler> requstHandleList = getInstance()[key];
-      requstHandleList.removeLast();
+      List<RequstHandler>? requstHandleList = getInstance()[key];
+      requstHandleList?.removeLast();
 //      requstHandleList.clear();
-      if(requstHandleList.length == 0) {
+      if(requstHandleList?.length == 0) {
         getInstance().remove(key);
       }
     }
@@ -51,8 +51,8 @@ class EventBusUtils{
 
   static void callMethod(String key){
     if(getInstance().containsKey(key)){
-      List<RequstHandler> requstHandleList = getInstance()[key];
-      requstHandleList.forEach((handle){
+      List<RequstHandler>? requstHandleList = getInstance()[key];
+      requstHandleList?.forEach((handle){
         handle('');
       });
     }
@@ -63,8 +63,8 @@ class EventBusUtils{
    */
   static void callMethodResult(String key,dynamic d){
     if(getInstance().containsKey(key)){
-      List<RequstHandler> requstHandleList = getInstance()[key];
-      requstHandleList.forEach((handle){
+      List<RequstHandler>? requstHandleList = getInstance()[key];
+      requstHandleList?.forEach((handle){
         handle(d);
       });
     }

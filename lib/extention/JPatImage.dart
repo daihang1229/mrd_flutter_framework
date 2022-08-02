@@ -1,7 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class JPatImage {
-  static String filesPath = "";
+  static String filesPath = '';
 
   static Widget loadImageFromFileOrResource(
     String name, {
@@ -16,7 +16,7 @@ class JPatImage {
       return Image.asset(name, width: width, height: height, alignment: alignment, fit: fit, package: package);
     }
     if (filesPath.isEmpty) {
-      filesPath = CommonChannel.filesPath;
+      filesPath = StringUtils.checkStringEmpty(CommonChannel.filesPath);
     }
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在
@@ -68,7 +68,7 @@ class JPatImage {
       return AssetImage(name, package: package);
     }
     if (filesPath.isEmpty) {
-      filesPath = CommonChannel.filesPath;
+      filesPath = StringUtils.checkStringEmpty(CommonChannel.filesPath);
     }
     File file = File(filesPath + '/flutterCare/' + name);
     //是否存在

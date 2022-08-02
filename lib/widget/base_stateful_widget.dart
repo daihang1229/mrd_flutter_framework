@@ -10,7 +10,7 @@ class BaseStateFulWidget extends StatefulWidget {
 }
 
 class _BaseStateFulWidgetState extends State<BaseStateFulWidget> {
-  SystemUiOverlayStyle _systemUiOverlayStyle;
+  late SystemUiOverlayStyle _systemUiOverlayStyle;
 
   @override
   void initState() {

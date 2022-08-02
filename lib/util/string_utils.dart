@@ -4,7 +4,7 @@ class StringUtils {
   /*
      检查字符串是否为null，为null返回空字符串，防止空指针
    */
-  static String checkStringEmpty(String s) {
+  static String checkStringEmpty(String? s) {
     if (s == null || s == 'null') {
       return '';
     }

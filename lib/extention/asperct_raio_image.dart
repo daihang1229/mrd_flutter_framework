@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-08-18 18:30:49
+/// FilePath: /mrd_flutter_framworks/lib/extention/asperct_raio_image.dart
+/// Description:
+///
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,35 +20,36 @@ typedef AsyncImageMemoryWidgetBuilder<T> = Widget Function(BuildContext context,
 enum AsperctRaioImageType { NETWORK, FILE, ASSET, MEMORY }
 
 //拿资源，文件，网络图片的宽高
+// ignore: must_be_immutable
 class AsperctRaioImage extends StatelessWidget {
-  String url;
-  File file;
-  Uint8List bytes;
+  String? url;
+  File? file;
+  Uint8List? bytes;
   final ImageProvider provider;
-  AsperctRaioImageType type;
-  AsyncImageWidgetBuilder<ui.Image> builder;
-  AsyncImageFileWidgetBuilder<ui.Image> filebBuilder;
-  AsyncImageMemoryWidgetBuilder<ui.Image> memoryBuilder;
+  late AsperctRaioImageType type;
+  AsyncImageWidgetBuilder<ui.Image>? builder;
+  AsyncImageFileWidgetBuilder<ui.Image>? filebBuilder;
+  AsyncImageMemoryWidgetBuilder<ui.Image>? memoryBuilder;
 
-  AsperctRaioImage.network(String url, {Key key, @required this.builder})
+  AsperctRaioImage.network(String url, {Key? key, required this.builder})
       : provider = NetworkImage(url),
         type = AsperctRaioImageType.NETWORK,
         this.url = url;
 
   AsperctRaioImage.file(
-    File file, {
-    Key key,
-    @required this.filebBuilder,
-  })  : provider = FileImage(file),
+      File file, {
+        Key? key,
+        required this.filebBuilder,
+      })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,
         this.file = file;
 
-  AsperctRaioImage.asset(String name, {Key key, @required this.builder})
+  AsperctRaioImage.asset(String name, {Key? key, required this.builder})
       : provider = AssetImage(name, package: "individual_driver"),
         type = AsperctRaioImageType.ASSET,
         this.url = name;
 
-  AsperctRaioImage.memory(Uint8List bytes, {Key key, @required this.memoryBuilder})
+  AsperctRaioImage.memory(Uint8List bytes, {Key? key, required this.memoryBuilder})
       : provider = MemoryImage(bytes),
         type = AsperctRaioImageType.MEMORY,
         this.bytes = bytes;
@@ -52,13 +59,13 @@ class AsperctRaioImage extends StatelessWidget {
     final ImageConfiguration config = createLocalImageConfiguration(context);
     final Completer<ui.Image> completer = Completer<ui.Image>();
     final ImageStream stream = provider.resolve(config);
-    ImageStreamListener listener;
+    late ImageStreamListener listener;
     listener = ImageStreamListener(
-      (ImageInfo image, bool sync) {
+          (ImageInfo image, bool sync) {
         completer.complete(image.image);
         stream.removeListener(listener);
       },
-      onError: (dynamic exception, StackTrace stackTrace) {
+      onError: (dynamic exception, StackTrace? stackTrace) {
         completer.complete();
         stream.removeListener(listener);
         FlutterError.reportError(FlutterErrorDetails(
@@ -77,11 +84,11 @@ class AsperctRaioImage extends StatelessWidget {
         builder: (BuildContext context, AsyncSnapshot<ui.Image> snapshot) {
           if (snapshot.hasData) {
             if (type == AsperctRaioImageType.FILE) {
-              return filebBuilder(context, snapshot, file);
+              return filebBuilder!(context, snapshot, file!);
             } else if (type == AsperctRaioImageType.MEMORY) {
-              return memoryBuilder(context, snapshot, bytes);
+              return memoryBuilder!(context, snapshot, bytes!);
             } else {
-              return builder(context, snapshot, url);
+              return builder!(context, snapshot, url!);
             }
           } else {
             return Container();

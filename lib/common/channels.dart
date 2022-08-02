@@ -7,17 +7,17 @@ mixin CommonChannel {
   static const MethodChannel OLD_COMMON_CHANNEL = const MethodChannel('com.delivery/common_param');
 
 // static const EventChannel COMMON_EVENT = const EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
-  static String pin;
-  static String truthPin;
-  static String a2;
-  static String account;
-  static int developModeType;
-  static String clientVersion;
-  static String carrierCode;
-  static String carrierName;
-  static String filesPath;
-  static Map<dynamic, dynamic> personinfo;
-  static String accountName;
+  static String? pin;
+  static String? truthPin;
+  static String? a2;
+  static String? account;
+  static int? developModeType;
+  static String? clientVersion;
+  static String? carrierCode;
+  static String? carrierName;
+  static String? filesPath;
+  static Map<dynamic, dynamic>? personinfo;
+  static String? accountName;
 
   static initCommonParams() async {
     try {
@@ -27,29 +27,29 @@ mixin CommonChannel {
         CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
       pin = CacheUtil.instance.getPin();
-      if (pin == null || pin.isEmpty) {
+      if (pin?.isNotEmpty != true) {
         pin = await COMMON_CHANNEL.invokeMethod("getPin");
 
         CacheUtil.instance.putCache(CacheUtil.PIN_KEY, pin);
       }
 
       a2 = CacheUtil.instance.getA2();
-      if (a2 == null || a2.isEmpty) {
+      if (a2?.isNotEmpty != true) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
         CacheUtil.instance.putCache(CacheUtil.A2_KEY, a2);
       }
 
       account = CacheUtil.instance.getAccount();
-      if (account == null || account.isEmpty) {
+      if (account?.isNotEmpty != true) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
         CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
       }
 
       PackageInfo pi = await PackageInfo.fromPlatform();
-      clientVersion = pi?.version;
+      clientVersion = pi.version;
 
       truthPin = CacheUtil.instance.getTruthPin();
-      if (truthPin == null || truthPin.isEmpty) {
+      if (truthPin?.isNotEmpty != true) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
         CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY, truthPin);
       }
@@ -61,18 +61,18 @@ mixin CommonChannel {
       // }
 
       carrierCode = CacheUtil.instance.getCarrierCode();
-      if (carrierCode == null || carrierCode.isEmpty) {
+      if (carrierCode?.isNotEmpty != true) {
         carrierCode = await COMMON_CHANNEL.invokeMethod("getCarrierCode");
         CacheUtil.instance.putCarrierCode(carrierCode);
       }
       carrierName = CacheUtil.instance.getCarrierName();
-      if (carrierName == null || carrierName.isEmpty) {
+      if (carrierName?.isNotEmpty != true) {
         carrierName = await COMMON_CHANNEL.invokeMethod("getCarrierName");
         CacheUtil.instance.putCarrierName(carrierName);
       }
 
       filesPath = CacheUtil.instance.getFilesPath();
-      if (filesPath == null || filesPath.isEmpty) {
+      if (filesPath ?.isNotEmpty != true) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
         CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
@@ -118,7 +118,7 @@ mixin CommonChannel {
     }
   }
 
-  static router(String action, {Map<String, dynamic> args}) async {
+  static router(String action, {Map<String, dynamic>? args}) async {
     try {
       if (args == null) {
         args = {};
@@ -130,7 +130,7 @@ mixin CommonChannel {
     }
   }
 
-  static track(String trackEventKey, {Map<String, dynamic> args}) async {
+  static track(String trackEventKey, {Map<String, dynamic>? args}) async {
     try {
       if (args == null) {
         args = {};
@@ -225,19 +225,19 @@ mixin CommonChannel {
     }
   }
 
-  static Future<String> getCid() {
+  static Future<String?> getCid() {
     return getParams<String>("getCid", defaultValue: "default_cid");
   }
 
-  static Future<T> getParams<T>(String methodName, {T defaultValue}) async {
-    T value;
+  static Future<T?> getParams<T>(String methodName, {T? defaultValue}) async {
+    T? value;
     try {
       value = await OLD_COMMON_CHANNEL.invokeMethod(methodName);
     } on PlatformException {}
 
     if (value is String) {
-      String stringValue = value as String;
-      value = (stringValue == null || stringValue.length == 0) ? defaultValue : stringValue as T;
+      String stringValue = value;
+      value = (stringValue.length == 0) ? defaultValue : stringValue as T;
     } else {
       value ??= defaultValue;
     }

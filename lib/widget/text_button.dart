@@ -1,5 +1,11 @@
 ///
 /// Author: liyanjun43@jd.com
+/// Date: 2021-08-18 18:30:49
+/// FilePath: /mrd_flutter_framworks/lib/widget/text_button.dart
+/// Description:
+///
+///
+/// Author: liyanjun43@jd.com
 /// Date: 2019-12-20 09:49:52
 /// FilePath: /mrd_flutter_framworks/lib/widget/text_button.dart
 /// Description:
@@ -8,19 +14,19 @@ part of jd.mrd_flutter_frameworks;
 
 typedef void OnTapHandler();
 
-class TextButton extends StatefulWidget {
+class MRDTextButton extends StatefulWidget {
   final String textContent;
-  final OnTapHandler onTapHandler;
+  final OnTapHandler? onTapHandler;
 
-  TextButton({this.textContent, this.onTapHandler, Key key}) : super(key: key);
+  MRDTextButton({this.textContent = '', this.onTapHandler, Key? key}) : super(key: key);
 
   @override
-  TextButtonState createState() => TextButtonState();
+  MRDTextButtonState createState() => MRDTextButtonState();
 }
 
-class TextButtonState extends State<TextButton> {
+class MRDTextButtonState extends State<MRDTextButton> {
   void _handleTap() {
-    widget.onTapHandler();
+    if (widget.onTapHandler != null) widget.onTapHandler!();
   }
 
   Widget build(BuildContext context) {
@@ -30,9 +36,9 @@ class TextButtonState extends State<TextButton> {
         child: new Container(
           child: new Center(
               child: new Text(
-            widget.textContent,
-            style: new TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
-          )),
+                widget.textContent,
+                style: new TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
+              )),
           width: 100.0.w,
           height: 30.0.w,
           margin: EdgeInsets.only(bottom: 1.0.w),

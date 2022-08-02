@@ -34,6 +34,9 @@ dependencies:
 #  #https://github.com/chenfanfang/flutter_tableview
 #  flutter_tableview: 1.0.1
 
+dependency_overrides:
+  analyzer: ^3.4.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
