@@ -17,6 +17,10 @@ dependencies:
       url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
 
+  image_picker:
+    git:
+      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
+      ref: v1.0.2_null_safety
 
 #  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
 #  flutter_cupertino_date_picker:
@@ -33,9 +37,6 @@ dependencies:
 
 #  #https://github.com/chenfanfang/flutter_tableview
 #  flutter_tableview: 1.0.1
-
-dependency_overrides:
-  analyzer: ^3.4.1
 
 dev_dependencies:
   flutter_test:
