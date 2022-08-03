@@ -5,7 +5,7 @@ part of jd.mrd_flutter_frameworks;
  */
 class IntUtils {
 
-  static int checkIntEmpty(int num) {
+  static int checkIntEmpty(int? num) {
     if(num == null) {
       return 0;
     }
