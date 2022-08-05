@@ -750,6 +750,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     hashMap.put("lat", latitude);
                     hashMap.put("lng", longitude);
                     hashMap.put("address", jdLocation.getAddress());
+                    hashMap.put("name", jdLocation.getName());
                 }
                 if (count > 0) {
                     count = count - 1;
