@@ -1,19 +1,19 @@
 
 extension IntExtension on int?{
 
-  int nullSafe({int defaultValue = 0}){
+  int safe({int defaultValue = 0}){
     return this ?? defaultValue;
   }
 }
 
 extension DoubleExtension on double?{
-  double nullSafe({double defaultVale = 0.0}){
+  double safe({double defaultVale = 0.0}){
     return this ?? defaultVale;
   }
 }
 
 extension StringExtension on String?{
-  String nullSafe({String defaultVale = ''}){
+  String safe({String defaultVale = ''}){
     return this ?? defaultVale;
   }
 }
