@@ -5,7 +5,7 @@ part of jd.mrd_flutter_frameworks;
  */
 class DoubleUtils {
 
-  static double checkDoubleEmpty(double num) {
+  static double checkDoubleEmpty(double? num) {
     if(num == null) {
       return 0.00;
     }

@@ -16,70 +16,45 @@ mixin CommonChannel {
   static String? carrierCode;
   static String? carrierName;
   static String? filesPath;
-  static Map<dynamic, dynamic>? personinfo;
   static String? accountName;
 
   static initCommonParams() async {
     try {
-      developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
         developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance.putCache(CacheUtil.DEVELOP_MODE_TYPE, developModeType);
       }
-      pin = CacheUtil.instance.getPin();
       if (pin?.isNotEmpty != true) {
         pin = await COMMON_CHANNEL.invokeMethod("getPin");
-
-        CacheUtil.instance.putCache(CacheUtil.PIN_KEY, pin);
       }
 
-      a2 = CacheUtil.instance.getA2();
       if (a2?.isNotEmpty != true) {
         a2 = await COMMON_CHANNEL.invokeMethod("getA2");
-        CacheUtil.instance.putCache(CacheUtil.A2_KEY, a2);
       }
 
-      account = CacheUtil.instance.getAccount();
       if (account?.isNotEmpty != true) {
         account = await COMMON_CHANNEL.invokeMethod("getAccount");
-        CacheUtil.instance.putCache(CacheUtil.ACCOUNT_KEY, account);
       }
 
       PackageInfo pi = await PackageInfo.fromPlatform();
       clientVersion = pi.version;
 
-      truthPin = CacheUtil.instance.getTruthPin();
       if (truthPin?.isNotEmpty != true) {
         truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putCache(CacheUtil.TRUTH_PIN_KEY, truthPin);
       }
 
-      //  personinfo = CacheUtil.instance.getPersoninfo();
-      // if (personinfo == null || personinfo.isEmpty) {
-      //   personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
-      //   CacheUtil.instance.putCache(CacheUtil.PERSONINFO,personinfo);
-      // }
 
-      carrierCode = CacheUtil.instance.getCarrierCode();
       if (carrierCode?.isNotEmpty != true) {
         carrierCode = await COMMON_CHANNEL.invokeMethod("getCarrierCode");
-        CacheUtil.instance.putCarrierCode(carrierCode);
       }
-      carrierName = CacheUtil.instance.getCarrierName();
       if (carrierName?.isNotEmpty != true) {
         carrierName = await COMMON_CHANNEL.invokeMethod("getCarrierName");
-        CacheUtil.instance.putCarrierName(carrierName);
       }
 
-      filesPath = CacheUtil.instance.getFilesPath();
       if (filesPath ?.isNotEmpty != true) {
         filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
-        CacheUtil.instance.putCache(CacheUtil.FILES_PATH, filesPath);
       }
-      accountName = CacheUtil.instance.getAccountName();
       if (accountName?.isNotEmpty != true) {
         accountName = await COMMON_CHANNEL.invokeMethod("getAccountName");
-        CacheUtil.instance.putAccountName(accountName);
       }
 
       JpatLogger.initialize(
