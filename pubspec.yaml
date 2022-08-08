@@ -22,6 +22,8 @@ dependencies:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
       ref: v1.0.2_null_safety
 
+    flutter_slidable: 0.6.0
+
 #  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
 #  flutter_cupertino_date_picker:
 #    git:
