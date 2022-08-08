@@ -36,6 +36,8 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+export 'package:mrd_flutter_framworks/extention/number_extention.dart';
+
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
