@@ -1,651 +1,180 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
-import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.hardware.Camera;
-import android.net.Uri;
-import android.os.Build;
 import android.text.TextUtils;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
-import androidx.core.app.NotificationManagerCompat;
-import androidx.core.content.ContextCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jingdong.jdma.JDMA;
+import com.jingdong.jdma.minterface.ClickInterfaceParam;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.flutter.Log;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
-import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
-import jd.mrd.androidfeedback.activity.FeedbackWebActivity;
-import jd.mrd.androidfeedback.bean.PassportLoginFeedbackBean;
 
 /**
  * MrdFlutterFramworksPlugin
  */
-public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware {
-    private static final String TAG = "MrdFlutterFramworksPlugin";
-    private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
-    //正式包要改成false
-    private static final boolean isTest = false;
+public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, ActivityAware {
 
-    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-    private String testPin = "fengtengxiao";
-    private String testA2 = "AAJgPjcHAEBFOz9D0Nk3umyRM2MA7UOPVWWzwOxkdHL0HZa0CzFjVguB-qCZ6OG7athRHuui_BtbR9qO3sDYHnNXlF5cspPL";
-
-//    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-//    private String testPin = "hrrtest";
-//    private String testA2 = "AAJefeX2AEAleRzJwbx-n0AwMkAx0aGYKBncn9RPBR8TmoCsn5ZWdTR_8WZBBd1ci1KMY6ewpDHMu0OWthgk9K-G3lZXTjgd";
-
-//    private int testDevelopModeType = 1; //0 测试  1 预发  2正式
-//    private String testPin = "tkggjatuff1234";
-//    private String testA2 = "AAJeuipmAEBuPIEMx0qNH--Cec7xFKzLOeJB4rNSN8lE-R2W-wqqGpG8dc90kqQFUYuiUrZJmZ4IKc6BKYGwzbmgYOEQeOtu";
-
-    private static EventChannel.EventSink globalEventSink;
     private static MethodChannel channel;
 
-    private static Activity mActivity;
+    private Activity mActivity;
 
-    private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
-    private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
-
-    private final static String UPLOAD_ADDRESS_OPEN = "1";
-    private final static String UPLOAD_ADDRESS_CLOSE = "2";
-
-    //读写权限
-    private static String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
-    //是否是第一次弹出提示申请定位权限框
-    private static boolean IS_FIRST_HINT_LOCATION_DIALOG = true;
 
     /**
      * Plugin registration.
      */
     public static void registerWith(Registrar registrar) {
-        mActivity = registrar.activity();
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
 
-        new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
     }
 
     /// FlutterPlugin 的两个 方法
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
-        Log.e("onAttachedToEngine", "onAttachedToEngine");
-        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(this);
 
-        new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
     }
 
     ///activity 生命周期
     @Override
     public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
         mActivity = activityPluginBinding.getActivity();
-        IS_FIRST_HINT_LOCATION_DIALOG = true;
-        Log.e("onAttachedToActivity", "onAttachedToActivity");
 
     }
 
     @Override
     public void onDetachedFromActivityForConfigChanges() {
-        Log.e("onDetachedFromActivityForConfigChanges", "onDetachedFromActivityForConfigChanges");
 
     }
 
     @Override
-    public void onReattachedToActivityForConfigChanges(ActivityPluginBinding activityPluginBinding) {
-        Log.e("onReattachedToActivityForConfigChanges", "onReattachedToActivityForConfigChanges");
+    public void onReattachedToActivityForConfigChanges(@NonNull ActivityPluginBinding activityPluginBinding) {
     }
 
     @Override
     public void onDetachedFromActivity() {
-        Log.e("onDetachedFromActivity", "onDetachedFromActivity");
+        mActivity = null;
     }
 
     @Override
     public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
-        Log.e("onDetachedFromEngine", "onDetachedFromEngine");
     }
 
     @Override
-    public void onMethodCall(MethodCall call, Result result) {
-        if (result == null) {
-            return;
-        }
+    public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
         String methodName = call.method;
-        if (methodName.startsWith("get")) {
-            switch (methodName) {
-                case "getDevelopModeType":
-                    result.success(isTest ? testDevelopModeType : CommonBase.getDevelopMode());
-                    break;
-                case "getPin":
-                    String pin;
-                    if (isTest) {
-                        pin = testPin;
-                    } else {
-                        pin = LoginUtils.getHelper(mActivity.getApplication()).getPin();
-                    }
+        switch (methodName) {
+            case "getDevelopModeType":
+                result.success(CommonBase.getDevelopMode() ? 0 : (CommonBase.isPreOnline()
+                        ? 1 : 2));
+                break;
+            case "getPin":
+                String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
+                if (TextUtils.isEmpty(pin)) {
+                    result.error("pin is empty or null!", null, null);
+                } else {
                     result.success(pin);
-                    break;
-                case "getVirtualPin":
-                    result.success("$12323$");
-                    break;
-                case "getA2":
-                    String a2;
-                    if (isTest) {
-                        a2 = testA2;
-                    } else {
-                        a2 = LoginUtils.getHelper(mActivity.getApplication()).getA2();
-                    }
+                }
+                break;
+            case "getA2":
+                String a2 = LoginUtils.getHelper(MrdApplication.getInstance()).getA2();
+                if (TextUtils.isEmpty(a2)) {
+                    result.error("a2 is empty or null!", null, null);
+                } else {
                     result.success(a2);
-                    break;
-                case "getLoginName":
-                    result.success(CommonBase.getLoginName());
-                    break;
-                case "getAccount":
-                    if (isTest) {
-                        result.success(testPin);
-                    } else {
-                        result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
-                    }
-                    break;
-                case "getCarrierCode":
-                    if (isTest) {
-                        result.success("C171109000030");
-                    } else {
-                        result.success(CommonBase.getCarrierCode() == null ? "" : CommonBase.getCarrierCode());
-                    }
-                    break;
-                case "getCarrierName":
-                    if (isTest) {
-                        result.success("运输3F管控CYS");
-                    } else {
-                        result.success(CommonBase.getCarrierName() == null ? "" : CommonBase.getCarrierName());
-                    }
-                    break;
-                case "getUserName":
-                    String account;
-                    if (isTest) {
-                        account = testPin;
-                    } else {
-                        account = LoginUtils.getHelper(mActivity.getApplication()).getUserAccount();
-                    }
-                    result.success(account);
-                    break;
-                case "getFilesPath":
-                    String path;
-                    if (mActivity != null) {
-                        path = mActivity.getFilesDir().getAbsolutePath();
-                    } else {
-                        path = "";
-                    }
-                    result.success(path);
-                    break;
-                case "getPhoneType":
-                    result.success(Build.MODEL);
-                    break;
-                case "getpersoninfo": {
-//                {
-////                    balance = "0.4";
-////                    bankStatus = 2;
-////                    carrierCode = CR190927004861;
-////                    dataSource = 9;
-////                    headImg = "";
-////                    personalIdCard = "130821********0627";
-////                    personalMobile = "1368****362";
-////                    personalName = "\U7a0b\U6653*";
-////                    personalRealMobile = "NxEUM/kmk597M8B76OnzolAonkmQIjU34v5D5XuBl3/CkZsPfwNVSUrm4AYWEii5mNmbmCIlb2Uxj0qy45zRxYS/hhKsWjFWVCHPLnk9EXhIIeOt70
-// /+tliXYC8DF9Mq34p87AXc3maswnWe5Hirdias+ZwB2to3VST7edvXAFo=";
-////                    personalRealName = "\U7a0b\U6653\U5170";
-////                    phoneNumber = 13681470362;
-////                    totalPayPrice = 0;
-////                    vehicleNumber = "\U8c6bD***011";
-////                    vehicleNumberClear = "\U8c6bDM2011";
-////                    verifyStatus = 30;
-////                }
-                    Map<String, Object> map = new HashMap<>();
-                    if (isTest) {
-                        map.put("carrierCode", "CR190927004861");
-                        map.put("carrierType", "CR190927004861");
-                        map.put("personalName", "fengtengxiao");
-                        map.put("personalIdCard", "130821********0627");
-                        map.put("personalMobile", "1368****362");
-                        map.put("vehicleNumber", "京B1231");
-                        map.put("vehicleNumberClear", "京B1231");
-                        map.put("headImg", "");
-                        map.put("verifyStatus", 30);
-                        map.put("dataSource", 9);
-                        map.put("personalRealName", "fengtengxiao");
-                        map.put("personalRealMobile", "15117979742");
-                        map.put("phoneNumber", "15117979742");
-                        map.put("bankStatus", 1);
-                    } else {
-//                        CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
-//                        if (dto != null) {
-//                            map.put("carrierCode", dto.carrierCode);
-//                            if (dto.carrierType != null) {
-//                                map.put("carrierType", dto.carrierType.toString());
-//                            } else {
-//                                map.put("carrierType", "");
-//                            }
-//                            map.put("personalName", dto.personalName);
-//                            map.put("personalIdCard", dto.personalIdCard);
-//                            map.put("personalMobile", dto.personalMobile);
-//                            map.put("vehicleNumber", dto.vehicleNumber);
-//                            map.put("vehicleNumberClear", dto.vehicleNumberClear);
-//                            map.put("headImg", dto.headImg);
-//                            if (dto.verifyStatus != null) {
-//                                map.put("verifyStatus", dto.verifyStatus);
-//                            } else {
-//                                map.put("verifyStatus", -1);
-//                            }
-//                            if (dto.dataSource != null) {
-//                                map.put("dataSource", dto.dataSource);
-//                            } else {
-//                                map.put("dataSource", -1);
-//                            }
-//                            if (dto.bankStatus != null) {
-//                                map.put("bankStatus", dto.bankStatus);
-//                            } else {
-//                                map.put("bankStatus", -1);
-//                            }
-//                            map.put("personalRealName", dto.personalRealName);
-//                            map.put("personalRealMobile", dto.personalRealMobile);
-//                            map.put("phoneNumber", dto.phoneNumber);
-                    }
-//                    }
-//                    result.success(map);
-                    break;
                 }
-                case "getOSPrivacySetting": {
-                    Map<String, Integer> map = new HashMap<>();
-                    map.put("location", getLocationJurisdictionIsOpen());
-                    map.put("camera", getCameraJurisdictionIsOpen());
-                    map.put("photo", getGalleryJurisdictionIsOpen());
-                    map.put("notification", getNotificationIsOpen(mActivity));
-                    result.success(map);
-                    break;
+                break;
+            case "getLoginName":
+                result.success(CommonBase.getLoginName());
+                break;
+            case "getAccount":
+                result.success(CommonBase.getDriverCode());
+                break;
+            case "getCarrierCode":
+                result.success(CommonBase.getCarrierCode());
+                break;
+            case "getCarrierName":
+                result.success(CommonBase.getCarrierName());
+                break;
+            case "getFilesPath":
+                String path;
+                if (mActivity != null) {
+                    path = mActivity.getFilesDir().getAbsolutePath();
+                } else {
+                    path = "";
                 }
+                result.success(path);
+                break;
 
-                case "getDeviceInfo":
-                    getDeviceInfo(result);
-                    break;
-                case "getFeedbackCount":
-                    getFeedbackStatistics(result);
-                    break;
-                case "getAccountName":
-                    if (isTest) {
-                        result.success(testPin);
-                    } else {
-                        result.success(CommonBase.getAccountName() == null ? "" : CommonBase.getAccountName());
-                    }
-                    break;
-                case "getUserSiteCode":
-                    if (isTest) {
-                        result.success("2918");
-                    } else {
-      //                  result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
-                    }
-                    break;
-                case "sendBossPackaging":
+            case "getAccountName":
+                result.success(CommonBase.getAccountName());
+                break;
+            case "sendBossPackaging":
+                String event = call.argument("result");
+                Intent intent = new Intent();
+                intent.putExtra("result", event);
+                mActivity.setResult(Activity.RESULT_OK, intent);
+                mActivity.finish();
+                break;
 
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
-        } else if (methodName.startsWith("show")) {
-            if (methodName.equals("showToast")) {
-                String toastContent = call.argument("toastContent");
-                if (MrdApplication.getInstance() != null) {
-                    Toast.makeText(MrdApplication.getInstance(), toastContent, Toast.LENGTH_SHORT).show();
+            case "getCid":
+                result.success(UUIDUtil.getUUID());
+                break;
+
+            case "getOrgList":
+                result.success(SafetySaveInfoImp.ORG_CODES);
+                break;
+            case "track":
+                if(mActivity != null) {
+                    String key = call.argument("track_event_key");
+                    ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
+                    clickInterfaceParam.event_id = key;
+                    clickInterfaceParam.pin = CommonBase.getKeyPin();
+                    JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
                 }
-                result.success(true);
-            } else result.notImplemented();
-        } else if (methodName.startsWith("track")) {
-            switch (methodName) {
-                case "track":
-                    track(call, result);
-                    break;
-                case "trackBeginPage":
-                    trackPage(call, result, 1);
-                    break;
-                case "trackEndPage":
-                    trackPage(call, result, 2);
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
-        } else {//不常用的放最后
-            switch (methodName) {
-                case "router":
-                    router(call, result);
-                    break;
-                case "logout":
-                    logout(call, result);
-                    break;
-                case "openFeedback":
-                    openFeedbackPage(result);
-                    break;
-                case "checkAppVersions":
-//                    JDUpgradeUtil.checkUpdate();
-                    result.success(true);
-                    break;
-                case "speak":
-                    speak(call, result);
-                    break;
-                case "speakStop":
-                    speakStop(call, result);
-                    break;
-                case "openPdf":
-                    String url = call.argument("url");
-                    openPdf(url, result);
-                    break;
-                case "openOSSettingPage":
-                    openOSSettingPage(result);
-                    break;
-                case "uploadAddress":
-                    uploadAddress(call, result);
-                    break;
-                case "postCatchedException":
-                    //线上环境才开启
-//                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-//                        String crashDetail = call.argument("crash_detail");
-//                        Map<String, String> map = new HashMap<>();
-//                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
-//                    }
-                    break;
-                default:
-                    result.notImplemented();
-                    break;
-            }
+                break;
+
+            case "getCommonLineJson":
+                result.success(CommonBase.getMatchManageCommonLineJson());
+                break;
+
+
+            case "logout":
+                LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
+                mActivity.finish();
+                break;
+
+            case "putCommonLineJson":
+                CommonBase.putMatchManageCommonLineJson(call.argument("json"));
+                result.success(0);
+                break;
+
+            default:
+                result.notImplemented();
+                break;
         }
 
     }
 
-    private void speakStop(MethodCall call, Result result) {
-//        TTSUtil.stop();
-        result.success(true);
-    }
-
-    private void speak(MethodCall call, Result result) {
-        HashMap<String, Object> arguments = call.arguments();
-        String text = (String) arguments.get("text");
-        if (!TextUtils.isEmpty(text)) {
-//            TTSUtil.speak(text);
-        }
-        result.success(true);
-    }
-
-    //页面埋点
-    private void trackPage(MethodCall call, Result result, int startOrEnd) {
-        try {
-            HashMap<String, Object> arguments = call.arguments();
-            String page_name = (String) arguments.get("page_name");
-            if (startOrEnd == 1) {
-//                JDMaUtils.pageBuryPoint(page_name);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            result.success(false);
-            return;
-        }
-        result.success(true);
-    }
-
-    //事件埋点
-    private void track(MethodCall call, Result result) {
-        try {
-            HashMap<String, Object> arguments = call.arguments();
-            String track_event_key = (String) arguments.get("track_event_key");
-
-//            JDMaUtils.eventBuryPoint(track_event_key);
-        } catch (Exception e) {
-            e.printStackTrace();
-            result.success(false);
-            return;
-        }
-        result.success(true);
-    }
-
-    private void openFeedback(Result result) {
-        String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
-        Intent intent = new Intent();
-        PassportLoginFeedbackBean passportLoginFeedbackBean = new PassportLoginFeedbackBean("8167", pin, LoginUtils.getHelper(MrdApplication.getInstance()).getA2(), pin);
-        intent.putExtra("feedback_bean", passportLoginFeedbackBean);
-        intent.setClass(mActivity, FeedbackWebActivity.class);
-        mActivity.startActivity(intent);
-        result.success(true);
-    }
-
-    private void logout(MethodCall call, Result result) {
-        HashMap<String, Object> arguments = call.arguments();
-        boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
-//        UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
-        result.success(true);
-    }
-
-    private void router(MethodCall call, Result result) {
-        try {
-            String actionKey = "router_action";
-            HashMap<String, Object> arguments = call.arguments();
-
-            Intent intent = new Intent((String) arguments.get(actionKey));
-            for (Map.Entry<String, Object> entry : arguments.entrySet()) {
-                String key = entry.getKey();
-                if (!actionKey.equals(key)) {
-                    Object value = entry.getValue();
-                    if (value != null) {
-                        if (value instanceof String) {
-                            intent.putExtra(key, (String) value);
-                        } else if (value instanceof Number) {
-                            intent.putExtra(key, ((Number) value).longValue());
-                        } else if (value instanceof Boolean) {
-                            intent.putExtra(key, ((Boolean) value).booleanValue());
-                        } else if (value instanceof List<?>) {
-                            try {
-                                if (((List<?>) value).size() > 0) {
-                                    if (((List<?>) value).get(0) instanceof String) {
-                                        intent.putStringArrayListExtra(key, ((ArrayList<String>) value));
-                                    }
-                                }
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }
-                }
-            }
-            intent.addCategory(Intent.CATEGORY_DEFAULT);
-            mActivity.startActivity(intent);
-        } catch (Exception e) {
-            e.printStackTrace();
-            result.success(false);
-            return;
-        }
-        result.success(true);
-    }
-
-    @Override
-    public void onListen(Object o, EventChannel.EventSink eventSink) {
-
-    }
-
-    @Override
-    public void onCancel(Object o) {
-        globalEventSink = null;
-    }
-
-    public void openPdf(String url, Result result) {
-        try {
-            Uri uri = Uri.parse(url);
-            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-            mActivity.startActivity(intent);
-        } catch (Exception e) {
-            Toast.makeText(mActivity, "手机系统暂无不支持打开此文件", Toast.LENGTH_SHORT).show();
-        } finally {
-            result.success(true);
-        }
-    }
-
-    public void openOSSettingPage(Result result) {
-        try {
-            Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
-            mActivity.startActivity(intent);
-        } catch (Exception e) {
-            Toast.makeText(mActivity, "打开系统界面失败", Toast.LENGTH_SHORT).show();
-        } finally {
-            result.success(true);
-        }
-    }
-
-    private int getCameraJurisdictionIsOpen() {
-        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            PackageManager packageManager = mActivity.getPackageManager();
-            int permission = packageManager.checkPermission("android.permission.CAMERA", mActivity.getPackageName());
-            if (PackageManager.PERMISSION_GRANTED == permission) {
-                return SYSTEM_PERMISSION_IS_OPEN;
-            } else {
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            }
-        } else {
-            Camera mCamera = null;
-            try {
-                mCamera = Camera.open();
-                Camera.Parameters mParameters = mCamera.getParameters(); //针对魅族手机
-                mCamera.setParameters(mParameters);
-            } catch (Exception e) {
-                e.printStackTrace();
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            } finally {
-                if (mCamera != null) {
-                    mCamera.release();
-                }
-            }
-        }
-        return SYSTEM_PERMISSION_IS_OPEN;
-    }
-
-    //0 询问 1 未开启 2已打开
-    private int getLocationJurisdictionIsOpen() {
-        if (ContextCompat.checkSelfPermission(mActivity, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(mActivity,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            return SYSTEM_PERMISSION_IS_CLOSE;
-        }
-        return SYSTEM_PERMISSION_IS_OPEN;
-    }
-
-    private int getGalleryJurisdictionIsOpen() {
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.LOLLIPOP) {
-            if (ActivityCompat.checkSelfPermission(mActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            }
-        }
-        return SYSTEM_PERMISSION_IS_OPEN;
-    }
-
-    //获取是否开启消息通知   该方法中已经对API19以下，API19-24，API24以上，这三种情况做了判断。直接使用其返回值即可。
-    private int getNotificationIsOpen(Context context) {
-        try {
-            if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
-                return SYSTEM_PERMISSION_IS_OPEN;
-            } else {
-                return SYSTEM_PERMISSION_IS_CLOSE;
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return SYSTEM_PERMISSION_IS_CLOSE;
-
-    }
-
-    private void uploadAddress(MethodCall call, Result result) {
-        HashMap<String, String> arguments = call.arguments();
-        String isOpen = arguments.get("isOpen");
-        if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-//            UpLoadLocationUtils.startLocationAndUpload(true);
-        } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-//            UpLoadLocationUtils.startLocationAndUpload(false);
-        }
-        result.success(true);
-    }
 
 
-    private void openFeedbackPage(Result result) {
-//        mActivity.startActivity(new Intent(mActivity, FeedbackActivity.class));
-        result.success(true);
-    }
 
-    private void getFeedbackStatistics(Result result) {
-        //为测试环境时，或者phoneNumber为空
-        //说明进入页面的时候 没有设置userid 这样执行下面 会报错  再次拦截
-        // Unhandled Exception: PlatformException(error, Param 'userId' is necessary., null, java.lang.IllegalStateException: Param 'userId' is necessary.
-//        if (isTest || CommonBase.getPhoneNumber().isEmpty()) {
-//            Map<String, Object> mapResult = new HashMap<>();
-//            mapResult.put("code", 1);
-//            mapResult.put("unreadReplyCount", "0");
-//            result.success(mapResult);
-//            return;
-//        }
-//        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
-//            @Override
-//            public void onSuccess(String s) {
-//                Gson gson = new Gson();
-//                Map<String, Object> map = gson.fromJson(s, Map.class);
-//                Map<String, Object> datamap = (Map) map.get("data");
-//                String unreadReplyCount = "0";
-//                if (datamap.containsKey("unreadReplyCount")) {
-//                    Integer integer = new Integer(0);
-//                    try {
-//                        unreadReplyCount = ((Double) datamap.get("unreadReplyCount")).intValue() + "";
-//                    } catch (Exception e) {
-//                        unreadReplyCount = "0";
-//                        e.printStackTrace();
-//                    }
-//                }
-//                Map<String, Object> mapResult = new HashMap<>();
-//                mapResult.put("code", 1);
-//                mapResult.put("unreadReplyCount", unreadReplyCount);
-//                result.success(mapResult);
-//            }
-//
-//            @Override
-//            public void onFailure(Throwable throwable) {
-//                Map<String, Object> mapResult = new HashMap<>();
-//                mapResult.put("code", 0);
-//                mapResult.put("unreadReplyCount", "");
-//                result.success(mapResult);
-//            }
-//        });
-    }
-
-    private void getDeviceInfo(Result result) {
-//        Map<String, Object> map = new HashMap<>();
-//        map.put("deviceId", TextUtils.isEmpty(UUIDUtil.getUUID()) ? CommonBase.getPhoneNumber() : UUIDUtil.getUUID());
-//        result.success(map);
-    }
 }
 

@@ -14,6 +14,11 @@ dependencies:
 
 dependency_overrides:
   analyzer: ^3.4.1
+  toast:
+    git:
+      url: https://coding.jd.com/jdhelp_app/toast.git
+      ref: dev_nullSafe
+
 
 dev_dependencies:
   flutter_test:

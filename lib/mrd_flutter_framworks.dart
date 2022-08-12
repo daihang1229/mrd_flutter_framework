@@ -30,13 +30,17 @@ import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
+import 'package:mrd_flutter_framworks/common/native_channels.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:package_info/package_info.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 export 'package:mrd_flutter_framworks/extention/number_extention.dart';
+export 'package:toast/toast.dart';
+export 'package:scan/scan.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
