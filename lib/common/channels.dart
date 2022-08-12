@@ -91,9 +91,16 @@ mixin CommonChannel {
   }
 
   static Future<String> getOrgList() {
-    return getOrgList();
+    return getNativeOrgList();
   }
 
+  static void onBackPress(){
+    if(Platform.isIOS){
+      iosBack();
+    }else{
+      SystemNavigator.pop();
+    }
+  }
 
   static void callPhone(String phoneNo) async {
     Uri uri = Uri.parse('tel:$phoneNo');

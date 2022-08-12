@@ -34,7 +34,7 @@ Future<String?> getAccountName() {
   return _COMMON_CHANNEL.invokeMethod("getAccountName");
 }
 
-Future<String> getOrgList() async {
+Future<String> getNativeOrgList() async {
   String barcode = "";
   try {
     barcode = await _COMMON_CHANNEL.invokeMethod("getOrgList");
@@ -91,4 +91,8 @@ void sendNativeBossPackaging(String json) {
 
 Future<String?> getNativeCid() {
   return _COMMON_CHANNEL.invokeMethod("getCid");
+}
+
+void iosBack(){
+  _COMMON_CHANNEL.invokeMethod("onBackPress");
 }

@@ -139,7 +139,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
 
             case "getOrgList":
-                result.success(SafetySaveInfoImp.ORG_CODES);
+                result.success(CommonBase.getAuthorityData());
                 break;
             case "track":
                 if(mActivity != null) {
