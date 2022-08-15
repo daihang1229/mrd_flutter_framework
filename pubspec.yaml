@@ -23,6 +23,12 @@ dependencies:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
       ref: cella_driver_nullsafety
 
+  # 扫码
+  scan:
+    git:
+      url: https://coding.jd.com/jdhelp_app/flutter_scan.git
+      ref: master
+
 dependency_overrides:
   analyzer: ^3.4.1
   toast:
