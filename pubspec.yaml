@@ -131,10 +131,10 @@ dependencies:
       ref: stable
 
   # 原项目：https://pub.flutter-io.cn/packages/table_calendar
-#  table_calendar:
-#    git:
-#      url: https://coding.jd.com/driverapp_project/table_calendar.git
-#      ref: master
+  table_calendar:
+    git:
+      url: https://coding.jd.com/driverapp_project/table_calendar.git
+      ref: master
 
 dev_dependencies:
   flutter_test:
