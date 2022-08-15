@@ -23,33 +23,6 @@ dependencies:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
       ref: cella_driver_nullsafety
 
-
-  flutter_slidable: 0.6.0
-
-
-
-    # 扫码
-  scan:
-    git:
-      url: https://coding.jd.com/jdhelp_app/flutter_scan.git
-      ref: master
-
-#  #日期的选择 https://pub.flutter-io.cn/packages/flutter_cupertino_date_picker
-#  flutter_cupertino_date_picker:
-#    git:
-#      url: https://coding.jd.com/driverapp_project/flutter-cupertino-date-picker.git
-#      ref: master
-#
-#  # https://git.jd.com/wangzhiming26/stone_flutter_code_scanner
-#  stone_flutter_code_scanner:
-#    git:
-#      url: git@coding.jd.com:flutter_component/stone_flutter_code_scanner.git
-#      ref: jingguanjia_v2
-
-
-#  #https://github.com/chenfanfang/flutter_tableview
-#  flutter_tableview: 1.0.1
-
 dependency_overrides:
   analyzer: ^3.4.1
   toast:
