@@ -21,25 +21,13 @@ dependencies:
   image_picker:
     git:
       url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
-      ref: cella_driver_nullsafety
+      ref: v1.0.2_null_safety
 
   # 扫码
   scan:
     git:
       url: https://coding.jd.com/jdhelp_app/flutter_scan.git
       ref: master
-
-dependency_overrides:
-  analyzer: ^3.4.1
-  toast:
-    git:
-      url: https://coding.jd.com/jdhelp_app/toast.git
-      ref: dev_nullSafe
-  # 安全员
-  safety_manage:
-    git:
-      url: https://coding.jd.com/jdhelp_app/safety_manage.git
-      ref: develop_nullsafety
 
 dev_dependencies:
   flutter_test:

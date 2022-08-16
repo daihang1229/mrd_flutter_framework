@@ -1,7 +1,7 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=/Users/hele40/Documents/dev/app/flutter/flutterSDK"
-export "FLUTTER_APPLICATION_PATH=/Users/hele40/Documents/dev/app/flutter/mrd_flutter_framworks/example"
+export "FLUTTER_ROOT=/Users/xufan65/Downloads/sdk_flutter/flutter_2.10"
+export "FLUTTER_APPLICATION_PATH=/Users/xufan65/WorkSpace/jingguangjia/Flutter/mrd_flutter_framworks/example"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_TARGET=lib/main.dart"
 export "FLUTTER_BUILD_DIR=build"
