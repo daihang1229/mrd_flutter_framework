@@ -13,21 +13,23 @@ mixin CommonChannel {
   static String? filesPath;
   static String? accountName;
 
-  static bool isDev = false;
+  static bool isDev = true;
 
   static initCommonParams() async {
     try {
-      developModeType = await getDevelopModeType();
+
       if (isDev) {
-        pin = 'fengtengxiao';
-        truthPin = 'fengtengxiao';
-        account = 'fengtengxiao';
-        truthPin = 'AAJgPjcHAEBFOz9D0Nk3umyRM2MA7UOPVWWzwOxkdHL0HZa0CzFjVguB-qCZ6OG7athRHuui_BtbR9qO3sDYHnNXlF5cspPL';
+        pin = 'tms3f';
+        truthPin = 'tms3f';
+        account = 'tms3f';
+        a2 = 'AAJi_aiVAEBeblXFf9gwQtHRD3fPlUKJQPAM_Kfm9bAYZMRfEokAFR0a101z64WngqFBGpHBjL879ZFnWzKh6liufvNm41C7';
+        developModeType = 0;
       } else {
         pin = await getPin();
         a2 = await getA2();
         account = await getAccount();
         truthPin = pin;
+        developModeType = await getDevelopModeType();
       }
 
       PackageInfo pi = await PackageInfo.fromPlatform();
