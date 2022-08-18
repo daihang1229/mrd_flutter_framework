@@ -29,6 +29,9 @@ dependencies:
       url: https://coding.jd.com/jdhelp_app/flutter_scan.git
       ref: master
 
+dependency_overrides:
+  meta: 1.6.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
