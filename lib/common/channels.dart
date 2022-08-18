@@ -13,7 +13,7 @@ mixin CommonChannel {
   static String? filesPath;
   static String? accountName;
 
-  static bool isDev = true;
+  static bool isDev = false;
 
   static initCommonParams() async {
     try {
