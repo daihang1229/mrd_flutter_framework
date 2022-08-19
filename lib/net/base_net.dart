@@ -10,46 +10,50 @@ import 'package:encrypt/encrypt.dart';
 import 'package:pointycastle/asymmetric/api.dart';
 
 class BaseNet {
-  String? lopDn;
+  String? _lopDn;
 
-  String? url;
+  String? _url;
 
-  late String aeskey;
-  late String aesiv;
+  late String _aeskey;
+  late String _aesiv;
 
   ///请求加密-1 报文加密-2 都加密-3
-  int secretStatus = 0;
+  int _secretStatus = 0;
 
   BaseNet.transmit() {
-    lopDn = 'transmit.mrd.jd.com';
+    _lopDn = 'transmit.mrd.jd.com';
   }
 
   BaseNet.vehicle() {
-    lopDn = 'vehicle.mrd.com';
+    _lopDn = 'vehicle.mrd.com';
   }
 
   BaseNet.airline() {
-    lopDn = 'airline.mrd.jd.com';
+    _lopDn = 'airline.mrd.jd.com';
   }
 
   BaseNet.railway() {
-    lopDn = 'railway.mrd.jd.com';
+    _lopDn = 'railway.mrd.jd.com';
   }
 
-  void method(String url) {
-    this.url = url;
+  BaseNet method(String url) {
+    this._url = url;
+    return this;
   }
 
-  void requestSecret() {
-    secretStatus++;
+  BaseNet requestSecret() {
+    _secretStatus++;
+    return this;
   }
 
-  void responseSecret() {
-    secretStatus += 2;
+  BaseNet responseSecret() {
+    _secretStatus += 2;
+    return this;
   }
 
-  void allSecret() {
-    secretStatus = 3;
+  BaseNet allSecret() {
+    _secretStatus = 3;
+    return this;
   }
 
   Future<T> request<T>(Map<dynamic, Serializer?>? params, Serializer<T>? respFormat) {
@@ -87,14 +91,17 @@ class BaseNet {
         .setShowLog(BaseConfigArgs.isTest())
         .setSuccessCode(1)
         .setIsPostJson(true)
-        .setWLResponseJson(BaseRespSerializer());
+        .setWLResponseJson(BaseRespSerializer())
+    .setPath(_url.safe())
+    .setLopDn(_lopDn.safe());
 
-    if (secretStatus > 0) {
+
+    if (_secretStatus > 0) {
       builder.setPkId(_getPkid).setPublicKey(_getPublicKey);
-      if (secretStatus != 2) {
+      if (_secretStatus != 2) {
         builder.setRequestEncryption(true);
       }
-      if (secretStatus >= 2) {
+      if (_secretStatus >= 2) {
         builder.setResponseEncryption(true).setHead(_getWlencryptedHeader());
       }
     }
@@ -126,27 +133,6 @@ class BaseNet {
     return '';
   }
 
-  ///
-  /// description: aes加密
-  ///
-  String _cryptedAes(String fromString) {
-    final key = Key.fromBase64(JDBase64Util.encodeBase64(aeskey));
-    final iv = IV.fromBase64(JDBase64Util.encodeBase64(aesiv));
-    final encrypter = Encrypter(AES(key, mode: AESMode.cbc, padding: 'PKCS5'));
-    final encrypted = encrypter.encrypt(fromString, iv: iv);
-    return encrypted.base64;
-  }
-
-  ///
-  /// description: aes解密
-  ///
-  String _decryptedAes(String fromString) {
-    final key = Key.fromBase64(JDBase64Util.encodeBase64(aeskey));
-    final iv = IV.fromBase64(JDBase64Util.encodeBase64(aesiv));
-    final encrypter = Encrypter(AES(key, mode: AESMode.cbc, padding: 'PKCS5'));
-    final decrypted = encrypter.decrypt64(fromString, iv: iv);
-    return decrypted;
-  }
 
   ///
   /// description: 获取加密的heade
@@ -154,9 +140,9 @@ class BaseNet {
   Map<String, String> _getWlencryptedHeader() {
     String pubkey = _getPublicKey;
     String kpiid = _getPkid;
-    aeskey = JDBase64Util.randomBit(16);
-    aesiv = JDBase64Util.randomBit(16);
-    String keyIV = aeskey + aesiv;
+    _aeskey = JDBase64Util.randomBit(16);
+    _aesiv = JDBase64Util.randomBit(16);
+    String keyIV = _aeskey + _aesiv;
 
     //  RSAPublicKey
     RSAPublicKey publicKey = RSAKeyParser().parse(pubkey) as RSAPublicKey;
@@ -176,7 +162,6 @@ MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCaOZM+OAcz1WaP2D23+waUXz00xHgU5iJJf/cx0JKy
 -----END PUBLIC KEY-----
 ''';
         return pubkey;
-        break;
       case 1:
         String pubkey = '''-----BEGIN PUBLIC KEY-----
 MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCxdFg2Ky1jLb89YEL9aRKlYWTyej5KQ0dnAp+ZKrnMFeR/vZ9WjIz5+9sFPUzKvmcdsOt1sQBCj5VIqwm3/bTtyBq9q4v5N8eYJk5WJeOLcFXbvP16viuMKPWyf3l3HDRx8WmFrTSdf3WFu8SZJcMTEBngO/XGgMyoYFuxWV8eswIDAQAB
