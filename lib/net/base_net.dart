@@ -9,10 +9,14 @@ import 'package:mrd_flutter_framworks/net/response_error.dart';
 import 'package:encrypt/encrypt.dart';
 import 'package:pointycastle/asymmetric/api.dart';
 
-class BaseNet {
+class BaseNet<T> {
   String? _lopDn;
 
   String? _url;
+
+  final Map<dynamic, Serializer?> _params = {};
+
+  Serializer<T>? _respFormat;
 
   late String _aeskey;
   late String _aesiv;
@@ -55,8 +59,17 @@ class BaseNet {
     _secretStatus = 3;
     return this;
   }
+  BaseNet addParam(dynamic param,[Serializer? ser]){
+    _params[param] = ser;
+    return this;
+  }
 
-  Future<T> request<T>(Map<dynamic, Serializer?>? params, Serializer<T>? respFormat) {
+  BaseNet responseFormat(Serializer<T>? respFormat){
+    _respFormat = respFormat;
+    return this;
+  }
+
+  Future<T> request() {
     Completer<T> completer = Completer();
 
     WLWgHttpBuilder builder = WLWgHttpBuilder(success: (resp) {
@@ -64,11 +77,11 @@ class BaseNet {
         BaseResp? baseResp = resp as BaseResp?;
         Object? data = baseResp?.data;
         if (data != null) {
-          if (respFormat == null) {
+          if (_respFormat == null) {
             completer.complete(data as T);
             return;
           }
-          T t = respFormat.fromMap(data as Map) as T;
+          T t = _respFormat?.fromMap(data as Map) as T;
           completer.complete(t);
         } else {
           completer.completeError(ResponseError(-4, '内容为空'));
@@ -106,7 +119,7 @@ class BaseNet {
       }
     }
 
-    params?.forEach((key, value) {
+    _params.forEach((key, value) {
       if (value == null) {
         builder.addParams(key);
       } else {
@@ -123,7 +136,6 @@ class BaseNet {
     switch (CommonChannel.developModeType) {
       case 0:
         return '167';
-        break;
       case 1:
         return '13';
       case 2:
