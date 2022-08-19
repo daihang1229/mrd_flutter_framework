@@ -19,10 +19,10 @@ mixin CommonChannel {
     try {
 
       if (isDev) {
-        pin = 'tms3f';
-        truthPin = 'tms3f';
-        account = 'tms3f';
-        a2 = 'AAJi_aiVAEBeblXFf9gwQtHRD3fPlUKJQPAM_Kfm9bAYZMRfEokAFR0a101z64WngqFBGpHBjL879ZFnWzKh6liufvNm41C7';
+        pin = 'jingguanjia';
+        truthPin = 'jingguanjia';
+        account = 'jingguanjia';
+        a2 = 'AAJi_gdfAEAnhsk8kRt3lgj71gMHYAnhVko3H8nxcxJNVQRuMFvwSw9aIh6efBzY8V7Gt0Z99-CwReknBrKuMoYZ-M5oqrFU';
         developModeType = 0;
       } else {
         pin = await getPin();
