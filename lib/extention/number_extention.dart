@@ -4,6 +4,13 @@ extension IntExtension on int?{
   int safe({int defaultValue = 0}){
     return this ?? defaultValue;
   }
+
+  DateTime? dateTime(){
+    if(this != null){
+      return DateTime.fromMillisecondsSinceEpoch(this!);
+    }
+    return null;
+  }
 }
 
 extension DoubleExtension on double?{
