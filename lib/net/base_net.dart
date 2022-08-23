@@ -40,31 +40,31 @@ class BaseNet<T> {
     _lopDn = 'railway.mrd.jd.com';
   }
 
-  BaseNet method(String url) {
+  BaseNet<T> method(String url) {
     this._url = url;
     return this;
   }
 
-  BaseNet requestSecret() {
+  BaseNet<T> requestSecret() {
     _secretStatus++;
     return this;
   }
 
-  BaseNet responseSecret() {
+  BaseNet<T> responseSecret() {
     _secretStatus += 2;
     return this;
   }
 
-  BaseNet allSecret() {
+  BaseNet<T> allSecret() {
     _secretStatus = 3;
     return this;
   }
-  BaseNet addParam(dynamic param,[Serializer? ser]){
+  BaseNet<T> addParam(dynamic param,[Serializer? ser]){
     _params[param] = ser;
     return this;
   }
 
-  BaseNet responseFormat(Serializer<T>? respFormat){
+  BaseNet<T> responseFormat(Serializer<T>? respFormat){
     _respFormat = respFormat;
     return this;
   }
