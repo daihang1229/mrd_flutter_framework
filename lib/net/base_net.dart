@@ -69,6 +69,78 @@ class BaseNet<T> {
     return this;
   }
 
+  Future<List<T>> requestList(){
+    Completer<List<T>> completer = Completer();
+    WLWgHttpBuilder builder = WLWgHttpBuilder(success: (resp) {
+      try {
+        BaseResp? baseResp = resp as BaseResp?;
+        Object? data = baseResp?.data;
+        if (data != null) {
+          if (_respFormat == null) {
+            completer.complete(data as List<T>);
+            return;
+          }
+
+          List list = data as List;
+
+          List<T> result = [];
+
+          list.forEach((element) {
+            T t = _respFormat?.fromMap(element as Map) as T;
+            list.add(t);
+          });
+
+
+          completer.complete(result);
+        } else {
+          completer.completeError(ResponseError(-4, '内容为空'));
+        }
+      } catch (e) {
+        completer.completeError(ResponseError(-3, '解析失败'));
+      }
+    }, failure: (resp) {
+      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
+    }, error: (resp, msg) {
+      completer.completeError(ResponseError(-2, msg, ext: resp?.reasonPhrase));
+    });
+
+    builder
+        .setAppId(BaseConfigArgs.APP_ID.toString())
+        .setCookie('ws_key=${CommonChannel.a2}')
+        .setClient(Platform.isAndroid ? 'android' : 'ios')
+        .setTicketType('app')
+        .setNetworkType(CommonChannel.developModeType!)
+        .setShowLog(BaseConfigArgs.isTest())
+        .setSuccessCode(1)
+        .setIsPostJson(true)
+        .setWLResponseJson(BaseRespSerializer())
+        .setPath(_url.safe())
+        .setLopDn(_lopDn.safe());
+
+
+    if (_secretStatus > 0) {
+      builder.setPkId(_getPkid).setPublicKey(_getPublicKey);
+      if (_secretStatus != 2) {
+        builder.setRequestEncryption(true);
+      }
+      if (_secretStatus >= 2) {
+        builder.setResponseEncryption(true).setHead(_getWlencryptedHeader());
+      }
+    }
+
+    _params.forEach((key, value) {
+      if (value == null) {
+        builder.addParams(key);
+      } else {
+        builder.addParams(key, ser: value);
+      }
+    });
+
+    builder.create().sendToWgHttp();
+
+    return completer.future;
+  }
+
   Future<T> request() {
     Completer<T> completer = Completer();
 
