@@ -87,7 +87,7 @@ class BaseNet<T> {
 
           list.forEach((element) {
             T t = _respFormat?.fromMap(element as Map) as T;
-            list.add(t);
+            result.add(t);
           });
 
 
