@@ -40,9 +40,7 @@ class NavigatorUtil {
   }
 
 //pop
-  static pop(BuildContext? context, {Object? obj}) async {
-    if (context == null) return;
-
+  static pop(BuildContext context, {Object? obj}) async {
     if (context is StatefulElement) {
       bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? true;
       if (canPop == false) return;
