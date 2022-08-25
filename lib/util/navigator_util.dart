@@ -39,8 +39,9 @@ class NavigatorUtil {
     popUntilToSpecifyPage(context, "/");
   }
 
-//pop
-  static pop(BuildContext context, {Object? obj}) async {
+  //pop
+  static pop(BuildContext? context, {Object? obj}) async {
+    context = context ?? comNavigatorKey.currentContext!;
     if (context is StatefulElement) {
       bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? true;
       if (canPop == false) return;
