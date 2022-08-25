@@ -42,17 +42,10 @@ class NavigatorUtil {
   //pop
   static pop(BuildContext? context, {Object? obj}) async {
     context = context ?? comNavigatorKey.currentContext!;
-    if (context is StatefulElement) {
-      bool canPop = NavigatorUtil.navigatorMap[context.widget.toString()] ?? true;
-      if (canPop == false) return;
-    }
-    var navigatorState = Navigator.of(context);
-    logI("  pop  ${navigatorState.canPop()}  context:${context.widget}", needCallInfo: false);
-    if (navigatorState.canPop()) {
-      navigatorState.pop(obj);
+    if (obj == null) {
+      Navigator.pop(context);
     } else {
-      logI("pop 不能canPop", needCallInfo: false);
-      //
+      Navigator.of(context).pop(obj);
     }
   }
 }
