@@ -12,8 +12,9 @@ class NavigatorUtil {
 
   ///push新的page入栈
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
-    return Navigator.push(context ?? comNavigatorKey.currentContext!,
-        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
+    context = context ?? comNavigatorKey.currentContext!;
+    return Navigator.push(
+        context, cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
 
   ///push新的page入栈，并关闭掉当前页面
