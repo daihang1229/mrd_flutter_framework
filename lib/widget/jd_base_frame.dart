@@ -141,65 +141,11 @@ class JDBaseFrame {
     });
   }
 
-  Widget buildStateWidgetBuilder(ContentWidgetBuilder builder){
-    switch (uiState) {
-      case UIState.STATE_CONTENT:
-        return builder();
-      case UIState.STATE_NO_DATE:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: noDataText,
-          buttonText: buttonText,
-          imagePath: noDataImagePath,
-          imagePackage: noDataImagePackage,
-        );
-      case UIState.STATE_NO_DATA_BUTTON:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: noDataText,
-          imagePath: noDataImagePath,
-          imagePackage: noDataImagePackage,
-        );
-      case UIState.STATE_NET_ERROR:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: netErrorText,
-          buttonText: buttonText,
-          imagePath: netErrorImagePath,
-          imagePackage: netErrorImagePackage,
-        );
-      case UIState.STATE_LOADING:
-        return LoadingWidget();
-      case UIState.STATE_SHOW_MESSAGE:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
-          buttonText: buttonText,
-          imagePath: wrongDataImagePath,
-          imagePackage: wrongDataImagePackage,
-        );
-      case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
-          imagePath: wrongDataImagePath,
-          imagePackage: wrongDataImagePackage,
-        );
-      case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
-        return JdFrameAbnormalWidget(
-          onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
-          buttonText: this.showButton ? buttonText : "",
-        );
-      case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
-        return LoadingTranslucenceWidget(builder());
-    }
-  }
 
-  Widget buidStateWidget(Widget contentWidget) {
+  Widget buidStateWidget(Widget contentWidget,{ContentWidgetBuilder? builder}) {
     switch (uiState) {
       case UIState.STATE_CONTENT:
-        return contentWidget;
+        return builder?.call() ?? contentWidget;
       case UIState.STATE_NO_DATE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
