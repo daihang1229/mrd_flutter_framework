@@ -17,8 +17,10 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.mrdAndroidlogin.util.CommonUtil;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -306,7 +308,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     if (isTest) {
                         result.success("2918");
                     } else {
-      //                  result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
+                        //                  result.success(CommonBase.getUserSiteCode() == null ? "" : CommonBase.getUserSiteCode());
                     }
                     break;
                 case "sendBossPackaging":
@@ -372,11 +374,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     break;
                 case "postCatchedException":
                     //线上环境才开启
-//                    if (CommonBase.getDevelopModeType() == CommonBase.environment_online) {
-//                        String crashDetail = call.argument("crash_detail");
-//                        Map<String, String> map = new HashMap<>();
-//                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
-//                    }
+                    if (!CommonBase.getDevelopMode() && !CommonBase.isPreOnline()) {
+                        String crashDetail = call.argument("crash_detail");
+                        Map<String, String> map = new HashMap<>();
+                        JdCrashReport.postFlutterException(new Throwable(crashDetail), "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
+                    }
                     break;
                 default:
                     result.notImplemented();
