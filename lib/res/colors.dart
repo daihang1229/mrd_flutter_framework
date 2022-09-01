@@ -123,6 +123,7 @@ class Colours {
   static const Color bg_FFE8E6E6 = Color(0xFFE8E6E6);
   static const Color bg_ccccccff = Color(0xCCCCCCFF);
   static const Color bg_fffff5ed = Color(0xFFFFF5ED);
+  static const Color bg_ffebebeb = Color(0xFFEBEBEB);
 
   ///背景颜色end
 
