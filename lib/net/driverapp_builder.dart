@@ -3,7 +3,8 @@ part of jd.mrd_flutter_frameworks;
 class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   String _UrlPath = "";
 
-  DriverAppWLWgHttpBuilder({StartCall? start, Error? error, Success? success, Failure? failure, Complete? complete, WLWGError? wlwgError}) : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
+  DriverAppWLWgHttpBuilder({StartCall? start, Error? error, Success? success, Failure? failure, Complete? complete, WLWGError? wlwgError})
+      : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         // .setCookie(
@@ -24,11 +25,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
       return null;
     }
     return (BaseResponse? response) {
-        if (response?.getResponseCode() == null && (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
-          //网关发生错误
-          response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
-        }
-        failure(response);
+      if (response?.getResponseCode() == null && (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
+        //网关发生错误
+        response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
+      }
+      failure(response);
     };
   }
 

@@ -8,15 +8,15 @@ part of jd.mrd_flutter_frameworks;
 
 ///通用appBar
 PreferredSizeWidget createCommonAppBar(
-    String title, {
-      VoidCallback? onBack,
-      Color? color,
-      PreferredSizeWidget? appBarBottom,
-      Color bgColor = const Color(0xffffffff),
-      double? fontSize,
-      bool centerTitle = false,
-      List<Widget> actions = const [],
-    }) {
+  String title, {
+  VoidCallback? onBack,
+  Color? color,
+  PreferredSizeWidget? appBarBottom,
+  Color bgColor = const Color(0xffffffff),
+  double? fontSize,
+  bool centerTitle = false,
+  List<Widget> actions = const [],
+}) {
   color ??= Colours.bg_ff404040;
   fontSize ??= FontSize.font_ssp16;
   return JpatAppbarWidgets.createJpatCommonAppBar(
@@ -33,17 +33,17 @@ PreferredSizeWidget createCommonAppBar(
 ///通用title居中显示的appBar
 PreferredSizeWidget createCommonTitleCenterAppBar(String title,
     {VoidCallback? onBack,
-      Color? cor,
-      double? fontSize,
-      bool centerTitle = false,
-      SystemUiOverlayStyle systemOverlayStyle = SystemUiOverlayStyle.dark,
-      String bgImage = 'resources/back_btn_icon.png',
-      String bgImagePackage = 'individual_driver',
-      Color? bgColor,
-      PreferredSizeWidget? appBarBottom,
-      double titleLeft = 0.0,
-      bool hasBackStr = false, //是否有返回字
-      List<Widget> actions = const []}) {
+    Color? cor,
+    double? fontSize,
+    bool centerTitle = false,
+    SystemUiOverlayStyle systemOverlayStyle = SystemUiOverlayStyle.dark,
+    String bgImage = 'resources/back_btn_icon.png',
+    String bgImagePackage = 'individual_driver',
+    Color? bgColor,
+    PreferredSizeWidget? appBarBottom,
+    double titleLeft = 0.0,
+    bool hasBackStr = false, //是否有返回字
+    List<Widget> actions = const []}) {
   cor ??= Colours.text_ff404040;
   bgColor ??= Colors.white;
   fontSize ??= FontSize.font_ssp18;

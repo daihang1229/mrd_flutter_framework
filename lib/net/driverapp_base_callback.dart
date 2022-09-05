@@ -1,6 +1,8 @@
 part of jd.mrd_flutter_frameworks;
+
 class DriverAppBaseHttpCallBack implements HttpCallBack {
   HttpCallBack subCallback;
+
   DriverAppBaseHttpCallBack(this.subCallback);
 
   @override

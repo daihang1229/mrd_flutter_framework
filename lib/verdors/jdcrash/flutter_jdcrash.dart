@@ -12,11 +12,11 @@ class FlutterJDCrash {
 
   ///异常上报
   static void postCatchedException<T>(
-      T callback(), {
-        FlutterExceptionHandler? handler, //异常捕捉，用于自定义打印异常
-        String? filterRegExp, //异常上报过滤正则，针对message
-        bool debugUpload = false,
-      }) {
+    T callback(), {
+    FlutterExceptionHandler? handler, //异常捕捉，用于自定义打印异常
+    String? filterRegExp, //异常上报过滤正则，针对message
+    bool debugUpload = false,
+  }) {
     // return JpatFlutterMpassCrash.postCatchedException(
     //   callback,
     //   isUpload: CommonChannel.developModeType == 2, // jdcrash上传，开发者这里可设置线上环境为true,其他环境为false,实现线上上报，其他不上班
@@ -51,19 +51,19 @@ class FlutterJDCrash {
   }
 
   static void _filterAndUploadException(
-      debugUpload,
-      _isDebug,
-      handler,
-      filterRegExp,
-      FlutterErrorDetails details,
-      ) {
+    debugUpload,
+    _isDebug,
+    handler,
+    filterRegExp,
+    FlutterErrorDetails details,
+  ) {
     if (!_filterException(
-      debugUpload,
-      _isDebug,
-      handler,
-      filterRegExp,
-      details,
-    ) &&
+          debugUpload,
+          _isDebug,
+          handler,
+          filterRegExp,
+          details,
+        ) &&
         CommonChannel.developModeType == 2) {
       //只有线上环境才上报
       uploadException(message: details.exception.toString(), detail: details.stack.toString());

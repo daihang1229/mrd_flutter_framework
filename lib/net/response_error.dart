@@ -1,10 +1,9 @@
+class ResponseError {
+  int code;
 
-class ResponseError{
-    int code;
+  String message;
 
-    String message;
+  String? ext;
 
-    String? ext;
-
-    ResponseError(this.code, this.message, {this.ext});
+  ResponseError(this.code, this.message, {this.ext});
 }

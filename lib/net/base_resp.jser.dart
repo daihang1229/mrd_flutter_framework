@@ -8,8 +8,9 @@ part of 'base_resp.dart';
 
 abstract class _$BaseRespSerializer implements Serializer<BaseResp> {
   Serializer<WLWgErrorResponse?>? __wLWgErrorResponseJson;
-  Serializer<WLWgErrorResponse?> get _wLWgErrorResponseJson =>
-      __wLWgErrorResponseJson ??= WLWgErrorResponseJson();
+
+  Serializer<WLWgErrorResponse?> get _wLWgErrorResponseJson => __wLWgErrorResponseJson ??= WLWgErrorResponseJson();
+
   @override
   Map<String, dynamic>? toMap(BaseResp? model) {
     if (model == null) return null;
@@ -17,8 +18,7 @@ abstract class _$BaseRespSerializer implements Serializer<BaseResp> {
     setMapValue(ret, 'code', model.code);
     setMapValue(ret, 'message', model.message);
     setMapValue(ret, 'data', passProcessor.serialize(model.data));
-    setMapValue(ret, 'error_response',
-        _wLWgErrorResponseJson.toMap(model.errorResponse));
+    setMapValue(ret, 'error_response', _wLWgErrorResponseJson.toMap(model.errorResponse));
     return ret;
   }
 
@@ -29,8 +29,7 @@ abstract class _$BaseRespSerializer implements Serializer<BaseResp> {
     obj.code = map['code'] as int?;
     obj.message = map['message'] as String?;
     obj.data = passProcessor.deserialize(map['data']) as Object?;
-    obj.errorResponse =
-        _wLWgErrorResponseJson.fromMap(map['error_response'] as Map?);
+    obj.errorResponse = _wLWgErrorResponseJson.fromMap(map['error_response'] as Map?);
     return obj;
   }
 }

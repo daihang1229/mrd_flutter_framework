@@ -134,7 +134,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
     this.actionScrollController,
     this.insetAnimationDuration = const Duration(milliseconds: 100),
     this.insetAnimationCurve = Curves.decelerate,
-  })  : super(key: key);
+  }) : super(key: key);
 
   /// The (optional) title of the dialog is displayed in a large font at the top
   /// of the dialog.
@@ -478,6 +478,7 @@ class _RenderCupertinoDialog extends RenderBox {
 
   RenderBox? get contentSection => _contentSection;
   RenderBox? _contentSection;
+
   set contentSection(RenderBox? newContentSection) {
     if (newContentSection != _contentSection) {
       if (_contentSection != null) {
@@ -492,6 +493,7 @@ class _RenderCupertinoDialog extends RenderBox {
 
   RenderBox? get actionsSection => _actionsSection;
   RenderBox? _actionsSection;
+
   set actionsSection(RenderBox? newActionsSection) {
     if (newActionsSection != _actionsSection) {
       if (null != _actionsSection) {
@@ -506,6 +508,7 @@ class _RenderCupertinoDialog extends RenderBox {
 
   bool get isInAccessibilityMode => _isInAccessibilityMode;
   bool _isInAccessibilityMode;
+
   set isInAccessibilityMode(bool newValue) {
     if (newValue != _isInAccessibilityMode) {
       _isInAccessibilityMode = newValue;
@@ -519,6 +522,7 @@ class _RenderCupertinoDialog extends RenderBox {
   final Paint _dividerPaint;
 
   Color get dividerColor => _dividerPaint.color;
+
   set dividerColor(Color newValue) {
     if (dividerColor == newValue) {
       return;
@@ -579,9 +583,9 @@ class _RenderCupertinoDialog extends RenderBox {
 
   @override
   List<DiagnosticsNode> debugDescribeChildren() => <DiagnosticsNode>[
-    if (contentSection != null) contentSection!.toDiagnosticsNode(name: 'content'),
-    if (actionsSection != null) actionsSection!.toDiagnosticsNode(name: 'actions'),
-  ];
+        if (contentSection != null) contentSection!.toDiagnosticsNode(name: 'content'),
+        if (actionsSection != null) actionsSection!.toDiagnosticsNode(name: 'actions'),
+      ];
 
   @override
   double computeMinIntrinsicWidth(double height) {
@@ -641,13 +645,13 @@ class _RenderCupertinoDialog extends RenderBox {
   _DialogSizes _performLayout({required BoxConstraints constraints, required ChildLayouter layoutChild}) {
     return isInAccessibilityMode
         ? performAccessibilityLayout(
-      constraints: constraints,
-      layoutChild: layoutChild,
-    )
+            constraints: constraints,
+            layoutChild: layoutChild,
+          )
         : performRegularLayout(
-      constraints: constraints,
-      layoutChild: layoutChild,
-    );
+            constraints: constraints,
+            layoutChild: layoutChild,
+          );
   }
 
   // When not in accessibility mode, an alert dialog might reduce the space
@@ -757,13 +761,13 @@ class _RenderCupertinoDialog extends RenderBox {
     final BoxParentData contentSectionParentData = contentSection!.parentData! as BoxParentData;
     final BoxParentData actionsSectionParentData = actionsSection!.parentData! as BoxParentData;
     return result.addWithPaintOffset(
-      offset: contentSectionParentData.offset,
-      position: position,
-      hitTest: (BoxHitTestResult result, Offset transformed) {
-        assert(transformed == position - contentSectionParentData.offset);
-        return contentSection!.hitTest(result, position: transformed);
-      },
-    ) ||
+          offset: contentSectionParentData.offset,
+          position: position,
+          hitTest: (BoxHitTestResult result, Offset transformed) {
+            assert(transformed == position - contentSectionParentData.offset);
+            return contentSection!.hitTest(result, position: transformed);
+          },
+        ) ||
         result.addWithPaintOffset(
           offset: actionsSectionParentData.offset,
           position: position,
@@ -1164,14 +1168,14 @@ class JDCupertinoDialogAction extends StatelessWidget {
     // now due to complexity.
     final Widget sizedContent = _isInAccessibilityMode(context)
         ? _buildContentWithAccessibilitySizingPolicy(
-      textStyle: style,
-      content: child,
-    )
+            textStyle: style,
+            content: child,
+          )
         : _buildContentWithRegularSizingPolicy(
-      context: context,
-      textStyle: style,
-      content: child,
-    );
+            context: context,
+            textStyle: style,
+            content: child,
+          );
 
     return GestureDetector(
       excludeFromSemantics: true,
@@ -1290,6 +1294,7 @@ class _RenderCupertinoDialogActions extends RenderBox
 
   double get dialogWidth => _dialogWidth;
   double _dialogWidth;
+
   set dialogWidth(double newWidth) {
     if (newWidth != _dialogWidth) {
       _dialogWidth = newWidth;
@@ -1300,6 +1305,7 @@ class _RenderCupertinoDialogActions extends RenderBox
   // The thickness of the divider between buttons.
   double get dividerThickness => _dividerThickness;
   double _dividerThickness;
+
   set dividerThickness(double newValue) {
     if (newValue != _dividerThickness) {
       _dividerThickness = newValue;
@@ -1308,6 +1314,7 @@ class _RenderCupertinoDialogActions extends RenderBox
   }
 
   final Paint _buttonBackgroundPaint;
+
   set dialogColor(Color value) {
     if (value == _buttonBackgroundPaint.color) return;
 
@@ -1316,6 +1323,7 @@ class _RenderCupertinoDialogActions extends RenderBox
   }
 
   final Paint _pressedButtonBackgroundPaint;
+
   set dialogPressedColor(Color value) {
     if (value == _pressedButtonBackgroundPaint.color) return;
 
@@ -1324,6 +1332,7 @@ class _RenderCupertinoDialogActions extends RenderBox
   }
 
   final Paint _dividerPaint;
+
   set dividerColor(Color value) {
     if (value == _dividerPaint.color) return;
 
@@ -1600,14 +1609,14 @@ class _RenderCupertinoDialogActions extends RenderBox
     // left or right button is pressed.
     final Rect verticalDivider = childCount == 2 && !_isButtonPressed
         ? Rect.fromLTWH(
-      offset.dx + firstChild!.size.width,
-      offset.dy,
-      dividerThickness,
-      math.max(
-        firstChild!.size.height,
-        lastChild!.size.height,
-      ),
-    )
+            offset.dx + firstChild!.size.width,
+            offset.dy,
+            dividerThickness,
+            math.max(
+              firstChild!.size.height,
+              lastChild!.size.height,
+            ),
+          )
         : Rect.zero;
 
     final List<Rect> pressedButtonRects = _pressedButtons.map<Rect>((RenderBox pressedButton) {

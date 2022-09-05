@@ -36,9 +36,9 @@ class MRDTextButtonState extends State<MRDTextButton> {
         child: new Container(
           child: new Center(
               child: new Text(
-                widget.textContent,
-                style: new TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
-              )),
+            widget.textContent,
+            style: new TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
+          )),
           width: 100.0.w,
           height: 30.0.w,
           margin: EdgeInsets.only(bottom: 1.0.w),

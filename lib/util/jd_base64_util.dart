@@ -1,7 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
-class JDBase64Util{
-
+class JDBase64Util {
   ///
   /// description: 生成随机数
   ///

@@ -37,10 +37,10 @@ class AsperctRaioImage extends StatelessWidget {
         this.url = url;
 
   AsperctRaioImage.file(
-      File file, {
-        Key? key,
-        required this.filebBuilder,
-      })  : provider = FileImage(file),
+    File file, {
+    Key? key,
+    required this.filebBuilder,
+  })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,
         this.file = file;
 
@@ -61,7 +61,7 @@ class AsperctRaioImage extends StatelessWidget {
     final ImageStream stream = provider.resolve(config);
     late ImageStreamListener listener;
     listener = ImageStreamListener(
-          (ImageInfo image, bool sync) {
+      (ImageInfo image, bool sync) {
         completer.complete(image.image);
         stream.removeListener(listener);
       },

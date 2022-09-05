@@ -2,7 +2,7 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2020-11-30 10:23:00
 /// FilePath: /mrd_flutter_framworks/lib/widget/base_state.dart
-/// Description: 
+/// Description:
 ///
 part of jd.mrd_flutter_frameworks;
 
@@ -14,17 +14,17 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
 
   @override
   void initState() {
-    super.initState();    
+    super.initState();
   }
 
   @override
   void setState(f) {
-  //  print('BaseState 李雁军 0');
+    //  print('BaseState 李雁军 0');
     if (!mounted) return;
     // print('BaseState 李雁军 1');
-    super.setState((){
+    super.setState(() {
       // print('BaseState 李雁军 2');
-      if(f!=null)f();
+      f();
     });
   }
 }
@@ -40,14 +40,14 @@ abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWit
     super.initState();
   }
 
-   @override
+  @override
   void setState(f) {
-  //  print('BaseStateWithLifecycle 李雁军 0');
+    //  print('BaseStateWithLifecycle 李雁军 0');
     if (!mounted) return;
     // print('BaseStateWithLifecycle 李雁军 1');
-    super.setState((){
+    super.setState(() {
       // print('BaseStateWithLifecycle 李雁军 2');
-      if(f!=null)f();
+      f();
     });
   }
 }

@@ -57,15 +57,15 @@ class JDBaseFrame {
 
   JDBaseFrame(this.myState, this.onTapHandler,
       {this.noDataText = JDConstants.frame_no_data_text,
-        this.wrongDataText = JDConstants.frame_wrong_data_text,
-        this.netErrorText = JDConstants.frame_net_error_text,
-        this.noDataImagePath = JDConstants.frame_no_data_image_path,
-        this.noDataImagePackage = JDConstants.frame_image_package,
-        this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
-        this.wrongDataImagePackage = JDConstants.frame_image_package,
-        this.netErrorImagePath = JDConstants.frame_net_error_image_path,
-        this.netErrorImagePackage = JDConstants.frame_image_package,
-        this.buttonText = JDConstants.frame_button_text});
+      this.wrongDataText = JDConstants.frame_wrong_data_text,
+      this.netErrorText = JDConstants.frame_net_error_text,
+      this.noDataImagePath = JDConstants.frame_no_data_image_path,
+      this.noDataImagePackage = JDConstants.frame_image_package,
+      this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
+      this.wrongDataImagePackage = JDConstants.frame_image_package,
+      this.netErrorImagePath = JDConstants.frame_net_error_image_path,
+      this.netErrorImagePackage = JDConstants.frame_image_package,
+      this.buttonText = JDConstants.frame_button_text});
 
   void showNoDateWidget() {
     if (!myState.mounted) {
@@ -141,8 +141,7 @@ class JDBaseFrame {
     });
   }
 
-
-  Widget buidStateWidget(Widget contentWidget,{ContentWidgetBuilder? builder}) {
+  Widget buidStateWidget(Widget contentWidget, {ContentWidgetBuilder? builder}) {
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return builder?.call() ?? contentWidget;

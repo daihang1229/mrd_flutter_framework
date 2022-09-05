@@ -1,8 +1,6 @@
-/**
- * 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
- * git地址:https://github.com/fluttercandies/extended_nested_scroll_view
- * 使用的版本是0.3.6
- */
+/// 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
+/// git地址:https://github.com/fluttercandies/extended_nested_scroll_view
+/// 使用的版本是0.3.6
 part of jd.mrd_flutter_frameworks;
 
 // The over-scroll distance that moves the indicator to its maximum
@@ -112,7 +110,7 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
   final NestedScrollViewRefreshCallback onRefresh;
 
   /// The progress indicator's foreground color. The current theme's
-  /// [ThemeData.accentColor] by default.
+  /// [ThemeData.colorScheme.secondary] by default.
   final Color? color;
 
   /// The progress indicator's background color. The current theme's
@@ -174,7 +172,9 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   void didChangeDependencies() {
     final ThemeData theme = Theme.of(context);
     _valueColor = _positionController.drive(
-      ColorTween(begin: (widget.color ?? theme.accentColor).withOpacity(0.0), end: (widget.color ?? theme.accentColor).withOpacity(1.0))
+      ColorTween(
+              begin: (widget.color ?? theme.colorScheme.secondary).withOpacity(0.0),
+              end: (widget.color ?? theme.colorScheme.secondary).withOpacity(1.0))
           .chain(CurveTween(curve: const Interval(0.0, 1.0 / _kDragSizeFactorLimit))),
     );
     super.didChangeDependencies();
@@ -245,7 +245,7 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
           _dismiss(_RefreshIndicatorMode.canceled);
           break;
         default:
-        // do nothing
+          // do nothing
           break;
       }
     }
@@ -255,7 +255,7 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   bool _handleGlowNotification(OverscrollIndicatorNotification notification) {
     if (notification.depth != 0 || !notification.leading) return false;
     if (_mode == _RefreshIndicatorMode.drag) {
-      notification.disallowGlow();
+      notification.disallowIndicator();
       return true;
     }
     return false;

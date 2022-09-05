@@ -64,7 +64,6 @@ Future<String> getNativeCommonLineJson() async {
   }
 }
 
-
 void nativeLogout({bool promptLoginStateInvalid = false}) {
   try {
     _COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
@@ -73,7 +72,6 @@ void nativeLogout({bool promptLoginStateInvalid = false}) {
   }
 }
 
-
 void putNativeCommonLineJson(String json) {
   try {
     _COMMON_CHANNEL.invokeMethod("putCommonLineJson", <String, String>{"json": json});
@@ -81,7 +79,6 @@ void putNativeCommonLineJson(String json) {
     print(e.message);
   }
 }
-
 
 void sendNativeBossPackaging(String json) {
   try {
@@ -93,6 +90,6 @@ Future<String?> getNativeCid() {
   return _COMMON_CHANNEL.invokeMethod("getCid");
 }
 
-void iosBack(){
+void iosBack() {
   _COMMON_CHANNEL.invokeMethod("onBackPress");
 }

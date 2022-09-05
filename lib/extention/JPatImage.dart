@@ -26,7 +26,7 @@ class JPatImage {
           file,
           filebBuilder: (context, snapshot, file) {
             Image? image = snapshot.data as material.Image?;
-            if(image == null){
+            if (image == null) {
               return Container();
             }
             return Image.file(

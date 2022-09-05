@@ -1,8 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
-/**
- * 手风琴折叠收起
- */
+/// 手风琴折叠收起
 // ignore: must_be_immutable
 class JDWLExpansion extends StatefulWidget {
   Widget title;
@@ -13,9 +11,7 @@ class JDWLExpansion extends StatefulWidget {
   @override
   _JDWLExpansionState createState() => _JDWLExpansionState();
 
-  /**
-   * 生成标题控件
-   */
+  /// 生成标题控件
   static Widget getTitleWidget(String title, {titleImagePath, titleImagePackage}) {
     Widget titleWdiget;
     if (titleImagePath != null && titleImagePath != '') {
@@ -48,9 +44,7 @@ class JDWLExpansion extends StatefulWidget {
     return titleWdiget;
   }
 
-  /**
-   * 生成只有一行文字的item样式widget集合
-   */
+  /// 生成只有一行文字的item样式widget集合
   static List<Widget> getOnlyTitleItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
@@ -63,9 +57,7 @@ class JDWLExpansion extends StatefulWidget {
     return itemList;
   }
 
-  /**
-   * 生成只有一行文字的item且无分隔线样式widget集合
-   */
+  /// 生成只有一行文字的item且无分隔线样式widget集合
   static List<Widget> getOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
@@ -78,9 +70,7 @@ class JDWLExpansion extends StatefulWidget {
     return itemList;
   }
 
-  /**
-   * 生成有圆点只有一行文字的item样式widget集合
-   */
+  /// 生成有圆点只有一行文字的item样式widget集合
   static List<Widget> getDotOnlyTitleItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
@@ -93,9 +83,7 @@ class JDWLExpansion extends StatefulWidget {
     return itemList;
   }
 
-  /**
-   * 生成有圆点只有一行文字的item样式widget集合
-   */
+  /// 生成有圆点只有一行文字的item样式widget集合
   static List<Widget> getDotOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.length <= 0) {
@@ -108,11 +96,9 @@ class JDWLExpansion extends StatefulWidget {
     return itemList;
   }
 
-  /**
-   * 生成一个只有一行文本的widget
-   * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
-   * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
-   */
+  /// 生成一个只有一行文本的widget
+  /// topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
+  /// bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
   static Widget getOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = Container(
       width: double.infinity,
@@ -154,11 +140,9 @@ class JDWLExpansion extends StatefulWidget {
     return item;
   }
 
-  /**
-   * 生成有圆点只有一行文字的item样式widget
-   * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
-   * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
-   */
+  /// 生成有圆点只有一行文字的item样式widget
+  /// topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
+  /// bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
   static Widget getDotOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
       width: double.infinity,
@@ -210,11 +194,9 @@ class JDWLExpansion extends StatefulWidget {
     return item;
   }
 
-  /**
-   * 生成左边icon右边文字的item样式widget
-   * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
-   * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
-   */
+  /// 生成左边icon右边文字的item样式widget
+  /// topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
+  /// bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
   static Widget getIconTitleItemWidget(
       String title, String titleImagePath, String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
@@ -271,11 +253,9 @@ class JDWLExpansion extends StatefulWidget {
     return item;
   }
 
-  /**
-   * 生成左边icon右边两行文字的item样式widget
-   * topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
-   * bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
-   */
+  /// 生成左边icon右边两行文字的item样式widget
+  /// topDividerOffstage 是控制文本上面的分割线显示和隐藏的，true为隐藏 false为显示
+  /// bottomDividerOffstage 是控制文本下面的分割线显示和隐藏的，true为隐藏 false为显示
   static Widget getIconTowTitleItemWidget(
       String title, String subTitle, String titleImagePath, String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = new Container(
@@ -456,9 +436,11 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
   late AnimationController _controller;
   late Animation<double> _iconTurns;
   late Animation<double> _heightFactor;
+
   // late Animation<Color?> _borderColor;
   // late Animation<Color?> _headerColor;
   late Animation<Color?> _iconColor;
+
   // late Animation<Color?> _backgroundColor;
 
   bool _isExpanded = false;
@@ -575,7 +557,7 @@ class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProv
     _borderColorTween..end = theme.dividerColor;
     _headerColorTween
       ..begin = theme.textTheme.subtitle1!.color
-      ..end = theme.accentColor;
+      ..end = theme.colorScheme.secondary;
 //    _iconColorTween
 //      ..begin = theme.unselectedWidgetColor
 //      ..end = theme.accentColor;

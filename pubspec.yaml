@@ -29,6 +29,12 @@ dependencies:
       url: https://coding.jd.com/jdhelp_app/flutter_scan.git
       ref: master
 
+  # 资源
+  jdhelp_res:
+    git:
+      url: https://coding.jd.com/jdhelp_app/jdhelp_res.git
+      ref: dev_nullsafe
+
 dependency_overrides:
   meta: 1.6.0
 

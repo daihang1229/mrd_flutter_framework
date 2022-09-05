@@ -1,7 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
 mixin CommonChannel {
-
   static String? pin;
   static String? truthPin;
   static String? a2;
@@ -17,7 +16,6 @@ mixin CommonChannel {
 
   static initCommonParams() async {
     try {
-
       if (isDev) {
         pin = 'jingguanjia';
         truthPin = 'jingguanjia';
@@ -74,15 +72,13 @@ mixin CommonChannel {
     putNativeCommonLineJson(json);
   }
 
-  static Future<String> getCommonLineJson()  {
+  static Future<String> getCommonLineJson() {
     return getNativeCommonLineJson();
   }
-
 
   static Future<String?> getCid() {
     return getNativeCid();
   }
-
 
   static Future<String> scan() async {
     return await Scan.openScanPage() ?? '';
@@ -96,19 +92,19 @@ mixin CommonChannel {
     return getNativeOrgList();
   }
 
-  static void onBackPress(){
-    if(Platform.isIOS){
+  static void onBackPress() {
+    if (Platform.isIOS) {
       iosBack();
-    }else{
+    } else {
       SystemNavigator.pop();
     }
   }
 
   static void callPhone(String phoneNo) async {
     Uri uri = Uri.parse('tel:$phoneNo');
-    if(await canLaunchUrl(uri)){
+    if (await canLaunchUrl(uri)) {
       launchUrl(uri);
-    }else{
+    } else {
       ToastUtils.openToast('您的设备不支持拨打电话');
     }
   }

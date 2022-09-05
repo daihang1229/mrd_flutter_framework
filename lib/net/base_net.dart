@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:encrypt/encrypt.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jaguar_serializer/jaguar_serializer.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/net/response_error.dart';
-import 'package:encrypt/encrypt.dart';
 import 'package:pointycastle/asymmetric/api.dart';
 
 class BaseNet<T> {
@@ -59,17 +59,18 @@ class BaseNet<T> {
     _secretStatus = 3;
     return this;
   }
-  BaseNet<T> addParam(dynamic param,[Serializer? ser]){
+
+  BaseNet<T> addParam(dynamic param, [Serializer? ser]) {
     _params[param] = ser;
     return this;
   }
 
-  BaseNet<T> responseFormat(Serializer<T>? respFormat){
+  BaseNet<T> responseFormat(Serializer<T>? respFormat) {
     _respFormat = respFormat;
     return this;
   }
 
-  Future<List<T>> requestList(){
+  Future<List<T>> requestList() {
     Completer<List<T>> completer = Completer();
     WLWgHttpBuilder builder = WLWgHttpBuilder(success: (resp) {
       try {
@@ -89,7 +90,6 @@ class BaseNet<T> {
             T t = _respFormat?.fromMap(element as Map) as T;
             result.add(t);
           });
-
 
           completer.complete(result);
         } else {
@@ -116,7 +116,6 @@ class BaseNet<T> {
         .setWLResponseJson(BaseRespSerializer())
         .setPath(_url.safe())
         .setLopDn(_lopDn.safe());
-
 
     if (_secretStatus > 0) {
       builder.setPkId(_getPkid).setPublicKey(_getPublicKey);
@@ -177,9 +176,8 @@ class BaseNet<T> {
         .setSuccessCode(1)
         .setIsPostJson(true)
         .setWLResponseJson(BaseRespSerializer())
-    .setPath(_url.safe())
-    .setLopDn(_lopDn.safe());
-
+        .setPath(_url.safe())
+        .setLopDn(_lopDn.safe());
 
     if (_secretStatus > 0) {
       builder.setPkId(_getPkid).setPublicKey(_getPublicKey);
@@ -216,7 +214,6 @@ class BaseNet<T> {
     }
     return '';
   }
-
 
   ///
   /// description: 获取加密的heade

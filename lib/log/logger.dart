@@ -1,5 +1,3 @@
-
-
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-28 16:02:28
@@ -10,8 +8,8 @@ part of jd.mrd_flutter_frameworks;
 
 class Logger {
   static JpatLogger logger = JpatLogger.getLogger('jdhelp');
-
 }
+
 void logI(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -33,6 +31,7 @@ void logI(
     isCallSuper: isCallSuper,
   );
 }
+
 void logD(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -54,6 +53,7 @@ void logD(
     isCallSuper: isCallSuper,
   );
 }
+
 void logV(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -75,6 +75,7 @@ void logV(
     isCallSuper: isCallSuper,
   );
 }
+
 void logW(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -96,6 +97,7 @@ void logW(
     isCallSuper: isCallSuper,
   );
 }
+
 void logE(
   message, {
   caller, //调用者（传入this，会打印runtimeType）
@@ -117,4 +119,3 @@ void logE(
     isCallSuper: isCallSuper,
   );
 }
-
