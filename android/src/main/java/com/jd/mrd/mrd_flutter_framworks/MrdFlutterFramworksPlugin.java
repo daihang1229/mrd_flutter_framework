@@ -9,10 +9,12 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
+import com.jd.mrd.mrdAndroidlogin.util.CommonUtil;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
@@ -164,6 +166,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "putCommonLineJson":
                 CommonBase.putMatchManageCommonLineJson(call.argument("json"));
                 result.success(0);
+                break;
+            case "postCatchedException":
+                //线上环境才开启
+                if (!CommonBase.getDevelopMode() && !CommonBase.isPreOnline()) {
+                    String crashDetail = call.argument("crash_detail");
+                    Map<String, String> map = new HashMap<>();
+                    JdCrashReport.postFlutterException(new Throwable(crashDetail), "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
+                }
                 break;
 
             default:
