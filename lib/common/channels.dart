@@ -12,9 +12,10 @@ mixin CommonChannel {
   static String? filesPath;
   static String? accountName;
 
-  static bool isDev = false;
+
 
   static initCommonParams() async {
+    bool isDev = false;
     try {
       if (isDev) {
         pin = 'jingguanjia';
