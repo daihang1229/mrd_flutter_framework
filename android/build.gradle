@@ -12,10 +12,10 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        maven { url "http://artifactory.jd.com/libs-releases-local/" }
-        maven { url "http://artifactory.jd.com/libs-snapshots-local/" }
-        maven { url "http://artifactory.jd.com/libs-releases" }
-        maven { url "http://artifactory.jd.com/libs-snapshots" }
+        maven { url "https://artifactory.jd.com/libs-releases-local/" }
+        maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
+        maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url "https://jitpack.io" }
     }
 
@@ -35,10 +35,10 @@ rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url "http://artifactory.jd.com/libs-releases-local/" }
-        maven { url "http://artifactory.jd.com/libs-snapshots-local/" }
-        maven { url "http://artifactory.jd.com/libs-releases" }
-        maven { url "http://artifactory.jd.com/libs-snapshots" }
+        maven { url "https://artifactory.jd.com/libs-releases-local/" }
+        maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
+        maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url "https://jitpack.io" }
     }
 }
