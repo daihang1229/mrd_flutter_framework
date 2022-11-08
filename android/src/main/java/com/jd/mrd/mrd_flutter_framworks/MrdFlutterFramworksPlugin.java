@@ -773,10 +773,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         if (!openDialog) {
+            hashMap.put("code", 0);
+            result.success(hashMap);
             return;
         }
         //如果dialog还在显示，就不再重复显示
         if (requestPermissionDialog != null && requestPermissionDialog.isShowing()) {
+            hashMap.put("code", 0);
+            result.success(hashMap);
             return;
         }
         requestPermissionDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
@@ -797,6 +801,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             // 打开权限设置页
                             //如果dialog还在显示，就不再重复显示
                             if (grantDialog != null && grantDialog.isShowing()) {
+                                hashMap.put("code", 0);
+                                result.success(hashMap);
                                 return;
                             }
                             grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
@@ -818,9 +824,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             if (!mActivity.isFinishing()) {
                                 grantDialog.show();
                             }
+                        } else {
+                            hashMap.put("code", 0);
+                            result.success(hashMap);
                         }
-                        hashMap.put("code", 0);
-                        result.success(hashMap);
                     })
                     .start();
         });
