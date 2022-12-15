@@ -143,8 +143,7 @@ mixin CommonChannel {
     }
   }
 
-  static track(
-    String trackEventKey, {
+  static track(String trackEventKey, {
     String? pageName,
     Map<String, dynamic>? args,
   }) async {
@@ -158,8 +157,7 @@ mixin CommonChannel {
     }
   }
 
-  static trackCustom(
-    String trackEventKey, {
+  static trackCustom(String trackEventKey, {
     String? pageName,
     Map<String, String>? args,
   }) async {
@@ -239,11 +237,74 @@ mixin CommonChannel {
     return result;
   }
 
+
   static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function? onError, void onDone()?, bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
       onData(EventSinkBean.fromJson(map));
     }, onError: onError);
+  }
+
+  /////运单号
+  //                 String shippingNoteNumber = call.argument("shippingNoteNumber");
+  //                 //运单规划的起点位置行政区
+  //                 //划代码（到区县级），调用
+  //                 //start/stop/pause/restart 时必
+  //                 //填，调用 send 非必填
+  //                 String startCountrySubdivisionCode = call.argument("startCountrySubdivisionCode");
+  //                 //运单规划的到达位置行政区
+  //                 //划代码（到区县级），调用
+  //                 //start/stop/pause/restart 时必
+  //                 //填，调用 send 非必填
+  //                 String endCountrySubdivisionCode = call.argument("endCountrySubdivisionCode");
+  //                 //运单规划的起点位置经度，
+  //                 //调用 start/stop/pause/restart
+  //                 //时必填，调用 send 非必
+  //                 //填，WGS-84 坐标系
+  //                 Double startLongitude = call.argument("startLongitude");
+  //                 //运单规划的起点位置纬度，
+  //                 //调用 start/stop/pause/restart
+  //                 //时必填，调用 send 非必
+  //                 //填，WGS-84 坐标系
+  //                 Double startLatitude = call.argument("startLatitude");
+  //                 //运单规划的到达位置经度，
+  //                 //调用 start/stop/pause/restart
+  //                 //时必填，调用 send 非必
+  //                 //填，WGS-84 坐标系
+  //                 Double endLongitude = call.argument("endLongitude");
+  //                 //运单规划的到达位置纬度，
+  //                 //调用 start/stop/pause/restart
+  //                 //时必填，调用 send 非必
+  //                 //填，WGS-84 坐标系
+  //                 Double endLatitude = call.argument("endLatitude");
+  //                 //运单规划的起点地址文字描
+  //                 //述，调用
+  //                 //start/stop/pause/restart 时必
+  //                 //填，调用 send 非必填
+  //                 String startLocationText = call.argument("startLocationText");
+  //                 //运单规划的到达地址文字描
+  //                 //述，调用
+  //                 //start/stop/pause/restart 时必
+  //                 //填，调用 send 非必填
+  //                 String endLocationText = call.argument("endLocationText");
+  static Future startUploadLocation(int platformType, String vehicleNumber, String driverName,
+      String shippingNoteNumber, String startCountrySubdivisionCode, String endCountrySubdivisionCode,
+      double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
+    return COMMON_CHANNEL.invokeMethod('startUploadLocation', {'platformType': platformType,
+      'vehicleNumber': vehicleNumber,'driverName': driverName,'shippingNoteNumber': shippingNoteNumber,'startCountrySubdivisionCode': startCountrySubdivisionCode,
+      'endCountrySubdivisionCode': endCountrySubdivisionCode,'startLongitude': startLongitude,'startLatitude': startLatitude,'endLongitude': endLongitude,
+      'endLatitude': endLatitude,'startLocationText': startLocationText,'endLocationText': endLocationText
+    });
+  }
+
+  static Future stopUploadLocation(int platformType, String vehicleNumber, String driverName,
+      String shippingNoteNumber, String startCountrySubdivisionCode, String endCountrySubdivisionCode,
+      double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
+    return COMMON_CHANNEL.invokeMethod('stopUploadLocation', {'platformType': platformType,
+      'vehicleNumber': vehicleNumber,'driverName': driverName,'shippingNoteNumber': shippingNoteNumber,'startCountrySubdivisionCode': startCountrySubdivisionCode,
+      'endCountrySubdivisionCode': endCountrySubdivisionCode,'startLongitude': startLongitude,'startLatitude': startLatitude,'endLongitude': endLongitude,
+      'endLatitude': endLatitude,'startLocationText': startLocationText,'endLocationText': endLocationText
+    });
   }
 }

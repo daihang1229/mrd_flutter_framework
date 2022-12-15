@@ -8,6 +8,8 @@ import android.database.Cursor;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -17,6 +19,10 @@ import androidx.core.app.NotificationManagerCompat;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
+import com.hdgq.locationlib.LocationOpenApi;
+import com.hdgq.locationlib.entity.ShippingNoteInfo;
+import com.hdgq.locationlib.listener.OnResultListener;
+import com.hdgq.locationlib.listener.OnSendResultListener;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
@@ -100,6 +106,26 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public static final int COORDINATE_TYPE_ADDRESS = 2;
 
     private FlutterPluginBinding flutterPluginBinding;
+
+    /**
+     * 安全码-天津通联
+     */
+    private static final String appSecurityTianjin = "f47c702e206f4d0888be9aaf07fda8f9fd85309351d04b0da1878bcee9e40445rdn0HBEx7wUSSF6g";
+
+    /**
+     * 发送码-天津通联
+     */
+    private static final String enterpriseSenderCodeTianjin = "12sCG6r4iM1U3pUjA3E0";
+    /**
+     * 安全码-天津通联
+     */
+    private static final String appSecuritySuqian = "1f4c2fc8229e43619904984a67ac67f31f4c2fc8229e43619904984a67ac67f3";
+
+    /**
+     * 发送码-天津通联
+     */
+    private static final String enterpriseSenderCodeSuqian = "32104";
+
 
     /**
      * Plugin registration.
@@ -431,6 +457,143 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "closeApp":
                 JdOMSdk.onAppExiting(mActivity);
+                result.success(true);
+                return;
+
+            case "startUploadLocation":
+                Integer platformType = call.argument("platformType");
+                String vehicleNumber = call.argument("vehicleNumber");
+                String driverName = call.argument("driverName");
+                //运单号
+                String shippingNoteNumber = call.argument("shippingNoteNumber");
+                //运单规划的起点位置行政区
+                //划代码（到区县级），调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                String startCountrySubdivisionCode = call.argument("startCountrySubdivisionCode");
+                //运单规划的到达位置行政区
+                //划代码（到区县级），调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                String endCountrySubdivisionCode = call.argument("endCountrySubdivisionCode");
+                //运单规划的起点位置经度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                Double startLongitude = call.argument("startLongitude");
+                //运单规划的起点位置纬度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                Double startLatitude = call.argument("startLatitude");
+                //运单规划的到达位置经度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                Double endLongitude = call.argument("endLongitude");
+                //运单规划的到达位置纬度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                Double endLatitude = call.argument("endLatitude");
+                //运单规划的起点地址文字描
+                //述，调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                String startLocationText = call.argument("startLocationText");
+                //运单规划的到达地址文字描
+                //述，调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                String endLocationText = call.argument("endLocationText");
+
+                ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
+                shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
+                shippingNoteInfo.setSerialNumber("0000");
+                shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
+                shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
+                shippingNoteInfo.setStartLongitude(startLongitude);
+                shippingNoteInfo.setStartLatitude(startLatitude);
+                shippingNoteInfo.setEndLongitude(endLongitude);
+                shippingNoteInfo.setEndLatitude(endLatitude);
+                shippingNoteInfo.setStartLocationText(startLocationText);
+                shippingNoteInfo.setEndLocationText(endLocationText);
+
+                if (platformType != null) {
+                    String appSecurity;
+                    String enterpriseSenderCode;
+                    if (platformType == 3) {
+                        //天津
+                        appSecurity = appSecurityTianjin;
+                        enterpriseSenderCode = enterpriseSenderCodeTianjin;
+                    } else {
+                        //宿迁
+                        appSecurity = appSecuritySuqian;
+                        enterpriseSenderCode = enterpriseSenderCodeSuqian;
+                    }
+                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, isTest ? "debug" : "release", new OnResultListener() {
+                        @Override
+                        public void onFailure(String s, String s1) {
+
+                        }
+
+                        @Override
+                        public void onSuccess(List<ShippingNoteInfo> list) {
+                            doUploadLocation(vehicleNumber, driverName, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
+                        }
+                    });
+
+                }
+
+                result.success(true);
+                return;
+
+            case "stopUploadLocation":
+                String vehicleNum = call.argument("vehicleNumber");
+                String driverN = call.argument("driverName");
+                //运单号
+                shippingNoteNumber = call.argument("shippingNoteNumber");
+                //运单规划的起点位置行政区
+                //划代码（到区县级），调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                startCountrySubdivisionCode = call.argument("startCountrySubdivisionCode");
+                //运单规划的到达位置行政区
+                //划代码（到区县级），调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                endCountrySubdivisionCode = call.argument("endCountrySubdivisionCode");
+                //运单规划的起点位置经度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                startLongitude = call.argument("startLongitude");
+                //运单规划的起点位置纬度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                startLatitude = call.argument("startLatitude");
+                //运单规划的到达位置经度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                endLongitude = call.argument("endLongitude");
+                //运单规划的到达位置纬度，
+                //调用 start/stop/pause/restart
+                //时必填，调用 send 非必
+                //填，WGS-84 坐标系
+                endLatitude = call.argument("endLatitude");
+                //运单规划的起点地址文字描
+                //述，调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                startLocationText = call.argument("startLocationText");
+                //运单规划的到达地址文字描
+                //述，调用
+                //start/stop/pause/restart 时必
+                //填，调用 send 非必填
+                endLocationText = call.argument("endLocationText");
+                doStopUploadLocation(vehicleNum, driverN, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
                 result.success(true);
                 return;
         }
@@ -997,5 +1160,94 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         //跳转到设置页面让用户自己手动开启
         Intent locationIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
         mActivity.startActivityForResult(locationIntent, REQUEST_CODE_LOCATION_SETTINGS);
+    }
+
+    private Handler mHandler = new Handler() {
+        @Override
+        public void handleMessage(@NonNull Message msg) {
+            super.handleMessage(msg);
+            HashMap<String, Object> map = (HashMap<String, Object>) msg.obj;
+            ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
+            shippingNoteInfo.setShippingNoteNumber(map.get("shippingNoteNumber").toString());
+            shippingNoteInfo.setSerialNumber("0000");
+            LocationOpenApi.send(mActivity.getApplicationContext(), map.get("vehicleNumber").toString(), map.get("driverName").toString(), null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnSendResultListener() {
+                @Override
+                public void onFailure(String s, String s1, List<ShippingNoteInfo> list) {
+                    mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
+                }
+
+                @Override
+                public void onSuccess(List<ShippingNoteInfo> list) {
+                    mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
+                }
+            });
+        }
+    };
+
+    private void doUploadLocation(String vehicleNumber, String driverName, String shippingNoteNumber,
+                                  String startCountrySubdivisionCode, String endCountrySubdivisionCode, Double startLongitude,
+                                  Double startLatitude, Double endLongitude, Double endLatitude, String startLocationText, String endLocationText) {
+
+        ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
+        shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
+        shippingNoteInfo.setSerialNumber("0000");
+        shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
+        shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
+        shippingNoteInfo.setStartLongitude(startLongitude);
+        shippingNoteInfo.setStartLatitude(startLatitude);
+        shippingNoteInfo.setEndLongitude(endLongitude);
+        shippingNoteInfo.setEndLatitude(endLatitude);
+        shippingNoteInfo.setStartLocationText(startLocationText);
+        shippingNoteInfo.setEndLocationText(endLocationText);
+
+        LocationOpenApi.start(mActivity.getApplicationContext(), vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
+            @Override
+            public void onFailure(String s, String s1) {
+
+            }
+
+            @Override
+            public void onSuccess(List<ShippingNoteInfo> list) {
+                Message message = new Message();
+                HashMap<String, Object> map = new HashMap<>();
+                map.put("vehicleNumber", vehicleNumber);
+                map.put("driverName", driverName);
+                map.put("shippingNoteNumber", shippingNoteNumber);
+                map.put("interval", list.get(0).getInterval());
+                message.obj = map;
+                message.what = 789;
+                mHandler.sendMessageDelayed(message, list.get(0).getInterval());
+            }
+        });
+
+
+    }
+
+    private void doStopUploadLocation(String vehicleNumber, String driverName, String shippingNoteNumber,
+                                      String startCountrySubdivisionCode, String endCountrySubdivisionCode, Double startLongitude,
+                                      Double startLatitude, Double endLongitude, Double endLatitude, String startLocationText, String endLocationText) {
+        mHandler.removeMessages(789);
+        ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
+        shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
+        shippingNoteInfo.setSerialNumber("0000");
+        shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
+        shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
+        shippingNoteInfo.setStartLongitude(startLongitude);
+        shippingNoteInfo.setStartLatitude(startLatitude);
+        shippingNoteInfo.setEndLongitude(endLongitude);
+        shippingNoteInfo.setEndLatitude(endLatitude);
+        shippingNoteInfo.setStartLocationText(startLocationText);
+        shippingNoteInfo.setEndLocationText(endLocationText);
+        LocationOpenApi.stop(mActivity.getApplicationContext(), vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
+            @Override
+            public void onFailure(String s, String s1) {
+
+            }
+
+            @Override
+            public void onSuccess(List<ShippingNoteInfo> list) {
+
+            }
+        });
     }
 }
