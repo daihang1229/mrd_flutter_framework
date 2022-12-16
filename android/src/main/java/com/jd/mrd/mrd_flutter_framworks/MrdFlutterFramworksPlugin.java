@@ -531,7 +531,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         appSecurity = appSecuritySuqian;
                         enterpriseSenderCode = enterpriseSenderCodeSuqian;
                     }
-                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, isTest ? "debug" : "release", new OnResultListener() {
+                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, "debug", new OnResultListener() {
                         @Override
                         public void onFailure(String s, String s1) {
 
