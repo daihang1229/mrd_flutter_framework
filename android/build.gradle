@@ -66,9 +66,9 @@ android {
 
     dependencies {
         compileOnly files('libs/flutter.jar')
-        compile fileTree(dir: 'libs', include: ['*.aar'])
         implementation "androidx.multidex:multidex:2.0.1"
         api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:5.9.3-SNAPSHOT'
+        api(group: 'com.jd.mrd.common.lbs', name: 'baidu_android_zf', version: '1.0.0', ext: 'aar')
     }
 }
 
