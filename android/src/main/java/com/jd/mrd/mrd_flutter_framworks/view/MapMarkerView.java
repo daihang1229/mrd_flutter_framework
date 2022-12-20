@@ -63,9 +63,6 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //围栏形状 1-圆形，2-多边形
         value = map.get("areaShape");
         double areaShape = value == null ? 0.0 : Double.parseDouble(value.toString());
-        //围栏形状 1-圆形，2-多边形
-        value = map.get("areaShape");
-        double areaShape = value == null ? 0.0 : Double.parseDouble(value.toString());
         //车辆坐标
         value = map.get("deviceLat");
         double deviceLat = value == null ? 0.0 : Double.parseDouble(value.toString());
