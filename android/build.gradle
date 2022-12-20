@@ -69,6 +69,12 @@ android {
         implementation "androidx.multidex:multidex:2.0.1"
         api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:5.9.3-SNAPSHOT'
         api(group: 'com.jd.mrd.common.lbs', name: 'baidu_android_zf', version: '1.0.0', ext: 'aar')
+        
+        api 'com.lzy.net:okgo:3.0.4'
+        api 'com.alibaba:fastjson:1.2.61'
+        api 'org.bouncycastle:bcprov-jdk15on:1.55'
+        api 'org.apache.commons:commons-lang3:3.5'
+        api 'com.amap.api:location:latest.integration'
     }
 }
 
