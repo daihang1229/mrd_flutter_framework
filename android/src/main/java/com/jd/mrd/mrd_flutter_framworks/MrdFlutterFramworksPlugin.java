@@ -1173,11 +1173,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             LocationOpenApi.send(mActivity, map.get("vehicleNumber").toString(), map.get("driverName").toString(), null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnSendResultListener() {
                 @Override
                 public void onFailure(String s, String s1, List<ShippingNoteInfo> list) {
+                    msg.obj = map;
                     mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
                 }
 
                 @Override
                 public void onSuccess(List<ShippingNoteInfo> list) {
+                    msg.obj = map;
                     mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
                 }
             });
