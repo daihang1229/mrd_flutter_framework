@@ -1170,7 +1170,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
             shippingNoteInfo.setShippingNoteNumber(map.get("shippingNoteNumber").toString());
             shippingNoteInfo.setSerialNumber("0000");
-            LocationOpenApi.send(mActivity.getApplicationContext(), map.get("vehicleNumber").toString(), map.get("driverName").toString(), null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnSendResultListener() {
+            LocationOpenApi.send(mActivity, map.get("vehicleNumber").toString(), map.get("driverName").toString(), null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnSendResultListener() {
                 @Override
                 public void onFailure(String s, String s1, List<ShippingNoteInfo> list) {
                     mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
@@ -1200,7 +1200,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         shippingNoteInfo.setStartLocationText(startLocationText);
         shippingNoteInfo.setEndLocationText(endLocationText);
 
-        LocationOpenApi.start(mActivity.getApplicationContext(), vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
+        LocationOpenApi.start(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
             @Override
             public void onFailure(String s, String s1) {
 
@@ -1238,7 +1238,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         shippingNoteInfo.setEndLatitude(endLatitude);
         shippingNoteInfo.setStartLocationText(startLocationText);
         shippingNoteInfo.setEndLocationText(endLocationText);
-        LocationOpenApi.stop(mActivity.getApplicationContext(), vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
+        LocationOpenApi.stop(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
             @Override
             public void onFailure(String s, String s1) {
 
