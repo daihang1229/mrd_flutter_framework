@@ -2,6 +2,7 @@ buildscript {
     repositories {
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        maven { url 'https://artifactory.jd.com/libs-releases-local/' }
         google()
     }
 
@@ -14,6 +15,7 @@ allprojects {
     repositories {
         maven { url 'https://maven.aliyun.com/repository/google' }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        maven { url 'https://artifactory.jd.com/libs-releases-local/' }
         google()
     }
 }
