@@ -98,7 +98,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //通过MarkerOptions配置
         NumberFormat nf = NumberFormat.getNumberInstance();
         nf.setMaximumFractionDigits(2);
-        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "您在运营区内");//标注的InfoWindow的内容
+        userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
         //显示信息窗口
@@ -108,7 +108,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         LatLng devicePosition = new LatLng(deviceLat, deviceLng);
         MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
         //通过MarkerOptions配置
-        deviceMarkerOptions.snippet(deviceDistance > 0 ? "距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "您在运营区内");//标注的InfoWindow的内容
+        deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
         deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
         //显示信息窗口
