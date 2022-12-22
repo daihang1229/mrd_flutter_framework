@@ -54,17 +54,29 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //半径
         value = map.get("radius");
         double radius = value == null ? 0.0 : Double.parseDouble(value.toString());
-        //距离
+        //用户和围栏的距离
         value = map.get("distance");
         double distance = value == null ? 0.0 : Double.parseDouble(value.toString());
-        //是否在围栏内  1 是 2 否
+        //用户是否在围栏内  1 是 2 否
         value = map.get("inAreaFlag");
         double inAreaFlag = value == null ? 0.0 : Double.parseDouble(value.toString());
         //围栏形状 1-圆形，2-多边形
         value = map.get("areaShape");
         double areaShape = value == null ? 0.0 : Double.parseDouble(value.toString());
+        //车辆坐标
+        value = map.get("deviceLat");
+        double deviceLat = value == null ? 0.0 : Double.parseDouble(value.toString());
+        value = map.get("deviceLng");
+        double deviceLng = value == null ? 0.0 : Double.parseDouble(value.toString());
+        //车辆和围栏的距离
+        value = map.get("deviceDistance");
+        double deviceDistance = value == null ? 0.0 : Double.parseDouble(value.toString());
+        //车辆是否在围栏内  1 是 2 否
+        value = map.get("deviceInAreaFlag");
+        double deviceInAreaFlag = value == null ? 0.0 : Double.parseDouble(value.toString());
         if (areaShape == 1) {
             distance = distance - radius;
+            deviceDistance = deviceDistance - radius;
         }
         mapView = new MapView(context);
         TencentMap tencentMap = mapView.getMap();
@@ -77,17 +89,27 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //支持缩放
         uiSettings.setZoomGesturesEnabled(true);
 
-        //添加围栏的锚点
+        //添加用户定位显示
         LatLng userPosition = new LatLng(userLat, userLng);
         MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
         //通过MarkerOptions配置
         NumberFormat nf = NumberFormat.getNumberInstance();
         nf.setMaximumFractionDigits(2);
-        userMarkerOptions.snippet(distance > 0 ? "距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "您在运营区内");//标注的InfoWindow的内容
+        userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
         //显示信息窗口
         userMarker.showInfoWindow();
+
+        //添加车辆定位显示
+        LatLng devicePosition = new LatLng(deviceLat, deviceLng);
+        MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
+        //通过MarkerOptions配置
+        deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
+        deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+        Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
+        //显示信息窗口
+        deviceMarker.showInfoWindow();
 
         //画围栏
         if (areaShape == 2) {
