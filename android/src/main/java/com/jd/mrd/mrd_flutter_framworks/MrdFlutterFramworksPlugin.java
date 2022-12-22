@@ -1218,7 +1218,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 map.put("interval", list.get(0).getInterval());
                 message.obj = map;
                 message.what = 789;
-                mHandler.sendMessageDelayed(message, list.get(0).getInterval());
+                mHandler.sendMessage(message);
             }
         });
 
