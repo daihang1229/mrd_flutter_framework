@@ -90,26 +90,30 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         uiSettings.setZoomGesturesEnabled(true);
 
         //添加用户定位显示
-        LatLng userPosition = new LatLng(userLat, userLng);
-        MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
-        //通过MarkerOptions配置
-        NumberFormat nf = NumberFormat.getNumberInstance();
-        nf.setMaximumFractionDigits(2);
-        userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
-        userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
-        Marker userMarker = tencentMap.addMarker(userMarkerOptions);
-        //显示信息窗口
-        userMarker.showInfoWindow();
+        if (userLat != 0 && userLng != 0) {
+            LatLng userPosition = new LatLng(userLat, userLng);
+            MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
+            //通过MarkerOptions配置
+            NumberFormat nf = NumberFormat.getNumberInstance();
+            nf.setMaximumFractionDigits(2);
+            userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
+            userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+            Marker userMarker = tencentMap.addMarker(userMarkerOptions);
+            //显示信息窗口
+            userMarker.showInfoWindow();
+        }
 
-        //添加车辆定位显示
-        LatLng devicePosition = new LatLng(deviceLat, deviceLng);
-        MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
-        //通过MarkerOptions配置
-        deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
-        deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
-        Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
-        //显示信息窗口
-        deviceMarker.showInfoWindow();
+        if (deviceLat != 0 && deviceLong != 0) {
+            //添加车辆定位显示
+            LatLng devicePosition = new LatLng(deviceLat, deviceLng);
+            MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
+            //通过MarkerOptions配置
+            deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
+            deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+            Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
+            //显示信息窗口
+            deviceMarker.showInfoWindow();
+        }
 
         //画围栏
         if (areaShape == 2) {
@@ -169,9 +173,17 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
 
         // 将地图视野移动到用户所在区域
         double latS = Math.min(userLat, noteLat);
+        if (deviceLat != 0) {
+            latS = Math.min(latS, deviceLat);
+        }
         double latL = Math.max(userLat, noteLat);
+        latL = Math.max(latL, deviceLat);
         double lngS = Math.min(userLng, noteLng);
+        if (deviceLng != 0) {
+            lngS = Math.min(lngS, deviceLng);
+        }
         double lngL = Math.max(userLng, noteLng);
+        lngL = Math.max(lngL, deviceLng);
         tencentMap.moveCamera(CameraUpdateFactory
                 .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 100));
     }
