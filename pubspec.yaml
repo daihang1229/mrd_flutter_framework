@@ -1,7 +1,7 @@
 name: mrd_flutter_framworks
 description: A new Flutter framworks.
 version: 6.0.0
-homepage: https://coding.jd.com/driverapp_project/mrd_flutter_framworks.git
+homepage: git@coding.jd.com:driverapp_project/mrd_flutter_framworks.git
 publish_to: "none"
 
 environment:
@@ -14,13 +14,13 @@ dependencies:
   #所有base库
   jdl_flutter_base:
     git:
-      url: https://coding.jd.com/driverapp_project/jdl_flutter_base.git
+      url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
 
   #选择图片并上传的库 cella_driver里面有安全图片的上传
   image_picker:
     git:
-      url: https://coding.jd.com/flutter_mrd/flutter_image_pick.git
+      url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git
       ref: cella_driver_nullsafety
 
 
