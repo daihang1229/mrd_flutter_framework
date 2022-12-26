@@ -90,18 +90,16 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         uiSettings.setZoomGesturesEnabled(true);
 
         //添加用户定位显示
-        if (userLat != 0 && userLng != 0) {
-            LatLng userPosition = new LatLng(userLat, userLng);
-            MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
-            //通过MarkerOptions配置
-            NumberFormat nf = NumberFormat.getNumberInstance();
-            nf.setMaximumFractionDigits(2);
-            userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
-            userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
-            Marker userMarker = tencentMap.addMarker(userMarkerOptions);
-            //显示信息窗口
-            userMarker.showInfoWindow();
-        }
+        LatLng userPosition = new LatLng(userLat, userLng);
+        MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
+        //通过MarkerOptions配置
+        NumberFormat nf = NumberFormat.getNumberInstance();
+        nf.setMaximumFractionDigits(2);
+        userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
+        userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+        Marker userMarker = tencentMap.addMarker(userMarkerOptions);
+        //显示信息窗口
+        userMarker.showInfoWindow();
 
         if (deviceLat != 0 && deviceLng != 0) {
             //添加车辆定位显示
