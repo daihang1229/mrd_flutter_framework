@@ -103,7 +103,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
             userMarker.showInfoWindow();
         }
 
-        if (deviceLat != 0 && deviceLong != 0) {
+        if (deviceLat != 0 && deviceLng != 0) {
             //添加车辆定位显示
             LatLng devicePosition = new LatLng(deviceLat, deviceLng);
             MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
