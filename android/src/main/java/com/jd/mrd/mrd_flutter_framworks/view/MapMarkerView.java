@@ -32,6 +32,10 @@ import java.util.Map;
 
 import io.flutter.plugin.platform.PlatformView;
 
+import java.util.ArrayList;
+
+import com.tencent.tencentmap.mapsdk.maps.model.IOverlay;
+
 public class MapMarkerView implements PlatformView, Application.ActivityLifecycleCallbacks {
     private final MapView mapView;
     private Activity activity;
@@ -101,14 +105,14 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //显示信息窗口
         userMarker.showInfoWindow();
 
+        //添加车辆定位显示
+        LatLng devicePosition = new LatLng(deviceLat, deviceLng);
+        MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
+        //通过MarkerOptions配置
+        deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
+        deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+        Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
         if (deviceLat != 0 && deviceLng != 0) {
-            //添加车辆定位显示
-            LatLng devicePosition = new LatLng(deviceLat, deviceLng);
-            MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
-            //通过MarkerOptions配置
-            deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
-            deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
-            Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
             //显示信息窗口
             deviceMarker.showInfoWindow();
         }
@@ -170,20 +174,27 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         }
 
         // 将地图视野移动到用户所在区域
-        double latS = Math.min(userLat, noteLat);
-        if (deviceLat != 0) {
-            latS = Math.min(latS, deviceLat);
-        }
-        double latL = Math.max(userLat, noteLat);
-        latL = Math.max(latL, deviceLat);
-        double lngS = Math.min(userLng, noteLng);
-        if (deviceLng != 0) {
-            lngS = Math.min(lngS, deviceLng);
-        }
-        double lngL = Math.max(userLng, noteLng);
-        lngL = Math.max(lngL, deviceLng);
-        tencentMap.moveCamera(CameraUpdateFactory
-                .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 100));
+        List<IOverlay> overlays = new ArrayList<>();
+        overlays.add(userMarker);
+        overlays.add(deviceMarker);
+        tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
+                tencentMap.calculateZoomToSpanLevel(
+                        overlays, null,
+                        100, 100, 100, 100)));
+//        double latS = Math.min(userLat, noteLat);
+//        if (deviceLat != 0) {
+//            latS = Math.min(latS, deviceLat);
+//        }
+//        double latL = Math.max(userLat, noteLat);
+//        latL = Math.max(latL, deviceLat);
+//        double lngS = Math.min(userLng, noteLng);
+//        if (deviceLng != 0) {
+//            lngS = Math.min(lngS, deviceLng);
+//        }
+//        double lngL = Math.max(userLng, noteLng);
+//        lngL = Math.max(lngL, deviceLng);
+//        tencentMap.moveCamera(CameraUpdateFactory
+//                .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 200));
     }
 
 
