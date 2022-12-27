@@ -93,6 +93,9 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //支持缩放
         uiSettings.setZoomGesturesEnabled(true);
 
+        // 将地图视野移动到用户所在区域
+        List<IOverlay> overlays = new ArrayList<>();
+
         //添加用户定位显示
         LatLng userPosition = new LatLng(userLat, userLng);
         MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
@@ -102,8 +105,11 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
-        //显示信息窗口
-        userMarker.showInfoWindow();
+        if (userLat != 0 && userLng != 0) {
+            //显示信息窗口
+            userMarker.showInfoWindow();
+            overlays.add(userMarker);
+        }
 
         //添加车辆定位显示
         LatLng devicePosition = new LatLng(deviceLat, deviceLng);
@@ -115,6 +121,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         if (deviceLat != 0 && deviceLng != 0) {
             //显示信息窗口
             deviceMarker.showInfoWindow();
+            overlays.add(deviceMarker);
         }
 
         //画围栏
@@ -171,16 +178,14 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
             noteMarker.setInfoWindowEnable(false);
             //隐藏信息窗口
             noteMarker.hideInfoWindow();
+            overlays.add(noteMarker);
         }
 
-        // 将地图视野移动到用户所在区域
-        List<IOverlay> overlays = new ArrayList<>();
-        overlays.add(userMarker);
-        overlays.add(deviceMarker);
         tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
                 tencentMap.calculateZoomToSpanLevel(
                         overlays, null,
                         100, 100, 100, 100)));
+
 //        double latS = Math.min(userLat, noteLat);
 //        if (deviceLat != 0) {
 //            latS = Math.min(latS, deviceLat);
