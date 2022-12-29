@@ -93,9 +93,6 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         //支持缩放
         uiSettings.setZoomGesturesEnabled(true);
 
-        // 将地图视野移动到用户所在区域
-        List<IOverlay> overlays = new ArrayList<>();
-
         //添加用户定位显示
         LatLng userPosition = new LatLng(userLat, userLng);
         MarkerOptions userMarkerOptions = new MarkerOptions(userPosition);
@@ -105,26 +102,45 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         userMarkerOptions.snippet(distance > 0 ? "APP定位距离围栏" + (distance >= 1000 ? nf.format(distance / 1000) + "千米" : (int) Math.ceil(distance) + "米") : "APP定位在运营区内");//标注的InfoWindow的内容
         userMarkerOptions.icon(distance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
         Marker userMarker = tencentMap.addMarker(userMarkerOptions);
-        if (userLat != 0 && userLng != 0) {
-            //显示信息窗口
-            userMarker.showInfoWindow();
-            overlays.add(userMarker);
-        }
+        //显示信息窗口
+        userMarker.showInfoWindow();
 
         //添加车辆定位显示
-        LatLng devicePosition = new LatLng(deviceLat, deviceLng);
-        MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
-        //通过MarkerOptions配置
-        deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
-        deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
-        Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
         if (deviceLat != 0 && deviceLng != 0) {
+            LatLng devicePosition = new LatLng(deviceLat, deviceLng);
+            MarkerOptions deviceMarkerOptions = new MarkerOptions(devicePosition);
+            //通过MarkerOptions配置
+            deviceMarkerOptions.snippet(deviceDistance > 0 ? "车辆定位距离围栏" + (deviceDistance >= 1000 ? nf.format(deviceDistance / 1000) + "千米" : (int) Math.ceil(deviceDistance) + "米") : "车辆定位在运营区内");//标注的InfoWindow的内容
+            deviceMarkerOptions.icon(deviceDistance > 0 ? BitmapDescriptorFactory.fromResource(R.drawable.marker_red) : BitmapDescriptorFactory.fromResource(R.drawable.marker_blue));
+            Marker deviceMarker = tencentMap.addMarker(deviceMarkerOptions);
             //显示信息窗口
             deviceMarker.showInfoWindow();
-            overlays.add(deviceMarker);
         }
 
         //画围栏
+        if (areaShape == 1) {
+            //圆形围栏
+            LatLng notePosition = new LatLng(noteLat, noteLng);
+            CircleOptions circleOptions = new CircleOptions();
+            // 圆心
+            circleOptions.center(notePosition);
+            // 半径
+            circleOptions.radius(radius);
+            // 圆的填充色
+            circleOptions.fillColor(distance > 0 ? 0x1AFF483D : 0x1A448EE3);
+            // 描边的颜色
+            circleOptions.strokeColor(distance > 0 ? 0xFFFF483D : 0xFF448EE3);
+            // 描边宽度
+            circleOptions.strokeWidth(1);
+            // 可点击性
+            circleOptions.clickable(false);
+            tencentMap.addCircle(circleOptions);
+            //围栏中心点
+            Marker noteMarker = tencentMap.addMarker(new MarkerOptions(notePosition));
+            noteMarker.setInfoWindowEnable(false);
+            //隐藏信息窗口
+            noteMarker.hideInfoWindow();
+        }
         if (areaShape == 2) {
             //多边形顶点坐标集
             value = map.get("gisAreaCoordsDtoList");
@@ -156,56 +172,29 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
             polygon.setStrokeColor(0xFFFF483D);
             //边线宽度
             polygon.setStrokeWidth(1);
-        } else {
-            //圆形围栏
-            LatLng notePosition = new LatLng(noteLat, noteLng);
-            CircleOptions circleOptions = new CircleOptions();
-            // 圆心
-            circleOptions.center(notePosition);
-            // 半径
-            circleOptions.radius(radius);
-            // 圆的填充色
-            circleOptions.fillColor(distance > 0 ? 0x1AFF483D : 0x1A448EE3);
-            // 描边的颜色
-            circleOptions.strokeColor(distance > 0 ? 0xFFFF483D : 0xFF448EE3);
-            // 描边宽度
-            circleOptions.strokeWidth(1);
-            // 可点击性
-            circleOptions.clickable(false);
-            tencentMap.addCircle(circleOptions);
-            //围栏中心点
-            Marker noteMarker = tencentMap.addMarker(new MarkerOptions(notePosition));
-            noteMarker.setInfoWindowEnable(false);
-            //隐藏信息窗口
-            noteMarker.hideInfoWindow();
-            overlays.add(noteMarker);
         }
 
-        tencentMap.addOnMapLoadedCallback(new TencentMap.OnMapLoadedCallback() {
+        // 将地图视野移动到用户所在区域
+        double latS = userLat;
+        double latL = userLat;
+        double lngS = userLng;
+        double lngL = userLng;
+        if (deviceLat != 0 && deviceLng != 0) {
+            latS = Math.min(latS, deviceLat);
+            latL = Math.max(latL, deviceLat);
+            lngS = Math.min(lngS, deviceLng);
+            lngL = Math.max(lngL, deviceLng);
+        }
 
-            @Override
-            public void onMapLoaded() {
-                tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
-                        tencentMap.calculateZoomToSpanLevel(
-                                overlays, null,
-                                100, 100, 100, 100)));
-            }
-        });
+        if (areaShape == 1) {
+            latS = Math.min(latS, noteLat);
+            latL = Math.max(latS, noteLat);
+            lngS = Math.min(lngS, noteLng);
+            lngL = Math.max(lngL, noteLng);
+        }
 
-//        double latS = Math.min(userLat, noteLat);
-//        if (deviceLat != 0) {
-//            latS = Math.min(latS, deviceLat);
-//        }
-//        double latL = Math.max(userLat, noteLat);
-//        latL = Math.max(latL, deviceLat);
-//        double lngS = Math.min(userLng, noteLng);
-//        if (deviceLng != 0) {
-//            lngS = Math.min(lngS, deviceLng);
-//        }
-//        double lngL = Math.max(userLng, noteLng);
-//        lngL = Math.max(lngL, deviceLng);
-//        tencentMap.moveCamera(CameraUpdateFactory
-//                .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 200));
+        tencentMap.moveCamera(CameraUpdateFactory
+                .newLatLngBounds(new LatLngBounds(new LatLng(latL, lngL), new LatLng(latS, lngS)), 200));
     }
 
 
