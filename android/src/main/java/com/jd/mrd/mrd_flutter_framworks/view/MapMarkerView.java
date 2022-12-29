@@ -181,10 +181,16 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
             overlays.add(noteMarker);
         }
 
-        tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
-                tencentMap.calculateZoomToSpanLevel(
-                        overlays, null,
-                        100, 100, 100, 100)));
+        tencentMap.addOnMapLoadedCallback(new TencentMap.OnMapLoadedCallback() {
+
+            @Override
+            public void onMapLoaded() {
+                tencentMap.moveCamera(CameraUpdateFactory.newCameraPosition(
+                        tencentMap.calculateZoomToSpanLevel(
+                                overlays, null,
+                                100, 100, 100, 100)));
+            }
+        });
 
 //        double latS = Math.min(userLat, noteLat);
 //        if (deviceLat != 0) {
