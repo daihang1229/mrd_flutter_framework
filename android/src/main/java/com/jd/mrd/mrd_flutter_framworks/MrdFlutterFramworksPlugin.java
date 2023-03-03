@@ -534,16 +534,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, "debug", new OnResultListener() {
                         @Override
                         public void onFailure(String s, String s1) {
-                            if(CommonBase.isUat()){
                                 Toast.makeText(mActivity,"auth error" + s + s1,Toast.LENGTH_SHORT).show();
-                            }
                         }
 
                         @Override
                         public void onSuccess(List<ShippingNoteInfo> list) {
-                            if(CommonBase.isUat()){
                                 Toast.makeText(mActivity,"auth succ",Toast.LENGTH_SHORT).show();
-                            }
                             doUploadLocation(vehicleNumber, driverName, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
                         }
                     });
@@ -1180,18 +1176,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 public void onFailure(String s, String s1, List<ShippingNoteInfo> list) {
                     msg.obj = map;
                     mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
-                    if(CommonBase.isUat()){
                         Toast.makeText(mActivity,"send error" + s + s1,Toast.LENGTH_SHORT).show();
-                    }
                 }
 
                 @Override
                 public void onSuccess(List<ShippingNoteInfo> list) {
                     msg.obj = map;
                     mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
-                    if(CommonBase.isUat()){
                         Toast.makeText(mActivity,"send succ",Toast.LENGTH_SHORT).show();
-                    }
                 }
             });
         }
@@ -1216,9 +1208,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         LocationOpenApi.start(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
             @Override
             public void onFailure(String s, String s1) {
-                if(CommonBase.isUat()){
                     Toast.makeText(mActivity,"start error" + s + s1,Toast.LENGTH_SHORT).show();
-                }
             }
 
             @Override
@@ -1232,9 +1222,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 message.obj = map;
                 message.what = 789;
                 mHandler.sendMessage(message);
-                if(CommonBase.isUat()){
                     Toast.makeText(mActivity,"start succ",Toast.LENGTH_SHORT).show();
-                }
             }
         });
 
@@ -1259,16 +1247,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         LocationOpenApi.stop(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
             @Override
             public void onFailure(String s, String s1) {
-                if(CommonBase.isUat()){
                     Toast.makeText(mActivity,"stop error" + s + s1,Toast.LENGTH_SHORT).show();
-                }
             }
 
             @Override
             public void onSuccess(List<ShippingNoteInfo> list) {
-                if(CommonBase.isUat()){
                     Toast.makeText(mActivity,"stop succ",Toast.LENGTH_SHORT).show();
-                }
             }
         });
     }
