@@ -111,19 +111,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     /**
      * 安全码-天津通联
      */
-    private static final String appSecurityTianjin = "f47c702e206f4d0888be9aaf07fda8f9fd85309351d04b0da1878bcee9e40445rdn0HBEx7wUSSF6g";
-
+    private static final String appSecurityTianjin = "a760684998994b94a32e52dd50d4bbe2a773cc5bf9794e418e7b3526ccbc9e8cGbDGKRlfUdIXXeY6";
     /**
      * 发送码-天津通联
      */
     private static final String enterpriseSenderCodeTianjin = "12sCG6r4iM1U3pUjA3E0";
     /**
-     * 安全码-天津通联
+     * 安全码-宿迁通联
      */
     private static final String appSecuritySuqian = "1f4c2fc8229e43619904984a67ac67f31f4c2fc8229e43619904984a67ac67f3";
 
     /**
-     * 发送码-天津通联
+     * 发送码-宿迁通联
      */
     private static final String enterpriseSenderCodeSuqian = "32104";
 
@@ -532,7 +531,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         appSecurity = appSecuritySuqian;
                         enterpriseSenderCode = enterpriseSenderCodeSuqian;
                     }
-                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, "release", new OnResultListener() {
+                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, "debug", new OnResultListener() {
                         @Override
                         public void onFailure(String s, String s1) {
                             if(CommonBase.isUat()){
