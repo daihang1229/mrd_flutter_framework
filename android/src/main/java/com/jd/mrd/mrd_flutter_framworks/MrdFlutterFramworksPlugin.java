@@ -178,6 +178,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     JdCrashReport.postFlutterException(new Throwable(crashDetail), "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
                 }
                 break;
+            case "ongoingPage":
+                try {
+                    Intent ongoingPageIntent = new Intent(mActivity,
+                            Class.forName("com.jd.mrd.jdhelp.deliveryfleet.function.task.view.TaskOngoingDetailActivity"));
+                    ongoingPageIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    mActivity.startActivity(ongoingPageIntent);
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                break;
 
             default:
                 result.notImplemented();
