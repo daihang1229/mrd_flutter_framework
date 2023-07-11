@@ -1,7 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class NetWorkString {
-  static const int OVERFLOW_CHAR_LIMIT = 50;
+  static const int OVERFLOW_CHAR_LIMIT = 150;
   static const String NETWORK_LOG_OVERFLOW = JDConstants.frame_wrong_data_text;
   static const List<String> hosts = ["http", "tms", "com.jd", "tfc", "jsf", "ops", "workbench"];
 
