@@ -54,6 +54,17 @@ void nativeTrack(String trackEventKey, {Map<String, dynamic>? args}) {
   }
 }
 
+void speak(String text, String businessCode) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["text"] = text;
+    args["businessCode"] = businessCode;
+    await _COMMON_CHANNEL.invokeMethod("speak", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
+
 Future<String> getNativeCommonLineJson() async {
   try {
     String result = await _COMMON_CHANNEL.invokeMethod("getCommonLineJson");

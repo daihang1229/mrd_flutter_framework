@@ -89,6 +89,10 @@ mixin CommonChannel {
     sendNativeBossPackaging(json);
   }
 
+  static void speakText(String text, String businessCode) {
+    speak(text, businessCode);
+  }
+
   static Future<String> getOrgList() {
     return getNativeOrgList();
   }
