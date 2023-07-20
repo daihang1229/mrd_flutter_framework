@@ -8,10 +8,10 @@ import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.jd.mrd.jdhelp.base.util.CommonBase;
-import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.mrdAndroidlogin.util.CommonUtil;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
+import com.jd.mrd.mrd_flutter_framworks.utils.speak.TTSUtil;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
