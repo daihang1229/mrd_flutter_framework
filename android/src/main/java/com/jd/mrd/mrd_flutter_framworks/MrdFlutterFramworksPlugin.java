@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.jd.mrd.jdhelp.base.util.CommonBase;
+import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.mrdAndroidlogin.util.CommonUtil;
 import com.jd.mrd.mrdAndroidlogin.util.LoginUtils;
@@ -165,7 +166,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
                 mActivity.finish();
                 break;
-
+            case "speak":
+                speak(call, result);
+                break;
             case "putCommonLineJson":
                 CommonBase.putMatchManageCommonLineJson(call.argument("json"));
                 result.success(0);
@@ -196,8 +199,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     }
 
-
-
-
+    /**
+     * 语音播报
+     */
+    private void speak(@NonNull MethodCall call, @NonNull Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        String text = (String) arguments.get("text");
+        if (!TextUtils.isEmpty(text)) {
+            TTSUtil.speak(text);
+        }
+        result.success(true);
+    }
 }
 
