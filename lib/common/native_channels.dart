@@ -65,6 +65,17 @@ void speak(String text, String businessCode) async {
   }
 }
 
+//角色
+Future<int> authorityCode() async {
+  try {
+    int result = await _COMMON_CHANNEL.invokeMethod("authorityCode");
+    return result;
+  } on PlatformException catch (e) {
+    print(e.message);
+    return -1;
+  }
+}
+
 Future<String> getNativeCommonLineJson() async {
   try {
     String result = await _COMMON_CHANNEL.invokeMethod("getCommonLineJson");

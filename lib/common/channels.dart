@@ -93,6 +93,16 @@ mixin CommonChannel {
     speak(text, businessCode);
   }
 
+
+  static Future<int> getAuthorityCode() {
+    return authorityCode();
+  }
+
+  static Future<bool> isCompanyDriver() async {
+    int code = await getAuthorityCode();
+    return code == 27;
+  }
+
   static Future<String> getOrgList() {
     return getNativeOrgList();
   }
