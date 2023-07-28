@@ -66,13 +66,13 @@ void speak(String text, String businessCode) async {
 }
 
 //角色
-Future<int> authorityCode() async {
+Future<bool> isMyDriver() async {
   try {
-    int result = await _COMMON_CHANNEL.invokeMethod("authorityCode");
+    bool result = await _COMMON_CHANNEL.invokeMethod("isMyDriver");
     return result;
   } on PlatformException catch (e) {
     print(e.message);
-    return -1;
+    return false;
   }
 }
 

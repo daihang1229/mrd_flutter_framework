@@ -93,14 +93,9 @@ mixin CommonChannel {
     speak(text, businessCode);
   }
 
-
-  static Future<int> getAuthorityCode() {
-    return authorityCode();
-  }
-
-  static Future<bool> isCompanyDriver() async {
-    int code = await getAuthorityCode();
-    return code == 27;
+//是否自营
+  static Future<bool> isSelfDriver() {
+    return isMyDriver();
   }
 
   static Future<String> getOrgList() {
