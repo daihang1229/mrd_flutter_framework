@@ -143,7 +143,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getCid":
                 result.success(UUIDUtil.getUUID());
                 break;
-
+            case "isMyDriver": // 是否是自营司机
+                result.success(CommonBase.getCarrierType() == 1);
+                break;
             case "getOrgList":
                 result.success(CommonBase.getAuthorityData());
                 break;
