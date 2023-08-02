@@ -61,8 +61,20 @@ mixin CommonChannel {
     }
   }
 
-  static void track(String trackEventKey, {Map<String, dynamic>? args}) {
-    return nativeTrack(trackEventKey, args: args);
+  static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
+    return nativeTrack(trackEventKey, pageName, args: args);
+  }
+
+  static void track(String trackEventKey, {Map<String, dynamic>? args, String? pageName}) {
+    return nativeTrack(trackEventKey, pageName ?? 'click_page', args: args);
+  }
+
+  static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
+    trackPage(pageName, 'trackBeginPage', arguments: arguments);
+  }
+
+  static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
+    trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
   static void logout({bool promptLoginStateInvalid = false}) {

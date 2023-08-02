@@ -42,13 +42,26 @@ Future<String> getNativeOrgList() async {
   return barcode;
 }
 
-void nativeTrack(String trackEventKey, {Map<String, dynamic>? args}) {
+void nativeTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
   try {
     if (args == null) {
       args = {};
     }
     args["track_event_key"] = trackEventKey;
+    args["page_name"] = pageName;
+    args["page_args"] = args;
     _COMMON_CHANNEL.invokeMethod("track", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
+
+void trackPage(String pageName, String actionName, {Map<String, dynamic>? arguments}) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["page_name"] = pageName;
+    args["page_args"] = arguments ?? {};
+    await _COMMON_CHANNEL.invokeMethod(actionName, args);
   } on PlatformException catch (e) {
     print(e.message);
   }
