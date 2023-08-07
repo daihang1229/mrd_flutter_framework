@@ -150,13 +150,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(CommonBase.getAuthorityData());
                 break;
             case "track":
-                if(mActivity != null) {
+                if (mActivity != null) {
                     String key = call.argument("track_event_key");
                     ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
                     clickInterfaceParam.event_id = key;
                     clickInterfaceParam.pin = CommonBase.getKeyPin();
+                    clickInterfaceParam.page_name = call.argument("page_name");
+                    clickInterfaceParam.map = call.argument("page_args");
                     JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
                 }
+                break;
+            case "trackBeginPage":
+                if (mActivity != null) {
+                    ExposureInterfaceParam customInterfaceParam = new ExposureInterfaceParam();
+                    customInterfaceParam.page_name = call.argument("page_name");
+                    customInterfaceParam.map = call.argument("page_args");
+                    JDMA.sendExposureData(mActivity.getApplicationContext(), customInterfaceParam);
+                }
+                break;
+            case "trackEndPage":
                 break;
 
             case "getCommonLineJson":
