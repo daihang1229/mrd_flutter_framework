@@ -15,6 +15,7 @@ import com.jd.mrd.mrd_flutter_framworks.utils.speak.TTSUtil;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.jdma.minterface.ExposureInterfaceParam;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
