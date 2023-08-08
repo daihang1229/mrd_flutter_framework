@@ -38,6 +38,9 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
+import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
@@ -434,6 +437,28 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "spSetOpenPushVoice":
                 int isOpenPushVoice = call.argument("isOpenPushVoice");
                 CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
+                result.success(true);
+                return;
+            // 电池优化白名单是否忽略
+            case "getBatteryOptimizeRes":
+                Map<String, Integer> batteryOptimizeMap = new HashMap<>();
+                batteryOptimizeMap.put("batteryOptimizeType",
+                        SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
+                result.success(batteryOptimizeMap);
+                return;
+            // 设置忽略电池优化
+            case "setBatteryOptimize":
+                openBatteryOptimizePage();
+                result.success(true);
+                return;
+            // 设置自启动权限
+            case "setAutoStart":
+                AutoStartManager.INSTANCE.guideOpenSwitch(mActivity);
+                result.success(true);
+                return;
+            // 展示自启动权限引导页面
+            case "showAutoStartGuide":
+                AutoStartGuideActivity.Companion.start(mActivity);
                 result.success(true);
                 return;
             //分享网页
@@ -1316,5 +1341,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
             }
         });
+    }
+
+    /**
+     * 打开电池优化页面
+     */
+    private void openBatteryOptimizePage() {
+        if (SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)) {
+            Toast.makeText(mActivity, "已关闭电池优化功能，无需再次设置", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        SysBatteryOptimizeManager.INSTANCE.requestIgnoreBatteryOptimizations(mActivity);
     }
 }
