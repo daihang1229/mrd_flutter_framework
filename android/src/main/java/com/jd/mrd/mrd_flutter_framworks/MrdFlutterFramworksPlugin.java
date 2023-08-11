@@ -42,7 +42,9 @@ import com.jd.mrd.jdhelp.lib.keepalive.activity.AppLockGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.DormantManager;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
+import com.jd.mrd.jdhelp.lib.keepalive.utils.DevicesUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
@@ -470,17 +472,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
                 result.success(true);
                 return;
-            // 电池优化白名单是否忽略
+            // 忽略电池优化是否开启
             case "getBatteryOptimizeRes":
                 Map<String, Integer> batteryOptimizeMap = new HashMap<>();
                 batteryOptimizeMap.put("batteryOptimizeType",
-                        SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity) ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
+                        SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)
+                                ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
                 result.success(batteryOptimizeMap);
+                return;
+            // 忽略电池优化是否开启
+            case "isBatteryOptimizeOpen":
+                result.success(SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity));
                 return;
             // 设置忽略电池优化
             case "setBatteryOptimize":
                 openBatteryOptimizePage();
                 result.success(true);
+                return;
+            case "getBatteryOptimizeGuideText":
+                result.success(getBatteryOptimizeGuideText());
                 return;
             // 设置自启动权限
             case "setAutoStart":
@@ -504,6 +514,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "showBgLocationGuide":
                 BgLocationGuideActivity.Companion.start(mActivity);
                 result.success(true);
+                return;
+            case "beginTransWork":
+                CommonBase.setHasRunningTask(true);
+                if (MrdApplication.getInstance() != null) {
+                    DormantManager.INSTANCE.acquire(MrdApplication.getInstance());
+                }
+                return;
+            case "endTransWork":
+                CommonBase.setHasRunningTask(false);
+                DormantManager.INSTANCE.release();
                 return;
             //分享网页
             case "weChatShareWebpageUrl":
@@ -1396,6 +1416,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         SysBatteryOptimizeManager.INSTANCE.requestIgnoreBatteryOptimizations(mActivity);
+    }
+
+    /**
+     * 获取忽略电池优化引导文案
+     */
+    private String getBatteryOptimizeGuideText() {
+        if (DevicesUtils.INSTANCE.isXiaomi()) {
+            return "请将省电模式选为无限制 ，以保证轨迹记录完整";
+        } else if (DevicesUtils.INSTANCE.isOppo() || DevicesUtils.INSTANCE.isVivo()) {
+            return "请允许应用在后台运行，以保证轨迹记录完整";
+        } else {
+            return "请关闭电池优化，以保证轨迹记录完整";
+        }
     }
 
     /**
