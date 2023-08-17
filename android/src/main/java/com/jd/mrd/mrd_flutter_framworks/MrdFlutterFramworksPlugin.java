@@ -186,6 +186,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
             case "speak":
                 speak(call, result);
+                result.success(true);
                 break;
             case "putCommonLineJson":
                 CommonBase.putMatchManageCommonLineJson(call.argument("json"));
