@@ -160,6 +160,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     clickInterfaceParam.map = call.argument("page_args");
                     JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
                 }
+                result.success(true);
                 break;
             case "trackBeginPage":
                 if (mActivity != null) {
@@ -168,8 +169,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     customInterfaceParam.map = call.argument("page_args");
                     JDMA.sendExposureData(mActivity.getApplicationContext(), customInterfaceParam);
                 }
+                result.success(true);
                 break;
             case "trackEndPage":
+                result.success(true);
                 break;
 
             case "getCommonLineJson":
