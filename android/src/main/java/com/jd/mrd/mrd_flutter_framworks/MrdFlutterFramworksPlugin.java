@@ -16,6 +16,7 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
 import com.jingdong.jdma.minterface.ExposureInterfaceParam;
+import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -164,10 +165,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
             case "trackBeginPage":
                 if (mActivity != null) {
-                    ExposureInterfaceParam customInterfaceParam = new ExposureInterfaceParam();
-                    customInterfaceParam.page_name = call.argument("page_name");
-                    customInterfaceParam.map = call.argument("page_args");
-                    JDMA.sendExposureData(mActivity.getApplicationContext(), customInterfaceParam);
+                    try {
+                        PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
+                        pvInterfaceParam.page_name = call.argument("page_name");
+                        pvInterfaceParam.map = call.argument("page_args");
+                        JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
                 result.success(true);
                 break;
