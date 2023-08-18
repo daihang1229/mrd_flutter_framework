@@ -62,11 +62,11 @@ mixin CommonChannel {
   }
 
   static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
-    return nativeTrack(trackEventKey, pageName, args: args);
+    return nativeTrack(trackEventKey, pageName, arguments: args);
   }
 
   static void track(String trackEventKey, {Map<String, dynamic>? args, String? pageName}) {
-    return nativeTrack(trackEventKey, pageName ?? 'click_page', args: args);
+    return nativeTrack(trackEventKey, pageName ?? 'click_page', arguments: args);
   }
 
   static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
