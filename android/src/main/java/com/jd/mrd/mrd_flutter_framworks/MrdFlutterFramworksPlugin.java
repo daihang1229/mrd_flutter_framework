@@ -2,6 +2,7 @@ package com.jd.mrd.mrd_flutter_framworks;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
@@ -150,7 +151,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(CommonBase.getAuthorityData());
                 break;
             case "track":
-                if(mActivity != null) {
+                if (mActivity != null) {
                     String key = call.argument("track_event_key");
                     ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
                     clickInterfaceParam.event_id = key;
@@ -192,6 +193,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 } catch (ClassNotFoundException e) {
                     e.printStackTrace();
                 }
+                break;
+            case "callPhone":
+                try {
+                    String phoneNumber = call.argument("phoneNo");
+                    Intent Intent = new Intent(android.content.Intent.ACTION_DIAL, Uri.parse("tel:" + phoneNumber));
+                    mActivity.startActivity(Intent);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
                 break;
 
             default:
