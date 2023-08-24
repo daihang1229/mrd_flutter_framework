@@ -16,6 +16,8 @@ import com.jd.mrd.mrd_flutter_framworks.utils.speak.TTSUtil;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.jdma.minterface.ExposureInterfaceParam;
+import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
@@ -156,8 +158,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
                     clickInterfaceParam.event_id = key;
                     clickInterfaceParam.pin = CommonBase.getKeyPin();
+                    clickInterfaceParam.page_name = call.argument("page_name");
+                    clickInterfaceParam.map = call.argument("page_args");
                     JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
                 }
+                result.success(true);
+                break;
+            case "trackBeginPage":
+                if (mActivity != null) {
+                    try {
+                        PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
+                        pvInterfaceParam.page_name = call.argument("page_name");
+                        pvInterfaceParam.map = call.argument("page_args");
+                        JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+                result.success(true);
+                break;
+            case "trackEndPage":
+                result.success(true);
                 break;
 
             case "getCommonLineJson":
@@ -171,6 +192,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
             case "speak":
                 speak(call, result);
+                result.success(true);
                 break;
             case "putCommonLineJson":
                 CommonBase.putMatchManageCommonLineJson(call.argument("json"));
