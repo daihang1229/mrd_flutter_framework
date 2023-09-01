@@ -38,6 +38,14 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
+import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
+import com.jd.mrd.jdhelp.lib.keepalive.activity.AppLockGuideActivity;
+import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
+import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.DormantManager;
+import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
+import com.jd.mrd.jdhelp.lib.keepalive.utils.DevicesUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
@@ -245,6 +253,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getPin":
                 result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getPin());
                 return;
+            case "getKeyPin":
+                result.success(CommonBase.getKeyPin(true));
+                return;
             case "getVirtualPin":
                 result.success("$12323$");
                 return;
@@ -401,6 +412,35 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (isTest) return;
                 requestPermission(result);
                 return;
+            case "isFirstShowKAGuideOnMenu":
+                result.success(CommonBase.isFirstShowKAGuideOnMenu());
+                return;
+            case "setFirstShowedKAGuideOnMenu":
+                CommonBase.setFirstShowedKAGuideOnMenu();
+                result.success(true);
+                return;
+            case "isShowMenuAutoStartGuide":
+                result.success(CommonBase.isShowMenuAutoStartGuide());
+                return;
+            case "setShowedMenuAutoStartGuide":
+                CommonBase.setShowedMenuAutoStartGuide();
+                result.success(true);
+                return;
+            case "isShowMenuAppLockGuide":
+                result.success(CommonBase.isShowMenuAppLockGuide());
+                return;
+            case "setShowedMenuAppLockGuide":
+                CommonBase.setShowedMenuAppLockGuide();
+                result.success(true);
+                return;
+            case "isShowSendCarAutoStartGuide":
+                result.success(CommonBase.isShowSendCarAutoStartGuide());
+                return;
+            case "setShowedSendCarAutoStartGuide":
+                CommonBase.setShowedSendCarAutoStartGuide();
+                result.success(true);
+                return;
+
             case "shareToOtherApp":
                 //分享
                 String image = call.argument("imagePath");
@@ -432,6 +472,60 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 int isOpenPushVoice = call.argument("isOpenPushVoice");
                 CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
                 result.success(true);
+                return;
+            // 忽略电池优化是否开启
+            case "getBatteryOptimizeRes":
+                Map<String, Integer> batteryOptimizeMap = new HashMap<>();
+                batteryOptimizeMap.put("batteryOptimizeType",
+                        SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)
+                                ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
+                result.success(batteryOptimizeMap);
+                return;
+            // 忽略电池优化是否开启
+            case "isBatteryOptimizeOpen":
+                result.success(SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity));
+                return;
+            // 设置忽略电池优化
+            case "setBatteryOptimize":
+                openBatteryOptimizePage();
+                result.success(true);
+                return;
+            case "getBatteryOptimizeGuideText":
+                result.success(getBatteryOptimizeGuideText());
+                return;
+            // 设置自启动权限
+            case "setAutoStart":
+                AutoStartManager.INSTANCE.guideOpenSwitch(mActivity);
+                result.success(true);
+                return;
+            // 展示自启动权限引导页面
+            case "showAutoStartGuide":
+                AutoStartGuideActivity.Companion.start(mActivity);
+                result.success(true);
+                return;
+            // APP加锁引导
+            case "showAppLockGuide":
+                AppLockGuideActivity.Companion.start(mActivity);
+                result.success(true);
+                return;
+            // 是否缺少后台定位权限
+            case "lackBgLocationPermission":
+                result.success(lackBgLocationPermission());
+                return;
+            case "showBgLocationGuide":
+                BgLocationGuideActivity.Companion.start(mActivity);
+                result.success(true);
+                return;
+            case "beginTransWork":
+                CommonBase.setHasRunningTask(true);
+                if (MrdApplication.getInstance() != null) {
+                    DormantManager.INSTANCE.acquire(MrdApplication.getInstance());
+                }
+                UploadLocationManager.getInstance().continueLocation();
+                return;
+            case "endTransWork":
+                CommonBase.setHasRunningTask(false);
+                DormantManager.INSTANCE.release();
                 return;
             //分享网页
             case "weChatShareWebpageUrl":
@@ -1271,5 +1365,38 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
             }
         });
+    }
+
+    /**
+     * 打开电池优化页面
+     */
+    private void openBatteryOptimizePage() {
+        if (SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)) {
+            Toast.makeText(mActivity, "已关闭电池优化功能，无需再次设置", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        SysBatteryOptimizeManager.INSTANCE.requestIgnoreBatteryOptimizations(mActivity);
+    }
+
+    /**
+     * 获取忽略电池优化引导文案
+     */
+    private String getBatteryOptimizeGuideText() {
+        if (DevicesUtils.INSTANCE.isXiaomi()) {
+            return "请将省电模式选为无限制 ，以保证轨迹记录完整";
+        } else if (DevicesUtils.INSTANCE.isOppo() || DevicesUtils.INSTANCE.isVivo()) {
+            return "请允许应用在后台运行，以保证轨迹记录完整";
+        } else {
+            return "请关闭电池优化，以保证轨迹记录完整";
+        }
+    }
+
+    /**
+     * 缺少后台定位权限
+     */
+    private boolean lackBgLocationPermission() {
+        return !AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION,
+                Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
     }
 }
