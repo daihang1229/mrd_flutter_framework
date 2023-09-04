@@ -59,7 +59,7 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         value = map.get("radius");
         double radius = value == null ? 0.0 : Double.parseDouble(value.toString());
         //用户和围栏的距离
-        value = map.get("distance");
+        value = map.get("mobileFenceDistance");
         double distance = value == null ? 0.0 : Double.parseDouble(value.toString());
         //用户是否在围栏内  1 是 2 否
         value = map.get("inAreaFlag");
@@ -73,15 +73,12 @@ public class MapMarkerView implements PlatformView, Application.ActivityLifecycl
         value = map.get("deviceLng");
         double deviceLng = value == null ? 0.0 : Double.parseDouble(value.toString());
         //车辆和围栏的距离
-        value = map.get("deviceDistance");
+        value = map.get("deviceFenceDistance");
         double deviceDistance = value == null ? 0.0 : Double.parseDouble(value.toString());
         //车辆是否在围栏内  1 是 2 否
         value = map.get("deviceInAreaFlag");
         double deviceInAreaFlag = value == null ? 0.0 : Double.parseDouble(value.toString());
-        if (areaShape == 1) {
-            distance = distance - radius;
-            deviceDistance = deviceDistance - radius;
-        }
+
         mapView = new MapView(context);
         TencentMap tencentMap = mapView.getMap();
         //设置当前位置可见
