@@ -1022,7 +1022,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      * 获取权限，与requestPermission相比，这个方法会直接获取权限，没有弹窗提示
      */
     private void requestPermissionNoExplain(Result result) {
-        if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
+        if (CommonBase.isFirstRequestPermission() && !AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
                 || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
             AndPermission.with(mActivity)
                     .runtime()
@@ -1042,6 +1042,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     })
                     .onDenied(p1 -> result.success(true))
                     .start();
+            CommonBase.setFirstRequestPermission();
         }
     }
 
