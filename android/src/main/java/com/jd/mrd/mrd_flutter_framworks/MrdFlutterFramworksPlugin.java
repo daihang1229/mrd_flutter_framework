@@ -401,6 +401,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (isTest) return;
                 requestPermission(result);
                 return;
+            case "requestPermissionNoExplain":
+                requestPermissionNoExplain(result);
+                return;
             case "shareToOtherApp":
                 //分享
                 String image = call.argument("imagePath");
@@ -1012,6 +1015,33 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
         } else {
             com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+        }
+    }
+
+    /**
+     * 获取权限，与requestPermission相比，这个方法会直接获取权限，没有弹窗提示
+     */
+    private void requestPermissionNoExplain(Result result) {
+        if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
+                || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
+            AndPermission.with(mActivity)
+                    .runtime()
+                    .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                            Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
+                    .onGranted(p1 -> {
+                        if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                            AndPermission.with(mActivity)
+                                    .runtime()
+                                    .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                    .onGranted(p3 -> result.success(true))
+                                    .onDenied(p3 -> result.success(true))
+                                    .start();
+                        } else {
+                            result.success(true);
+                        }
+                    })
+                    .onDenied(p1 -> result.success(true))
+                    .start();
         }
     }
 
