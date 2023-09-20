@@ -6,6 +6,15 @@ Future<int?> getDevelopModeType() {
   return _COMMON_CHANNEL.invokeMethod("getDevelopModeType");
 }
 
+Future<int> getReturnTest() async {
+  int? returnTest = 0;
+  try {
+    returnTest = await _COMMON_CHANNEL.invokeMethod("getReturnTest");
+    returnTest = returnTest ?? 0;
+  } on PlatformException {}
+  return returnTest ?? 0;
+}
+
 Future<String?> getPin() {
   return _COMMON_CHANNEL.invokeMethod("getPin");
 }

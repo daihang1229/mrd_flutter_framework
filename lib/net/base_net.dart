@@ -9,6 +9,13 @@ import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/net/response_error.dart';
 import 'package:pointycastle/asymmetric/api.dart';
 
+enum LopDnType {
+  vehicle,//# 承运商管理
+  transmit,//运输
+  airline,//航空
+  railway,//铁路
+}
+
 class BaseNet<T> {
   String? _lopDn;
 
@@ -215,6 +222,19 @@ class BaseNet<T> {
     return '';
   }
 
+  //获取lopDn 服务域
+  static String modeLopDn(LopDnType type) {
+    Map map = {
+      LopDnType.vehicle: {0: 'vehicle.mrd.com', 1: 'vehicle.mrd.com'},
+      LopDnType.transmit: {0: 'transmit.mrd.jd.com', 1: 'returntest.transmit.mrd.jd.com'},
+      LopDnType.airline: {0: 'airline.mrd.jd.com', 1: 'airline.mrd.jd.com'},
+      LopDnType.railway: {0: 'railway.mrd.jd.com', 1: 'railway.mrd.jd.com'},
+    };
+    if(map[type] == null){
+      throw Exception('请正确指定服务域LopDnType字段');
+    }
+    return map[type]![CommonChannel.returnTest];
+  }
   ///
   /// description: 获取加密的heade
   ///

@@ -11,7 +11,7 @@ mixin CommonChannel {
   static String? carrierName;
   static String? filesPath;
   static String? accountName;
-
+  static int returnTest = 0;//0 不是回归 1 是回归测试
 
 
   static initCommonParams() async {
@@ -29,6 +29,7 @@ mixin CommonChannel {
         account = await getAccount();
         truthPin = pin;
         developModeType = await getDevelopModeType();
+        returnTest = await getReturnTest();
       }
 
       PackageInfo pi = await PackageInfo.fromPlatform();
