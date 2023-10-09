@@ -366,24 +366,6 @@ mixin CommonChannel {
     });
   }
 
-  static Future isFirstShowKAGuideOnMenu() async {
-    bool result = false;
-    try {
-      result = await COMMON_CHANNEL.invokeMethod("isFirstShowKAGuideOnMenu");
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-    return result;
-  }
-
-  static setFirstShowedKAGuideOnMenu() async {
-    try {
-      await COMMON_CHANNEL.invokeMethod("setFirstShowedKAGuideOnMenu");
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-  }
-
   static Future isShowMenuAutoStartGuide() async {
     bool result = false;
     try {

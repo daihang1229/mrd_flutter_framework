@@ -411,13 +411,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (isTest) return;
                 requestPermission(result);
                 return;
-            case "isFirstShowKAGuideOnMenu":
-                result.success(CommonBase.isFirstShowKAGuideOnMenu());
-                return;
-            case "setFirstShowedKAGuideOnMenu":
-                CommonBase.setFirstShowedKAGuideOnMenu();
-                result.success(true);
-                return;
             case "isShowMenuAutoStartGuide":
                 result.success(CommonBase.isShowMenuAutoStartGuide());
                 return;
