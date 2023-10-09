@@ -39,7 +39,6 @@ import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
-import com.jd.mrd.jdhelp.lib.keepalive.activity.AppLockGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
@@ -426,13 +425,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 CommonBase.setShowedMenuAutoStartGuide();
                 result.success(true);
                 return;
-            case "isShowMenuAppLockGuide":
-                result.success(CommonBase.isShowMenuAppLockGuide());
-                return;
-            case "setShowedMenuAppLockGuide":
-                CommonBase.setShowedMenuAppLockGuide();
-                result.success(true);
-                return;
             case "isShowSendCarAutoStartGuide":
                 result.success(CommonBase.isShowSendCarAutoStartGuide());
                 return;
@@ -504,11 +496,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             // 展示自启动权限引导页面
             case "showAutoStartGuide":
                 AutoStartGuideActivity.Companion.start(mActivity);
-                result.success(true);
-                return;
-            // APP加锁引导
-            case "showAppLockGuide":
-                AppLockGuideActivity.Companion.start(mActivity);
                 result.success(true);
                 return;
             // 是否缺少后台定位权限

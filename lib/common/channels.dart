@@ -402,24 +402,6 @@ mixin CommonChannel {
     }
   }
 
-  static Future isShowMenuAppLockGuide() async {
-    bool result = false;
-    try {
-      result = await COMMON_CHANNEL.invokeMethod("isShowMenuAppLockGuide");
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-    return result;
-  }
-
-  static setShowedMenuAppLockGuide() async {
-    try {
-      await COMMON_CHANNEL.invokeMethod("setShowedMenuAppLockGuide");
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-  }
-
   /// 缺少后台定位权限
   static Future lackBgLocationPermission() async {
     bool result = false;
