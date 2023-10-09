@@ -491,12 +491,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 AutoStartGuideActivity.Companion.start(mActivity);
                 result.success(true);
                 return;
+            // 跳转到自启动设置页面
+            case "jumpToAutoStartSetPage":
+                AutoStartGuideActivity.Companion.jumpToSetPage(mActivity);
+                result.success(true);
+                return;
             // 是否缺少后台定位权限
             case "lackBgLocationPermission":
                 result.success(lackBgLocationPermission());
                 return;
+            // 展示后台定位权限引导页面
             case "showBgLocationGuide":
                 BgLocationGuideActivity.Companion.start(mActivity);
+                result.success(true);
+                return;
+            // 跳转到后台定位权限设置页面
+            case "jumpToBgLocationSetPage":
+                BgLocationGuideActivity.Companion.jumpToSetPage(mActivity);
                 result.success(true);
                 return;
             case "beginTransWork":
