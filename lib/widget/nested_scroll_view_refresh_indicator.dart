@@ -1,8 +1,6 @@
-/**
- * 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
- * git地址:https://github.com/fluttercandies/extended_nested_scroll_view
- * 使用的版本是0.3.6
- */
+/// 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
+/// git地址:https://github.com/fluttercandies/extended_nested_scroll_view
+/// 使用的版本是0.3.6
 part of jd.mrd_flutter_frameworks;
 
 // The over-scroll distance that moves the indicator to its maximum
@@ -112,7 +110,7 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
   final NestedScrollViewRefreshCallback onRefresh;
 
   /// The progress indicator's foreground color. The current theme's
-  /// [ThemeData.accentColor] by default.
+  /// [ThemeData.colorScheme.secondary] by default.
   final Color? color;
 
   /// The progress indicator's background color. The current theme's
@@ -164,7 +162,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     super.initState();
     _positionController = AnimationController(vsync: this);
     _positionFactor = _positionController.drive(_kDragSizeFactorLimitTween);
-    _value = _positionController.drive(_threeQuarterTween); // The "value" of the circular progress indicator during a drag.
+    _value =
+        _positionController.drive(_threeQuarterTween); // The "value" of the circular progress indicator during a drag.
 
     _scaleController = AnimationController(vsync: this);
     _scaleFactor = _scaleController.drive(_oneToZeroTween);
@@ -174,7 +173,9 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   void didChangeDependencies() {
     final ThemeData theme = Theme.of(context);
     _valueColor = _positionController.drive(
-      ColorTween(begin: (widget.color ?? theme.accentColor).withOpacity(0.0), end: (widget.color ?? theme.accentColor).withOpacity(1.0))
+      ColorTween(
+              begin: (widget.color ?? theme.colorScheme.secondary).withOpacity(0.0),
+              end: (widget.color ?? theme.colorScheme.secondary).withOpacity(1.0))
           .chain(CurveTween(curve: const Interval(0.0, 1.0 / _kDragSizeFactorLimit))),
     );
     super.didChangeDependencies();
@@ -191,7 +192,7 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
 
   bool _handleScrollNotification(ScrollNotification notification) {
     if (!widget.notificationPredicate(notification)) return false;
-    maxContainerExtent = math.max(notification.metrics.viewportDimension, this.maxContainerExtent);
+    maxContainerExtent = math.max(notification.metrics.viewportDimension, maxContainerExtent);
     if (notification is ScrollStartNotification &&
         notification.metrics.extentBefore == 0.0 &&
         _mode == null &&
@@ -215,7 +216,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
         break;
     }
     if (indicatorAtTopNow != _isIndicatorAtTop) {
-      if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed) _dismiss(_RefreshIndicatorMode.canceled);
+      if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed)
+        _dismiss(_RefreshIndicatorMode.canceled);
     } else if (notification is ScrollUpdateNotification) {
       if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed) {
         if (notification.metrics.extentBefore > 0.0) {
@@ -255,7 +257,7 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   bool _handleGlowNotification(OverscrollIndicatorNotification notification) {
     if (notification.depth != 0 || !notification.leading) return false;
     if (_mode == _RefreshIndicatorMode.drag) {
-      notification.disallowGlow();
+      notification.disallowIndicator();
       return true;
     }
     return false;
@@ -327,7 +329,9 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     final Completer<void> completer = Completer<void>();
     _pendingRefreshFuture = completer.future;
     _mode = _RefreshIndicatorMode.snap;
-    _positionController.animateTo(1.0 / _kDragSizeFactorLimit, duration: _kIndicatorSnapDuration).then<void>((void value) {
+    _positionController
+        .animateTo(1.0 / _kDragSizeFactorLimit, duration: _kIndicatorSnapDuration)
+        .then<void>((void value) {
       if (mounted && _mode == _RefreshIndicatorMode.snap) {
         setState(() {
           // Show the indeterminate progress indicator.
@@ -401,7 +405,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     assert(_dragOffset != null);
     assert(_isIndicatorAtTop != null);
 
-    final bool showIndeterminateIndicator = _mode == _RefreshIndicatorMode.refresh || _mode == _RefreshIndicatorMode.done;
+    final bool showIndeterminateIndicator =
+        _mode == _RefreshIndicatorMode.refresh || _mode == _RefreshIndicatorMode.done;
 
     return Stack(
       children: <Widget>[
@@ -415,7 +420,9 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
             axisAlignment: _isIndicatorAtTop! ? 1.0 : -1.0,
             sizeFactor: _positionFactor, // this is what brings it down
             child: Container(
-              padding: _isIndicatorAtTop! ? EdgeInsets.only(top: widget.displacement) : EdgeInsets.only(bottom: widget.displacement),
+              padding: _isIndicatorAtTop!
+                  ? EdgeInsets.only(top: widget.displacement)
+                  : EdgeInsets.only(bottom: widget.displacement),
               alignment: _isIndicatorAtTop! ? Alignment.topCenter : Alignment.bottomCenter,
               child: ScaleTransition(
                 scale: _scaleFactor,
@@ -423,7 +430,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
                   animation: _positionController,
                   builder: (BuildContext context, Widget? child) {
                     return RefreshProgressIndicator(
-                      semanticsLabel: widget.semanticsLabel ?? MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
+                      semanticsLabel:
+                          widget.semanticsLabel ?? MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
                       semanticsValue: widget.semanticsValue,
                       value: showIndeterminateIndicator ? null : _value.value,
                       valueColor: _valueColor,

@@ -4,7 +4,6 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/mrd_bottom_button.dart
 /// Description:
 ///
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';

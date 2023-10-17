@@ -8,6 +8,6 @@ import 'package:flutter/material.dart';
 ///
 extension individual_driver on Color {
   Color individual_driver_dark(int darkvalue) {
-    return Color(0xffFF483D);
+    return const Color(0xffFF483D);
   }
 }

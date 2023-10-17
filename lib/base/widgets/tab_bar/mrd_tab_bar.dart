@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:jpat_tab_indicator/jpat_tab_indicator.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../mrd_flutter_framworks.dart';
 
 ///
@@ -13,7 +14,9 @@ import '../../../mrd_flutter_framworks.dart';
 
 class MrdTabBar extends StatelessWidget {
   final MrdTabBarViewModel model;
+
   const MrdTabBar({required this.model, Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return JpatBaseScopeWidget<MrdTabBarViewModel>(
@@ -64,6 +67,7 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
   ///索引变化监听
   final ValueChanged<int>? onChange;
   int lastTime = 0;
+
   @override
   init(params) {
     super.init(params);
@@ -71,7 +75,11 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
   }
 
   MrdTabBarViewModel(
-      {required this.tabController, required this.tabs, this.onChange, this.isScrollable = false, this.indicatorSize = JpatMD2IndicatorSize.full});
+      {required this.tabController,
+      required this.tabs,
+      this.onChange,
+      this.isScrollable = false,
+      this.indicatorSize = JpatMD2IndicatorSize.full});
 
   ///点击切换界面，更新tag的选择状态
   void changePage(int position) async {

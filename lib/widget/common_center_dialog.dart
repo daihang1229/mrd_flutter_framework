@@ -5,9 +5,10 @@
 /// Description:
 ///
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:mrd_flutter_framworks/base/config.dart';
 
 class CommonCenterDialog {
   /// title:标题
@@ -20,12 +21,12 @@ class CommonCenterDialog {
   /// dismissByCallBack 回调是否关闭界面
   static Future show(
     BuildContext context, {
-    String title: "",
-    String content: "",
+    String title = "",
+    String content = "",
     Color? contentColor,
     Widget? contentWidget,
-    String okButtonTitle: "确认",
-    String cancelButtonTitle: "取消",
+    String okButtonTitle = "确认",
+    String cancelButtonTitle = "取消",
     final VoidCallback? okCallback,
     final VoidCallback? cancelCallback,
     bool dismissByCallBack = true,
@@ -66,7 +67,7 @@ class BaseDialog extends StatefulWidget {
   final bool dismissByCallBack;
   final double? width;
 
-  BaseDialog({
+  const BaseDialog({
     Key? key,
     this.title = "",
     this.contentWidget,
@@ -81,6 +82,7 @@ class BaseDialog extends StatefulWidget {
     this.width,
   }) : super(key: key);
 
+  @override
   createState() => _BaseDialogState();
 }
 
@@ -88,7 +90,7 @@ class _BaseDialogState extends State<BaseDialog> {
   @override
   Widget build(BuildContext context) {
     return MediaQuery(
-      data: MediaQueryData(),
+      data: const MediaQueryData(),
       child: BackdropFilter(
         filter: ImageFilter.blur(
           sigmaX: 0,
@@ -110,11 +112,11 @@ class _BaseDialogState extends State<BaseDialog> {
 
   Widget _createDialog() {
     double width = widget.width ?? MediaQuery.of(context).size.width * 0.75;
-    return Container(
+    return SizedBox(
       width: width,
       child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
-        color: Color(0xFFFFFFFF),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
+        color: const Color(0xFFFFFFFF),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
@@ -126,14 +128,14 @@ class _BaseDialogState extends State<BaseDialog> {
                       ? Container()
                       : Text(
                           widget.title,
-                          style: TextStyle(fontSize: 15, color: Color(0xFF323232), fontWeight: FontWeight.w500),
+                          style: const TextStyle(fontSize: 15, color: Color(0xFF323232), fontWeight: FontWeight.w500),
                         ),
                   widget.contentWidget == null
                       ? Container(
                           alignment: Alignment.center,
-                          margin: EdgeInsets.only(top: 10, bottom: 26),
+                          margin: const EdgeInsets.only(top: 10, bottom: 26),
                           child: Text(
-                            "${widget.content}",
+                            widget.content,
                             style: TextStyle(
                               fontSize: 15,
                               color: widget.contentColor,
@@ -143,7 +145,7 @@ class _BaseDialogState extends State<BaseDialog> {
                       : widget.contentWidget!
                 ])),
             Container(
-              color: Color(0xFFE6E6E6),
+              color: const Color(0xFFE6E6E6),
               height: 0.5,
             ),
             Row(
@@ -164,14 +166,14 @@ class _BaseDialogState extends State<BaseDialog> {
                               height: 50,
                               child: Text(
                                 widget.cancelButtonTitle,
-                                style: TextStyle(fontSize: 17, color: Color(0xFF646464)),
+                                style: const TextStyle(fontSize: 17, color: Color(0xFF646464)),
                               )),
                         ),
                       ),
                 (widget.okButtonTitle.getNotNull.isEmpty || widget.cancelButtonTitle.getNotNull.isEmpty)
                     ? Container()
                     : Container(
-                        color: Color(0xFFE6E6E6),
+                        color: const Color(0xFFE6E6E6),
                         width: 0.5,
                         height: 50,
                       ),
@@ -191,7 +193,7 @@ class _BaseDialogState extends State<BaseDialog> {
                               height: 50,
                               child: Text(
                                 widget.okButtonTitle,
-                                style: TextStyle(fontSize: 17, color: Color(0xFFF51616)),
+                                style: const TextStyle(fontSize: 17, color: Color(0xFFF51616)),
                               )),
                         ),
                       ),

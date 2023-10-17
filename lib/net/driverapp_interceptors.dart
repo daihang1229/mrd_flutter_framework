@@ -1,16 +1,9 @@
 import 'dart:async';
 import 'dart:isolate';
 
-///
-/// Author: liyanjun43@jd.com
-/// Date: 2021-05-08 14:17:36
-/// FilePath: /mrd_flutter_framworks/lib/net/driverapp_interceptors.dart
-/// Description: 京驿货车的日志拦截器
-///
-import 'package:jaguar_resty/interceptor/interceptors.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jaguar_resty/jaguar_resty.dart';
+import 'package:jaguar_retrofit/jaguar_retrofit.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 //日志拦截器
 class DriverAppLogInterceptor extends Interceptor {
@@ -60,7 +53,7 @@ class DriverAppLogInterceptor extends Interceptor {
   FutureOr<void> before(Method route) async {
     super.before(route);
 
-    ReceivePort rp = new ReceivePort();
+    ReceivePort rp = ReceivePort();
     SendPort port1 = rp.sendPort;
     SendPort? port2;
 

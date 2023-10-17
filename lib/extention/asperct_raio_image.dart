@@ -15,7 +15,8 @@ typedef AsyncImageWidgetBuilder<T> = Widget Function(BuildContext context, Async
 
 typedef AsyncImageFileWidgetBuilder<T> = Widget Function(BuildContext context, AsyncSnapshot<T> snapshot, File file);
 
-typedef AsyncImageMemoryWidgetBuilder<T> = Widget Function(BuildContext context, AsyncSnapshot<T> snapshot, Uint8List bytes);
+typedef AsyncImageMemoryWidgetBuilder<T> = Widget Function(
+    BuildContext context, AsyncSnapshot<T> snapshot, Uint8List bytes);
 
 enum AsperctRaioImageType { NETWORK, FILE, ASSET, MEMORY }
 
@@ -34,7 +35,7 @@ class AsperctRaioImage extends StatelessWidget {
   AsperctRaioImage.network(String url, {Key? key, required this.builder})
       : provider = NetworkImage(url),
         type = AsperctRaioImageType.NETWORK,
-        this.url = url;
+        url = url;
 
   AsperctRaioImage.file(
     File file, {
@@ -42,17 +43,17 @@ class AsperctRaioImage extends StatelessWidget {
     required this.filebBuilder,
   })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,
-        this.file = file;
+        file = file;
 
   AsperctRaioImage.asset(String name, {Key? key, required this.builder})
       : provider = AssetImage(name, package: "individual_driver"),
         type = AsperctRaioImageType.ASSET,
-        this.url = name;
+        url = name;
 
   AsperctRaioImage.memory(Uint8List bytes, {Key? key, required this.memoryBuilder})
       : provider = MemoryImage(bytes),
         type = AsperctRaioImageType.MEMORY,
-        this.bytes = bytes;
+        bytes = bytes;
 
   @override
   Widget build(BuildContext context) {

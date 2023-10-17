@@ -60,7 +60,7 @@ class JDBaseFrameDto<T> {
 
   void showMessageNoImageWidget({required String message, bool showButton = true}) {
     this.message = message;
-    this._showButton = showButton;
+    _showButton = showButton;
     _uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;
   }
 

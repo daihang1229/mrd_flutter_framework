@@ -27,14 +27,14 @@ class JdFrameAbnormalWidget extends StatelessWidget {
       child: ListView.builder(
           shrinkWrap: true,
           itemCount: 3,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
             Widget _widget = Container();
             switch (index) {
               case 0:
                 _widget = imagePath.getNotNull.isEmpty
                     ? Container()
-                    : Container(
+                    : SizedBox(
                         width: MediaQuery.of(context).size.width,
                         height: 200.0.w,
                         child: Image.asset(

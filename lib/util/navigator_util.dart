@@ -14,19 +14,22 @@ class NavigatorUtil {
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
     context = context ?? comNavigatorKey.currentContext!;
     return Navigator.push(
-        context, cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
+        context,
+        cupertino.CupertinoPageRoute<void>(
+            settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
 
   ///push新的page入栈，并关闭掉当前页面
   static Future pushReplacement(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
-    return Navigator.of(context).pushReplacement(
-        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
+    return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(
+        settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
   }
 
   ///pop掉栈中所有的页面，并打开新的指定page
   static Future pushAndRemoveUntil(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
     return Navigator.of(context).pushAndRemoveUntil(
-        cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page),
+        cupertino.CupertinoPageRoute<void>(
+            settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page),
         (cupertino.Route<dynamic> route) => false);
   }
 

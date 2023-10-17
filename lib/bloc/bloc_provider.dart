@@ -7,6 +7,7 @@ abstract class AbstractBaseBloc extends ChangeNotifier {
 
   Future onLoadMore({dynamic params});
 
+  @override
   void dispose();
 }
 
@@ -39,9 +40,7 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
   ///返回结果要处理 [resultList]最终的列表 [responseList]某次的返回的数据
   ///最终[resultList]是给用户用的
   void dealCurrentPage(List<T>? resultList, List<T> responseList) {
-    if (resultList == null) {
-      resultList = [];
-    }
+    resultList ??= [];
     if (replacePage == -1) {
       if (currentPage == 1) {
         resultList.clear();
@@ -65,11 +64,11 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
 }
 
 class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
-  BlocProvider({
+  const BlocProvider({
     Key? key,
     required this.child,
     required this.bloc,
-    this.userDispose: true,
+    this.userDispose = true,
   }) : super(key: key);
 
   final T bloc;

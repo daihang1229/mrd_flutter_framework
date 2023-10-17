@@ -85,12 +85,12 @@ class JDStatefulBuilderBaseFrame {
         );
 
       case UIState.STATE_LOADING:
-        return LoadingWidget();
+        return const LoadingWidget();
 
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? JDConstants.frame_wrong_data_text : this.message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
           buttonText: JDConstants.frame_button_text,
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
@@ -99,7 +99,7 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? JDConstants.frame_wrong_data_text : this.message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
@@ -107,8 +107,8 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? JDConstants.frame_wrong_data_text : this.message,
-          buttonText: this.showButton ? JDConstants.frame_button_text : "",
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
+          buttonText: showButton ? JDConstants.frame_button_text : "",
         );
 
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:

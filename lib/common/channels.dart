@@ -99,7 +99,11 @@ mixin CommonChannel {
 //await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
 
   static openWebViewActivity(String url,
-      {String title = "", bool needNav = true, bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+      {String title = "",
+      bool needNav = true,
+      bool isNeedLogin = false,
+      bool isShowDisclaimer = false,
+      String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
@@ -143,7 +147,8 @@ mixin CommonChannel {
     }
   }
 
-  static track(String trackEventKey, {
+  static track(
+    String trackEventKey, {
     String? pageName,
     Map<String, dynamic>? args,
   }) async {
@@ -157,7 +162,8 @@ mixin CommonChannel {
     }
   }
 
-  static trackCustom(String trackEventKey, {
+  static trackCustom(
+    String trackEventKey, {
     String? pageName,
     Map<String, String>? args,
   }) async {
@@ -172,7 +178,10 @@ mixin CommonChannel {
   }
 
   static weChatShareWebpageUrl(String webpageUrl,
-      {String title = '', String description = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
+      {String title = '',
+      String description = '',
+      String mediaTagName = '',
+      WXScene scene = WXScene.WXSceneSession}) async {
     try {
       Map<String, dynamic> args = {
         "webpageUrl": webpageUrl,
@@ -237,8 +246,8 @@ mixin CommonChannel {
     return result;
   }
 
-
-  static StreamSubscription listenEvent(void onData(EventSinkBean event), {Function? onError, void onDone()?, bool? cancelOnError}) {
+  static StreamSubscription listenEvent(void Function(EventSinkBean event) onData,
+      {Function? onError, void Function()? onDone, bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
@@ -288,23 +297,61 @@ mixin CommonChannel {
   //                 //start/stop/pause/restart 时必
   //                 //填，调用 send 非必填
   //                 String endLocationText = call.argument("endLocationText");
-  static Future startUploadLocation(int platformType, String vehicleNumber, String driverName,
-      String shippingNoteNumber, String startCountrySubdivisionCode, String endCountrySubdivisionCode,
-      double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
-    return COMMON_CHANNEL.invokeMethod('startUploadLocation', {'platformType': platformType,
-      'vehicleNumber': vehicleNumber,'driverName': driverName,'shippingNoteNumber': shippingNoteNumber,'startCountrySubdivisionCode': startCountrySubdivisionCode,
-      'endCountrySubdivisionCode': endCountrySubdivisionCode,'startLongitude': startLongitude,'startLatitude': startLatitude,'endLongitude': endLongitude,
-      'endLatitude': endLatitude,'startLocationText': startLocationText,'endLocationText': endLocationText
+  static Future startUploadLocation(
+      int platformType,
+      String vehicleNumber,
+      String driverName,
+      String shippingNoteNumber,
+      String startCountrySubdivisionCode,
+      String endCountrySubdivisionCode,
+      double startLongitude,
+      double startLatitude,
+      double endLongitude,
+      double endLatitude,
+      String startLocationText,
+      String endLocationText) {
+    return COMMON_CHANNEL.invokeMethod('startUploadLocation', {
+      'platformType': platformType,
+      'vehicleNumber': vehicleNumber,
+      'driverName': driverName,
+      'shippingNoteNumber': shippingNoteNumber,
+      'startCountrySubdivisionCode': startCountrySubdivisionCode,
+      'endCountrySubdivisionCode': endCountrySubdivisionCode,
+      'startLongitude': startLongitude,
+      'startLatitude': startLatitude,
+      'endLongitude': endLongitude,
+      'endLatitude': endLatitude,
+      'startLocationText': startLocationText,
+      'endLocationText': endLocationText
     });
   }
 
-  static Future stopUploadLocation(int platformType, String vehicleNumber, String driverName,
-      String shippingNoteNumber, String startCountrySubdivisionCode, String endCountrySubdivisionCode,
-      double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
-    return COMMON_CHANNEL.invokeMethod('stopUploadLocation', {'platformType': platformType,
-      'vehicleNumber': vehicleNumber,'driverName': driverName,'shippingNoteNumber': shippingNoteNumber,'startCountrySubdivisionCode': startCountrySubdivisionCode,
-      'endCountrySubdivisionCode': endCountrySubdivisionCode,'startLongitude': startLongitude,'startLatitude': startLatitude,'endLongitude': endLongitude,
-      'endLatitude': endLatitude,'startLocationText': startLocationText,'endLocationText': endLocationText
+  static Future stopUploadLocation(
+      int platformType,
+      String vehicleNumber,
+      String driverName,
+      String shippingNoteNumber,
+      String startCountrySubdivisionCode,
+      String endCountrySubdivisionCode,
+      double startLongitude,
+      double startLatitude,
+      double endLongitude,
+      double endLatitude,
+      String startLocationText,
+      String endLocationText) {
+    return COMMON_CHANNEL.invokeMethod('stopUploadLocation', {
+      'platformType': platformType,
+      'vehicleNumber': vehicleNumber,
+      'driverName': driverName,
+      'shippingNoteNumber': shippingNoteNumber,
+      'startCountrySubdivisionCode': startCountrySubdivisionCode,
+      'endCountrySubdivisionCode': endCountrySubdivisionCode,
+      'startLongitude': startLongitude,
+      'startLatitude': startLatitude,
+      'endLongitude': endLongitude,
+      'endLatitude': endLatitude,
+      'startLocationText': startLocationText,
+      'endLocationText': endLocationText
     });
   }
 

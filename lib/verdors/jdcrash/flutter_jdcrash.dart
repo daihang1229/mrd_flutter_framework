@@ -8,11 +8,11 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 class FlutterJDCrash {
   FlutterJDCrash._();
 
-  static const MethodChannel _channel = const MethodChannel('mrd_flutter_framworks');
+  static const MethodChannel _channel = MethodChannel('mrd_flutter_framworks');
 
   ///异常上报
   static void postCatchedException<T>(
-    T callback(), {
+    T Function() callback, {
     FlutterExceptionHandler? handler, //异常捕捉，用于自定义打印异常
     String? filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
@@ -37,7 +37,7 @@ class FlutterJDCrash {
       Zone.current.handleUncaughtError(_error, _stackTrace);
     }).sendPort);
     // 在包含了 Dart 2.8 的 Flutter 1.17 中，使用 runZonedGuarded：
-    runZonedGuarded<Future<Null>>(() async {
+    runZonedGuarded<Future<void>>(() async {
       callback();
     }, (error, stackTrace) {
       _filterAndUploadException(
@@ -70,7 +70,8 @@ class FlutterJDCrash {
     }
   }
 
-  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler? handler, String? filterRegExp, FlutterErrorDetails details) {
+  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler? handler, String? filterRegExp,
+      FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
     if (!debugUpload && _isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
@@ -80,7 +81,7 @@ class FlutterJDCrash {
     if (filterRegExp != null) {
       RegExp reg = RegExp(filterRegExp);
       Iterable<Match> matches = reg.allMatches(details.exception.toString());
-      if (matches.length > 0) {
+      if (matches.isNotEmpty) {
         return true;
       }
     }
@@ -90,7 +91,7 @@ class FlutterJDCrash {
   ///上报自定义异常信息，data为文本附件
   ///Android 错误分析=>跟踪数据=>extraMessage.txt
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
-  static Future<Null> uploadException({required String message, required String detail}) async {
+  static Future<void> uploadException({required String message, required String detail}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);

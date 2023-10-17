@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jpat_marquee/jpat_marquee.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -104,6 +104,7 @@ class _MrdCloseWidget extends StatefulWidget {
 
 class __MrdCloseWidgetState extends State<_MrdCloseWidget> {
   bool _hasClosed = false;
+
   @override
   void initState() {
     super.initState();
@@ -219,7 +220,9 @@ class _MrdNoticeWiget extends StatelessWidget {
                         style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                       ),
                       JPatImage.loadImageFromFileOrResource(
-                        noticeColorType == MrdNoticeColorType.orange ? 'resources/orangeArrow.png' : 'resources/redArrow.png',
+                        noticeColorType == MrdNoticeColorType.orange
+                            ? 'resources/orangeArrow.png'
+                            : 'resources/redArrow.png',
                         package: 'mrd_flutter_framworks',
                         width: 15.w,
                         height: 15.w,
@@ -240,7 +243,9 @@ class _MrdNoticeWiget extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.only(left: 8.w),
                   child: JPatImage.loadImageFromFileOrResource(
-                    noticeColorType == MrdNoticeColorType.orange ? 'resources/orangeClose.png' : 'resources/redClose.png',
+                    noticeColorType == MrdNoticeColorType.orange
+                        ? 'resources/orangeClose.png'
+                        : 'resources/redClose.png',
                     package: 'mrd_flutter_framworks',
                     width: 15.w,
                     height: 15.w,

@@ -1,6 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
-abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T> with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T>
+    with AutomaticKeepAliveClientMixin {
   @protected
   Widget buildBodyWidget(BuildContext context);
 
@@ -15,11 +16,13 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseStat
     });
   }
 
+  @override
   @protected
   bool get wantKeepAlive => true;
 }
 
-abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T> with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T>
+    with AutomaticKeepAliveClientMixin {
   @protected
   Widget buildBodyWidget(BuildContext context);
 
@@ -34,6 +37,7 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> ext
     });
   }
 
+  @override
   @protected
   bool get wantKeepAlive => true;
 }

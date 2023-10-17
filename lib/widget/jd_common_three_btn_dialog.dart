@@ -1,15 +1,13 @@
 part of jd.mrd_flutter_frameworks;
 
-/**
- * 竖排三个按钮的dialog
- */
+/// 竖排三个按钮的dialog
 // ignore: must_be_immutable
 class JDCommonThreeBtnDialog extends Dialog {
-  String _title;
-  String _content;
-  GestureTapCallback? _firstBtnCallBack;
-  GestureTapCallback? _secondBtnCallBack;
-  GestureTapCallback? _thirdBtnCallBack;
+  final String _title;
+  final String _content;
+  final GestureTapCallback? _firstBtnCallBack;
+  final GestureTapCallback? _secondBtnCallBack;
+  final GestureTapCallback? _thirdBtnCallBack;
   String firstBtnText;
   String secondBtnText;
   String thirdBtnText;
@@ -18,7 +16,8 @@ class JDCommonThreeBtnDialog extends Dialog {
   Color thirdBtnColor;
   bool clickBackGroundDismiss;
 
-  JDCommonThreeBtnDialog(this._title, this._content, this._firstBtnCallBack, this._secondBtnCallBack, this._thirdBtnCallBack,
+  JDCommonThreeBtnDialog(
+      this._title, this._content, this._firstBtnCallBack, this._secondBtnCallBack, this._thirdBtnCallBack,
       {Key? key,
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',

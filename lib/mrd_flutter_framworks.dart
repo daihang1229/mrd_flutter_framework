@@ -6,8 +6,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:jpat_triangle_pop_view/index.dart';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flustars/flustars.dart';
 import 'package:flutter/cupertino.dart' as cupertino;
@@ -18,16 +17,19 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
+import 'package:jpat_triangle_pop_view/index.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:package_info/package_info.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
+
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
@@ -56,8 +58,6 @@ part 'package:mrd_flutter_framworks/res/colors.dart';
 
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
-part 'package:mrd_flutter_framworks/util/toast_utils.dart';
-
 /**util*/
 part 'package:mrd_flutter_framworks/util/cache_util.dart';
 
@@ -80,6 +80,8 @@ part 'package:mrd_flutter_framworks/util/map_utils.dart';
 part 'package:mrd_flutter_framworks/util/navigator_util.dart';
 
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
+
+part 'package:mrd_flutter_framworks/util/toast_utils.dart';
 
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 

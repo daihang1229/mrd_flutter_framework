@@ -18,7 +18,7 @@ enum UIState {
   STATE_SHOW_TRANSLUCENCE_LOADING
 }
 
-typedef void LoadingCallBack();
+typedef LoadingCallBack = void Function();
 typedef void ErrorCallBack(var errorMessage);
 
 class JDBaseFrame {
@@ -169,11 +169,11 @@ class JDBaseFrame {
           imagePackage: netErrorImagePackage,
         );
       case UIState.STATE_LOADING:
-        return LoadingWidget();
+        return const LoadingWidget();
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
           buttonText: buttonText,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
@@ -181,15 +181,15 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(this.message).isEmpty ? wrongDataText : this.message,
-          buttonText: this.showButton ? buttonText : "",
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
+          buttonText: showButton ? buttonText : "",
         );
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
         return LoadingTranslucenceWidget(contentWidget);

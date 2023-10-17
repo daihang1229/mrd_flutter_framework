@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -9,7 +10,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 /// Description: 方便引入
 ///
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -27,6 +27,7 @@ class StartEndPlaceWidget extends StatelessWidget {
   final String topStr;
   final String bottomStr;
   final EdgeInsetsGeometry? padding;
+
   const StartEndPlaceWidget({
     Key? key,
     required this.startStr,
@@ -48,7 +49,10 @@ class StartEndPlaceWidget extends StatelessWidget {
   ///item中间显示网点的布局
   Widget getDotDistance() {
     bool beginAndEndIsNull = false;
-    if (startStr.getNotNull.isEmpty && startBottomStr.getNotNull.isEmpty && endBottomStr.getNotNull.isEmpty && endStr.getNotNull.isEmpty) {
+    if (startStr.getNotNull.isEmpty &&
+        startBottomStr.getNotNull.isEmpty &&
+        endBottomStr.getNotNull.isEmpty &&
+        endStr.getNotNull.isEmpty) {
       beginAndEndIsNull = true;
     }
 

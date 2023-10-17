@@ -1,9 +1,8 @@
+import 'package:common_utils/src/text_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
-import 'package:common_utils/src/text_util.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -52,6 +51,7 @@ class MrdButton extends StatelessWidget {
 
   /// 阴影的虚化效果大小
   final double blurRadius;
+
   const MrdButton({
     Key? key,
     required this.onTap,

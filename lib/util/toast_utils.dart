@@ -43,7 +43,8 @@ class ToastUtils {
     logI(content, needCallInfo: false);
     //提示语超过10字，使用弹框
     if (content.length > 15) {
-      JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content, showLeftBtn: false, btn2String: "好的", btn2Event: () {
+      JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content,
+          showLeftBtn: false, btn2String: "好的", btn2Event: () {
         NavigatorUtil.pop(comNavigatorKey.currentContext!);
       });
     } else {

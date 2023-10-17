@@ -10,6 +10,7 @@ class Logger {
   static JpatLogger logger = JpatLogger.getLogger(
     'driverapp',
   );
+
   static init({required bool online}) {
     // print('执行了');
     JpatLogger.initialize(

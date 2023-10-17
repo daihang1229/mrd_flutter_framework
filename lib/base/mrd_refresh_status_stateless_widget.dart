@@ -5,24 +5,24 @@
 /// Description:
 ///
 import 'package:flutter/material.dart';
+import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
-import 'package:jpat_flutter_state_manage/src/widget/jpat_base_empty_widget.dart';
-import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:provider/provider.dart';
-import 'package:jpat_flutter_appbar/jpat_flutter_appbar.dart';
 import 'package:jpat_flutter_state_manage/src/config.dart';
 import 'package:jpat_flutter_state_manage/src/const/jpat_constants.dart';
-import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
+import 'package:jpat_flutter_state_manage/src/widget/jpat_base_empty_widget.dart';
 import 'package:jpat_flutter_state_manage/src/widget/jpat_text_button.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 /*
  * 局部控件状态
  */
-abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel> extends JpatBaseRefreshStatusStatelessWidget<T> {
+abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel>
+    extends JpatBaseRefreshStatusStatelessWidget<T> {
   MrdRefreshStatusStatelessWidget({
     Key? key,
     required model,
   }) : super(key: key, model: model);
+
   @override
   Widget createLoadingWidget() {
     return Container(

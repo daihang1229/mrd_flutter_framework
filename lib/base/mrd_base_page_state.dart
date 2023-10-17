@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:jpat_flutter_appbar/jpat_flutter_appbar.dart';
 import 'package:jpat_flutter_state_manage/jpat_flutter_state_manage.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:provider/provider.dart';
-import 'package:jpat_flutter_appbar/jpat_flutter_appbar.dart';
-import 'package:jpat_flutter_state_manage/src/uitls/jpat_navigator_util.dart';
 
 ///
 /// Author: liyanjun43@jd.com

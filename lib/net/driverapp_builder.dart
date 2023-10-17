@@ -15,14 +15,20 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     Complete? complete,
     WLWGError? wlwgError,
     bool showLog = true,
-  }) : super(wlwgError: wrapWlwgError(wlwgError), start: start, error: wrapError(error), success: success, failure: wrapFailure(failure)) {
+  }) : super(
+            wlwgError: wrapWlwgError(wlwgError),
+            start: start,
+            error: wrapError(error),
+            success: success,
+            failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setSimpleHead('Connection', 'keep-alive')
-        .setNetworkType(
-            BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType.getNotNull) //如果是回归测试环境，使用测试环境的域名
+        .setNetworkType(BaseConfigArgs.isReturnTest()
+            ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST
+            : CommonChannel.developModeType.getNotNull) //如果是回归测试环境，使用测试环境的域名
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion!)
         .setIsPostJson(true);
@@ -36,7 +42,8 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
       return null;
     }
     return (BaseResponse? response) {
-      if (response!.getResponseCode() == null && (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
+      if (response!.getResponseCode() == null &&
+          (response.getResponseMessage() == null || response.getResponseMessage() == "")) {
         //网关发生错误
         response.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       }
