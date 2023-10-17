@@ -125,6 +125,17 @@ mixin CommonChannel {
     }
   }
 
+  static requestPermissionNoExplain() async {
+    try {
+      logI('requestPermissionNoExplain 获取权限请求', isCallSuper: true);
+      if (Platform.isAndroid) {
+        await COMMON_CHANNEL.invokeMethod("requestPermissionNoExplain");
+      }
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   static requestPermission() async {
     try {
       logI('requestPermission 获取权限请求', isCallSuper: true);
