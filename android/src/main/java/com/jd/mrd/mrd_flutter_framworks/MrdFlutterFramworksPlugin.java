@@ -440,7 +440,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 CommonBase.setShowedSendCarAutoStartGuide();
                 result.success(true);
                 return;
-
             case "requestPermissionNoExplain":
                 requestPermissionNoExplain(result);
                 return;
