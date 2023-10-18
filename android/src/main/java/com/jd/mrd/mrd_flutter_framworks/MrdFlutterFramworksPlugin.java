@@ -529,6 +529,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 CommonBase.setHasRunningTask(false);
                 DormantManager.INSTANCE.release();
                 return;
+            case "clearRunningTask":
+                CommonBase.setHasRunningTask(false);
+                DormantManager.INSTANCE.release();
+                return;
             //分享网页
             case "weChatShareWebpageUrl":
                 HashMap<String, Object> arguments = call.arguments();
