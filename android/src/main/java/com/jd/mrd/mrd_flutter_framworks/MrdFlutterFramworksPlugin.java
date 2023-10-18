@@ -38,9 +38,7 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
-import com.jd.mrd.jdhelp.lib.keepalive.activity.AppLockGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
-import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
 import com.jd.mrd.location.JDLocation;
@@ -406,34 +404,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (isTest) return;
                 requestPermission(result);
                 return;
-            case "isFirstShowKAGuideOnMenu":
-                result.success(CommonBase.isFirstShowKAGuideOnMenu());
-                return;
-            case "setFirstShowedKAGuideOnMenu":
-                CommonBase.setFirstShowedKAGuideOnMenu();
-                result.success(true);
-                return;
-            case "isShowMenuAutoStartGuide":
-                result.success(CommonBase.isShowMenuAutoStartGuide());
-                return;
-            case "setShowedMenuAutoStartGuide":
-                CommonBase.setShowedMenuAutoStartGuide();
-                result.success(true);
-                return;
-            case "isShowMenuAppLockGuide":
-                result.success(CommonBase.isShowMenuAppLockGuide());
-                return;
-            case "setShowedMenuAppLockGuide":
-                CommonBase.setShowedMenuAppLockGuide();
-                result.success(true);
-                return;
-            case "isShowSendCarAutoStartGuide":
-                result.success(CommonBase.isShowSendCarAutoStartGuide());
-                return;
-            case "setShowedSendCarAutoStartGuide":
-                CommonBase.setShowedSendCarAutoStartGuide();
-                result.success(true);
-                return;
             case "requestPermissionNoExplain":
                 requestPermissionNoExplain(result);
                 return;
@@ -489,19 +459,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             // 展示自启动权限引导页面
             case "showAutoStartGuide":
                 AutoStartGuideActivity.Companion.start(mActivity);
-                result.success(true);
-                return;
-            // APP加锁引导
-            case "showAppLockGuide":
-                AppLockGuideActivity.Companion.start(mActivity);
-                result.success(true);
-                return;
-            // 是否缺少后台定位权限
-            case "lackBgLocationPermission":
-                result.success(lackBgLocationPermission());
-                return;
-            case "showBgLocationGuide":
-                BgLocationGuideActivity.Companion.start(mActivity);
                 result.success(true);
                 return;
             //分享网页
@@ -1381,14 +1338,5 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         SysBatteryOptimizeManager.INSTANCE.requestIgnoreBatteryOptimizations(mActivity);
-    }
-
-    /**
-     * 缺少后台定位权限
-     */
-    private boolean lackBgLocationPermission() {
-        return !AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION,
-                Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
-                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
     }
 }
