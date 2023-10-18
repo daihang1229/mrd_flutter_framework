@@ -38,7 +38,6 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
-import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AppLockGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
@@ -252,9 +251,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "getPin":
                 result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getPin());
-                return;
-            case "getKeyPin":
-                result.success(CommonBase.getKeyPin(true));
                 return;
             case "getVirtualPin":
                 result.success("$12323$");
@@ -523,13 +519,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (MrdApplication.getInstance() != null) {
                     DormantManager.INSTANCE.acquire(MrdApplication.getInstance());
                 }
-                UploadLocationManager.INSTANCE.continueLocation();
                 return;
             case "endTransWork":
-                CommonBase.setHasRunningTask(false);
-                DormantManager.INSTANCE.release();
-                return;
-            case "clearRunningTask":
                 CommonBase.setHasRunningTask(false);
                 DormantManager.INSTANCE.release();
                 return;
