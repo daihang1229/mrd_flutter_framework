@@ -523,7 +523,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (MrdApplication.getInstance() != null) {
                     DormantManager.INSTANCE.acquire(MrdApplication.getInstance());
                 }
-                UploadLocationManager.getInstance().continueLocation();
+                UploadLocationManager.INSTANCE.continueLocation();
                 return;
             case "endTransWork":
                 CommonBase.setHasRunningTask(false);
