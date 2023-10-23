@@ -91,8 +91,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String methodName = call.method;
         switch (methodName) {
             case "getDevelopModeType":
-                result.success(CommonBase.getDevelopMode() ? 0 : (CommonBase.isPreOnline()
-                        ? 1 : 2));
+                if (CommonBase.isReturnTest()) {
+                    result.success(0);
+                }
+                else {
+                    result.success(CommonBase.getDevelopMode() ? 0 : (CommonBase.isPreOnline()
+                            ? 1 : 2));
+                }
+                break;
+            case "getReturnTest":
+                result.success(CommonBase.isReturnTest() ? 1 : 0);
                 break;
             case "getReturnTest":
                 result.success(0);
