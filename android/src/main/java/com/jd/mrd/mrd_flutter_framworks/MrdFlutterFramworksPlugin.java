@@ -102,9 +102,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getReturnTest":
                 result.success(CommonBase.isReturnTest() ? 1 : 0);
                 break;
-            case "getReturnTest":
-                result.success(0);
-                break;
             case "getPin":
                 String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
                 if (TextUtils.isEmpty(pin)) {
