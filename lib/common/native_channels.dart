@@ -98,8 +98,8 @@ Future<bool> isMyDriver() async {
 
 Future<String> getNativeCommonLineJson() async {
   try {
-    String result = await _COMMON_CHANNEL.invokeMethod("getCommonLineJson");
-    return result;
+    String? result = await _COMMON_CHANNEL.invokeMethod("getCommonLineJson");
+    return result ?? '';
   } on PlatformException catch (e) {
     print(e.message);
     return '';
