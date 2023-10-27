@@ -46,7 +46,7 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.sentry.Sentry;
-import com.jingdong.lib.operation.JdOMSdk;
+import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
@@ -459,7 +459,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(true);
                 return;
             case "closeApp":
-                JdOMSdk.onAppExiting(mActivity);
+                UserAnalysis.onAppExiting(mActivity);
                 result.success(true);
                 return;
 
