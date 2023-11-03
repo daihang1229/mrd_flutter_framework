@@ -13,10 +13,16 @@ class NavigatorUtil {
   ///push新的page入栈
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
     context = context ?? comNavigatorKey.currentContext!;
-    return Navigator.push(
-        context,
-        cupertino.CupertinoPageRoute<void>(
-            settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
+    try {
+      State? state = context?.findAncestorStateOfType();
+      if (!(state?.mounted ?? false)) return Future.value();
+      return Navigator.push(
+          context, cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
+
+    } catch (e) {
+      //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
+      return Future.value();
+    }
   }
 
   ///push新的page入栈，并关闭掉当前页面
@@ -46,10 +52,16 @@ class NavigatorUtil {
   //pop
   static pop(BuildContext? context, {Object? obj}) async {
     context = context ?? comNavigatorKey.currentContext!;
-    if (obj == null) {
-      Navigator.pop(context);
-    } else {
-      Navigator.of(context).pop(obj);
+    try {
+      State? state = context?.findAncestorStateOfType();
+      if (!(state?.mounted ?? false)) return;
+      if (obj == null) {
+        Navigator.pop(context);
+      } else {
+        Navigator.of(context).pop(obj);
+      }
+    } catch (e) {
+      //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
     }
   }
 }
