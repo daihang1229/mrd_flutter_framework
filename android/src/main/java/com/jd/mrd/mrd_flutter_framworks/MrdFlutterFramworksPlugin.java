@@ -1063,15 +1063,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .runtime()
                 .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
                         Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
-                .rationale(new Rationale<List<String>>() {
-                    @Override
-                    public void showRationale(Context context, List<String> strings, RequestExecutor requestExecutor) {
-                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                        Uri uri = Uri.fromParts("package", mActivity.getPackageName(), null);
-                        intent.setData(uri);
-                        mActivity.startActivity(intent);
-                    }
-                })
                 .onGranted(p1 -> {
                     if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
                         AndPermission.with(mActivity)
@@ -1084,7 +1075,33 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         result.success(true);
                     }
                 })
-                .onDenied(p1 -> result.success(true))
+                .onDenied(p1 -> {
+                    if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                            Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)) {
+                        // 打开权限设置页
+                        MRDDialog grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                mActivity, "",
+                                "请前往设置页面打开存储、定位、电话权限，不然会对执行任务有影响哦~",
+                                "取消", "确定");
+                        grantDialog.setOnLeftButtonClickListener(v -> {
+                            grantDialog.dismiss();
+                        });
+                        grantDialog.setOnRightButtonClickListener(v1 -> {
+                            grantDialog.dismiss();
+                            try {
+                                Intent intent = new Intent().setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                        .setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                                mActivity.startActivity(intent);
+                            } catch (Exception e) {
+                                JDLToastUtils.show("打开系统界面失败");
+                            }
+                        });
+                        if (!mActivity.isFinishing()) {
+                            grantDialog.show();
+                        }
+                    }
+                    result.success(true);
+                })
                 .start();
     }
 
