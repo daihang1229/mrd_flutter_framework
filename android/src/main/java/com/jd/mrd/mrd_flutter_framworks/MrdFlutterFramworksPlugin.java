@@ -51,6 +51,8 @@ import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
 import com.yanzhenjie.permission.AndPermission;
+import com.yanzhenjie.permission.Rationale;
+import com.yanzhenjie.permission.RequestExecutor;
 import com.yanzhenjie.permission.runtime.Permission;
 
 import java.util.ArrayList;
@@ -1024,24 +1026,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void requestPermissionNoExplain(Result result) {
         if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
                 || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
-            AndPermission.with(mActivity)
-                    .runtime()
-                    .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
-                            Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
-                    .onGranted(p1 -> {
-                        if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
-                            AndPermission.with(mActivity)
-                                    .runtime()
-                                    .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                    .onGranted(p3 -> result.success(true))
-                                    .onDenied(p3 -> result.success(true))
-                                    .start();
-                        } else {
-                            result.success(true);
-                        }
-                    })
-                    .onDenied(p1 -> result.success(true))
-                    .start();
+            requestPermissionInternal(result);
         }
     }
 
@@ -1057,27 +1042,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             "3.京驿想访问您的设备信息，以便完成安全风控、进行统计和服务推送。\n",
                     "拒绝",
                     "同意");
+            dialog.setOnLeftButtonClickListener(v -> {
+                dialog.dismiss();
+            });
             dialog.setOnRightButtonClickListener(v -> {
                 CommonBase.setFirstRequestPermission();
                 dialog.dismiss();
-                AndPermission.with(mActivity)
-                        .runtime()
-                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
-                                Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
-                        .onGranted(p1 -> {
-                            if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
-                                AndPermission.with(mActivity)
-                                        .runtime()
-                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                        .onGranted(p3 -> result.success(true))
-                                        .onDenied(p3 -> result.success(true))
-                                        .start();
-                            } else {
-                                result.success(true);
-                            }
-                        })
-                        .onDenied(p1 -> result.success(true))
-                        .start();
+                requestPermissionInternal(result);
             });
             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
             if (!mActivity.isFinishing()) {
@@ -1086,6 +1057,36 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    //这里把需要的几个权限一起申请了
+    private void requestPermissionInternal(Result result) {
+        AndPermission.with(mActivity)
+                .runtime()
+                .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                        Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
+                .rationale(new Rationale<List<String>>() {
+                    @Override
+                    public void showRationale(Context context, List<String> strings, RequestExecutor requestExecutor) {
+                        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                        Uri uri = Uri.fromParts("package", mActivity.getPackageName(), null);
+                        intent.setData(uri);
+                        mActivity.startActivity(intent);
+                    }
+                })
+                .onGranted(p1 -> {
+                    if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                        AndPermission.with(mActivity)
+                                .runtime()
+                                .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                .onGranted(p3 -> result.success(true))
+                                .onDenied(p3 -> result.success(true))
+                                .start();
+                    } else {
+                        result.success(true);
+                    }
+                })
+                .onDenied(p1 -> result.success(true))
+                .start();
+    }
 
     private void openFeedbackPage(String imagePath, Result result) {
         ArrayList<String> list = new ArrayList<>();
