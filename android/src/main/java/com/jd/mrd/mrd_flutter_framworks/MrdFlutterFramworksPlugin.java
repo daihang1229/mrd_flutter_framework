@@ -51,6 +51,8 @@ import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
 import com.yanzhenjie.permission.AndPermission;
+import com.yanzhenjie.permission.Rationale;
+import com.yanzhenjie.permission.RequestExecutor;
 import com.yanzhenjie.permission.runtime.Permission;
 
 import java.util.ArrayList;
@@ -1022,71 +1024,85 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      * 获取权限，与requestPermission相比，这个方法会直接获取权限，没有弹窗提示
      */
     private void requestPermissionNoExplain(Result result) {
-        if (CommonBase.isFirstRequestPermission() && !AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
+        if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
                 || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
-            AndPermission.with(mActivity)
-                    .runtime()
-                    .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
-                            Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
-                    .onGranted(p1 -> {
-                        if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
-                            AndPermission.with(mActivity)
-                                    .runtime()
-                                    .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                    .onGranted(p3 -> result.success(true))
-                                    .onDenied(p3 -> result.success(true))
-                                    .start();
-                        } else {
-                            result.success(true);
-                        }
-                    })
-                    .onDenied(p1 -> result.success(true))
-                    .start();
-            CommonBase.setFirstRequestPermission();
+            requestPermissionInternal(result);
         }
     }
 
-    //获取权限
+    //首次获取权限
     private void requestPermission(Result result) {
-        if (CommonBase.isFirstRequestPermission() && (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE,
-                Permission.Group.LOCATION) || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE))) {
+        if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
+                || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "京驿货车APP想要访问您的一些权限，为您提供更好的体验服务",
                     "1.京驿想访问您的存储权限，帮助您在司机认证、意见反馈、任务执行、结算绑卡时完成所需证明材料上传；\n" +
                             "2.京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点；\n" +
                             "3.京驿想访问您的设备信息，以便完成安全风控、进行统计和服务推送。\n",
-                    "",
-                    "我知道了");
+                    "拒绝",
+                    "同意");
+            dialog.setOnLeftButtonClickListener(v -> {
+                dialog.dismiss();
+            });
             dialog.setOnRightButtonClickListener(v -> {
                 dialog.dismiss();
-                AndPermission.with(mActivity)
-                        .runtime()
-                        .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
-                                Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
-                        .onGranted(p1 -> {
-                            if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
-                                AndPermission.with(mActivity)
-                                        .runtime()
-                                        .permission(Permission.ACCESS_BACKGROUND_LOCATION)
-                                        .onGranted(p3 -> result.success(true))
-                                        .onDenied(p3 -> result.success(true))
-                                        .start();
-                            } else {
-                                result.success(true);
-                            }
-                        })
-                        .onDenied(p1 -> result.success(true))
-                        .start();
+                requestPermissionInternal(result);
             });
             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
             if (!mActivity.isFinishing()) {
                 dialog.show();
             }
-            CommonBase.setFirstRequestPermission();
         }
     }
 
+    //这里把需要的几个权限一起申请了
+    private void requestPermissionInternal(Result result) {
+        AndPermission.with(mActivity)
+                .runtime()
+                .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                        Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)
+                .onGranted(p1 -> {
+                    if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                        AndPermission.with(mActivity)
+                                .runtime()
+                                .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                .onGranted(p3 -> result.success(true))
+                                .onDenied(p3 -> result.success(true))
+                                .start();
+                    } else {
+                        result.success(true);
+                    }
+                })
+                .onDenied(p1 -> {
+                    if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                            Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)) {
+                        // 打开权限设置页
+                        MRDDialog grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                mActivity, "",
+                                "请前往设置页面打开存储、定位、电话权限，不然会对执行任务有影响哦~",
+                                "取消", "确定");
+                        grantDialog.setOnLeftButtonClickListener(v -> {
+                            grantDialog.dismiss();
+                        });
+                        grantDialog.setOnRightButtonClickListener(v1 -> {
+                            grantDialog.dismiss();
+                            try {
+                                Intent intent = new Intent().setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                        .setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                                mActivity.startActivity(intent);
+                            } catch (Exception e) {
+                                JDLToastUtils.show("打开系统界面失败");
+                            }
+                        });
+                        if (!mActivity.isFinishing()) {
+                            grantDialog.show();
+                        }
+                    }
+                    result.success(true);
+                })
+                .start();
+    }
 
     private void openFeedbackPage(String imagePath, Result result) {
         ArrayList<String> list = new ArrayList<>();
