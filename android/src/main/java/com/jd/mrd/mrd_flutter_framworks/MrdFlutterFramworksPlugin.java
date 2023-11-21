@@ -51,8 +51,6 @@ import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
 import com.yanzhenjie.permission.AndPermission;
-import com.yanzhenjie.permission.Rationale;
-import com.yanzhenjie.permission.RequestExecutor;
 import com.yanzhenjie.permission.runtime.Permission;
 
 import java.util.ArrayList;
@@ -1032,8 +1030,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     //首次获取权限
     private void requestPermission(Result result) {
-        if (!AndPermission.hasPermissions(mActivity, Permission.Group.STORAGE, Permission.Group.LOCATION)
-                || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
+        if (!AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION,
+                Permission.WRITE_EXTERNAL_STORAGE, Permission.READ_EXTERNAL_STORAGE, Permission.READ_PHONE_STATE)) {
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity,
                     "京驿货车APP想要访问您的一些权限，为您提供更好的体验服务",
