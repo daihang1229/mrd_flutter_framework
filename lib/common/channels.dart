@@ -365,4 +365,51 @@ mixin CommonChannel {
       'endLocationText': endLocationText
     });
   }
+
+  static Future isShowMenuAutoStartGuide() async {
+    bool result = false;
+    try {
+      result = await COMMON_CHANNEL.invokeMethod("isShowMenuAutoStartGuide");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+    return result;
+  }
+
+  static setShowedMenuAutoStartGuide() async {
+    try {
+      await COMMON_CHANNEL.invokeMethod("setShowedMenuAutoStartGuide");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
+  /// 缺少后台定位权限
+  static Future lackBgLocationPermission() async {
+    bool result = false;
+    try {
+      result = await COMMON_CHANNEL.invokeMethod("lackBgLocationPermission");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+    return result;
+  }
+
+  static Future isShowSendCarAutoStartGuide() async {
+    bool result = false;
+    try {
+      result = await COMMON_CHANNEL.invokeMethod("isShowSendCarAutoStartGuide");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+    return result;
+  }
+
+  static setShowedSendCarAutoStartGuide() async {
+    try {
+      await COMMON_CHANNEL.invokeMethod("setShowedSendCarAutoStartGuide");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
 }
