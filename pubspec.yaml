@@ -41,7 +41,7 @@ dependencies:
   flutter_album_picker:
     git:
       url: git@coding.jd.com:flutter_component/flutter_album_picker.git
-      ref: mrd_main
+      ref: stable-nullsafety
 
 dependency_overrides:
   meta: 1.6.0
