@@ -28,6 +28,7 @@ mixin CommonChannel {
   static initCommonParams() async {
     //在这里同步日志初始化
     try {
+      platformCallBackSet();
       developModeType = CacheUtil.instance.getDevelopModeType();
       if (developModeType == null) {
         developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
@@ -411,5 +412,22 @@ mixin CommonChannel {
     } on PlatformException catch (e) {
       logE(e.message);
     }
+  }
+
+  static bool _platformCallbackInited = false;
+  //原生调用flutter
+  static void platformCallBackSet() {
+    if (_platformCallbackInited) {
+      return;
+    }
+    _platformCallbackInited = true;
+    COMMON_CHANNEL.setMethodCallHandler((call) async {
+      String? callMethod = call.method;
+      if (callMethod.isEmpty) {
+        return;
+      }
+      NativeCallFlutterEvent event = NativeCallFlutterEvent(data: call);
+      EventBusUtil.getInstance().fire(event);
+    });
   }
 }

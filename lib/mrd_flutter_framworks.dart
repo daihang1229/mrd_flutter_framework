@@ -26,6 +26,8 @@ import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_triangle_pop_view/index.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
+import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
+import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 import 'package:package_info/package_info.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
