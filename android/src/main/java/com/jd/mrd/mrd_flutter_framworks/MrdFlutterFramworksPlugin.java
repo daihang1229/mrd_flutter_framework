@@ -1445,7 +1445,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void doFaceVerity(Result result, String accessToken) {
         FaceVerifyPage faceVerifyPage = new FaceVerifyPage();
         try {
-            faceVerifyPage.doVerify(this, accessToken, true,
+            faceVerifyPage.doVerify(mActivity, accessToken, true,
                     (code, message, resToken, extra, resultJson) -> {
                         if (code == FaceVerifyPage.VERIFY_RESULT_SUCCESS) {
                             result.success(true);
