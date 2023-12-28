@@ -57,6 +57,7 @@ import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
+import com.jpat.facediscern.FaceVerifyPage;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -547,7 +548,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 UserAnalysis.onAppExiting(mActivity);
                 result.success(true);
                 return;
-
+            case "faceDoubleCheck":
+                doFaceVerity(result, call.argument("token"));
+                return;
             case "startUploadLocation":
                 Integer platformType = call.argument("platformType");
                 String vehicleNumber = call.argument("vehicleNumber");
@@ -1434,5 +1437,26 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         return !AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION,
                 Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
                 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+    }
+
+    /**
+     * 人脸识别
+     */
+    private void doFaceVerity(Result result, String accessToken) {
+        FaceVerifyPage faceVerifyPage = new FaceVerifyPage();
+        try {
+            faceVerifyPage.doVerify(this, accessToken, true,
+                    (code, message, resToken, extra, resultJson) -> {
+                        if (code == FaceVerifyPage.VERIFY_RESULT_SUCCESS) {
+                            result.success(true);
+                        } else {
+                            result.success(false);
+                        }
+                        return null;
+                    });
+        } catch (Exception e) {
+            result.success(false);
+            faceVerifyPage.onDestroy();
+        }
     }
 }
