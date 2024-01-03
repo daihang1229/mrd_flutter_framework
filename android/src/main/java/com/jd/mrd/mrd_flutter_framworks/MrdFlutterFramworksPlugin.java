@@ -178,6 +178,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
                         pvInterfaceParam.page_name = call.argument("page_name");
                         pvInterfaceParam.map = call.argument("page_args");
+                        pvInterfaceParam.pin = CommonBase.getKeyPin();
                         JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
                     } catch (Exception e) {
                         e.printStackTrace();
