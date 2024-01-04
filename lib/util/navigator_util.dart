@@ -19,8 +19,7 @@ class NavigatorUtil {
     try {
       State? state = context?.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return Future.value();
-      return Navigator.of(context)
-          .pushReplacement(cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName), builder: (ctx) => page));
+      return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName), builder: (ctx) => page));
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
       return Future.value();
@@ -32,9 +31,7 @@ class NavigatorUtil {
     try {
       State? state = context?.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return Future.value();
-      return Navigator.of(context).pushAndRemoveUntil(
-          cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName), builder: (ctx) => page),
-              (cupertino.Route<dynamic> route) => false);
+      return Navigator.of(context).pushAndRemoveUntil(cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName), builder: (ctx) => page), (cupertino.Route<dynamic> route) => false);
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
       return Future.value();
@@ -57,8 +54,18 @@ class NavigatorUtil {
     popUntilToSpecifyPage(context, "/");
   }
 
+  static void pop<T extends Object?>(BuildContext context, [T? result]) {
+    try {
+      State? state = context?.findAncestorStateOfType();
+      if (!(state?.mounted ?? false)) return;
+      Navigator.of(context).pop(result);
+    } catch (e) {
+      //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
+    }
+  }
+
   //pop
-  static pop(BuildContext? context, {Object? obj}) async {
+  static popBack(BuildContext? context, {Object? obj}) async {
     context = context ?? comNavigatorKey.currentContext!;
     try {
       State? state = context?.findAncestorStateOfType();
