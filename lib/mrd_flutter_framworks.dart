@@ -38,6 +38,8 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'base/config.dart';
+
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
 export 'package:mrd_flutter_framworks/extention/number_extention.dart';
 export 'package:scan/scan.dart';

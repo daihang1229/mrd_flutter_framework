@@ -56,4 +56,20 @@ class NavigatorUtil {
   static void popUntilToMain(BuildContext context) {
     popUntilToSpecifyPage(context, "/");
   }
+
+  //pop
+  static pop(BuildContext? context, {Object? obj}) async {
+    context = context ?? comNavigatorKey.currentContext!;
+    try {
+      State? state = context?.findAncestorStateOfType();
+      if (!(state?.mounted ?? false)) return;
+      if (obj == null) {
+        Navigator.pop(context);
+      } else {
+        Navigator.of(context).pop(obj);
+      }
+    } catch (e) {
+      //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
+    }
+  }
 }
