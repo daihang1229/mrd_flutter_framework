@@ -1465,7 +1465,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void getTestFaceVerifyToken(Result result, String pin) {
-        String accessToken = LoadAccessTokenApi.loadAccessToken(pin);
-        result.success(accessToken);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String accessToken = LoadAccessTokenApi.loadAccessToken(pin);
+                result.success(accessToken);
+            }
+        }).start();
     }
 }
