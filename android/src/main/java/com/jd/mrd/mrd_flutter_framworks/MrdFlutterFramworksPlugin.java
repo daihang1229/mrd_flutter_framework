@@ -1,5 +1,6 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ContentUris;
 import android.content.Context;
@@ -412,6 +413,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "requestPermission":
                 if (isTest) return;
                 requestPermission(result);
+                return;
+            case "requestLocationPermission":
+                requestPermission(result, "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点",
+                        "定位", Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION);
+                return;
+            case "requestPhoneStatePermission":
+                //目前target>=29，安卓10及以上，READ_PHONE_STATE不用申请了，反正拿不到设备信息
+                if (Build.VERSION.SDK_INT >= 29) {
+                    result.success(true);
+                    return;
+                }
+                requestPermission(result, "京驿想访问您的设备信息，以便完成安全风控、进行统计和服务推送", "电话", Permission.READ_PHONE_STATE);
                 return;
             case "isShowMenuAutoStartGuide":
                 result.success(CommonBase.isShowMenuAutoStartGuide());
@@ -1118,6 +1131,70 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 || !AndPermission.hasPermissions(mActivity, Permission.READ_PHONE_STATE)) {
             requestPermissionInternal(result);
         }
+    }
+
+    private void requestPermission(Result result, String message, String permissionName, String... permissions) {
+        if (!AndPermission.hasPermissions(mActivity, permissions)) {
+            final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                    mActivity, "京驿货车APP想要访问您的一些权限，为您提供更好的体验服务", message, "拒绝",
+                    "同意");
+            dialog.setOnLeftButtonClickListener(v -> {
+                dialog.dismiss();
+            });
+            dialog.setOnRightButtonClickListener(v -> {
+                dialog.dismiss();
+                requestPermissionInternal(result, permissionName, permissions);
+            });
+            if (!mActivity.isFinishing()) {
+                dialog.show();
+            }
+        }
+    }
+
+    @SuppressLint("WrongConstant")
+    private void requestPermissionInternal(Result result, String permissionName, String... permissions) {
+        AndPermission.with(mActivity)
+                .runtime()
+                .permission(permissions)
+                .onGranted(p1 -> {
+                    if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                        AndPermission.with(mActivity)
+                                .runtime()
+                                .permission(Permission.ACCESS_BACKGROUND_LOCATION)
+                                .onGranted(p3 -> result.success(true))
+                                .onDenied(p3 -> result.success(true))
+                                .start();
+                    } else {
+                        result.success(true);
+                    }
+                })
+                .onDenied(p1 -> {
+                    if (AndPermission.hasAlwaysDeniedPermission(mActivity, permissions)) {
+                        // 打开权限设置页
+                        MRDDialog grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
+                                mActivity, "",
+                                "请前往设置页面打开" + permissionName + "权限，不然会对执行任务有影响哦~",
+                                "取消", "确定");
+                        grantDialog.setOnLeftButtonClickListener(v -> {
+                            grantDialog.dismiss();
+                        });
+                        grantDialog.setOnRightButtonClickListener(v1 -> {
+                            grantDialog.dismiss();
+                            try {
+                                Intent intent = new Intent().setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                        .setData(Uri.fromParts("package", mActivity.getPackageName(), null));
+                                mActivity.startActivity(intent);
+                            } catch (Exception e) {
+                                JDLToastUtils.show("打开系统界面失败");
+                            }
+                        });
+                        if (!mActivity.isFinishing()) {
+                            grantDialog.show();
+                        }
+                    }
+                    result.success(true);
+                })
+                .start();
     }
 
     //首次获取权限
