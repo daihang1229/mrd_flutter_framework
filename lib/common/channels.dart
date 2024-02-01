@@ -148,6 +148,28 @@ mixin CommonChannel {
     }
   }
 
+  static requestLocationPermission() async {
+    try {
+      logI('requestLocationPermission 获取权限请求', isCallSuper: true);
+      if (Platform.isAndroid) {
+        await COMMON_CHANNEL.invokeMethod("requestLocationPermission");
+      }
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
+  static requestPhoneStatePermission() async {
+    try {
+      logI('requestPhoneStatePermission 获取权限请求', isCallSuper: true);
+      if (Platform.isAndroid) {
+        await COMMON_CHANNEL.invokeMethod("requestPhoneStatePermission");
+      }
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   static router(String action, {Map<String, dynamic>? args}) async {
     try {
       args ??= {};
