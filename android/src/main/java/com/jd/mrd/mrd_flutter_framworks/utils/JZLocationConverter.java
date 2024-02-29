@@ -1,35 +1,35 @@
 package com.jd.mrd.mrd_flutter_framworks.utils;
 
 public class JZLocationConverter {
-    private static final double LAT_OFFSET_0(double x, double y) {
+    private static double LAT_OFFSET_0(double x, double y) {
         return -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
     }
 
-    private static final double LAT_OFFSET_1(double x, double y) {
+    private static double LAT_OFFSET_1(double x, double y) {
         return (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
     }
 
-    private static final double LAT_OFFSET_2(double x, double y) {
+    private static double LAT_OFFSET_2(double x, double y) {
         return (20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin(y / 3.0 * Math.PI)) * 2.0 / 3.0;
     }
 
-    private static final double LAT_OFFSET_3(double x, double y) {
+    private static double LAT_OFFSET_3(double x, double y) {
         return (160.0 * Math.sin(y / 12.0 * Math.PI) + 320 * Math.sin(y * Math.PI / 30.0)) * 2.0 / 3.0;
     }
 
-    private static final double LON_OFFSET_0(double x, double y) {
+    private static double LON_OFFSET_0(double x, double y) {
         return 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
     }
 
-    private static final double LON_OFFSET_1(double x, double y) {
+    private static double LON_OFFSET_1(double x, double y) {
         return (20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0 / 3.0;
     }
 
-    private static final double LON_OFFSET_2(double x, double y) {
+    private static double LON_OFFSET_2(double x, double y) {
         return (20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin(x / 3.0 * Math.PI)) * 2.0 / 3.0;
     }
 
-    private static final double LON_OFFSET_3(double x, double y) {
+    private static double LON_OFFSET_3(double x, double y) {
         return (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
     }
 
@@ -60,9 +60,7 @@ public class JZLocationConverter {
     public static boolean outOfChina(double lat, double lon) {
         if (lon < RANGE_LON_MIN || lon > RANGE_LON_MAX)
             return true;
-        if (lat < RANGE_LAT_MIN || lat > RANGE_LAT_MAX)
-            return true;
-        return false;
+        return lat < RANGE_LAT_MIN || lat > RANGE_LAT_MAX;
     }
 
     public static LatLng gcj02Encrypt(double ggLat, double ggLon) {
