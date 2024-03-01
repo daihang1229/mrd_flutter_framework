@@ -28,7 +28,7 @@ buildscript {
 }
 
 rootProject.allprojects {
-    configurations.all {
+    configurations.configureEach {
         resolutionStrategy {
             cacheChangingModulesFor 0, 'minutes'
             cacheDynamicVersionsFor 0, 'minutes'
@@ -72,8 +72,6 @@ android {
     dependencies {
         implementation "androidx.multidex:multidex:2.0.1"
         api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:6.7.1-SNAPSHOT'
-
-        implementation 'com.jd.mrd.android.logistics:jdhelp-lib-keepalive:1.1.3'
     }
 }
 
