@@ -30,6 +30,7 @@ import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
+import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
@@ -60,6 +61,9 @@ import com.jingdong.sdk.jdupgrade.JDUpgrade;
 import com.jingdong.sdk.uuid.UUID;
 import com.jpat.facediscern.FaceVerifyPage;
 import com.jpat.facediscern.test.LoadAccessTokenApi;
+import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
+import com.tencent.mm.opensdk.openapi.IWXAPI;
+import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -568,6 +572,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getTestFaceVerifyToken":
                 getTestFaceVerifyToken(result, call.argument("pin"));
                 return;
+            case "openWXMiniProgram":
+                openWXMiniProgram(call, result);
+                return;
             case "startUploadLocation":
                 Integer platformType = call.argument("platformType");
                 String vehicleNumber = call.argument("vehicleNumber");
@@ -712,6 +719,42 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
 
         result.notImplemented();
+    }
+
+    private void openWXMiniProgram(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        String userName = (String) arguments.get("userName");
+        String path = (String) arguments.get("path");
+        Integer miniProgramType = (Integer) arguments.get("miniProgramType");
+
+        IWXAPI wxApi = WXAPIFactory.createWXAPI(MrdApplication.getInstance(), BaseConstants.WEI_XIN_APP_ID);
+        // 检查手机或者模拟器是否安装了微信
+        if (!wxApi.isWXAppInstalled()) {
+            JDLToastUtils.show("您还没有安装微信");
+            result.success(false);
+            return;
+        }
+        WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
+        req.userName = userName;
+        req.path = path;
+        int type = WXLaunchMiniProgram.Req.MINIPTOGRAM_TYPE_RELEASE;
+        if (miniProgramType != null) {
+            switch (miniProgramType) {
+                case 0:
+                    type = WXLaunchMiniProgram.Req.MINIPTOGRAM_TYPE_RELEASE;
+                    break;
+                case 1:
+                    type = WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_TEST;
+                    break;
+                case 2:
+                    type = WXLaunchMiniProgram.Req.MINIPROGRAM_TYPE_PREVIEW;
+                    break;
+            }
+        }
+
+        req.miniprogramType = type;
+        wxApi.sendReq(req);
+        result.success(true);
     }
 
     /***
