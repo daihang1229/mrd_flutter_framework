@@ -13,6 +13,13 @@ enum WXScene {
   WXSceneSpecifiedSession, // 3,   /**< 指定联系人  */
   WXSceneState, // 4,   /**< 状态  */
 }
+
+enum WXMiniProgramType {
+  release, // 0 正式版
+  test, // 1 开发版
+  preview, //2 体验版
+}
+
 mixin CommonChannel {
   static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
   static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
@@ -437,6 +444,7 @@ mixin CommonChannel {
   }
 
   static bool _platformCallbackInited = false;
+
   //原生调用flutter
   static void platformCallBackSet() {
     if (_platformCallbackInited) {
@@ -451,5 +459,18 @@ mixin CommonChannel {
       NativeCallFlutterEvent event = NativeCallFlutterEvent(data: call);
       EventBusUtil.getInstance().fire(event);
     });
+  }
+
+  static openWXMiniProgram({required String userName, required String path, required WXMiniProgramType type}) async {
+    try {
+      Map<String, dynamic> args = {
+        "userName": userName,
+        "path": path,
+        "miniprogramType": type.index,
+      };
+      await COMMON_CHANNEL.invokeMethod("openWXMiniProgram", args);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
   }
 }
