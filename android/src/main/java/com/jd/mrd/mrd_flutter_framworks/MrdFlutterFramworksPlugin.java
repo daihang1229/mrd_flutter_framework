@@ -30,6 +30,8 @@ import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
+import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
+import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
@@ -40,7 +42,6 @@ import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
-import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
 import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
@@ -49,7 +50,6 @@ import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
 import com.jd.mrd.jdhelp.lib.keepalive.utils.DevicesUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
-import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
@@ -1023,10 +1023,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         HashMap<String, String> arguments = call.arguments();
         String isOpen = arguments.get("isOpen");
         if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-            //连续定位
-            com.jd.mrd.location.LocationManager.enableForegroundLocation("京驿货车", "小驿将持续为您服务", null, R.drawable.app_icon, null);
+            //连续定位 并上传定位
+            if (UploadLocationManager.getInstance() != null) {
+                UploadLocationManager.getInstance().continueLocation();
+            }
         } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-            com.jd.mrd.location.LocationManager.disableForegroundLocation();
+            // 停止连续定位
+            if (UploadLocationManager.getInstance() != null) {
+                UploadLocationManager.getInstance().cancelContinueLocation();
+            }
         }
         result.success(true);
     }
