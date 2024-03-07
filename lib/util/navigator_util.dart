@@ -14,7 +14,7 @@ class NavigatorUtil {
   static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
     context = context ?? comNavigatorKey.currentContext!;
     try {
-      State? state = context?.findAncestorStateOfType();
+      State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return Future.value();
       return Navigator.push(
           context, cupertino.CupertinoPageRoute<void>(settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
@@ -53,7 +53,7 @@ class NavigatorUtil {
   static pop(BuildContext? context, {Object? obj}) async {
     context = context ?? comNavigatorKey.currentContext!;
     try {
-      State? state = context?.findAncestorStateOfType();
+      State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return;
       if (obj == null) {
         Navigator.pop(context);
