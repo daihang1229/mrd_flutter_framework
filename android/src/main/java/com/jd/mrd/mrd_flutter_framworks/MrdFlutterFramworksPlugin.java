@@ -1115,13 +1115,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void requestLocationPermission(Result result) {
-        if (CommonBase.isLocationApplyDeny()) {
-            EventSinkBean eventSinkBean = new EventSinkBean();
-            eventSinkBean.moduleName = "locationApplyDenied";
-            sendEventToFlutter(eventSinkBean);
-            return;
-        }
         if (!AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+            if (CommonBase.isLocationApplyDeny()) {
+                EventSinkBean eventSinkBean = new EventSinkBean();
+                eventSinkBean.moduleName = "locationApplyDenied";
+                sendEventToFlutter(eventSinkBean);
+                return;
+            }
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                     mActivity, "京驿货车APP想要访问您的一些权限，为您提供更好的体验服务",
                     "京驿想访问您的定位权限，为您推荐附近合适的货源以及在任务执行过程中校验必要的在途节点", "拒绝",
