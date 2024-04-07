@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+import '../mrd_flutter_framworks.dart';
+
 const MethodChannel _COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
 
 Future<int?> getDevelopModeType() {
@@ -132,6 +134,6 @@ Future<String?> getNativeCid() {
   return _COMMON_CHANNEL.invokeMethod("getCid");
 }
 
-void iosBack() {
-  _COMMON_CHANNEL.invokeMethod("onBackPress");
+void iosBack({iOSBackType backType = iOSBackType.pop}) {
+  _COMMON_CHANNEL.invokeMethod("onBackPress", backType);
 }
