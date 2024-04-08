@@ -1,10 +1,5 @@
 part of jd.mrd_flutter_frameworks;
 
-enum iOSBackType {
-  dismiss,
-  pop,
-}
-
 mixin CommonChannel {
   static String? pin;
   static String? truthPin;
@@ -119,8 +114,8 @@ mixin CommonChannel {
   static Future<String> getOrgList() {
     return getNativeOrgList();
   }
-
-  static void onBackPress({iOSBackType backType = iOSBackType.pop}) {
+//backType: pop 1 present
+  static void onBackPress({int backType = 0}) {
     if (Platform.isIOS) {
       iosBack(backType: backType);
     } else {

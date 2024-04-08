@@ -134,6 +134,6 @@ Future<String?> getNativeCid() {
   return _COMMON_CHANNEL.invokeMethod("getCid");
 }
 
-void iosBack({iOSBackType backType = iOSBackType.pop}) {
+void iosBack({int backType = 0}) {
   _COMMON_CHANNEL.invokeMethod("onBackPress", backType);
 }
