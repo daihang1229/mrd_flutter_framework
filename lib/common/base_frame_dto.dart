@@ -7,7 +7,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class JDBaseFrameDto<T> {
-  late UIState _uiState;
+  UIState _uiState = UIState.STATE_LOADING;
 
   UIState get uiState => _uiState;
 

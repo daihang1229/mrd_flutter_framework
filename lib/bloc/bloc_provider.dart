@@ -1,11 +1,11 @@
 part of jd.mrd_flutter_frameworks;
 
 abstract class AbstractBaseBloc extends ChangeNotifier {
-  Future getData({dynamic params, int page});
+  Future? getData({dynamic params, int? page});
 
-  Future onRefresh({dynamic params});
+  Future? onRefresh({dynamic params});
 
-  Future onLoadMore({dynamic params});
+  Future? onLoadMore({dynamic params});
 
   @override
   void dispose();
@@ -64,14 +64,14 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
 }
 
 class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
-  const BlocProvider({
+  BlocProvider({
     Key? key,
     required this.child,
-    required this.bloc,
-    this.userDispose = true,
+    this.bloc,
+    this.userDispose: true,
   }) : super(key: key);
 
-  final T bloc;
+  final T? bloc;
   final Widget child;
   final bool userDispose;
 
@@ -93,18 +93,16 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
 class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<T>> {
   @override
   void dispose() {
-    if (widget.userDispose) widget.bloc.dispose();
+    if (widget.userDispose && widget.bloc != null) widget.bloc!.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<T>.value(value: widget.bloc, child: widget.child);
-
-    // _BlocProviderInheritedWidget<T>(
-    //   bloc: widget.bloc,
-    //   child: widget.child,
-    // );
+    if (widget.bloc != null) {
+      return ChangeNotifierProvider<T>.value(value: widget.bloc!, child: widget.child);
+    }
+    return Container();
   }
 }
 

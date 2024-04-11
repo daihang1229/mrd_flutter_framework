@@ -21,8 +21,11 @@ enum WXMiniProgramType {
 }
 
 mixin CommonChannel {
-  static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
-  static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const MethodChannel COMMON_CHANNEL =
+      MethodChannel('mrd_flutter_framworks');
+  static const EventChannel COMMON_EVENT =
+      EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+
   static String? pin;
   static String? truthPin;
   static String? a2;
@@ -31,80 +34,61 @@ mixin CommonChannel {
   static String? clientVersion;
   static String? filesPath;
   static Map<dynamic, dynamic>? personinfo;
+  static String? carrierCode;
+  static String? carrierName;
+  static String? accountName;
+  static int returnTest = 0; //0 不是回归 1 是回归测试
 
   static initCommonParams() async {
-    //在这里同步日志初始化
+    bool isDev = false;
     try {
       platformCallBackSet();
-      developModeType = CacheUtil.instance.getDevelopModeType();
-      if (developModeType == null) {
-        developModeType = await COMMON_CHANNEL.invokeMethod("getDevelopModeType");
-        CacheUtil.instance.putCache(CacheUtil.developModeType, developModeType);
-      }
-      pin = CacheUtil.instance.getPin();
-      if (pin.getNotNull.isEmpty) {
-        // if (developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_TEST ||
-        //         developModeType == BaseConfigArgs.DEVELOP_MODE_TYPE_RETURN_TEST //回归和测试都穿真实的pin
-        //     ) {
-        //   pin = await COMMON_CHANNEL.invokeMethod("getPin");
-        // } else {
-        pin = await COMMON_CHANNEL.invokeMethod("getVirtualPin");
-        // }
-        CacheUtil.instance.putCache(CacheUtil.pinKey, pin);
-      }
 
-      a2 = CacheUtil.instance.getA2();
-      if (a2.getNotNull.isEmpty) {
-        a2 = await COMMON_CHANNEL.invokeMethod("getA2");
-        CacheUtil.instance.putCache(CacheUtil.a2Key, a2);
-      }
+      pin = await getPin();
+      a2 = await getA2();
+      account = await getAccount();
+      truthPin = pin;
+      developModeType = await getDevelopModeType();
+      returnTest = await getReturnTest();
 
-      account = CacheUtil.instance.getAccount();
-      if (account.getNotNull.isEmpty) {
-        account = await COMMON_CHANNEL.invokeMethod("getAccount");
-        CacheUtil.instance.putCache(CacheUtil.accountKey, account);
-      }
+      PackageInfo pi = await PackageInfo.fromPlatform();
+      clientVersion = pi.version;
 
-      truthPin = CacheUtil.instance.getTruthPin();
-      if (truthPin.getNotNull.isEmpty) {
-        truthPin = await COMMON_CHANNEL.invokeMethod("getPin");
-        CacheUtil.instance.putCache(CacheUtil.truthPinKey, truthPin);
-      }
+      carrierCode = await getCarrierCode();
+      carrierName = await getCarrierName();
 
-      personinfo = CacheUtil.instance.getPersoninfo();
-      if (personinfo.getNotNull.isEmpty) {
-        personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
-        CacheUtil.instance.putCache(CacheUtil.personInfo, personinfo);
-      }
+      filesPath = await getFilesPath();
+      accountName = await getAccountName();
 
-      filesPath = CacheUtil.instance.getFilesPath();
-      if (filesPath == null || filesPath.getNotNull.isEmpty) {
-        filesPath = await COMMON_CHANNEL.invokeMethod("getFilesPath");
-        CacheUtil.instance.putCache(CacheUtil.filesPath, filesPath);
-      }
-
-      clientVersion = CacheUtil.instance.getVersionName();
-      if (clientVersion.getNotNull.isEmpty) {
-        if (Platform.isAndroid) {
-          clientVersion = await COMMON_CHANNEL.invokeMethod("getVersionName");
-        } else {
-          PackageInfo pi = await PackageInfo.fromPlatform();
-          clientVersion = pi.version;
-        }
-        CacheUtil.instance.putCache(CacheUtil.versionName, clientVersion);
-      }
-
-      bool _isDebug = false;
-      assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+      personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
 
       //线上环境且不为debug模式，不打日志
-      Logger.init(online: developModeType == 2 && !_isDebug);
+      Logger.init(online: developModeType == 2 && !isDev);
+      JpatLogger.initialize(
+        //app名称
+        pi.appName,
+        //是否禁用
+        disableLog: !isDev,
+        //隐藏前后分割线
+        hideFlag: !isDev,
+        //隐藏 Tag，仅打印日志
+        hideTag: !isDev,
+        //是否线上环境
+        online: developModeType == 2,
+        //最长字符后换行，默认是1000
+        maxLength: 1000,
+        //日志的回调
+        // callback: LogCallback(),
+      );
     } on PlatformException catch (e) {
       logE(e.message);
     }
   }
 
-//await router("",{'router_action':"",'''url': url, 'title': title, "isNeedLogin": isNeedLogin,"isShowDisclaimer": isShowDisclaimer});
+  static void clickTrack(String trackEventKey, String pageName,
+      {Map<String, dynamic>? args}) {
+    return nativeTrack(trackEventKey, pageName, arguments: args);
+  }
 
   static openWebViewActivity(String url,
       {String title = "",
@@ -121,13 +105,15 @@ mixin CommonChannel {
       "pageId": pageId
     };
     logI('打开webview：$args', isCallSuper: true);
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
+        args: args);
   }
 
   static openFeedback({String imagePath = ''}) async {
     try {
       logI('打开意见反馈', isCallSuper: true);
-      await COMMON_CHANNEL.invokeMethod("openFeedback", {'imagePath': imagePath});
+      await COMMON_CHANNEL
+          .invokeMethod("openFeedback", {'imagePath': imagePath});
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -188,21 +174,6 @@ mixin CommonChannel {
     }
   }
 
-  static track(
-    String trackEventKey, {
-    String? pageName,
-    Map<String, dynamic>? args,
-  }) async {
-    try {
-      args ??= {};
-      args["track_event_key"] = trackEventKey;
-      args["page_name"] = pageName ?? "individual_driver";
-      await COMMON_CHANNEL.invokeMethod("track", args);
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-  }
-
   static trackCustom(
     String trackEventKey, {
     String? pageName,
@@ -237,24 +208,6 @@ mixin CommonChannel {
     }
   }
 
-  static trackBeginPage(String pageName) async {
-    await _trackPage(pageName, 1);
-  }
-
-  static trackEndPage(String pageName) async {
-    await _trackPage(pageName, 2);
-  }
-
-  static _trackPage(String pageName, int startOrEnd) async {
-    try {
-      Map<String, dynamic> args = {};
-      args["page_name"] = pageName;
-      await COMMON_CHANNEL.invokeMethod(startOrEnd == 1 ? "trackBeginPage" : "trackEndPage", args);
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-  }
-
   static speak(String text, String businessCode) async {
     try {
       Map<String, dynamic> args = {};
@@ -280,20 +233,95 @@ mixin CommonChannel {
     bool result = false;
     try {
       logI('logout 登录退出', isCallSuper: true);
-      await COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+      await COMMON_CHANNEL.invokeMethod(
+          "logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
     } on PlatformException catch (e) {
       logE(e.message);
     }
     return result;
   }
 
-  static StreamSubscription listenEvent(void Function(EventSinkBean event) onData,
-      {Function? onError, void Function()? onDone, bool? cancelOnError}) {
+  static StreamSubscription listenEvent(
+      void Function(EventSinkBean event) onData,
+      {Function? onError,
+      void Function()? onDone,
+      bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
       onData(EventSinkBean.fromJson(map));
     }, onError: onError);
+  }
+
+  static void track(String trackEventKey,
+      {Map<String, dynamic>? args, String? pageName}) {
+    return nativeTrack(trackEventKey, pageName ?? 'click_page',
+        arguments: args);
+  }
+
+  static trackBeginPage(String pageName,
+      {Map<String, dynamic>? arguments}) async {
+    trackPage(pageName, 'trackBeginPage', arguments: arguments);
+  }
+
+  static trackEndPage(String pageName,
+      {Map<String, dynamic>? arguments}) async {
+    trackPage(pageName, 'trackEndPage', arguments: arguments);
+  }
+
+  static void logout({bool promptLoginStateInvalid = false}) {
+    nativeLogout(promptLoginStateInvalid: promptLoginStateInvalid);
+  }
+
+  static void putCommonLineJson(String json) {
+    putNativeCommonLineJson(json);
+  }
+
+  static Future<String> getCommonLineJson() {
+    return getNativeCommonLineJson();
+  }
+
+  static Future<String?> getCid() {
+    return getNativeCid();
+  }
+
+  static Future<String> scan() async {
+    return await Scan.openScanPage() ?? '';
+  }
+
+  static void sendBossPackaging(String json) {
+    sendNativeBossPackaging(json);
+  }
+
+  static void speakText(String text, String businessCode) {
+    speak(text, businessCode);
+  }
+
+//是否自营
+  static Future<bool> isSelfDriver() {
+    return isMyDriver();
+  }
+
+  static Future<String> getOrgList() {
+    return getNativeOrgList();
+  }
+
+//backType: pop 1 present
+  static void onBackPress({int backType = 0}) {
+    if (Platform.isIOS) {
+      iosBack(backType: backType);
+    } else {
+      SystemNavigator.pop();
+    }
+  }
+
+  static void callPhone(String phoneNo) async {
+    Uri uri = Uri.parse('tel:$phoneNo');
+    if (await canLaunchUrl(uri)) {
+      launchUrl(uri);
+    } else {
+      ToastUtils.openToast('您的设备不支持拨打电话');
+    }
   }
 
   /////运单号
@@ -461,7 +489,10 @@ mixin CommonChannel {
     });
   }
 
-  static openWXMiniProgram({required String userName, required String path, required WXMiniProgramType type}) async {
+  static openWXMiniProgram(
+      {required String userName,
+      required String path,
+      required WXMiniProgramType type}) async {
     try {
       Map<String, dynamic> args = {
         "userName": userName,
