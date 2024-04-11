@@ -141,10 +141,11 @@ class JDBaseFrame {
     });
   }
 
-  Widget buidStateWidget(Widget contentWidget) {
+  Widget buidStateWidget(Widget contentWidget,
+      {ContentWidgetBuilder? builder}) {
     switch (uiState) {
       case UIState.STATE_CONTENT:
-        return contentWidget;
+        return builder?.call() ?? contentWidget;
       case UIState.STATE_NO_DATE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
@@ -173,7 +174,9 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty
+              ? wrongDataText
+              : message,
           buttonText: buttonText,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
@@ -181,14 +184,18 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty
+              ? wrongDataText
+              : message,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty
+              ? wrongDataText
+              : message,
           buttonText: showButton ? buttonText : "",
         );
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:
@@ -202,3 +209,5 @@ class JDBaseFrame {
     showButton = dto.showButton;
   }
 }
+
+typedef ContentWidgetBuilder = Widget Function();

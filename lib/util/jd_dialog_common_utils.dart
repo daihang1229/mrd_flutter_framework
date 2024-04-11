@@ -37,7 +37,9 @@ class JDDialogCommonUtils {
                       ? Container()
                       : Text(_title,
                           style: TextStyle(
-                              fontSize: FontSize.font_ssp16, color: Colours.textBlack2, fontWeight: FontWeight.bold))),
+                              fontSize: FontSize.font_ssp16,
+                              color: Colours.textBlack2,
+                              fontWeight: FontWeight.bold))),
               content: Padding(
                 padding: EdgeInsets.only(top: 20.0.w),
                 child: contentWidget ??
@@ -59,7 +61,9 @@ class JDDialogCommonUtils {
                         child: Text(
                           btn1String,
                           style: TextStyle(
-                              fontSize: FontSize.font_ssp16, color: Colours.textBlack2, fontWeight: FontWeight.bold),
+                              fontSize: FontSize.font_ssp16,
+                              color: Colours.textBlack2,
+                              fontWeight: FontWeight.bold),
                         ),
                         isDefaultAction: true,
                         onPressed: () {
@@ -75,7 +79,9 @@ class JDDialogCommonUtils {
                       JDCupertinoDialogAction(
                         child: Text(btn2String,
                             style: TextStyle(
-                                fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
+                                fontSize: FontSize.font_ssp16,
+                                color: Colours.textRed1,
+                                fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
@@ -92,7 +98,9 @@ class JDDialogCommonUtils {
                       JDCupertinoDialogAction(
                         child: Text(btn2String,
                             style: TextStyle(
-                                fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
+                                fontSize: FontSize.font_ssp16,
+                                color: Colours.textRed1,
+                                fontWeight: FontWeight.bold)),
                         isDestructiveAction: true,
                         onPressed: () {
                           if (btn2Event != null) {
@@ -108,8 +116,13 @@ class JDDialogCommonUtils {
         });
   }
 
-  static void showCommonThreeBtnDialog(BuildContext context, String title, String content, Function()? firstBtnCallBack,
-      Function()? secondBtnCallBack, Function()? thirdBtnCallBack,
+  static void showCommonThreeBtnDialog(
+      BuildContext context,
+      String title,
+      String content,
+      Function()? firstBtnCallBack,
+      Function()? secondBtnCallBack,
+      Function()? thirdBtnCallBack,
       {String firstBtnText = '批量',
       String secondBtnText = '仅此单',
       String thirdBtnText = '取消',

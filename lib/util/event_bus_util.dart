@@ -1,4 +1,5 @@
 import 'package:event_bus/event_bus.dart';
+
 class EventBusUtil {
   EventBusUtil._();
 

@@ -11,11 +11,12 @@ class Logger {
     'driverapp',
   );
 
-  static init({required bool online}) {
+  static init({required bool online}) async {
     // print('执行了');
+    PackageInfo pi = await PackageInfo.fromPlatform();
     JpatLogger.initialize(
       //app名称
-      '京驿货车',
+      pi.appName,
       //是否禁用
       disableLog: false,
       //隐藏前后分割线
@@ -145,26 +146,31 @@ void logE(
 class LogCallback implements JpatLogCallback {
   @override
   void logD(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod(
+        'logXDebug', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logE(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod(
+        'logXError', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logI(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod(
+        'logXInfo', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logV(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod(
+        'logXVerbose', <String, String>{"tag": appTag, "msg": message});
   }
 
   @override
   void logW(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod(
+        'logXWarn', <String, String>{"tag": appTag, "msg": message});
   }
 }

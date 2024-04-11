@@ -1,7 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
-abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T>
-    with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithTextScale<T extends StatefulWidget>
+    extends BaseState<T> with AutomaticKeepAliveClientMixin {
   @protected
   Widget buildBodyWidget(BuildContext context);
 
@@ -10,19 +10,19 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseStat
     super.build(context);
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+        data:
+            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });
   }
 
-  @override
   @protected
   bool get wantKeepAlive => true;
 }
 
-abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T>
-    with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget>
+    extends BaseStateWithLifecycle<T> with AutomaticKeepAliveClientMixin {
   @protected
   Widget buildBodyWidget(BuildContext context);
 
@@ -31,13 +31,13 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> ext
     super.build(context);
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+        data:
+            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });
   }
 
-  @override
   @protected
   bool get wantKeepAlive => true;
 }

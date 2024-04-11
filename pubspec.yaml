@@ -16,19 +16,37 @@ dependencies:
     git:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
+  jdhelp_flutter_ui_kit:
+    git:
+      url: git@coding.jd.com:jdhelp_app/jdhelp_flutter_ui_kit.git
+      ref: master
 
   #选择图片并上传的库 cella_driver里面有安全图片的上传
   image_picker:
     git:
       url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git
-      ref: cella_driver_nullsafety
+      ref: v1.0.2_null_safety_expend
 
+  # 扫码
+  scan:
+    git:
+      url: git@coding.jd.com:jdhelp_app/flutter_scan.git
+      ref: master
+
+  # 资源
+  jdhelp_res:
+    git:
+      url: git@coding.jd.com:jdhelp_app/jdhelp_res.git
+      ref: dev_nullsafe
+
+dependency_overrides:
+  meta: 1.6.0
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^2.1.4
+  build_runner: ^2.2.0
   flutter_lints: ^1.0.4
 
 # The following section is specific to Flutter.

@@ -16,8 +16,8 @@ class JDCommonThreeBtnDialog extends Dialog {
   Color thirdBtnColor;
   bool clickBackGroundDismiss;
 
-  JDCommonThreeBtnDialog(
-      this._title, this._content, this._firstBtnCallBack, this._secondBtnCallBack, this._thirdBtnCallBack,
+  JDCommonThreeBtnDialog(this._title, this._content, this._firstBtnCallBack,
+      this._secondBtnCallBack, this._thirdBtnCallBack,
       {Key? key,
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',
@@ -30,7 +30,6 @@ class JDCommonThreeBtnDialog extends Dialog {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Material(
       type: MaterialType.transparency,
       child: Stack(
@@ -73,7 +72,8 @@ class JDCommonThreeBtnDialog extends Dialog {
                   ),
                   Expanded(
                     child: Container(
-                      margin: EdgeInsets.only(top: 14.0.w, left: 15.0.w, right: 15.0.w),
+                      margin: EdgeInsets.only(
+                          top: 14.0.w, left: 15.0.w, right: 15.0.w),
                       alignment: Alignment.topCenter,
                       child: Text(
                         _content.isEmpty ? '' : _content,

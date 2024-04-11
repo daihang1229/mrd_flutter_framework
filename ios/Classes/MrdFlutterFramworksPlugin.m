@@ -25,6 +25,8 @@
         result(@"fengtengxiao");
     } else if ([call.method isEqualToString:@"getPhoneType"]) {
         result(@"iPhone10,1");
+    }else if ([call.method isEqualToString:@"getReturnTest"]) {
+        result(@0);
     } else {
         result(FlutterMethodNotImplemented);
     }
