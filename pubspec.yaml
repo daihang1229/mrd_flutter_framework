@@ -16,11 +16,6 @@ dependencies:
     git:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: stable-nullsafety
-  jdhelp_flutter_ui_kit:
-    git:
-      url: git@coding.jd.com:jdhelp_app/jdhelp_flutter_ui_kit.git
-      ref: master
-
   #选择图片并上传的库 cella_driver里面有安全图片的上传
   image_picker:
     git:
@@ -32,12 +27,6 @@ dependencies:
     git:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
       ref: master
-
-  # 资源
-  jdhelp_res:
-    git:
-      url: git@coding.jd.com:jdhelp_app/jdhelp_res.git
-      ref: dev_nullsafe
 
 dependency_overrides:
   meta: 1.6.0

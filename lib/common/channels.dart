@@ -229,18 +229,6 @@ mixin CommonChannel {
     }
   }
 
-  static Future logout({bool promptLoginStateInvalid = false}) async {
-    bool result = false;
-    try {
-      logI('logout 登录退出', isCallSuper: true);
-      await COMMON_CHANNEL.invokeMethod(
-          "logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
-    } on PlatformException catch (e) {
-      logE(e.message);
-    }
-    return result;
-  }
-
   static StreamSubscription listenEvent(
       void Function(EventSinkBean event) onData,
       {Function? onError,
