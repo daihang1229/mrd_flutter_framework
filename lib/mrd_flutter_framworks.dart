@@ -8,6 +8,7 @@ import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
 import 'package:bot_toast/bot_toast.dart';
+import 'package:flustars/flustars.dart';
 import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
