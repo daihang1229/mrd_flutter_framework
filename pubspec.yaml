@@ -16,7 +16,12 @@ dependencies:
     git:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: app_merge
-      
+  #选择图片并上传的库 cella_driver里面有安全图片的上传
+  image_picker:
+    git:
+      url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git
+      ref: app_merge
+
   # 扫码
   scan:
     git:
