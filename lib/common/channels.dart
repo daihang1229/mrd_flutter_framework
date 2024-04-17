@@ -21,10 +21,8 @@ enum WXMiniProgramType {
 }
 
 mixin CommonChannel {
-  static const MethodChannel COMMON_CHANNEL =
-      MethodChannel('mrd_flutter_framworks');
-  static const EventChannel COMMON_EVENT =
-      EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
+  static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
 
   static String? pin;
   static String? truthPin;
@@ -33,7 +31,6 @@ mixin CommonChannel {
   static int? developModeType;
   static String? clientVersion;
   static String? filesPath;
-  static Map<dynamic, dynamic>? personinfo;
   static String? carrierCode;
   static String? carrierName;
   static String? accountName;
@@ -59,9 +56,6 @@ mixin CommonChannel {
 
       filesPath = await getFilesPath();
       accountName = await getAccountName();
-
-      personinfo = await COMMON_CHANNEL.invokeMethod("getpersoninfo");
-
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -85,35 +79,25 @@ mixin CommonChannel {
     }
   }
 
-  static void clickTrack(String trackEventKey, String pageName,
-      {Map<String, dynamic>? args}) {
+  /// 京驿获取司机信息
+  static Future<Map<dynamic, dynamic>?> getPersonInfo() {
+    return getNativePersonInfo();
+  }
+
+  static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
     return nativeTrack(trackEventKey, pageName, arguments: args);
   }
 
-  static openWebViewActivity(String url,
-      {String title = "",
-      bool needNav = true,
-      bool isNeedLogin = false,
-      bool isShowDisclaimer = false,
-      String pageId = ""}) async {
-    Map<String, dynamic> args = {
-      'url': url,
-      'title': title,
-      "isNeedLogin": isNeedLogin,
-      "needNav": needNav,
-      "isShowDisclaimer": isShowDisclaimer,
-      "pageId": pageId
-    };
+  static openWebViewActivity(String url, {String title = "", bool needNav = true, bool isNeedLogin = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+    Map<String, dynamic> args = {'url': url, 'title': title, "isNeedLogin": isNeedLogin, "needNav": needNav, "isShowDisclaimer": isShowDisclaimer, "pageId": pageId};
     logI('打开webview：$args', isCallSuper: true);
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
-        args: args);
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   static openFeedback({String imagePath = ''}) async {
     try {
       logI('打开意见反馈', isCallSuper: true);
-      await COMMON_CHANNEL
-          .invokeMethod("openFeedback", {'imagePath': imagePath});
+      await COMMON_CHANNEL.invokeMethod("openFeedback", {'imagePath': imagePath});
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -189,11 +173,7 @@ mixin CommonChannel {
     }
   }
 
-  static weChatShareWebpageUrl(String webpageUrl,
-      {String title = '',
-      String description = '',
-      String mediaTagName = '',
-      WXScene scene = WXScene.WXSceneSession}) async {
+  static weChatShareWebpageUrl(String webpageUrl, {String title = '', String description = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
     try {
       Map<String, dynamic> args = {
         "webpageUrl": webpageUrl,
@@ -229,11 +209,7 @@ mixin CommonChannel {
     }
   }
 
-  static StreamSubscription listenEvent(
-      void Function(EventSinkBean event) onData,
-      {Function? onError,
-      void Function()? onDone,
-      bool? cancelOnError}) {
+  static StreamSubscription listenEvent(void Function(EventSinkBean event) onData, {Function? onError, void Function()? onDone, bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
@@ -241,19 +217,15 @@ mixin CommonChannel {
     }, onError: onError);
   }
 
-  static void track(String trackEventKey,
-      {Map<String, dynamic>? args, String? pageName}) {
-    return nativeTrack(trackEventKey, pageName ?? 'click_page',
-        arguments: args);
+  static void track(String trackEventKey, {Map<String, dynamic>? args, String? pageName}) {
+    return nativeTrack(trackEventKey, pageName ?? 'click_page', arguments: args);
   }
 
-  static trackBeginPage(String pageName,
-      {Map<String, dynamic>? arguments}) async {
+  static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackBeginPage', arguments: arguments);
   }
 
-  static trackEndPage(String pageName,
-      {Map<String, dynamic>? arguments}) async {
+  static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
@@ -354,19 +326,8 @@ mixin CommonChannel {
   //                 //start/stop/pause/restart 时必
   //                 //填，调用 send 非必填
   //                 String endLocationText = call.argument("endLocationText");
-  static Future startUploadLocation(
-      int platformType,
-      String vehicleNumber,
-      String driverName,
-      String shippingNoteNumber,
-      String startCountrySubdivisionCode,
-      String endCountrySubdivisionCode,
-      double startLongitude,
-      double startLatitude,
-      double endLongitude,
-      double endLatitude,
-      String startLocationText,
-      String endLocationText) {
+  static Future startUploadLocation(int platformType, String vehicleNumber, String driverName, String shippingNoteNumber, String startCountrySubdivisionCode,
+      String endCountrySubdivisionCode, double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
     return COMMON_CHANNEL.invokeMethod('startUploadLocation', {
       'platformType': platformType,
       'vehicleNumber': vehicleNumber,
@@ -383,19 +344,8 @@ mixin CommonChannel {
     });
   }
 
-  static Future stopUploadLocation(
-      int platformType,
-      String vehicleNumber,
-      String driverName,
-      String shippingNoteNumber,
-      String startCountrySubdivisionCode,
-      String endCountrySubdivisionCode,
-      double startLongitude,
-      double startLatitude,
-      double endLongitude,
-      double endLatitude,
-      String startLocationText,
-      String endLocationText) {
+  static Future stopUploadLocation(int platformType, String vehicleNumber, String driverName, String shippingNoteNumber, String startCountrySubdivisionCode,
+      String endCountrySubdivisionCode, double startLongitude, double startLatitude, double endLongitude, double endLatitude, String startLocationText, String endLocationText) {
     return COMMON_CHANNEL.invokeMethod('stopUploadLocation', {
       'platformType': platformType,
       'vehicleNumber': vehicleNumber,
@@ -477,10 +427,7 @@ mixin CommonChannel {
     });
   }
 
-  static openWXMiniProgram(
-      {required String userName,
-      required String path,
-      required WXMiniProgramType type}) async {
+  static openWXMiniProgram({required String userName, required String path, required WXMiniProgramType type}) async {
     try {
       Map<String, dynamic> args = {
         "userName": userName,
