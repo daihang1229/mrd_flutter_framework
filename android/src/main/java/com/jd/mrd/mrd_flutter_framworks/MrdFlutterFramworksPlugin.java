@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.alibaba.fastjson.JSON;
 import com.google.gson.Gson;
@@ -40,6 +41,7 @@ import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LogUtils;
 import com.jd.mrd.jdhelp.base.util.TTSUtil;
+import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
 import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
@@ -55,6 +57,9 @@ import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.sentry.Sentry;
+import com.jingdong.jdma.JDMA;
+import com.jingdong.jdma.minterface.ClickInterfaceParam;
+import com.jingdong.jdma.minterface.PvInterfaceParam;
 import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdupgrade.JDUpgrade;
@@ -174,28 +179,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         //platView
         flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
                 new MapMarkerViewFactory(mActivity));
-        Log.e("onAttachedToActivity", "onAttachedToActivity");
     }
 
     @Override
     public void onDetachedFromActivityForConfigChanges() {
-        Log.e("onDetachedFromActivityForConfigChanges", "onDetachedFromActivityForConfigChanges");
-
     }
 
     @Override
     public void onReattachedToActivityForConfigChanges(ActivityPluginBinding activityPluginBinding) {
-        Log.e("onReattachedToActivityForConfigChanges", "onReattachedToActivityForConfigChanges");
     }
 
     @Override
     public void onDetachedFromActivity() {
-        Log.e("onDetachedFromActivity", "onDetachedFromActivity");
+        mActivity = null;
     }
 
     @Override
     public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
-        Log.e("onDetachedFromEngine", "onDetachedFromEngine");
     }
 
     @Override
@@ -247,17 +247,31 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     trackPage(call, result, 1);
                     return;
                 case "trackEndPage":
-                    trackPage(call, result, 2);
+                    result.success(true);
                     return;
             }
         }
 
         switch (methodName) {
             case "getDevelopModeType":
-                result.success(isTest ? testDevelopModeType : CommonBase.getDevelopModeType());
+                if (CommonBase.isReturnTest()) {
+                    result.success(0);
+                }
+                else {
+                    result.success(CommonBase.getDevelopMode() ? 0 : (CommonBase.isPreOnline()
+                            ? 1 : 2));
+                }
+                return;
+            case "getReturnTest":
+                result.success(CommonBase.isReturnTest() ? 1 : 0);
                 return;
             case "getPin":
-                result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getPin());
+                String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
+                if (TextUtils.isEmpty(pin)) {
+                    result.error("pin is empty or null!", null, null);
+                } else {
+                    result.success(pin);
+                }
                 return;
             case "getKeyPin":
                 result.success(CommonBase.getKeyPin(true));
@@ -266,13 +280,43 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success("$12323$");
                 return;
             case "getA2":
-                result.success(isTest ? testA2 : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getA2());
+                String a2 = LoginUtils.getHelper(MrdApplication.getInstance()).getA2();
+                if (TextUtils.isEmpty(a2)) {
+                    result.error("a2 is empty or null!", null, null);
+                } else {
+                    result.success(a2);
+                }
                 return;
             case "getLoginName":
-                result.success(isTest ? "" : CommonBase.getLoginName());
+                result.success(CommonBase.getLoginName());
                 return;
             case "getAccount":
-                result.success(isTest ? testPin : CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+                result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
+                return;
+            case "getCarrierCode":
+                result.success(CommonBase.getCarrierCode());
+                return;
+            case "getCarrierName":
+                result.success(CommonBase.getCarrierName());
+                return;
+            case "getAccountName":
+                result.success(CommonBase.getAccountName());
+                return;
+            case "getCid":
+                result.success(UUIDUtil.getUUID());
+                return;
+            case "isMyDriver": // 是否是自营司机
+                result.success(CommonBase.getCarrierType() == 1);
+                return;
+            case "getOrgList":
+                result.success(CommonBase.getAuthorityData());
+                return;
+            case "getCommonLineJson":
+                result.success(CommonBase.getMatchManageCommonLineJson());
+                return;
+            case "putCommonLineJson":
+                CommonBase.putMatchManageCommonLineJson(call.argument("json"));
+                result.success(0);
                 return;
             //获取84坐标系  没有地址名称  gps定位
             case "getLocationInfoWGS84":
@@ -407,12 +451,44 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "postCatchedException":
                 //线上环境才开启
-                if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online)
+                if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online || mActivity == null) {
                     return;
-                String crashMessage = call.argument("crash_message");
-                String crashDetail = call.argument("crash_detail");
-                Map<String, String> map = new HashMap<>();
-                JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail), "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                }
+                String packageName = mActivity.getPackageName();
+                // 京驿
+                if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+                    String crashMessage = call.argument("crash_message");
+                    String crashDetail = call.argument("crash_detail");
+                    Map<String, String> map = new HashMap<>();
+                    JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail),
+                            "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                }
+                // 京管家
+                else {
+                    String crashDetail = call.argument("crash_detail");
+                    Map<String, String> map = new HashMap<>();
+                    JdCrashReport.postFlutterException(new Throwable(crashDetail),
+                            "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
+                }
+                return;
+            case "ongoingPage":
+                try {
+                    Intent ongoingPageIntent = new Intent(mActivity,
+                            Class.forName("com.jd.mrd.jdhelp.deliveryfleet.function.task.view.TaskOngoingDetailActivity"));
+                    ongoingPageIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    mActivity.startActivity(ongoingPageIntent);
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                return;
+            case "callPhone":
+                try {
+                    String phoneNumber = call.argument("phoneNo");
+                    Intent Intent = new Intent(android.content.Intent.ACTION_DIAL, Uri.parse("tel:" + phoneNumber));
+                    mActivity.startActivity(Intent);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 return;
             case "requestLocationPermission":
                 requestLocationPermission(result);
@@ -530,6 +606,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "endTransWork":
                 CommonBase.setHasRunningTask(false);
                 DormantManager.INSTANCE.release();
+                return;
+            case "sendBossPackaging":
+                String event = call.argument("result");
+                Intent sendBossPackagingIntent = new Intent();
+                sendBossPackagingIntent.putExtra("result", event);
+                mActivity.setResult(Activity.RESULT_OK, sendBossPackagingIntent);
+                mActivity.finish();
                 return;
             //分享网页
             case "weChatShareWebpageUrl":
@@ -707,9 +790,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 doStopUploadLocation(vehicleNum, driverN, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
                 result.success(true);
                 return;
+            default:
+                result.notImplemented();
         }
-
-        result.notImplemented();
     }
 
     private void openWXMiniProgram(MethodCall call, Result result) {
@@ -779,7 +862,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private void speak(MethodCall call, Result result) {
+    /**
+     * 语音播报
+     */
+    private void speak(@NonNull MethodCall call, @NonNull Result result) {
         HashMap<String, Object> arguments = call.arguments();
         String text = (String) arguments.get("text");
         if (!TextUtils.isEmpty(text)) {
@@ -791,11 +877,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //页面埋点
     private void trackPage(MethodCall call, Result result, int startOrEnd) {
         try {
-            if (!isTest) {
-                HashMap<String, Object> arguments = call.arguments();
-                String page_name = (String) arguments.get("page_name");
-                if (startOrEnd == 1) {
-                    JDMaUtils.pageBuryPoint(page_name);
+            if (mActivity != null) {
+                try {
+                    PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
+                    pvInterfaceParam.page_name = call.argument("page_name");
+                    pvInterfaceParam.map = call.argument("page_args");
+                    pvInterfaceParam.pin = CommonBase.getKeyPin();
+                    JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
         } catch (Exception e) {
@@ -809,13 +899,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //事件埋点
     private void track(MethodCall call, Result result) {
         try {
-            HashMap<String, Object> arguments = call.arguments();
-            String track_event_key = (String) arguments.get("track_event_key");
-            String page_name = (String) arguments.get("page_name");
-            //子午线
-            JDMaUtils.eventBuryPoint(track_event_key);
-            //奇点
-            JDMaUtils.eventBuryPoint(track_event_key, page_name);
+            String key = call.argument("track_event_key");
+            ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
+            clickInterfaceParam.event_id = key;
+            clickInterfaceParam.pin = CommonBase.getKeyPin();
+            clickInterfaceParam.page_name = call.argument("page_name");
+            clickInterfaceParam.map = call.argument("page_args");
+            JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
         } catch (Exception e) {
             e.printStackTrace();
             result.success(false);
@@ -830,13 +920,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             HashMap<String, String> arguments = call.arguments();
             if (arguments.containsKey("track_event_key")) {
                 String track_event_key = arguments.get("track_event_key");
-                String page_name = (String) arguments.get("page_name");
                 arguments.remove("track_event_key");
                 arguments.remove("page_name");
                 //子午线
                 JDMaUtils.customEventBuryPoint(track_event_key, arguments);
-                //奇点
-                JDMaUtils.customEventBuryPoint(track_event_key, page_name, arguments);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -847,16 +934,26 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private void logout(MethodCall call, Result result) {
-        HashMap<String, Object> arguments = call.arguments();
-        boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
-        UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
-        //清除信息
-        //JDUpgrade.updateUserId("");
-        JdCrashReport.updateUserId("");
-        //JdOMSdk.getConfig().updateUserId("");
-        com.jd.mrd.location.LocationManager.setupUserId("");
-        Sentry.updateAccountId("");
-        result.success(true);
+        if (mActivity == null) {
+            result.success(true);
+            return;
+        }
+        String packageName = mActivity.getPackageName();
+        // 京驿
+        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+            HashMap<String, Object> arguments = call.arguments();
+            boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
+            UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
+            JdCrashReport.updateUserId("");
+            com.jd.mrd.location.LocationManager.setupUserId("");
+            Sentry.updateAccountId("");
+            result.success(true);
+        }
+        // 京管家
+        else {
+            LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
+            mActivity.finish();
+        }
     }
 
     private void router(MethodCall call, Result result) {

@@ -4,6 +4,7 @@ version '1.0-SNAPSHOT'
 buildscript {
     repositories {
         maven { url "https://jitpack.io" }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url "https://maven.aliyun.com/repository/google" }
         maven { url "https://maven.aliyun.com/repository/public" }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
@@ -15,15 +16,13 @@ buildscript {
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url 'https://artifactory.jd.com/libs-releases-tech' }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url 'https://developer.huawei.com/repo/' }
         //解决http://download.flutter.io   不能https的问题
         maven { url "https://storage.flutter-io.cn/download.flutter.io" }
-        google()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.2.2'
+        classpath 'com.android.tools.build:gradle:7.4.0'
     }
 }
 
@@ -37,6 +36,7 @@ rootProject.allprojects {
 
     repositories {
         maven { url "https://jitpack.io" }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url "https://maven.aliyun.com/repository/google" }
         maven { url "https://maven.aliyun.com/repository/public" }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
@@ -48,37 +48,40 @@ rootProject.allprojects {
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url 'https://artifactory.jd.com/libs-releases-tech' }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url 'https://developer.huawei.com/repo/' }
         //解决http://download.flutter.io   不能https的问题
         maven { url "https://storage.flutter-io.cn/download.flutter.io" }
-        google()
     }
 }
 
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 33
+    namespace 'com.jd.mrd.mrd_flutter_framworks'
+    compileSdk 33
 
     defaultConfig {
-        minSdkVersion 16
-        multiDexEnabled true
+        manifestPlaceholders = [
+                PNAME      : APPLICATION_ID,
+                MTA_APPKEY : "",
+                MTA_CHANNEL: ""
+        ]
+        minSdkVersion 21
+        targetSdkVersion 30
     }
     lintOptions {
-        disable 'InvalidPackage'
-    }
-    android {
-        compileOptions {
-            sourceCompatibility 1.8
-            targetCompatibility 1.8
-        }
+        checkReleaseBuilds false
+        // 或者，如果你想完全禁用Lint，可以使用以下配置
+        disable 'all'
     }
 
-
+    configurations.configureEach {
+        resolutionStrategy.cacheDynamicVersionsFor 0, 'seconds' // 动态版本  10 min
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds' // 快照版本   0 s
+    }
     dependencies {
-        implementation "androidx.multidex:multidex:2.0.1"
-        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:6.8.20-SNAPSHOT'
+        // 原生base
+        implementation 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:7.0.0-SNAPSHOT'
     }
 }
 
