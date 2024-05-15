@@ -34,6 +34,7 @@ mixin CommonChannel {
   static String? carrierCode;
   static String? carrierName;
   static String? accountName;
+  static Map<dynamic, dynamic>? personinfo;
   static int returnTest = 0; //0 不是回归 1 是回归测试
 
   static initCommonParams() async {
@@ -56,6 +57,7 @@ mixin CommonChannel {
 
       filesPath = await getFilesPath();
       accountName = await getAccountName();
+      personinfo = await getPersonInfo();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
