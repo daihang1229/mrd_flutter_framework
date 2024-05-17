@@ -30,7 +30,7 @@ import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
-import com.jd.mrd.jdhelp.base.feedback.FeedbackUtils;
+import com.jd.mrd.jdhelp.base.util.feedback.FeedbackUtils;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
