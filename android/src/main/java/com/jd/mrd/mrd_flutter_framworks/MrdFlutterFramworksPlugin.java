@@ -1166,7 +1166,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 if (count > 0) {
                     count = count - 1;
-                    result.success(hashMap);
+                    try {
+                        result.success(hashMap);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
             }
 
@@ -1176,7 +1180,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 hashMap.put("code", 0);
                 if (count > 0) {
                     count = count - 1;
-                    result.success(hashMap);
+                    try {
+                        result.success(hashMap);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
             }
         };
