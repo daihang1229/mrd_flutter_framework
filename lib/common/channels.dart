@@ -57,7 +57,6 @@ mixin CommonChannel {
 
       filesPath = await getFilesPath();
       accountName = await getAccountName();
-      personinfo = await getPersonInfo();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -79,6 +78,11 @@ mixin CommonChannel {
     } on PlatformException catch (e) {
       logE(e.message);
     }
+  }
+
+  /// 添加初始化personInfo方法，如需要使用方在Flutter工程初始化后自己调用。initCommonParams只初始化公共属性
+  static initPersonInfo() async {
+    personinfo = await getPersonInfo();
   }
 
   /// 京驿获取司机信息
