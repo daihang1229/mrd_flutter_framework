@@ -985,6 +985,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                 }
             }
+            intent.setPackage(MrdApplication.getInstance().getPackageName());
             intent.addCategory(Intent.CATEGORY_DEFAULT);
             mActivity.startActivity(intent);
         } catch (Exception e) {
