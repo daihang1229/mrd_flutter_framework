@@ -33,6 +33,11 @@ import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
+import com.jd.lib.mediamaker.picker.MediaPicker;
+import com.jd.lib.mediamaker.picker.entity.LocalMedia;
+import com.jd.lib.mediamaker.pub.Constants;
+import com.jd.lib.mediamaker.pub.MmType;
+import com.jd.lib.mediamaker.pub.Size;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
@@ -78,6 +83,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.Objects;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
@@ -88,12 +94,15 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry.Registrar;
+import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
 
 /**
  * MrdFlutterFramworksPlugin
  */
-public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware {
+public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware,
+    PluginRegistry.ActivityResultListener {
+
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
     private static final boolean isTest = false;
@@ -144,6 +153,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      */
     private static final String enterpriseSenderCodeSuqian = "32104";
 
+    private ActivityPluginBinding mActivityPluginBinding;
+    private Result mediaResult;
 
     /**
      * Plugin registration.
@@ -175,6 +186,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     @Override
     public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
         mActivity = activityPluginBinding.getActivity();
+        mActivityPluginBinding = activityPluginBinding;
+        mActivityPluginBinding.addActivityResultListener(this);
         //platView
         flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
                 new MapMarkerViewFactory(mActivity));
@@ -191,6 +204,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     @Override
     public void onDetachedFromActivity() {
         mActivity = null;
+        mActivityPluginBinding.removeActivityResultListener(this);
     }
 
     @Override
@@ -799,6 +813,42 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         );
                 result.success(onlyCamera);
                 return;
+            case "openMedia":
+                mediaResult = result;
+                Integer type = call.argument("type");
+                Integer minSecond = call.argument("minSecond");
+                Integer maxSecond = call.argument("maxSecond");
+                Integer maxSize = call.argument("maxSize");
+                type = type == null ? 0 : type;
+                minSecond = minSecond == null ? 1 : minSecond;
+                maxSecond = maxSecond == null ? 60 * 3 : maxSecond;
+                maxSize = maxSize == null ? 100 : maxSize;
+                if (type == 1) {
+                    //录制
+                    getBaseMediaPickerBuilder()
+                            .needEditorMedia(false)
+                            .enableSaveToAlbum(true, true)
+                            .openPageType(MmType.OPEN.RECORD_VIDEO)
+                            .maxVideoTimeS(maxSecond)
+                            .minVideoTimeS(minSecond)
+                            .maxVideoFileSizeMB(maxSize)
+                            .showAlbum(false)
+                            .videoRecordMaxTime(maxSecond)
+                            .videoRecordMinTime(minSecond)
+                            .start(mActivity, Constants.REQUEST_CODE_MEDIA);
+                } else {
+                    getBaseMediaPickerBuilder().allowMediaType(MmType.ALBUM.VIDEO_ONLY_HIDE_IMAGE)
+                            .defaultSelectItem(MmType.ALBUM.VIDEO)
+                            .needEditorMedia(true)
+                            .enableSaveToAlbum(false, false)
+                            //视频设置也无效
+                            .canSelectMediaCount(1)
+                            .maxVideoTimeS(maxSecond)
+                            .minVideoTimeS(minSecond)
+                            .maxVideoFileSizeMB(maxSize)
+                            .start(mActivity, Constants.REQUEST_CODE_MEDIA);
+                }
+        break;
             default:
                 result.notImplemented();
         }
@@ -1649,5 +1699,51 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(accessToken);
             }
         }).start();
+    }
+
+    private MediaPicker.MediaPickerBuilder getBaseMediaPickerBuilder() {
+        return MediaPicker.builder() //
+                .cameraOrVideoAction(0)
+                .allowMediaType(MmType.ALBUM.VIDEO_ONLY_HIDE_IMAGE)
+                .needEditorMedia(false)
+                .enableSaveToAlbum(true, false)
+                .showFollowTake(false)
+                .showProps(false)
+                .showMusic(false)
+                .showFilter(false)
+                .showFont(false)
+                .showClip(false)
+                .showCut(false)
+                .showDecals(false)
+                .showCover(false)
+                .isUseSystemAlbum(false)
+                .canSelectMediaCount(9)
+                .minVideoTimeS(1)
+                .maxVideoTimeS(60 * 3)
+                .needImageCut(false) //是否开启单张图片裁剪功能，需要保证 canSelectMediaCount（）数量为1 且 needEditorMedia（）传true
+                .cutImageRectDrag(false) //图片裁剪功能，是否可拖裁剪线框。 true 可手动线框，false 线框不可操作
+                .cutImageMinPx(new Size(100, 100)) //限制图片裁剪生成的最小像素，也作为选择图片尺寸进入编辑与裁剪限定的条件。需要与所设置裁剪比例保持比例一致。
+                .showCutImageReset(false) //图片裁剪是否开启"重置功能"即显示"还原"按钮
+                .showCutImageRotate(false) //图片裁剪是否开启"旋转图片功能"即显示"旋转"按钮。
+                .videoRecordMaxTime(60 * 3);
+    }
+
+    @Override
+    public boolean onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == Constants.REQUEST_CODE_MEDIA) {
+            if (mediaResult == null) {
+                return false;
+            }
+            if (data == null) {
+                return false;
+            }
+            ArrayList<LocalMedia> list = data.getParcelableArrayListExtra(Constants.KEY_PARAM);
+            if (list == null || list.isEmpty()) {
+                return false;
+            }
+            mediaResult.success(list.get(0).getPath());
+            return false;
+        }
+        return false;
     }
 }
