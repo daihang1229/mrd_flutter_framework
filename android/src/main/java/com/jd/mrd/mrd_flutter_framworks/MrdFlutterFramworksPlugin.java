@@ -60,6 +60,7 @@ import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
 import com.jingdong.jdma.minterface.PvInterfaceParam;
+import com.jingdong.app.mall.bundle.mobileConfig.JDMobileConfig;
 import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.uuid.UUID;
@@ -787,6 +788,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 endLocationText = call.argument("endLocationText");
                 doStopUploadLocation(vehicleNum, driverN, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
                 result.success(true);
+                return;
+            case "mcUploadImageWithOnlyCamera":
+                String onlyCamera = JDMobileConfig.getInstance()
+                        .getConfig(
+                                "business-base",
+                                "uploadImageWithOnlyCamera",
+                                "onlyCamera",
+                                "1"
+                        );
+                result.success(onlyCamera);
                 return;
             default:
                 result.notImplemented();
