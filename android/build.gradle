@@ -58,7 +58,7 @@ apply plugin: 'com.android.library'
 
 android {
     namespace 'com.jd.mrd.mrd_flutter_framworks'
-    compileSdk 34
+    compileSdkVersion 33
 
     defaultConfig {
         manifestPlaceholders = [
