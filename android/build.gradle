@@ -22,7 +22,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.4.0'
+        classpath 'com.android.tools.build:gradle:7.4.2'
     }
 }
 
@@ -58,7 +58,7 @@ apply plugin: 'com.android.library'
 
 android {
     namespace 'com.jd.mrd.mrd_flutter_framworks'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         manifestPlaceholders = [
