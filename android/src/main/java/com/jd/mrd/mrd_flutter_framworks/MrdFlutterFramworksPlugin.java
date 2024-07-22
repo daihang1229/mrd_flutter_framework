@@ -6,6 +6,8 @@ import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.location.Location;
+import android.location.LocationListener;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
@@ -71,9 +73,15 @@ import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.uuid.UUID;
 import com.jpat.facediscern.FaceVerifyPage;
 import com.jpat.facediscern.test.LoadAccessTokenApi;
+import com.tencent.lbssearch.HttpResponseListener;
+import com.tencent.lbssearch.TencentSearch;
+import com.tencent.lbssearch.httpresponse.BaseObject;
+import com.tencent.lbssearch.object.param.Geo2AddressParam;
+import com.tencent.lbssearch.object.result.Geo2AddressResultObject;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
@@ -102,7 +110,7 @@ import jd.wjlogin_sdk.common.WJLoginHelper;
  */
 public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware,
     PluginRegistry.ActivityResultListener {
-
+    private static final String TAG = "MrdFlutterFramworksPlugin";
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
     private static final boolean isTest = false;
@@ -1187,7 +1195,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private MRDDialog requestPermissionDialog;
     private MRDDialog grantDialog;
     private JdLocationListener locationListener;
-    private static int count = 0;
 
     //单次定位
     public void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -1216,7 +1223,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 double longitude = jdLocation.getLongitude();
                 // 定位成功
                 if (latitude == 0 || longitude == 0) {
-                    hashMap.put("code", 0);
+                    reportLocationError("jdl no data");
+                    startLocationWithSystem(hashMap, result);
+                    return;
                 } else {
                     hashMap.put("code", 1);
                     hashMap.put("lat", latitude);
@@ -1224,28 +1233,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     hashMap.put("address", jdLocation.getAddress());
                     hashMap.put("name", jdLocation.getName());
                 }
-                if (count > 0) {
-                    count = count - 1;
-                    try {
-                        result.success(hashMap);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
+                try {
+                    result.success(hashMap);
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
 
             @Override
             public void locationFailed() {
                 //定位失败
-                hashMap.put("code", 0);
-                if (count > 0) {
-                    count = count - 1;
-                    try {
-                        result.success(hashMap);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                }
+                reportLocationError("jdl locationFailed");
+                startLocationWithSystem(hashMap, result);
             }
         };
         if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
@@ -1255,12 +1254,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (!openDialog) {
             hashMap.put("code", 0);
             result.success(hashMap);
+            reportLocationError("openDialog");
             return;
         }
         //如果dialog还在显示，就不再重复显示
         if (requestPermissionDialog != null && requestPermissionDialog.isShowing()) {
             hashMap.put("code", 0);
             result.success(hashMap);
+            reportLocationError("requestPermissionDialog isShowing");
             return;
         }
         requestPermissionDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
@@ -1283,6 +1284,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             if (grantDialog != null && grantDialog.isShowing()) {
                                 hashMap.put("code", 0);
                                 result.success(hashMap);
+                                reportLocationError("grantDialog isShowing");
                                 return;
                             }
                             grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
@@ -1307,6 +1309,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                         } else {
                             hashMap.put("code", 0);
                             result.success(hashMap);
+                            reportLocationError("onDenied");
                         }
                     })
                     .start();
@@ -1317,8 +1320,71 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    private LocationListener mSystemLocationListener;
+
+    private void startLocationWithSystem(HashMap<String, Object> hashMap, MethodChannel.Result result) {
+        LocationManager locationManager = (LocationManager) mActivity.getSystemService(Context.LOCATION_SERVICE);
+        mSystemLocationListener = new LocationListener() {
+            @Override
+            public void onLocationChanged(@NonNull Location location) {
+                android.util.Log.i(TAG, "startLocationWithSystem: " + location);
+                locationManager.removeUpdates(this);
+                mSystemLocationListener = null;
+                double latitude = location.getLatitude();
+                double longitude = location.getLongitude();
+                TencentSearch tencentSearch = new TencentSearch(mActivity);
+                Geo2AddressParam geo2AddressParam = new Geo2AddressParam(new LatLng(latitude, longitude));
+                tencentSearch.geo2address(geo2AddressParam, new HttpResponseListener<BaseObject>() {
+                    @Override
+                    public void onSuccess(int i, BaseObject arg1) {
+                        Geo2AddressResultObject obj = (Geo2AddressResultObject) arg1;
+
+                        if (latitude == 0 || longitude == 0) {
+                            hashMap.put("code", 0);
+                            reportLocationError("system no data");
+                        } else {
+                            hashMap.put("code", 1);
+                            hashMap.put("lat", latitude);
+                            hashMap.put("lng", longitude);
+                            hashMap.put("address", obj.result.address);
+                        }
+                        try {
+                            android.util.Log.i(TAG, "result: " + result.hashCode());
+                            result.success(hashMap);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(int i, String s, Throwable throwable) {
+                        hashMap.put("code", 0);
+                        reportLocationError("system onFailure");
+                        try {
+                            result.success(hashMap);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
+
+            }
+        };
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener);
+    }
+
+    private void reportLocationError(String reason) {
+        try {
+            HashMap<String, String> arguments = new HashMap<>();
+            arguments.put("deviceId", UUIDUtil.getUUID());
+            arguments.put("reason", reason);
+            JDMaUtils.customEventBuryPoint("location_error", arguments);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     private void startLocation(int coordinateType) {
-        count = count + 1;
         //单次定位
         if (coordinateType == COORDINATE_TYPE_ADDRESS) {
             com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
