@@ -1323,6 +1323,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private LocationListener mSystemLocationListener;
 
     private void startLocationWithSystem(HashMap<String, Object> hashMap, MethodChannel.Result result) {
+        if (mActivity == null) {
+            hashMap.put("code", 0);
+            reportLocationError("mActivity null");
+            try {
+                result.success(hashMap);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return;
+        }
         LocationManager locationManager = (LocationManager) mActivity.getSystemService(Context.LOCATION_SERVICE);
         mSystemLocationListener = new LocationListener() {
             @Override
