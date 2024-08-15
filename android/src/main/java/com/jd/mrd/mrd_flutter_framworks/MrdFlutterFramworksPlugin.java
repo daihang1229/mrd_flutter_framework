@@ -866,9 +866,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    //后面用router吧。。
     private void jumpWebActivity(String url) {
         try {
-            Intent intent = new Intent(mActivity, Class.forName("com.jd.mrd.jdhelp.deliveryfleet.h5.MrdWebActivity"));
+            Intent intent = new Intent(mActivity, Class.forName("com.jd.mrd.jdhelp.deliveryfleet.h5.CommonMrdWebActivity"));
             intent.putExtra("url", url);
             mActivity.startActivity(intent);
         } catch (Exception e) {
