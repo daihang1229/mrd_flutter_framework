@@ -110,7 +110,7 @@ import jd.wjlogin_sdk.common.WJLoginHelper;
  * MrdFlutterFramworksPlugin
  */
 public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware,
-    PluginRegistry.ActivityResultListener {
+        PluginRegistry.ActivityResultListener {
     private static final String TAG = "MrdFlutterFramworksPlugin";
     private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
     //正式包要改成false
@@ -278,8 +278,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getDevelopModeType":
                 if (CommonBase.isReturnTest()) {
                     result.success(0);
-                }
-                else {
+                } else {
                     result.success(CommonBase.getDevelopMode() ? 0 : (CommonBase.isPreOnline()
                             ? 1 : 2));
                 }
@@ -857,9 +856,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             .maxVideoFileSizeMB(maxSize)
                             .start(mActivity, Constants.REQUEST_CODE_MEDIA);
                 }
-        break;
+                break;
+            case "jumpCommonWebView":
+                String jumpUrl = call.argument("url");
+                jumpWebActivity(jumpUrl);
+                break;
             default:
                 result.notImplemented();
+        }
+    }
+
+    private void jumpWebActivity(String url) {
+        try {
+            Intent intent = new Intent(mActivity, Class.forName("com.jd.mrd.jdhelp.deliveryfleet.h5.MrdWebActivity"));
+            intent.putExtra("url", url);
+            mActivity.startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
