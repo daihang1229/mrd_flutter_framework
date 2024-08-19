@@ -62,7 +62,6 @@ import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
-import com.jd.mrd.mrd_flutter_framworks.view.MapMarkerViewFactory;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
@@ -170,8 +169,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      */
     public static void registerWith(Registrar registrar) {
         mActivity = registrar.activity();
-        //platView
-        registrar.platformViewRegistry().registerViewFactory("mrd_anchor_points_map", new MapMarkerViewFactory(mActivity));
 
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
         channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
@@ -197,9 +194,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         mActivity = activityPluginBinding.getActivity();
         mActivityPluginBinding = activityPluginBinding;
         mActivityPluginBinding.addActivityResultListener(this);
-        //platView
-        flutterPluginBinding.getPlatformViewRegistry().registerViewFactory("mrd_anchor_points_map",
-                new MapMarkerViewFactory(mActivity));
     }
 
     @Override
@@ -351,11 +345,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getLocationInfoWithAddress":
                 requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
                 return;
-            //后台定时上传定位，开启或者关闭
-            case "uploadAddress":
-                if (isTest) return;
-                uploadAddress(call, result);
-                return;
             case "getUserName":
                 result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
                 return;
@@ -431,9 +420,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getDeviceInfo":
                 getDeviceInfo(result);
                 return;
-            case "getFeedbackCount":
-                getFeedbackStatistics(result);
-                return;
             case "getFilesPath":
                 result.success(mActivity == null ? "" : mActivity.getFilesDir().getAbsolutePath());
                 return;
@@ -446,9 +432,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "logout":
                 if (isTest) return;
                 logout(call, result);
-                return;
-            case "openFeedback":
-                openFeedbackPage((String) (call.argument("imagePath")), result);
                 return;
             case "checkAppVersions":
                 JDUpgradeUtil.checkUpdate();
@@ -522,20 +505,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 requestPhoneStatePermission(result);
                 return;
-            case "isShowMenuAutoStartGuide":
-                result.success(CommonBase.isShowMenuAutoStartGuide());
-                return;
-            case "setShowedMenuAutoStartGuide":
-                CommonBase.setShowedMenuAutoStartGuide();
-                result.success(true);
-                return;
-            case "isShowSendCarAutoStartGuide":
-                result.success(CommonBase.isShowSendCarAutoStartGuide());
-                return;
-            case "setShowedSendCarAutoStartGuide":
-                CommonBase.setShowedSendCarAutoStartGuide();
-                result.success(true);
-                return;
             case "shareToOtherApp":
                 //分享
                 String image = call.argument("imagePath");
@@ -567,66 +536,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 int isOpenPushVoice = call.argument("isOpenPushVoice");
                 CommonBase.setOpenPushVoice(isOpenPushVoice == SYSTEM_PERMISSION_IS_OPEN);
                 result.success(true);
-                return;
-            // 忽略电池优化是否开启
-            case "getBatteryOptimizeRes":
-                Map<String, Integer> batteryOptimizeMap = new HashMap<>();
-                batteryOptimizeMap.put("batteryOptimizeType",
-                        SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)
-                                ? SYSTEM_PERMISSION_IS_OPEN : SYSTEM_PERMISSION_IS_CLOSE);
-                result.success(batteryOptimizeMap);
-                return;
-            // 忽略电池优化是否开启
-            case "isBatteryOptimizeOpen":
-                result.success(SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity));
-                return;
-            // 设置忽略电池优化
-            case "setBatteryOptimize":
-                openBatteryOptimizePage();
-                result.success(true);
-                return;
-            case "getBatteryOptimizeGuideText":
-                result.success(getBatteryOptimizeGuideText());
-                return;
-            // 设置自启动权限
-            case "setAutoStart":
-                AutoStartManager.INSTANCE.guideOpenSwitch(mActivity);
-                result.success(true);
-                return;
-            // 展示自启动权限引导页面
-            case "showAutoStartGuide":
-                AutoStartGuideActivity.Companion.start(mActivity);
-                result.success(true);
-                return;
-            // 跳转到自启动设置页面
-            case "jumpToAutoStartSetPage":
-                AutoStartGuideActivity.Companion.jumpToSetPage(mActivity);
-                result.success(true);
-                return;
-            // 是否缺少后台定位权限
-            case "lackBgLocationPermission":
-                result.success(lackBgLocationPermission());
-                return;
-            // 展示后台定位权限引导页面
-            case "showBgLocationGuide":
-                BgLocationGuideActivity.Companion.start(mActivity);
-                result.success(true);
-                return;
-            // 跳转到后台定位权限设置页面
-            case "jumpToBgLocationSetPage":
-                BgLocationGuideActivity.Companion.jumpToSetPage(mActivity);
-                result.success(true);
-                return;
-            case "beginTransWork":
-                CommonBase.setHasRunningTask(true);
-                if (MrdApplication.getInstance() != null) {
-                    DormantManager.INSTANCE.acquire(MrdApplication.getInstance());
-                }
-                UploadLocationManager.getInstance().continueLocation();
-                return;
-            case "endTransWork":
-                CommonBase.setHasRunningTask(false);
-                DormantManager.INSTANCE.release();
                 return;
             case "sendBossPackaging":
                 String event = call.argument("result");
@@ -661,165 +570,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 UserAnalysis.onAppExiting(mActivity);
                 result.success(true);
                 return;
-            case "faceDoubleCheck":
-                doFaceVerity(result, call.argument("token"));
-                return;
-            case "getTestFaceVerifyToken":
-                getTestFaceVerifyToken(result, call.argument("pin"));
-                return;
             case "openWXMiniProgram":
                 openWXMiniProgram(call, result);
-                return;
-            case "startUploadLocation":
-                Integer platformType = call.argument("platformType");
-                String vehicleNumber = call.argument("vehicleNumber");
-                String driverName = call.argument("driverName");
-                //运单号
-                String shippingNoteNumber = call.argument("shippingNoteNumber");
-                //运单规划的起点位置行政区
-                //划代码（到区县级），调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                String startCountrySubdivisionCode = call.argument("startCountrySubdivisionCode");
-                //运单规划的到达位置行政区
-                //划代码（到区县级），调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                String endCountrySubdivisionCode = call.argument("endCountrySubdivisionCode");
-                //运单规划的起点位置经度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                Double startLongitude = call.argument("startLongitude");
-                //运单规划的起点位置纬度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                Double startLatitude = call.argument("startLatitude");
-                //运单规划的到达位置经度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                Double endLongitude = call.argument("endLongitude");
-                //运单规划的到达位置纬度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                Double endLatitude = call.argument("endLatitude");
-                //运单规划的起点地址文字描
-                //述，调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                String startLocationText = call.argument("startLocationText");
-                //运单规划的到达地址文字描
-                //述，调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                String endLocationText = call.argument("endLocationText");
-
-                ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
-                shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
-                shippingNoteInfo.setSerialNumber("0000");
-                shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
-                shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
-                shippingNoteInfo.setStartLongitude(startLongitude);
-                shippingNoteInfo.setStartLatitude(startLatitude);
-                shippingNoteInfo.setEndLongitude(endLongitude);
-                shippingNoteInfo.setEndLatitude(endLatitude);
-                shippingNoteInfo.setStartLocationText(startLocationText);
-                shippingNoteInfo.setEndLocationText(endLocationText);
-
-                if (platformType != null) {
-                    String appSecurity;
-                    String enterpriseSenderCode;
-                    if (platformType == 3) {
-                        //天津
-                        appSecurity = appSecurityTianjin;
-                        enterpriseSenderCode = enterpriseSenderCodeTianjin;
-                    } else {
-                        //宿迁
-                        appSecurity = appSecuritySuqian;
-                        enterpriseSenderCode = enterpriseSenderCodeSuqian;
-                    }
-                    LocationOpenApi.auth(mActivity.getApplicationContext(), "com.jd.mrd.driver", appSecurity, enterpriseSenderCode, "release", new OnResultListener() {
-                        @Override
-                        public void onFailure(String s, String s1) {
-                            if (CommonBase.isPreOnline()) {
-                                Toast.makeText(mActivity, "auth error" + s + s1, Toast.LENGTH_SHORT).show();
-                            }
-                        }
-
-                        @Override
-                        public void onSuccess(List<ShippingNoteInfo> list) {
-                            if (CommonBase.isPreOnline()) {
-                                Toast.makeText(mActivity, "auth succ", Toast.LENGTH_SHORT).show();
-                            }
-                            doUploadLocation(vehicleNumber, driverName, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
-                        }
-                    });
-
-                }
-
-                result.success(true);
-                return;
-
-            case "stopUploadLocation":
-                String vehicleNum = call.argument("vehicleNumber");
-                String driverN = call.argument("driverName");
-                //运单号
-                shippingNoteNumber = call.argument("shippingNoteNumber");
-                //运单规划的起点位置行政区
-                //划代码（到区县级），调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                startCountrySubdivisionCode = call.argument("startCountrySubdivisionCode");
-                //运单规划的到达位置行政区
-                //划代码（到区县级），调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                endCountrySubdivisionCode = call.argument("endCountrySubdivisionCode");
-                //运单规划的起点位置经度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                startLongitude = call.argument("startLongitude");
-                //运单规划的起点位置纬度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                startLatitude = call.argument("startLatitude");
-                //运单规划的到达位置经度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                endLongitude = call.argument("endLongitude");
-                //运单规划的到达位置纬度，
-                //调用 start/stop/pause/restart
-                //时必填，调用 send 非必
-                //填，WGS-84 坐标系
-                endLatitude = call.argument("endLatitude");
-                //运单规划的起点地址文字描
-                //述，调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                startLocationText = call.argument("startLocationText");
-                //运单规划的到达地址文字描
-                //述，调用
-                //start/stop/pause/restart 时必
-                //填，调用 send 非必填
-                endLocationText = call.argument("endLocationText");
-                doStopUploadLocation(vehicleNum, driverN, shippingNoteNumber, startCountrySubdivisionCode, endCountrySubdivisionCode, startLongitude, startLatitude, endLongitude, endLatitude, startLocationText, endLocationText);
-                result.success(true);
-                return;
-            case "mcUploadImageWithOnlyCamera":
-                String onlyCamera = JDMobileConfig.getInstance()
-                        .getConfig(
-                                "business-base",
-                                "uploadImageWithOnlyCamera",
-                                "onlyCamera",
-                                "1"
-                        );
-                result.success(onlyCamera);
                 return;
             case "openMedia":
                 mediaResult = result;
@@ -1190,23 +942,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private void uploadAddress(MethodCall call, Result result) {
-        HashMap<String, String> arguments = call.arguments();
-        String isOpen = arguments.get("isOpen");
-        if (UPLOAD_ADDRESS_OPEN.equals(isOpen)) {//打开上传定位
-            //连续定位 并上传定位
-            if (UploadLocationManager.getInstance() != null) {
-                UploadLocationManager.getInstance().continueLocation();
-            }
-        } else if (UPLOAD_ADDRESS_CLOSE.equals(isOpen)) {
-            // 停止连续定位
-            if (UploadLocationManager.getInstance() != null) {
-                UploadLocationManager.getInstance().cancelContinueLocation();
-            }
-        }
-        result.success(true);
-    }
-
     private MRDDialog requestPermissionDialog;
     private MRDDialog grantDialog;
     private JdLocationListener locationListener;
@@ -1407,7 +1142,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onProviderDisabled(String provider) {
             }
         };
-        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener);
+        locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener);
     }
 
     private void reportLocationError(String reason) {
@@ -1524,65 +1259,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .start();
     }
 
-    private void openFeedbackPage(String imagePath, Result result) {
-        ArrayList<String> list = new ArrayList<>();
-        if (TextUtils.isEmpty(imagePath)) {
-            list = null;
-        } else {
-            list.add(imagePath);
-        }
-        FeedbackSDK.launch(mActivity, list);
-        result.success(true);
-    }
-
-    private void getFeedbackStatistics(Result result) {
-        //为测试环境时，或者phoneNumber为空
-        //说明进入页面的时候 没有设置userid 这样执行下面 会报错  再次拦截
-        // Unhandled Exception: PlatformException(error, Param 'userId' is necessary., null, java.lang.IllegalStateException: Param 'userId' is necessary.
-        if (isTest || CommonBase.getPhoneNumber().isEmpty()) {
-            Map<String, Object> mapResult = new HashMap<>();
-            mapResult.put("code", 1);
-            mapResult.put("unreadReplyCount", "0");
-            result.success(mapResult);
-            return;
-        }
-        WJLoginHelper wjLoginHelper = LoginUtils.getHelper(MrdApplication.getInstance(), UUID.readDeviceUUIDBySync(MrdApplication.getInstance()));
-        boolean hasLogin = wjLoginHelper.hasLogin();
-        if (hasLogin) {
-            String pin = wjLoginHelper.getPin();
-            FeedbackUtils.setUserNameAndPhoen(TextUtils.isEmpty(CommonBase.getPhoneNumber()) ? "" : CommonBase.getPhoneNumber(), pin);
-        }
-        FeedbackSDK.api_getFeedbackStatistics(new FeedbackSDK.FeedbackRequestListener() {
-            @Override
-            public void onSuccess(String s) {
-                Gson gson = new Gson();
-                Map<String, Object> map = gson.fromJson(s, Map.class);
-                Map<String, Object> datamap = (Map) map.get("data");
-                String unreadReplyCount = "0";
-                if (datamap.containsKey("unreadReplyCount")) {
-                    Integer integer = new Integer(0);
-                    try {
-                        unreadReplyCount = ((Double) datamap.get("unreadReplyCount")).intValue() + "";
-                    } catch (Exception e) {
-                        unreadReplyCount = "0";
-                        e.printStackTrace();
-                    }
-                }
-                Map<String, Object> mapResult = new HashMap<>();
-                mapResult.put("code", 1);
-                mapResult.put("unreadReplyCount", unreadReplyCount);
-                result.success(mapResult);
-            }
-
-            @Override
-            public void onFailure(Throwable throwable) {
-                Map<String, Object> mapResult = new HashMap<>();
-                mapResult.put("code", 0);
-                mapResult.put("unreadReplyCount", "");
-                result.success(mapResult);
-            }
-        });
-    }
 
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
@@ -1632,176 +1308,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         //跳转到设置页面让用户自己手动开启
         Intent locationIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
         mActivity.startActivityForResult(locationIntent, REQUEST_CODE_LOCATION_SETTINGS);
-    }
-
-    private Handler mHandler = new Handler() {
-        @Override
-        public void handleMessage(@NonNull Message msg) {
-            super.handleMessage(msg);
-            HashMap<String, Object> map = (HashMap<String, Object>) msg.obj;
-            ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
-            shippingNoteInfo.setShippingNoteNumber(map.get("shippingNoteNumber").toString());
-            shippingNoteInfo.setSerialNumber("0000");
-            LocationOpenApi.send(mActivity, map.get("vehicleNumber").toString(), map.get("driverName").toString(), null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnSendResultListener() {
-                @Override
-                public void onFailure(String s, String s1, List<ShippingNoteInfo> list) {
-                    msg.obj = map;
-                    mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
-                    if (CommonBase.isPreOnline()) {
-                        Toast.makeText(mActivity, "send error" + s + s1, Toast.LENGTH_SHORT).show();
-                    }
-                }
-
-                @Override
-                public void onSuccess(List<ShippingNoteInfo> list) {
-                    msg.obj = map;
-                    mHandler.sendMessageDelayed(msg, (Long) map.get("interval"));
-                    if (CommonBase.isPreOnline()) {
-                        Toast.makeText(mActivity, "send succ", Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
-        }
-    };
-
-    private void doUploadLocation(String vehicleNumber, String driverName, String shippingNoteNumber,
-                                  String startCountrySubdivisionCode, String endCountrySubdivisionCode, Double startLongitude,
-                                  Double startLatitude, Double endLongitude, Double endLatitude, String startLocationText, String endLocationText) {
-
-        ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
-        shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
-        shippingNoteInfo.setSerialNumber("0000");
-        shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
-        shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
-        shippingNoteInfo.setStartLongitude(startLongitude);
-        shippingNoteInfo.setStartLatitude(startLatitude);
-        shippingNoteInfo.setEndLongitude(endLongitude);
-        shippingNoteInfo.setEndLatitude(endLatitude);
-        shippingNoteInfo.setStartLocationText(startLocationText);
-        shippingNoteInfo.setEndLocationText(endLocationText);
-
-        LocationOpenApi.start(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
-            @Override
-            public void onFailure(String s, String s1) {
-                if (CommonBase.isPreOnline()) {
-                    Toast.makeText(mActivity, "start error" + s + s1, Toast.LENGTH_SHORT).show();
-                }
-            }
-
-            @Override
-            public void onSuccess(List<ShippingNoteInfo> list) {
-                Message message = new Message();
-                HashMap<String, Object> map = new HashMap<>();
-                map.put("vehicleNumber", vehicleNumber);
-                map.put("driverName", driverName);
-                map.put("shippingNoteNumber", shippingNoteNumber);
-                map.put("interval", list.get(0).getInterval());
-                message.obj = map;
-                message.what = 789;
-                mHandler.sendMessage(message);
-                if (CommonBase.isPreOnline()) {
-                    Toast.makeText(mActivity, "start succ", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-
-
-    }
-
-    private void doStopUploadLocation(String vehicleNumber, String driverName, String shippingNoteNumber,
-                                      String startCountrySubdivisionCode, String endCountrySubdivisionCode, Double startLongitude,
-                                      Double startLatitude, Double endLongitude, Double endLatitude, String startLocationText, String endLocationText) {
-        mHandler.removeMessages(789);
-        ShippingNoteInfo shippingNoteInfo = new ShippingNoteInfo();
-        shippingNoteInfo.setShippingNoteNumber(shippingNoteNumber);
-        shippingNoteInfo.setSerialNumber("0000");
-        shippingNoteInfo.setStartCountrySubdivisionCode(startCountrySubdivisionCode);
-        shippingNoteInfo.setEndCountrySubdivisionCode(endCountrySubdivisionCode);
-        shippingNoteInfo.setStartLongitude(startLongitude);
-        shippingNoteInfo.setStartLatitude(startLatitude);
-        shippingNoteInfo.setEndLongitude(endLongitude);
-        shippingNoteInfo.setEndLatitude(endLatitude);
-        shippingNoteInfo.setStartLocationText(startLocationText);
-        shippingNoteInfo.setEndLocationText(endLocationText);
-        LocationOpenApi.stop(mActivity, vehicleNumber, driverName, null, new ShippingNoteInfo[]{shippingNoteInfo}, new OnResultListener() {
-            @Override
-            public void onFailure(String s, String s1) {
-                if (CommonBase.isPreOnline()) {
-                    Toast.makeText(mActivity, "stop error" + s + s1, Toast.LENGTH_SHORT).show();
-                }
-            }
-
-            @Override
-            public void onSuccess(List<ShippingNoteInfo> list) {
-                if (CommonBase.isPreOnline()) {
-                    Toast.makeText(mActivity, "stop succ", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-    }
-
-    /**
-     * 打开电池优化页面
-     */
-    private void openBatteryOptimizePage() {
-        if (SysBatteryOptimizeManager.INSTANCE.isIgnoringBatteryOptimizations(mActivity)) {
-            Toast.makeText(mActivity, "已关闭电池优化功能，无需再次设置", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        SysBatteryOptimizeManager.INSTANCE.requestIgnoreBatteryOptimizations(mActivity);
-    }
-
-    /**
-     * 获取忽略电池优化引导文案
-     */
-    private String getBatteryOptimizeGuideText() {
-        if (DevicesUtils.INSTANCE.isXiaomi()) {
-            return "请将省电模式选为无限制 ，以保证轨迹记录完整";
-        } else if (DevicesUtils.INSTANCE.isOppo() || DevicesUtils.INSTANCE.isVivo()) {
-            return "请允许应用在后台运行，以保证轨迹记录完整";
-        } else {
-            return "请关闭电池优化，以保证轨迹记录完整";
-        }
-    }
-
-    /**
-     * 缺少后台定位权限
-     */
-    private boolean lackBgLocationPermission() {
-        return !AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION,
-                Permission.ACCESS_COARSE_LOCATION, Permission.ACCESS_BACKGROUND_LOCATION)
-                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
-    }
-
-    /**
-     * 人脸识别
-     */
-    private void doFaceVerity(Result result, String accessToken) {
-        FaceVerifyPage faceVerifyPage = new FaceVerifyPage();
-        try {
-            faceVerifyPage.doVerify(mActivity, accessToken, false,
-                    (code, message, resToken, extra, resultJson) -> {
-                        if (code == FaceVerifyPage.VERIFY_RESULT_SUCCESS) {
-                            result.success(true);
-                        } else {
-                            result.success(false);
-                        }
-                        return null;
-                    });
-        } catch (Exception e) {
-            result.success(false);
-            faceVerifyPage.onDestroy();
-        }
-    }
-
-    private void getTestFaceVerifyToken(Result result, String pin) {
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                String accessToken = LoadAccessTokenApi.loadAccessToken(pin);
-                result.success(accessToken);
-            }
-        }).start();
     }
 
     private MediaPicker.MediaPickerBuilder getBaseMediaPickerBuilder() {
