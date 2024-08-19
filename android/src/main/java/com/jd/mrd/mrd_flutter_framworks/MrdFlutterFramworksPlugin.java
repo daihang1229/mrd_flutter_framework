@@ -1142,7 +1142,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onProviderDisabled(String provider) {
             }
         };
-        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener);
+        locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener);
     }
 
     private void reportLocationError(String reason) {
