@@ -1215,11 +1215,21 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     @SuppressLint("WrongConstant")
     private void requestPermissionInternal(Result result, String permissionName, String... permissions) {
+        if (mActivity == null) {
+            result.success(true);
+            return;
+        }
+
         AndPermission.with(mActivity)
                 .runtime()
                 .permission(permissions)
                 .onGranted(p1 -> {
                     if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
+                        if (mActivity == null) {
+                            result.success(true);
+                            return;
+                        }
+
                         AndPermission.with(mActivity)
                                 .runtime()
                                 .permission(Permission.ACCESS_BACKGROUND_LOCATION)
