@@ -34,7 +34,6 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    namespace APPLICATION_ID
     compileSdkVersion 33
 
     defaultConfig {
