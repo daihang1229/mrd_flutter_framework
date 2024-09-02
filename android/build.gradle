@@ -37,6 +37,7 @@ android {
     compileSdkVersion 33
 
     defaultConfig {
+        applicationId 'com.jd.mrd.mrd_flutter_framworks'
         minSdkVersion 21
     }
     dependencies {
