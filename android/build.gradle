@@ -3,23 +3,14 @@ version '1.0-SNAPSHOT'
 
 buildscript {
     repositories {
+        google()
         mavenCentral()
-        maven { url "https://jitpack.io" }
-        maven { url "https://maven.aliyun.com/repository/google" }
-        maven { url "https://maven.aliyun.com/repository/public" }
-        maven { url 'https://maven.aliyun.com/repository/jcenter' }
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/central' }
-        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
         maven { url "https://artifactory.jd.com/libs-releases-local/" }
-        maven { url "https://artifactory.jd.com/libs-releases" }
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
-        maven { url 'https://artifactory.jd.com/libs-releases-tech' }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
+        maven { url "https://jitpack.io" }
         maven { url 'https://developer.huawei.com/repo/' }
-        //解决http://download.flutter.io   不能https的问题
-        maven { url "https://mirrors.tuna.tsinghua.edu.cn/flutter/download.flutter.io" }
     }
 
     dependencies {
@@ -29,23 +20,14 @@ buildscript {
 
 rootProject.allprojects {
     repositories {
+        google()
         mavenCentral()
-        maven { url "https://jitpack.io" }
-        maven { url "https://maven.aliyun.com/repository/google" }
-        maven { url "https://maven.aliyun.com/repository/public" }
-        maven { url 'https://maven.aliyun.com/repository/jcenter' }
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/central' }
-        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
         maven { url "https://artifactory.jd.com/libs-releases-local/" }
-        maven { url "https://artifactory.jd.com/libs-releases" }
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
-        maven { url 'https://artifactory.jd.com/libs-releases-tech' }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
+        maven { url "https://jitpack.io" }
         maven { url 'https://developer.huawei.com/repo/' }
-        //解决http://download.flutter.io   不能https的问题
-        maven { url "https://mirrors.tuna.tsinghua.edu.cn/flutter/download.flutter.io" }
     }
 }
 
