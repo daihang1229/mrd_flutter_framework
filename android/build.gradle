@@ -14,7 +14,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.4.2'
+        classpath 'com.android.tools.build:gradle:4.2.2'
     }
 }
 
@@ -39,10 +39,6 @@ android {
 
     defaultConfig {
         minSdkVersion 21
-        multiDexEnabled true
-    }
-    lintOptions {
-        disable 'InvalidPackage'
     }
     dependencies {
         // 原生base
