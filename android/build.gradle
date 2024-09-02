@@ -3,8 +3,8 @@ version '1.0-SNAPSHOT'
 
 buildscript {
     repositories {
+        mavenCentral()
         maven { url "https://jitpack.io" }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url "https://maven.aliyun.com/repository/google" }
         maven { url "https://maven.aliyun.com/repository/public" }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
@@ -16,9 +16,10 @@ buildscript {
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url 'https://artifactory.jd.com/libs-releases-tech' }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url 'https://developer.huawei.com/repo/' }
         //解决http://download.flutter.io   不能https的问题
-        maven { url "https://storage.flutter-io.cn/download.flutter.io" }
+        maven { url "https://mirrors.tuna.tsinghua.edu.cn/flutter/download.flutter.io" }
     }
 
     dependencies {
@@ -28,8 +29,8 @@ buildscript {
 
 rootProject.allprojects {
     repositories {
+        mavenCentral()
         maven { url "https://jitpack.io" }
-        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url "https://maven.aliyun.com/repository/google" }
         maven { url "https://maven.aliyun.com/repository/public" }
         maven { url 'https://maven.aliyun.com/repository/jcenter' }
@@ -41,9 +42,10 @@ rootProject.allprojects {
         maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
         maven { url "https://artifactory.jd.com/libs-snapshots" }
         maven { url 'https://artifactory.jd.com/libs-releases-tech' }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
         maven { url 'https://developer.huawei.com/repo/' }
         //解决http://download.flutter.io   不能https的问题
-        maven { url "https://storage.flutter-io.cn/download.flutter.io" }
+        maven { url "https://mirrors.tuna.tsinghua.edu.cn/flutter/download.flutter.io" }
     }
 }
 
@@ -51,14 +53,9 @@ apply plugin: 'com.android.library'
 
 android {
     namespace APPLICATION_ID
-    compileSdk 33
+    compileSdkVersion 33
 
     defaultConfig {
-        manifestPlaceholders = [
-                PNAME      : APPLICATION_ID,
-                MTA_APPKEY : "",
-                MTA_CHANNEL: ""
-        ]
         minSdkVersion 21
         multiDexEnabled true
     }
