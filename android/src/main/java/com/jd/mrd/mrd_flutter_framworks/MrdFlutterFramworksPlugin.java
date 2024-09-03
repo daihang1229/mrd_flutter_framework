@@ -959,7 +959,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         boolean openDialog = false;
         HashMap<String, Object> arguments = call.arguments();
-        if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
+        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("openDialog")) {
             openDialog = (boolean) arguments.get("openDialog");
         }
         locationListener = new JdLocationListener() {
