@@ -9,7 +9,7 @@ part of jd.mrd_flutter_frameworks;
 ///公用的弹框
 class JDDialogCommonUtils {
   static void showCommontDialog(
-    BuildContext context,
+    BuildContext? context,
     String content, {
     RichText? contentRichWidget,
     String? title,
@@ -24,7 +24,7 @@ class JDDialogCommonUtils {
     bool btn2EventFunctionWithContext = false,
     bool barrierDismissible = true,
   }) {
-    context = comNavigatorKey.currentContext!;
+    context = context ?? comNavigatorKey.currentContext!;
     String _title = title.getNotNull;
     String _content = StringUtils.checkStringEmpty(content);
     showDialog(
