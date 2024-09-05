@@ -613,9 +613,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String jumpUrl = call.argument("url");
                 jumpWebActivity(jumpUrl);
                 break;
+            case "mediaUploadRes":
+                String errMsg = call.argument("errMsg");
+                String videoUrl = call.argument("url");
+                String imgPath = call.argument("imgPath");
+                handleMediaUpload(errMsg, videoUrl, imgPath);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    private void handleMediaUpload(String errMsg, String url, String imgPath) {
+        if (mActivity == null) {
+            return;
+        }
+        Intent intent = new Intent();
+        intent.putExtra("errMsg", errMsg);
+        intent.putExtra("url", url);
+        intent.putExtra("imgPath", imgPath);
+        mActivity.setResult(Activity.RESULT_OK, intent);
+        mActivity.finish();
     }
 
     //后面用router吧。。
