@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.location.Location;
 import android.location.LocationListener;
@@ -30,6 +31,7 @@ import com.hdgq.locationlib.entity.ShippingNoteInfo;
 import com.hdgq.locationlib.listener.OnResultListener;
 import com.hdgq.locationlib.listener.OnSendResultListener;
 import com.jd.feedback.FeedbackSDK;
+import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
@@ -52,12 +54,6 @@ import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
 import com.jd.mrd.jdhelp.base.util.feedback.FeedbackUtils;
-import com.jd.mrd.jdhelp.lib.keepalive.activity.AutoStartGuideActivity;
-import com.jd.mrd.jdhelp.lib.keepalive.activity.BgLocationGuideActivity;
-import com.jd.mrd.jdhelp.lib.keepalive.manaager.AutoStartManager;
-import com.jd.mrd.jdhelp.lib.keepalive.manaager.DormantManager;
-import com.jd.mrd.jdhelp.lib.keepalive.manaager.SysBatteryOptimizeManager;
-import com.jd.mrd.jdhelp.lib.keepalive.utils.DevicesUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -410,11 +406,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             }
             case "getInstalledMap": {
-                Map<String, Boolean> map = new HashMap<>();
-                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
-                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
-                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
-                result.success(map);
+                getInstalledMap(result);
                 return;
             }
             case "getDeviceInfo":
@@ -613,9 +605,44 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String jumpUrl = call.argument("url");
                 jumpWebActivity(jumpUrl);
                 break;
+            case "mediaUploadRes":
+                String errMsg = call.argument("errMsg");
+                String videoUrl = call.argument("url");
+                String imgPath = call.argument("imgPath");
+                handleMediaUpload(errMsg, videoUrl, imgPath);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    private static void getInstalledMap(Result result) {
+        CartonThreadPool.getInstance().getExecutor().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    List<PackageInfo> packageInfos = MapUtils.getPackageInfo(mActivity);
+                    Map<String, Boolean> map = new HashMap<>();
+                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(packageInfos));
+                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(packageInfos));
+                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(packageInfos));
+                    result.success(map);
+                } catch (Exception ignore) {
+                }
+            }
+        });
+    }
+
+    private void handleMediaUpload(String errMsg, String url, String imgPath) {
+        if (mActivity == null) {
+            return;
+        }
+        Intent intent = new Intent();
+        intent.putExtra("errMsg", errMsg);
+        intent.putExtra("url", url);
+        intent.putExtra("imgPath", imgPath);
+        mActivity.setResult(Activity.RESULT_OK, intent);
+        mActivity.finish();
     }
 
     //后面用router吧。。
@@ -959,7 +986,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         boolean openDialog = false;
         HashMap<String, Object> arguments = call.arguments();
-        if (arguments != null && arguments.size() > 0 && arguments.containsKey("openDialog")) {
+        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("openDialog")) {
             openDialog = (boolean) arguments.get("openDialog");
         }
         locationListener = new JdLocationListener() {

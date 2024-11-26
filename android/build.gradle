@@ -39,6 +39,12 @@ android {
     defaultConfig {
         minSdkVersion 21
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
     dependencies {
         // 原生base
         api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:7.0.0-SNAPSHOT'
