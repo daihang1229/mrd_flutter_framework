@@ -30,6 +30,7 @@ import com.hdgq.locationlib.entity.ShippingNoteInfo;
 import com.hdgq.locationlib.listener.OnResultListener;
 import com.hdgq.locationlib.listener.OnSendResultListener;
 import com.jd.feedback.FeedbackSDK;
+import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
@@ -404,11 +405,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             }
             case "getInstalledMap": {
-                Map<String, Boolean> map = new HashMap<>();
-                map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
-                map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
-                map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
-                result.success(map);
+                getInstalledMap(result);
                 return;
             }
             case "getDeviceInfo":
@@ -616,6 +613,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             default:
                 result.notImplemented();
         }
+    }
+
+    private static void getInstalledMap(Result result) {
+        CartonThreadPool.getInstance().getExecutor().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Map<String, Boolean> map = new HashMap<>();
+                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
+                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
+                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                    result.success(map);
+                } catch (Exception ignore) {
+                }
+            }
+        });
     }
 
     private void handleMediaUpload(String errMsg, String url, String imgPath) {
