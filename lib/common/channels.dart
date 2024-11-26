@@ -243,8 +243,8 @@ mixin CommonChannel {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
-  static void logout({bool promptLoginStateInvalid = false}) {
-    nativeLogout(promptLoginStateInvalid: promptLoginStateInvalid);
+  static void logout({bool promptLoginStateInvalid = false, Map? args}) {
+    nativeLogout(promptLoginStateInvalid: promptLoginStateInvalid, args: args);
   }
 
   static void putCommonLineJson(String json) {

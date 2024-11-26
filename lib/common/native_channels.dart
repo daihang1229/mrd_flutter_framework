@@ -112,9 +112,9 @@ Future<String> getNativeCommonLineJson() async {
   }
 }
 
-void nativeLogout({bool promptLoginStateInvalid = false}) {
+void nativeLogout({bool promptLoginStateInvalid = false, Map? args}) {
   try {
-    _COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid});
+    _COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid, "args": args});
   } on PlatformException catch (e) {
     print(e.message);
   }
