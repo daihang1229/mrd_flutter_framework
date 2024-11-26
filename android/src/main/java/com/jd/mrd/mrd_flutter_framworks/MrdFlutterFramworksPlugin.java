@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.location.Location;
 import android.location.LocationListener;
@@ -620,10 +621,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             @Override
             public void run() {
                 try {
+                    List<PackageInfo> packageInfos = MapUtils.getPackageInfo(mActivity);
                     Map<String, Boolean> map = new HashMap<>();
-                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(mActivity));
-                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(mActivity));
-                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(mActivity));
+                    map.put("baidu", MapUtils.checkBaiDuMapIsInstalled(packageInfos));
+                    map.put("gaode", MapUtils.checkGaoDeMapIsInstalled(packageInfos));
+                    map.put("tencent", MapUtils.checkTencentMapIsInstalled(packageInfos));
                     result.success(map);
                 } catch (Exception ignore) {
                 }

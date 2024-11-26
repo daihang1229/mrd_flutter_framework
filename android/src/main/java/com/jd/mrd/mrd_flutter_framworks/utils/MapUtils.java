@@ -55,6 +55,56 @@ public class MapUtils {
     }
 
     /**
+     * 查看是否安装高德地图
+     *
+     */
+    public static boolean checkGaoDeMapIsInstalled(List<PackageInfo> packageInfos) {
+        return checkAppInstalled(packageInfos, PN_GAODE_MAP);
+    }
+
+    /**
+     * 查看是否安装百度地图
+     *
+     */
+    public static boolean checkBaiDuMapIsInstalled(List<PackageInfo> packageInfos) {
+        return checkAppInstalled(packageInfos, PN_BAIDU_MAP);
+    }
+
+    /**
+     * 查看是否安装腾讯地图
+     *
+     */
+    public static boolean checkTencentMapIsInstalled(List<PackageInfo> packageInfos) {
+        return checkAppInstalled(packageInfos, PN_TENCENT_MAP);
+    }
+
+    public static List<PackageInfo> getPackageInfo(Context context) {
+        if (context == null) {
+            return null;
+        }
+        final PackageManager packageManager = context.getPackageManager();
+        return packageManager.getInstalledPackages(0);
+    }
+
+    /**
+     * 判断是否安装某个应用，1次binder调用
+     */
+    private static boolean checkAppInstalled(List<PackageInfo> packageInfos, String pkgName) {
+        if (TextUtils.isEmpty(pkgName)) {
+            return false;
+        }
+        if (packageInfos == null || packageInfos.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < packageInfos.size(); i++) {
+            if (pkgName.equals(packageInfos.get(i).packageName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 判断是否安装某个应用
      */
     private static boolean checkAppInstalled(Context context, String pkgName) {
