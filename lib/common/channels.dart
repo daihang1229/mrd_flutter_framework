@@ -98,12 +98,14 @@ mixin CommonChannel {
       {String title = "",
       bool needNav = true,
       bool isNeedLogin = false,
+      bool needUpdateUA = false,
       bool isShowDisclaimer = false,
       String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
       "isNeedLogin": isNeedLogin,
+      "needUpdateUA": needUpdateUA,
       "needNav": needNav,
       "isShowDisclaimer": isShowDisclaimer,
       "pageId": pageId
