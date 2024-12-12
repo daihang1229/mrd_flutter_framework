@@ -45,6 +45,7 @@ import com.jd.lib.mediamaker.pub.MmType;
 import com.jd.lib.mediamaker.pub.Size;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
+import com.jd.mrd.jdhelp.base.util.GsonKtKt;
 import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
@@ -611,9 +612,31 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String imgPath = call.argument("imgPath");
                 handleMediaUpload(errMsg, videoUrl, imgPath);
                 break;
+            case "getVehicleNumberClear":
+                result.success(UserInfoUtils.getVehicleNumberClear());
+                break;
+            case "updateDriverBaseInfo":
+                updateDriverBaseInfo(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    /**
+     * 更新司机基础信息
+     */
+    private static void updateDriverBaseInfo(MethodCall call, Result result) {
+        try {
+            CarrierDriverBaseInfoDto dto = GsonKtKt.parseObject(new Gson(), call.arguments, CarrierDriverBaseInfoDto.class);
+            if (dto != null) {
+                UserInfoUtils.saveLoginInfo(dto);
+                UserInfoUtils.saveVehicleNumberClear(dto.vehicleNumberClear);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        result.success(true);
     }
 
     private static void getInstalledMap(Result result) {
