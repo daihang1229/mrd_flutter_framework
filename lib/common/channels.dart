@@ -36,6 +36,7 @@ mixin CommonChannel {
   static String? accountName;
   static Map<dynamic, dynamic>? personinfo;
   static int returnTest = 0; //0 不是回归 1 是回归测试
+  static String? deviceId;
 
   static initCommonParams() async {
     bool isDev = false;
@@ -57,6 +58,7 @@ mixin CommonChannel {
 
       filesPath = await getFilesPath();
       accountName = await getAccountName();
+      deviceId = await getDeviceId();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -330,4 +332,14 @@ mixin CommonChannel {
       logE(e.message);
     }
   }
+
+  static getDeviceId() async {
+    Map<dynamic, dynamic>? getDeviceInfo = await CommonChannel.COMMON_CHANNEL.invokeMethod('getDeviceInfo');
+    String? deviceId = "";
+    if (getDeviceInfo != null && getDeviceInfo.containsKey('deviceId')) {
+      deviceId = getDeviceInfo['deviceId'];
+    }
+    return deviceId;
+  }
+
 }

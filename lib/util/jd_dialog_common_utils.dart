@@ -23,6 +23,7 @@ class JDDialogCommonUtils {
     bool btn1EventFunctionWithContext = false,
     bool btn2EventFunctionWithContext = false,
     bool barrierDismissible = true,
+    bool willPop = true,
   }) {
     context = context ?? comNavigatorKey.currentContext!;
     String _title = title.getNotNull;
@@ -31,98 +32,92 @@ class JDDialogCommonUtils {
         context: context,
         barrierDismissible: barrierDismissible,
         builder: (context) {
-          return JDCupertinoAlertDialog(
-              title: titleWidget ??
-                  (_title.isEmpty
-                      ? Container()
-                      : Text(_title,
-                          style: TextStyle(
-                              fontSize: FontSize.font_ssp16,
-                              color: Colours.textBlack2,
-                              fontWeight: FontWeight.bold))),
-              content: Padding(
-                padding: EdgeInsets.only(top: 20.0.w),
-                child: contentWidget ??
-                    (_content.isEmpty
+          return WillPopScope(
+            onWillPop: () async {
+              return willPop;
+            },
+            child: JDCupertinoAlertDialog(
+                title: titleWidget ??
+                    (_title.isEmpty
                         ? Container()
-                        : contentRichWidget ??
-                            Text(
-                              _content,
-                              style: TextStyle(
-                                  fontSize: FontSize.font_ssp14,
-                                  color: Colours.textBlack2,
-                                  fontWeight: FontWeight.normal,
-                                  height: 1.5),
-                            )),
-              ),
-              actions: showLeftBtn
-                  ? <Widget>[
-                      JDCupertinoDialogAction(
-                        child: Text(
-                          btn1String,
-                          style: TextStyle(
-                              fontSize: FontSize.font_ssp16,
-                              color: Colours.textBlack2,
-                              fontWeight: FontWeight.bold),
+                        : Text(_title,
+                            style: TextStyle(
+                                fontSize: FontSize.font_ssp16,
+                                color: Colours.textBlack2,
+                                fontWeight: FontWeight.bold))),
+                content: Padding(
+                  padding: EdgeInsets.only(top: 20.0.w),
+                  child: contentWidget ??
+                      (_content.isEmpty
+                          ? Container()
+                          : contentRichWidget ??
+                              Text(
+                                _content,
+                                style: TextStyle(
+                                    fontSize: FontSize.font_ssp14,
+                                    color: Colours.textBlack2,
+                                    fontWeight: FontWeight.normal,
+                                    height: 1.5),
+                              )),
+                ),
+                actions: showLeftBtn
+                    ? <Widget>[
+                        JDCupertinoDialogAction(
+                          child: Text(
+                            btn1String,
+                            style: TextStyle(
+                                fontSize: FontSize.font_ssp16, color: Colours.textBlack2, fontWeight: FontWeight.bold),
+                          ),
+                          isDefaultAction: true,
+                          onPressed: () {
+                            if (btn1Event != null) {
+                              if (btn1EventFunctionWithContext) {
+                                btn1Event(context);
+                              } else {
+                                btn1Event();
+                              }
+                            }
+                          },
                         ),
-                        isDefaultAction: true,
-                        onPressed: () {
-                          if (btn1Event != null) {
-                            if (btn1EventFunctionWithContext) {
-                              btn1Event(context);
-                            } else {
-                              btn1Event();
+                        JDCupertinoDialogAction(
+                          child: Text(btn2String,
+                              style: TextStyle(
+                                  fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
+                          isDestructiveAction: true,
+                          onPressed: () {
+                            if (btn2Event != null) {
+                              if (btn2EventFunctionWithContext) {
+                                btn2Event(context);
+                              } else {
+                                btn2Event();
+                              }
                             }
-                          }
-                        },
-                      ),
-                      JDCupertinoDialogAction(
-                        child: Text(btn2String,
-                            style: TextStyle(
-                                fontSize: FontSize.font_ssp16,
-                                color: Colours.textRed1,
-                                fontWeight: FontWeight.bold)),
-                        isDestructiveAction: true,
-                        onPressed: () {
-                          if (btn2Event != null) {
-                            if (btn2EventFunctionWithContext) {
-                              btn2Event(context);
-                            } else {
-                              btn2Event();
+                          },
+                        )
+                      ]
+                    : <Widget>[
+                        JDCupertinoDialogAction(
+                          child: Text(btn2String,
+                              style: TextStyle(
+                                  fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
+                          isDestructiveAction: true,
+                          onPressed: () {
+                            if (btn2Event != null) {
+                              if (btn2EventFunctionWithContext) {
+                                btn2Event(context);
+                              } else {
+                                btn2Event();
+                              }
                             }
-                          }
-                        },
-                      )
-                    ]
-                  : <Widget>[
-                      JDCupertinoDialogAction(
-                        child: Text(btn2String,
-                            style: TextStyle(
-                                fontSize: FontSize.font_ssp16,
-                                color: Colours.textRed1,
-                                fontWeight: FontWeight.bold)),
-                        isDestructiveAction: true,
-                        onPressed: () {
-                          if (btn2Event != null) {
-                            if (btn2EventFunctionWithContext) {
-                              btn2Event(context);
-                            } else {
-                              btn2Event();
-                            }
-                          }
-                        },
-                      )
-                    ]);
+                          },
+                        )
+                      ]),
+          );
         });
   }
 
-  static void showCommonThreeBtnDialog(
-      BuildContext context,
-      String title,
-      String content,
-      Function()? firstBtnCallBack,
-      Function()? secondBtnCallBack,
-      Function()? thirdBtnCallBack,
+  static void showCommonThreeBtnDialog(BuildContext context, String title, String content, Function()? firstBtnCallBack,
+      Function()? secondBtnCallBack, Function()? thirdBtnCallBack,
       {String firstBtnText = '批量',
       String secondBtnText = '仅此单',
       String thirdBtnText = '取消',
