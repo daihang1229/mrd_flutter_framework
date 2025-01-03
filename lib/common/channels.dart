@@ -37,6 +37,7 @@ mixin CommonChannel {
   static Map<dynamic, dynamic>? personinfo;
   static int returnTest = 0; //0 不是回归 1 是回归测试
   static String? deviceId;
+  static String? encodePin;
 
   static initCommonParams() async {
     bool isDev = false;
@@ -59,6 +60,7 @@ mixin CommonChannel {
       filesPath = await getFilesPath();
       accountName = await getAccountName();
       deviceId = await getDeviceId();
+      encodePin = Uri.encodeFull(pin ?? '');
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
