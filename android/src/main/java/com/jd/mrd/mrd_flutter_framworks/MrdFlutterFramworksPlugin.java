@@ -35,6 +35,7 @@ import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
+import com.jd.mrd.jdhelp.base.eventbus.event.DriverApp2LoginActivityEvent;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
@@ -81,6 +82,8 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
+
+import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -421,6 +424,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "router":
                 router(call, result);
+                return;
+            case "login":
+                login(call, result);
                 return;
             case "logout":
                 if (isTest) return;
@@ -817,6 +823,26 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
+    /**
+     * 登录channel 京驿京管家公用
+     */
+    private void login(MethodCall call, Result result) {
+        if (mActivity == null) {
+            result.success(true);
+            return;
+        }
+        String packageName = mActivity.getPackageName();
+        // 京驿
+        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+            DriverApp2LoginActivityEvent event = new DriverApp2LoginActivityEvent();
+            EventBus.getDefault().post(event);
+            result.success(true);
+        }
+    }
+
+    /**
+     * 登出channel 京驿京管家公用
+     */
     private void logout(MethodCall call, Result result) {
         if (mActivity == null) {
             result.success(true);
