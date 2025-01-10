@@ -249,6 +249,10 @@ mixin CommonChannel {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
+  static void login() {
+    nativeLogin();
+  }
+
   static void logout({bool promptLoginStateInvalid = false, Map? args}) {
     nativeLogout(promptLoginStateInvalid: promptLoginStateInvalid, args: args);
   }
