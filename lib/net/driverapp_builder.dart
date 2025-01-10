@@ -34,7 +34,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setShowLog(BaseConfigArgs.isTest())
         .setUrl(getWGUrl())
         .setSuccessCode(1)
-        .setClientVersion(CommonChannel.clientVersion!)
+        .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true);
 
     // if (showLog) builder.mHttpParams.interceptors.add(DriverAppLogInterceptor());
