@@ -283,7 +283,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getPin":
                 String pin = LoginUtils.getHelper(MrdApplication.getInstance()).getPin();
                 if (TextUtils.isEmpty(pin)) {
-                    result.error("pin is empty or null!", null, null);
+                    result.success("");
                 } else {
                     result.success(pin);
                 }
@@ -297,7 +297,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getA2":
                 String a2 = LoginUtils.getHelper(MrdApplication.getInstance()).getA2();
                 if (TextUtils.isEmpty(a2)) {
-                    result.error("a2 is empty or null!", null, null);
+                    result.success("");
                 } else {
                     result.success(a2);
                 }
