@@ -206,8 +206,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     @Override
     public void onDetachedFromActivity() {
+        if (mActivity != null) {
+            // 京驿不销毁
+            if (isJY(mActivity.getPackageName())) {
+                return;
+            }
+        }
         mActivity = null;
         mActivityPluginBinding.removeActivityResultListener(this);
+    }
+
+    private boolean isJY(String packageName) {
+        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
@@ -831,9 +845,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(true);
             return;
         }
-        String packageName = mActivity.getPackageName();
         // 京驿
-        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+        if (isJY(mActivity.getPackageName())) {
             DriverApp2LoginActivityEvent event = new DriverApp2LoginActivityEvent();
             EventBus.getDefault().post(event);
             result.success(true);
@@ -848,9 +861,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(true);
             return;
         }
-        String packageName = mActivity.getPackageName();
         // 京驿
-        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
+        if (isJY(mActivity.getPackageName())) {
             HashMap<String, Object> arguments = call.arguments();
             boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
             UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
