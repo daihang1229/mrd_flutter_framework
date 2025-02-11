@@ -17,13 +17,6 @@ class FlutterJDCrash {
     String? filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
-    // return JpatFlutterMpassCrash.postCatchedException(
-    //   callback,
-    //   isUpload: CommonChannel.developModeType == 2, // jdcrash上传，开发者这里可设置线上环境为true,其他环境为false,实现线上上报，其他不上班
-    //   moduleName: "JpatFlutterMpassCrash", // 模块版名 默认是JpatMpass
-    //   moduleVersion: "2.2.3", // 模块版本 默认是0.1.0
-    //   exInfo: {"flutterSdkVersion": "2.2.3"}, //额外字段
-    // );
     bool _isDebug = false;
     assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.

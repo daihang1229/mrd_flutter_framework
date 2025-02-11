@@ -472,19 +472,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     return;
                 }
                 String packageName = mActivity.getPackageName();
+                String crashMessage = call.argument("crash_message");
+                String crashDetail = call.argument("crash_detail");
+                Throwable throwable = createThrowable(crashMessage, crashDetail);
                 // 京驿
                 if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
-                    String crashMessage = call.argument("crash_message");
-                    String crashDetail = call.argument("crash_detail");
                     Map<String, String> map = new HashMap<>();
-                    JdCrashReport.postFlutterException(createThrowable(crashMessage, crashDetail),
+                    JdCrashReport.postFlutterException(throwable,
                             "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
                 }
                 // 京管家
                 else {
-                    String crashDetail = call.argument("crash_detail");
                     Map<String, String> map = new HashMap<>();
-                    JdCrashReport.postFlutterException(new Throwable(crashDetail),
+                    JdCrashReport.postFlutterException(throwable,
                             "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
                 }
                 return;
