@@ -79,3 +79,6 @@ build/
 /pubspec.lock
 /example/ios/Podfile.lock
 /.gradle/
+
+# FVM Version Cache
+.fvm/
