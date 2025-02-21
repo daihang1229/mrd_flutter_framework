@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter_network/flutter_network.dart';
-import 'package:jaguar_serializer/jaguar_serializer.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/net/response_error.dart';

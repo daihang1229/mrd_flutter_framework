@@ -1,7 +1,5 @@
 part of jd.mrd_flutter_frameworks;
 
-import 'package:flutter/cupertino.dart';
-
 abstract class AbstractBaseBloc extends ChangeNotifier {
   Future? getData({dynamic params, int? page});
 

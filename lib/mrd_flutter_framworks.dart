@@ -23,7 +23,6 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:jaguar_retrofit/jaguar_retrofit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
 import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';

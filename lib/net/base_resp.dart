@@ -1,5 +1,4 @@
 import 'package:flutter_network/flutter_network.dart';
-import 'package:jaguar_serializer/jaguar_serializer.dart';
 
 part 'base_resp.jser.dart';
 

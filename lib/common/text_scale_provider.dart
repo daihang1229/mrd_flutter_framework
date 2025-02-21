@@ -7,8 +7,6 @@
 ///
 part of jd.mrd_flutter_frameworks;
 
-import 'package:flutter/cupertino.dart';
-
 class TextScaleProvider with ChangeNotifier {
   //sp存值
   static const String TEXT_SCALE = "text_scale";

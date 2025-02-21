@@ -1,6 +1,4 @@
 import 'package:flutter/services.dart';
-import '../mrd_flutter_framworks.dart';
-
 
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
