@@ -42,7 +42,7 @@ class MrdNotice extends StatelessWidget {
   final VoidCallback? gotoMore; //更多点击，
   final String? moreText; //查看更多字样替换 默认是'查看更多'
   const MrdNotice({
-    Key? key,
+    super.key,
     required this.tipContent,
     this.type = MrdNoticeType.normal,
     this.noticeColorType = MrdNoticeColorType.orange,
@@ -53,8 +53,7 @@ class MrdNotice extends StatelessWidget {
   })  : assert(
           (type == MrdNoticeType.showMore && gotoMore != null) || (type != MrdNoticeType.showMore),
           'type[MrdNoticeType.showMore] gotoMore不能为空',
-        ),
-        super(key: key);
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -89,14 +88,13 @@ class _MrdCloseWidget extends StatefulWidget {
   final VoidCallback? gotoMore; //更多点击，
   final String? moreText; //查看更多字样替换 默认是'查看更多'
   const _MrdCloseWidget({
-    Key? key,
     required this.tipContent,
     this.type = MrdNoticeType.normal,
     this.noticeColorType = MrdNoticeColorType.orange,
     this.gotoMore,
     this.leading,
     this.moreText,
-  }) : super(key: key);
+  });
 
   @override
   __MrdCloseWidgetState createState() => __MrdCloseWidgetState();
@@ -142,7 +140,6 @@ class _MrdNoticeWiget extends StatelessWidget {
   final VoidCallback? gotoMore; //更多点击，
   final String? moreText; //显示更多
   const _MrdNoticeWiget({
-    Key? key,
     required this.tipContent,
     this.type = MrdNoticeType.normal,
     this.noticeColorType = MrdNoticeColorType.orange,
@@ -151,7 +148,7 @@ class _MrdNoticeWiget extends StatelessWidget {
     this.closeCallBack,
     this.moreText,
     this.gotoMore,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -164,10 +161,10 @@ class _MrdNoticeWiget extends StatelessWidget {
       height: isMarquee ? 40.w : null,
       child: isMarquee
           ? JpatMarquee(
-              child: _contentRow(),
               paddingLeft: 100,
               duration: const Duration(seconds: 3),
               stepOffset: 230.0,
+              child: _contentRow(),
             )
           : _contentRow(),
     );

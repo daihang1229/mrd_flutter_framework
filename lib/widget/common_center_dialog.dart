@@ -68,7 +68,7 @@ class BaseDialog extends StatefulWidget {
   final double? width;
 
   const BaseDialog({
-    Key? key,
+    super.key,
     this.title = "",
     this.contentWidget,
     this.content = "",
@@ -80,7 +80,7 @@ class BaseDialog extends StatefulWidget {
     required this.marginTop,
     this.dismissByCallBack = true,
     this.width,
-  }) : super(key: key);
+  });
 
   @override
   createState() => _BaseDialogState();

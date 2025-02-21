@@ -80,7 +80,7 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
   /// non-null. The default
   /// [displacement] is 40.0 logical pixels.
   const NestedScrollViewRefreshIndicator({
-    Key? key,
+    super.key,
     required this.child,
     this.displacement = 40.0,
     required this.onRefresh,
@@ -89,7 +89,7 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
     this.notificationPredicate = nestedScrollViewScrollNotificationPredicate,
     this.semanticsLabel,
     this.semanticsValue,
-  }) : super(key: key);
+  });
 
   /// The widget below this widget in the tree.
   ///
@@ -311,7 +311,7 @@ class NestedScrollViewRefreshIndicatorState
         newValue.clamp(0.0, 1.0); // this triggers various rebuilds
     if (_mode == _RefreshIndicatorMode.drag && _valueColor.value!.alpha == 0xFF)
       _mode = _RefreshIndicatorMode.armed;
-  }
+    }
 
   // Stop showing the refresh indicator.
   Future<void> _dismiss(_RefreshIndicatorMode newMode) async {

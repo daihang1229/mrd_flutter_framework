@@ -6,8 +6,7 @@ class MRDTextButton extends StatefulWidget {
   final String textContent;
   final OnTapHandler? onTapHandler;
 
-  const MRDTextButton({this.textContent = '', this.onTapHandler, Key? key})
-      : super(key: key);
+  const MRDTextButton({this.textContent = '', this.onTapHandler, super.key});
 
   @override
   MRDTextButtonState createState() => MRDTextButtonState();

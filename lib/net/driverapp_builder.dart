@@ -10,18 +10,16 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   String _UrlPath = "";
 
   DriverAppWLWgHttpBuilder({
-    StartCall? start,
+    super.start,
     Error? error,
-    Success? success,
+    super.success,
     Failure? failure,
     Complete? complete,
     WLWGError? wlwgError,
     bool showLog = true,
   }) : super(
             wlwgError: wrapWlwgError(wlwgError),
-            start: start,
             error: wrapError(error),
-            success: success,
             failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
@@ -94,15 +92,16 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     return setTag(path);
   }
 
+  @override
   getWGUrl() {
     switch (CommonChannel.developModeType) {
       case 0:
-        return "https://test-proxy.jd.com/" + _UrlPath;
+        return "https://test-proxy.jd.com/$_UrlPath";
       case 1:
-        return "https://uat-proxy.jd.com/" + _UrlPath;
+        return "https://uat-proxy.jd.com/$_UrlPath";
       case 2:
       default:
-        return "https://lop-proxy.jd.com/" + _UrlPath;
+        return "https://lop-proxy.jd.com/$_UrlPath";
     }
   }
 }

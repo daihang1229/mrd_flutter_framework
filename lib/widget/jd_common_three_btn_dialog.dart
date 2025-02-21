@@ -18,15 +18,14 @@ class JDCommonThreeBtnDialog extends Dialog {
 
   JDCommonThreeBtnDialog(this._title, this._content, this._firstBtnCallBack,
       this._secondBtnCallBack, this._thirdBtnCallBack,
-      {Key? key,
+      {super.key,
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',
       this.thirdBtnText = '取消',
       this.firstBtnColor = Colours.textRed1,
       this.secondBtnColor = Colours.textRed1,
       this.thirdBtnColor = Colours.textBlack3,
-      this.clickBackGroundDismiss = true})
-      : super(key: key);
+      this.clickBackGroundDismiss = true});
 
   @override
   Widget build(BuildContext context) {

@@ -7,7 +7,7 @@
 part of jd.mrd_flutter_frameworks;
 
 class LoadingWidget extends StatelessWidget {
-  const LoadingWidget({cupertino.Key? key}) : super(key: key);
+  const LoadingWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

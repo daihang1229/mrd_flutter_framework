@@ -7,6 +7,7 @@ part 'base_resp.jser.dart';
 class BaseRespSerializer extends BaseResponseJson<BaseResp> with _$BaseRespSerializer {}
 
 class BaseResp extends WLWgResponseAndBusinessBean {
+  @override
   int? code;
 
   String? message;

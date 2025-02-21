@@ -93,10 +93,10 @@ class BaseNet<T> {
 
           List<T> result = [];
 
-          list.forEach((element) {
+          for (var element in list) {
             T t = _respFormat?.fromMap(element as Map) as T;
             result.add(t);
-          });
+          }
 
           completer.complete(result);
         } else {

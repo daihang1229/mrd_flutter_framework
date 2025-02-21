@@ -7,6 +7,8 @@
 ///
 part of jd.mrd_flutter_frameworks;
 
+import 'package:flutter/cupertino.dart';
+
 class TextScaleProvider with ChangeNotifier {
   //sp存值
   static const String TEXT_SCALE = "text_scale";
@@ -32,7 +34,7 @@ class TextScaleProvider with ChangeNotifier {
   /// 获取不随系统大小改变而变
   Widget getNoChangeSizeWidget(BuildContext context, Widget child) {
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaleFactor: 1),
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1)),
       child: child,
     );
   }

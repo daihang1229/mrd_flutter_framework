@@ -7,6 +7,8 @@
 part of jd.mrd_flutter_frameworks;
 
 class ProgressView extends StatelessWidget {
+  const ProgressView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Center(

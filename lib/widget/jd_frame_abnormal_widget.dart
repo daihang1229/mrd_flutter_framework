@@ -9,7 +9,7 @@ class JdFrameAbnormalWidget extends StatelessWidget {
   final double topPadding;
 
   const JdFrameAbnormalWidget(
-      {this.onTapHandler,
+      {super.key, this.onTapHandler,
       this.text = '暂无数据',
       this.buttonText = '',
       this.imagePath,

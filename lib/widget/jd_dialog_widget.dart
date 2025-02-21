@@ -131,7 +131,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
   ///
   /// The [actions] must not be null.
   const JDCupertinoAlertDialog({
-    Key? key,
+    super.key,
     this.title,
     this.content,
     this.actions = const <Widget>[],
@@ -139,7 +139,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
     this.actionScrollController,
     this.insetAnimationDuration = const Duration(milliseconds: 100),
     this.insetAnimationCurve = Curves.decelerate,
-  }) : super(key: key);
+  });
 
   /// The (optional) title of the dialog is displayed in a large font at the top
   /// of the dialog.
@@ -237,7 +237,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
             // iOS does not shrink dialog content below a 1.0 scale factor
-            textScaleFactor: math.max(textScaleFactor, 1.0),
+            textScaler: TextScaler.linear(math.max(textScaleFactor, 1.0)),
           ),
           child: LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
@@ -302,10 +302,10 @@ class JDCupertinoAlertDialog extends StatelessWidget {
 class JDCupertinoPopupSurface extends StatelessWidget {
   /// Creates an iOS-style rounded rectangle popup surface.
   const JDCupertinoPopupSurface({
-    Key? key,
+    super.key,
     this.isSurfacePainted = true,
     this.child,
-  }) : super(key: key);
+  });
 
   /// Whether or not to paint a translucent white on top of this surface's
   /// blurred background. [isSurfacePainted] should be true for a typical popup
@@ -343,10 +343,10 @@ class JDCupertinoPopupSurface extends StatelessWidget {
 // See [_RenderCupertinoDialog] for specific layout policy details.
 class _CupertinoDialogRenderWidget extends RenderObjectWidget {
   const _CupertinoDialogRenderWidget({
-    Key? key,
+    super.key,
     required this.contentSection,
     required this.actionsSection,
-  }) : super(key: key);
+  });
 
   final Widget contentSection;
   final Widget actionsSection;
@@ -857,11 +857,11 @@ enum _AlertDialogSections {
 // a SingleChildScrollView with a zero-sized Container.
 class _CupertinoAlertContentSection extends StatelessWidget {
   const _CupertinoAlertContentSection({
-    Key? key,
+    super.key,
     this.title,
     this.content,
     this.scrollController,
-  }) : super(key: key);
+  });
 
   // The (optional) title of the dialog is displayed in a large font at the top
   // of the dialog.
@@ -948,10 +948,10 @@ class _CupertinoAlertContentSection extends StatelessWidget {
 // and layout.
 class _CupertinoAlertActionSection extends StatefulWidget {
   const _CupertinoAlertActionSection({
-    Key? key,
+    super.key,
     required this.children,
     this.scrollController,
-  }) : super(key: key);
+  });
 
   final List<Widget> children;
 
@@ -1049,10 +1049,10 @@ class _PressableActionButtonState extends State<_PressableActionButton> {
 class _ActionButtonParentDataWidget
     extends ParentDataWidget<_ActionButtonParentData> {
   const _ActionButtonParentDataWidget({
-    Key? key,
+    super.key,
     required this.isPressed,
-    required Widget child,
-  }) : super(key: key, child: child);
+    required super.child,
+  });
 
   final bool isPressed;
 
@@ -1078,9 +1078,7 @@ class _ActionButtonParentDataWidget
 // ParentData applied to individual action buttons that report whether or not
 // that button is currently pressed by the user.
 class _ActionButtonParentData extends MultiChildLayoutParentData {
-  _ActionButtonParentData({
-    this.isPressed = false,
-  });
+  _ActionButtonParentData();
 
   bool isPressed;
 }
@@ -1094,13 +1092,13 @@ class _ActionButtonParentData extends MultiChildLayoutParentData {
 class JDCupertinoDialogAction extends StatelessWidget {
   /// Creates an action for an iOS-style dialog.
   const JDCupertinoDialogAction({
-    Key? key,
+    super.key,
     this.onPressed,
     this.isDefaultAction = false,
     this.isDestructiveAction = false,
     this.textStyle,
     required this.child,
-  }) : super(key: key);
+  });
 
   /// The callback that is called when the button is tapped or otherwise
   /// activated.
@@ -1272,12 +1270,12 @@ class JDCupertinoDialogAction extends StatelessWidget {
 //
 // See [_RenderCupertinoDialogActions] for specific layout policy details.
 class _CupertinoDialogActionsRenderWidget extends MultiChildRenderObjectWidget {
-  _CupertinoDialogActionsRenderWidget({
-    Key? key,
+  const _CupertinoDialogActionsRenderWidget({
+    super.key,
     required List<Widget> actionButtons,
     double dividerThickness = 0.0,
   })  : _dividerThickness = dividerThickness,
-        super(key: key, children: actionButtons);
+        super(children: actionButtons);
 
   final double _dividerThickness;
 
@@ -1450,7 +1448,7 @@ class _RenderCupertinoDialogActions extends RenderBox
   void setupParentData(RenderBox child) {
     if (child.parentData is! _ActionButtonParentData)
       child.parentData = _ActionButtonParentData();
-  }
+    }
 
   @override
   double computeMinIntrinsicWidth(double height) {

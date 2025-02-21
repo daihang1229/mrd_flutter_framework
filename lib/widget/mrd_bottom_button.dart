@@ -31,7 +31,7 @@ class MrdBottomButton extends StatelessWidget {
   final BuildContext? pageContext;
 
   const MrdBottomButton({
-    Key? key,
+    super.key,
     this.buttonType = MrdBottomButtonType.oneButton,
     this.needFollowLargeFont = false,
     this.isAbsorbBottom = true,
@@ -40,8 +40,7 @@ class MrdBottomButton extends StatelessWidget {
   })  : assert(
           (buttonList.length > 0),
           'buttonList不能为空',
-        ),
-        super(key: key);
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +48,7 @@ class MrdBottomButton extends StatelessWidget {
       return _content(context);
     }
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(TextScaleProvider.TEXT_SCALE_STANDARD)),
       child: _content(context),
     );
   }

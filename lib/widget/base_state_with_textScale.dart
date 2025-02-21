@@ -11,12 +11,13 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget>
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
         data:
-            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+            MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(appInfo.textScale)),
         child: buildBodyWidget(context),
       );
     });
   }
 
+  @override
   @protected
   bool get wantKeepAlive => true;
 }
@@ -32,12 +33,13 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget>
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
         data:
-            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+            MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(appInfo.textScale)),
         child: buildBodyWidget(context),
       );
     });
   }
 
+  @override
   @protected
   bool get wantKeepAlive => true;
 }

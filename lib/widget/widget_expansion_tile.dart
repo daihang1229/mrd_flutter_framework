@@ -6,7 +6,7 @@ class JDWLExpansion extends StatefulWidget {
   Widget title;
   List<Widget> item;
 
-  JDWLExpansion(this.title, this.item);
+  JDWLExpansion(this.title, this.item, {super.key});
 
   @override
   _JDWLExpansionState createState() => _JDWLExpansionState();
@@ -412,7 +412,7 @@ class JDExpansionTile extends StatefulWidget {
   /// the tile to reveal or hide the [children]. The [initiallyExpanded] property must
   /// be non-null.
   const JDExpansionTile({
-    Key? key,
+    super.key,
     this.leading,
     required this.title,
     this.backgroundColor,
@@ -420,7 +420,7 @@ class JDExpansionTile extends StatefulWidget {
     this.children = const <Widget>[],
     this.trailing,
     this.initiallyExpanded = false,
-  }) : super(key: key);
+  });
 
   /// A widget to display before the title.
   ///
@@ -494,7 +494,7 @@ class _JDExpansionTileState extends State<JDExpansionTile>
     // _backgroundColor = _controller.drive(_backgroundColorTween.chain(_easeOutTween));
 
     _isExpanded =
-        PageStorage.of(context)?.readState(context) ?? widget.initiallyExpanded;
+        PageStorage.of(context).readState(context) ?? widget.initiallyExpanded;
     if (_isExpanded) _controller.value = 1.0;
   }
 
@@ -517,10 +517,11 @@ class _JDExpansionTileState extends State<JDExpansionTile>
           });
         });
       }
-      PageStorage.of(context)?.writeState(context, _isExpanded);
+      PageStorage.of(context).writeState(context, _isExpanded);
     });
-    if (widget.onExpansionChanged != null)
+    if (widget.onExpansionChanged != null) {
       widget.onExpansionChanged!(_isExpanded);
+    }
   }
 
   Widget _buildChildren(BuildContext context, Widget? child) {
@@ -595,7 +596,7 @@ class _JDExpansionTileState extends State<JDExpansionTile>
     final ThemeData theme = Theme.of(context);
     _borderColorTween.end = theme.dividerColor;
     _headerColorTween
-      ..begin = theme.textTheme.subtitle1!.color
+      ..begin = theme.textTheme.titleMedium!.color
       ..end = theme.colorScheme.secondary;
 //    _iconColorTween
 //      ..begin = theme.unselectedWidgetColor

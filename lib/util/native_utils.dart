@@ -7,7 +7,7 @@ class NativeUtils {
       return;
     }
 
-    String url = 'tel:' + phone;
+    String url = 'tel:$phone';
     if (await canLaunch(url)) {
       await launch(url);
     } else {

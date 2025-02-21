@@ -9,7 +9,7 @@ part of jd.mrd_flutter_frameworks;
 class LoadingTranslucenceWidget extends StatelessWidget {
   final Widget content;
 
-  const LoadingTranslucenceWidget(this.content, {Key? key}) : super(key: key);
+  const LoadingTranslucenceWidget(this.content, {super.key});
 
   @override
   Widget build(BuildContext context) {

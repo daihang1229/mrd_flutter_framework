@@ -3,7 +3,7 @@ part of jd.mrd_flutter_frameworks;
 class BaseStateFulWidget extends StatefulWidget {
   Widget child;
 
-  BaseStateFulWidget(this.child);
+  BaseStateFulWidget(this.child, {super.key});
 
   @override
   _BaseStateFulWidgetState createState() => _BaseStateFulWidgetState();

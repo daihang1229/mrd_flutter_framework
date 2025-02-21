@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
-
 import '../mrd_flutter_framworks.dart';
 
-const MethodChannel _COMMON_CHANNEL = const MethodChannel('mrd_flutter_framworks');
+
+const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
 Future<int?> getDevelopModeType() {
   return _COMMON_CHANNEL.invokeMethod("getDevelopModeType");

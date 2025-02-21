@@ -53,7 +53,7 @@ class MrdButton extends StatelessWidget {
   final double blurRadius;
 
   const MrdButton({
-    Key? key,
+    super.key,
     required this.onTap,
     required this.mtaPageName,
     this.mtaKey = '',
@@ -85,12 +85,11 @@ class MrdButton extends StatelessWidget {
         assert(
           (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
           'sizeType[MrdButtonSizeType.othter] textSize不能为空',
-        ),
-        super(key: key);
+        );
 
 //老页面适配请用这个
   const MrdButton.followLargeFont({
-    Key? key,
+    super.key,
     required this.onTap,
     required this.mtaPageName,
     required this.mtaKey,
@@ -122,8 +121,7 @@ class MrdButton extends StatelessWidget {
         assert(
           (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
           'sizeType[MrdButtonSizeType.othter] textSize不能为空',
-        ),
-        super(key: key);
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +129,7 @@ class MrdButton extends StatelessWidget {
       return _content();
     }
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(TextScaleProvider.TEXT_SCALE_STANDARD)),
       child: _content(),
     );
   }

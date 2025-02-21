@@ -1,5 +1,7 @@
 part of jd.mrd_flutter_frameworks;
 
+import 'package:flutter/cupertino.dart';
+
 abstract class AbstractBaseBloc extends ChangeNotifier {
   Future? getData({dynamic params, int? page});
 
@@ -65,12 +67,12 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
 }
 
 class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
-  BlocProvider({
-    Key? key,
+  const BlocProvider({
+    super.key,
     required this.child,
     this.bloc,
-    this.userDispose: true,
-  }) : super(key: key);
+    this.userDispose = true,
+  });
 
   final T? bloc;
   final Widget child;
