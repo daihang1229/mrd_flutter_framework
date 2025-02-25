@@ -26,7 +26,7 @@ dependencies:
   scan:
     git:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
-      ref: master
+      ref: v3
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
