@@ -30,6 +30,7 @@ import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_triangle_pop_view/index.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
+import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 import 'package:package_info/package_info.dart';
@@ -46,6 +47,7 @@ export 'package:mrd_flutter_framworks/extention/any_extention.dart';
 export 'package:mrd_flutter_framworks/extention/number_extention.dart';
 export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
+import 'package:dio/src/response.dart';
 
 /**bloc*/
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';

@@ -1065,7 +1065,7 @@ class _ActionButtonParentDataWidget
       parentData.isPressed = isPressed;
 
       // Force a repaint.
-      final AbstractNode? targetParent = renderObject.parent;
+      final RenderObject? targetParent = renderObject.parent;
       if (targetParent is RenderObject) targetParent.markNeedsPaint();
     }
   }
@@ -1078,7 +1078,9 @@ class _ActionButtonParentDataWidget
 // ParentData applied to individual action buttons that report whether or not
 // that button is currently pressed by the user.
 class _ActionButtonParentData extends MultiChildLayoutParentData {
-  _ActionButtonParentData();
+  _ActionButtonParentData({
+    this.isPressed = false,
+  });
 
   bool isPressed;
 }

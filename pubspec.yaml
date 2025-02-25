@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
+  json_annotation: ^4.9.0
   #所有base库
   jdl_flutter_base:
     git:
@@ -28,15 +28,14 @@ dependencies:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
       ref: master
 
-dependency_overrides:
-  meta: 1.6.0
-
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^2.2.0
   flutter_lints: ^5.0.0
+  json_serializable: ^6.2.0
+  build_runner: ^2.4.15
+
 
 # The following section is specific to Flutter.
 flutter:

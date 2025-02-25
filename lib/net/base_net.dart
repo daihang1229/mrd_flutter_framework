@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
 
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter_network/flutter_network.dart';
@@ -7,6 +8,9 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/net/response_error.dart';
 import 'package:pointycastle/asymmetric/api.dart';
+
+typedef FromJson<T> = T Function(Map<String, dynamic> json);
+typedef ToJson<T> = Map<String, dynamic> Function(T object);
 
 enum LopDnType {
   vehicle,//# 承运商管理
@@ -20,9 +24,9 @@ class BaseNet<T> {
 
   String? _url;
 
-  final Map<dynamic, Serializer?> _params = {};
+  final List<dynamic> _params = [];
 
-  Serializer<T>? _respFormat;
+  ResponseTrans<T>? _respFormat;
 
   late String _aeskey;
   late String _aesiv;
@@ -66,12 +70,12 @@ class BaseNet<T> {
     return this;
   }
 
-  BaseNet<T> addParam(dynamic param, [Serializer? ser]) {
-    _params[param] = ser;
+  BaseNet<T> addParam(dynamic param) {
+    _params.add(param);
     return this;
   }
 
-  BaseNet<T> responseFormat(Serializer<T>? respFormat) {
+  BaseNet<T> responseFormat(ResponseTrans<T>? respFormat) {
     _respFormat = respFormat;
     return this;
   }
@@ -93,7 +97,7 @@ class BaseNet<T> {
           List<T> result = [];
 
           for (var element in list) {
-            T t = _respFormat?.fromMap(element as Map) as T;
+            T t = _respFormat?.call(element as Map<String, dynamic>) as T;
             result.add(t);
           }
 
@@ -107,7 +111,7 @@ class BaseNet<T> {
     }, failure: (resp) {
       completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
     }, error: (resp, msg) {
-      completer.completeError(ResponseError(-2, msg, ext: resp?.reasonPhrase));
+      completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
 
     builder
@@ -120,7 +124,7 @@ class BaseNet<T> {
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true)
-        .setWLResponseJson(BaseRespSerializer())
+        .setResponseTrans(BaseResp.fromJson)
         .setPath(_url.safe())
         .setLopDn(_lopDn.safe());
 
@@ -133,15 +137,7 @@ class BaseNet<T> {
         builder.setResponseEncryption(true).setHead(_getWlencryptedHeader());
       }
     }
-
-    _params.forEach((key, value) {
-      if (value == null) {
-        builder.addParams(key);
-      } else {
-        builder.addParams(key, ser: value);
-      }
-    });
-
+    builder.addAllParams(_params);
     builder.create().sendToWgHttp();
 
     return completer.future;
@@ -159,7 +155,7 @@ class BaseNet<T> {
             completer.complete(data as T);
             return;
           }
-          T t = _respFormat?.fromMap(data as Map) as T;
+          T t = _respFormat?.call(data as Map<String, dynamic>) as T;
           completer.complete(t);
         } else {
           completer.completeError(ResponseError(-4, '内容为空'));
@@ -170,7 +166,7 @@ class BaseNet<T> {
     }, failure: (resp) {
       completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
     }, error: (resp, msg) {
-      completer.completeError(ResponseError(-2, msg, ext: resp?.reasonPhrase));
+      completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
 
     builder
@@ -183,7 +179,7 @@ class BaseNet<T> {
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true)
-        .setWLResponseJson(BaseRespSerializer())
+        .setResponseTrans(BaseResp.fromJson)
         .setPath(_url.safe())
         .setLopDn(_lopDn.safe());
 
@@ -196,15 +192,7 @@ class BaseNet<T> {
         builder.setResponseEncryption(true).setHead(_getWlencryptedHeader());
       }
     }
-
-    _params.forEach((key, value) {
-      if (value == null) {
-        builder.addParams(key);
-      } else {
-        builder.addParams(key, ser: value);
-      }
-    });
-
+    builder.addAllParams(_params);
     builder.create().sendToWgHttp();
 
     return completer.future;
