@@ -10,7 +10,7 @@ typedef SubmitSuccessCallback = Function();
 
 typedef DialogListSelectItemCallback<T> = Function(T data);
 
-typedef ResponseFromJson<T> = T Function(Map<dynamic, dynamic> body);
+typedef ResponseFromJson<T> = T Function(Map<String, dynamic> body);
 
 typedef ResponseToJson<T> = Map<dynamic, dynamic>? Function(T body);
 
