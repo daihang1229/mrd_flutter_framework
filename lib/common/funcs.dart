@@ -11,7 +11,11 @@ typedef SubmitSuccessCallback = Function();
 typedef DialogListSelectItemCallback<T> = Function(T data);
 
 typedef ResponseFromJson<T> = T Function(Map<String, dynamic> body);
+
 typedef ResponseToJson<T> = Map<String, dynamic>? Function(T body);
+
+List<T>? codeIterable<T>(Iterable? values, T callback(value)) =>
+    values?.map<T>(callback).toList();
 
 String fourDigits(int n) {
   int absN = n.abs();
