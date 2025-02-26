@@ -10,6 +10,9 @@ typedef SubmitSuccessCallback = Function();
 
 typedef DialogListSelectItemCallback<T> = Function(T data);
 
+typedef ResponseFromJson<T> = T Function(Map<String, dynamic> body);
+typedef ResponseToJson<T> = Map<String, dynamic>? Function(T body);
+
 String fourDigits(int n) {
   int absN = n.abs();
   String sign = n < 0 ? "-" : "";
