@@ -7,6 +7,7 @@ publish_to: "none"
 environment:
   sdk: ">=3.7.0"
 
+
 dependencies:
   flutter:
     sdk: flutter
@@ -17,6 +18,7 @@ dependencies:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: v3
   #选择图片并上传的库 cella_driver里面有安全图片的上传
+  package_info_plus: ^8.3.0
   image_picker:
     git:
       url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git

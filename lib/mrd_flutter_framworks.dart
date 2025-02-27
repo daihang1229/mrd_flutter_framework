@@ -33,7 +33,7 @@ import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
