@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
-
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
