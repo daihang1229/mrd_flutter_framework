@@ -237,7 +237,7 @@ class JDCupertinoAlertDialog extends StatelessWidget {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
             // iOS does not shrink dialog content below a 1.0 scale factor
-            textScaler: TextScaler.linear(math.max(textScaleFactor, 1.0)),
+            textScaleFactor: math.max(textScaleFactor, 1.0),
           ),
           child: LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {

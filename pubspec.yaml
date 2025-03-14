@@ -5,8 +5,7 @@ homepage: git@coding.jd.com:driverapp_project/mrd_flutter_framworks.git
 publish_to: "none"
 
 environment:
-  sdk: ">=3.7.0"
-  flutter: ">=3.29.0"
+  sdk: '>=3.1.5 <4.0.0'
 
 
 dependencies:
@@ -17,27 +16,30 @@ dependencies:
   jdl_flutter_base:
     git:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
-      ref: v3
+      ref: v313
   #选择图片并上传的库 cella_driver里面有安全图片的上传
-  package_info_plus: ^8.3.0
+  package_info_plus: ^4.2.0
   image_picker:
     git:
       url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git
-      ref: v3
+      ref: dev/v313
 
   # 扫码
   scan:
     git:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
-      ref: v3
+      ref: dev/v313
+
+dependency_overrides:
+  meta: 1.9.1
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-  json_serializable: ^6.9.4
-  build_runner: ^2.4.15
+  flutter_lints: ^4.0.0
+  json_serializable: ^6.8.0
+  build_runner: ^2.1.5
 
 
 # The following section is specific to Flutter.

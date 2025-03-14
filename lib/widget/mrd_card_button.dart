@@ -47,7 +47,7 @@ class MrdCardButton extends StatelessWidget {
       return _content(context);
     }
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(TextScaleProvider.TEXT_SCALE_STANDARD)),
+      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
       child: _content(context),
     );
   }

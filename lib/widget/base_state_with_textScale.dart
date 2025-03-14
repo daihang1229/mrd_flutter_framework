@@ -11,7 +11,7 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget>
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
         data:
-            MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(appInfo.textScale)),
+        MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });
@@ -33,7 +33,7 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget>
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
         data:
-            MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(appInfo.textScale)),
+        MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });
