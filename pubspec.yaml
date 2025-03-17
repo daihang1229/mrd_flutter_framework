@@ -31,7 +31,7 @@ dependencies:
       ref: dev/v313
 
 dependency_overrides:
-  meta: 1.9.1
+  meta: ^1.9.1
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
