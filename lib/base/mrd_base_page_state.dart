@@ -15,12 +15,19 @@ abstract class MrdBasePage extends JpatBasePage {
   const MrdBasePage({Key? key, params}) : super(key: key, params: params);
 }
 
-abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
+abstract class MrdBasePageState<W extends JpatBasePage,
+    T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
   @override
   void initState() {
     super.initState();
     NavigatorUtil.navigatorMap[widget.toString()] = true;
     CommonChannel.trackBeginPage(runtimeType.toString());
+  }
+
+  void safeSetState(VoidCallback fn) {
+    if (mounted) {
+      setState(fn);
+    }
   }
 
   @override
@@ -62,5 +69,6 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
   }
 
   @override
-  double get textScaleFactor => Provider.of<TextScaleProvider>(context).textScale;
+  double get textScaleFactor =>
+      Provider.of<TextScaleProvider>(context).textScale;
 }

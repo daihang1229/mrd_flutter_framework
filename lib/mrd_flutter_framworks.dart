@@ -45,6 +45,7 @@ import 'package:sp_util/sp_util.dart';
 
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
 export 'package:mrd_flutter_framworks/extention/number_extention.dart';
+export 'package:mrd_flutter_framworks/base/safe_state.dart';
 export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
 
