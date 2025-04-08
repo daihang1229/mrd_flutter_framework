@@ -35,3 +35,17 @@ String formatDateTime(DateTime time) {
   return "${fourDigits(time.year)}-${twoDigits(time.month)}-${twoDigits(time.day)}"
       " ${twoDigits(time.hour)}:${twoDigits(time.minute)}:${twoDigits(time.second)}";
 }
+
+Map<String, dynamic> convertToMapStringDynamic(Map<dynamic, dynamic> map) {
+  final Map<String, dynamic> result = {};
+  map.forEach((key, value) {
+    if (key is String) {
+      if (value is Map) {
+        result[key] = convertToMapStringDynamic(value);
+      } else {
+        result[key] = value;
+      }
+    }
+  });
+  return result;
+}
