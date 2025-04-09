@@ -18,7 +18,7 @@ class FlutterJDCrash {
     bool debugUpload = false,
   }) {
     bool _isDebug = false;
-    assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+    // assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack!);
@@ -59,23 +59,14 @@ class FlutterJDCrash {
         ) &&
         CommonChannel.developModeType == 2) {
       //只有线上环境才上报
-      uploadException(
-          message: details.exception.toString(),
-          detail: details.stack.toString());
+      uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
 
-  static bool _filterException(
-      bool debugUpload,
-      bool _isDebug,
-      FlutterExceptionHandler? handler,
-      String? filterRegExp,
-      FlutterErrorDetails details) {
+  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler? handler, String? filterRegExp, FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
     if (!debugUpload && _isDebug) {
-      handler == null
-          ? FlutterError.dumpErrorToConsole(details)
-          : handler(details);
+      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
     //异常过滤
@@ -92,8 +83,7 @@ class FlutterJDCrash {
   ///上报自定义异常信息，data为文本附件
   ///Android 错误分析=>跟踪数据=>extraMessage.txt
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
-  static Future<Null> uploadException(
-      {required String message, required String detail}) async {
+  static Future<Null> uploadException({required String message, required String detail}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
