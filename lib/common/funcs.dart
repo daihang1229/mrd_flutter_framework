@@ -36,12 +36,21 @@ String formatDateTime(DateTime time) {
       " ${twoDigits(time.hour)}:${twoDigits(time.minute)}:${twoDigits(time.second)}";
 }
 
+/// 将Map<dynamic, dynamic>及其嵌套子map转换为Map<String, dynamic>
 Map<String, dynamic> convertToMapStringDynamic(Map<dynamic, dynamic> map) {
   final Map<String, dynamic> result = {};
   map.forEach((key, value) {
     if (key is String) {
       if (value is Map) {
-        result[key] = convertToMapStringDynamic(value);
+        result[key] = convertToMapStringDynamic(value as Map<dynamic, dynamic>);
+      } else if (value is List) {
+        result[key] = value.map((item) {
+          if (item is Map) {
+            return convertToMapStringDynamic(item as Map<dynamic, dynamic>);
+          } else {
+            return item;
+          }
+        }).toList();
       } else {
         result[key] = value;
       }
