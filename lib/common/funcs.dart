@@ -37,16 +37,18 @@ String formatDateTime(DateTime time) {
 }
 
 /// 将Map<dynamic, dynamic>及其嵌套子map转换为Map<String, dynamic>
-Map<String, dynamic> convertToMapStringDynamic(Map<dynamic, dynamic> map) {
+/// 确定Map每个key是String类型的情况下使用
+Map<String, dynamic>? convertToMapStringDynamic(Map<dynamic, dynamic>? map) {
+  if (map == null) return null;
   final Map<String, dynamic> result = {};
   map.forEach((key, value) {
     if (key is String) {
       if (value is Map) {
-        result[key] = convertToMapStringDynamic(value as Map<dynamic, dynamic>);
+        result[key] = convertToMapStringDynamic(value);
       } else if (value is List) {
         result[key] = value.map((item) {
           if (item is Map) {
-            return convertToMapStringDynamic(item as Map<dynamic, dynamic>);
+            return convertToMapStringDynamic(item);
           } else {
             return item;
           }
