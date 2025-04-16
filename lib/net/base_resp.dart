@@ -2,7 +2,7 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'base_resp.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class BaseResp extends WLWgResponseAndBusinessBean {
   @override
   int? code;

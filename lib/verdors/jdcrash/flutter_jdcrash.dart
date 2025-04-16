@@ -18,7 +18,7 @@ class FlutterJDCrash {
     bool debugUpload = false,
   }) {
     bool _isDebug = false;
-    // assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+    assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack!);
