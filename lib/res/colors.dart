@@ -14,6 +14,11 @@ class Colours {
 
   ///京驿红，主色调
   static const Color main = Color(0xffff483d);
+  static const Color mainBlue = Color(0xff3c6ef0);
+
+  static const Color textColor1 = Color(0xff23252B);
+  static const Color textColor2 = Color(0xff525765);
+  static const Color textColor3 = Color(0xff868D9F);
 
   /// Red1：京驿红，常用于线性描边按钮/选中字体色
   /// 渐变色：用于主要核心操作按钮  Red1---Red2
