@@ -9,7 +9,8 @@ class JdFrameAbnormalWidget extends StatelessWidget {
   final double topPadding;
 
   const JdFrameAbnormalWidget(
-      {super.key, this.onTapHandler,
+      {super.key,
+      this.onTapHandler,
       this.text = '暂无数据',
       this.buttonText = '',
       this.imagePath,
@@ -18,7 +19,7 @@ class JdFrameAbnormalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ScreenUtil.init(context,designSize: Size.fromWidth(375));
+    ScreenUtil.init(context, designSize: Size.fromWidth(375));
     return Container(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height,

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
@@ -11,10 +12,10 @@ typedef FromJson<T> = T Function(Map<String, dynamic> json);
 typedef ToJson<T> = Map<String, dynamic> Function(T object);
 
 enum LopDnType {
-  vehicle,//# 承运商管理
-  transmit,//运输
-  airline,//航空
-  railway,//铁路
+  vehicle, //# 承运商管理
+  transmit, //运输
+  airline, //航空
+  railway, //铁路
 }
 
 class BaseNet<T> {
@@ -217,11 +218,12 @@ class BaseNet<T> {
       LopDnType.airline: {0: 'airline.mrd.jd.com', 1: 'airline.mrd.jd.com'},
       LopDnType.railway: {0: 'railway.mrd.jd.com', 1: 'railway.mrd.jd.com'},
     };
-    if(map[type] == null){
+    if (map[type] == null) {
       throw Exception('请正确指定服务域LopDnType字段');
     }
     return map[type]![CommonChannel.returnTest];
   }
+
   ///
   /// description: 获取加密的heade
   ///

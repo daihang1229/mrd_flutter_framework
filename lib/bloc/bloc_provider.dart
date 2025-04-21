@@ -51,8 +51,7 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
     int relpacePageSize = replacePage * pageSize;
     if (resultList.length >= relpacePageSize) {
       //替换中间页面
-      resultList.replaceRange(
-          relpacePageSize - pageSize, relpacePageSize, responseList);
+      resultList.replaceRange(relpacePageSize - pageSize, relpacePageSize, responseList);
     } else {
       // 此时再判断当前页面是否是新的一页还是最后一页，最后一页要删除之前最后一页的数据
       if ((resultList.length / pageSize).ceil() == replacePage) {
@@ -91,8 +90,7 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
   }
 }
 
-class _BlocProviderState<T extends AbstractBaseBloc>
-    extends State<BlocProvider<T>> {
+class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<T>> {
   @override
   void dispose() {
     if (widget.userDispose && widget.bloc != null) widget.bloc!.dispose();
@@ -102,8 +100,7 @@ class _BlocProviderState<T extends AbstractBaseBloc>
   @override
   Widget build(BuildContext context) {
     if (widget.bloc != null) {
-      return ChangeNotifierProvider<T>.value(
-          value: widget.bloc!, child: widget.child);
+      return ChangeNotifierProvider<T>.value(value: widget.bloc!, child: widget.child);
     }
     return Container();
   }

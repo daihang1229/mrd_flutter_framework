@@ -1,5 +1,6 @@
 import 'package:flutter_network/flutter_network.dart';
 import 'package:json_annotation/json_annotation.dart';
+
 part 'base_resp.g.dart';
 
 @JsonSerializable(explicitToJson: true)
@@ -22,8 +23,9 @@ class BaseResp extends WLWgResponseAndBusinessBean {
   String? getResponseMessage() {
     return message;
   }
-  factory BaseResp.fromJson(Map<String, dynamic> json) =>
-      _$BaseRespFromJson(json);
 
+  factory BaseResp.fromJson(Map<String, dynamic> json) => _$BaseRespFromJson(json);
+
+  @override
   Map<String, dynamic> toJson() => _$BaseRespToJson(this);
 }

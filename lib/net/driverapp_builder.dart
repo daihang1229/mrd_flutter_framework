@@ -17,10 +17,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     Complete? complete,
     WLWGError? wlwgError,
     bool showLog = true,
-  }) : super(
-            wlwgError: wrapWlwgError(wlwgError),
-            error: wrapError(error),
-            failure: wrapFailure(failure)) {
+  }) : super(wlwgError: wrapWlwgError(wlwgError), error: wrapError(error), failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
@@ -34,7 +31,6 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true);
-
   }
 
   static Failure? wrapFailure(Failure? failure) {
@@ -44,13 +40,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     }
     return (BaseResponse? response) {
       if (response?.getResponseCode() == null &&
-          (response?.getResponseMessage() == null ||
-              response?.getResponseMessage() == "")) {
+          (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
         //网关发生错误
         response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       } else {
-        response?.setResponseMessage(
-            NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
+        response?.setResponseMessage(NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
       }
       failure(response);
     };
@@ -79,8 +73,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(
-      HttpCallBack callBack) {
+  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(HttpCallBack callBack) {
     return super.setCallBack(DriverAppBaseHttpCallBack(callBack));
   }
 

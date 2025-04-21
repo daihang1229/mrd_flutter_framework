@@ -4,6 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/extention/asperct_raio_image.dart
 /// Description:
 ///
+library;
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -38,7 +39,8 @@ class AsperctRaioImage extends StatelessWidget {
         url = url;
 
   AsperctRaioImage.file(
-    File file, {super.key, 
+    File file, {
+    super.key,
     required this.filebBuilder,
   })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,

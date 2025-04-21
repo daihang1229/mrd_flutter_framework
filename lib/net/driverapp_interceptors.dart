@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:isolate';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_network/src/base/BaseInterceptor.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
-import 'package:dio/dio.dart';
+
 //日志拦截器
 class DriverAppLogInterceptor extends BaseInterceptor {
   static doWork(SendPort port1) {
@@ -46,7 +48,6 @@ class DriverAppLogInterceptor extends BaseInterceptor {
     } catch (e) {
       print("拦截器响应发生错误：$e");
     }
-
   }
 
   @override
@@ -82,6 +83,5 @@ class DriverAppLogInterceptor extends BaseInterceptor {
     } catch (e) {
       print("拦截器请求发生错误：$e");
     }
-
   }
 }
