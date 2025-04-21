@@ -308,6 +308,16 @@ mixin CommonChannel {
     }
   }
 
+  static void callPhoneChannel(String phoneNo) async {
+    try {
+      Map<String, dynamic> args = {};
+      args["phoneNo"] = phoneNo;
+      await COMMON_CHANNEL.invokeMethod("callPhone", args);
+    } on PlatformException catch (_) {
+      ToastUtils.openToast('您的设备不支持拨打电话');
+    }
+  }
+
   static bool _platformCallbackInited = false;
 
   //原生调用flutter
