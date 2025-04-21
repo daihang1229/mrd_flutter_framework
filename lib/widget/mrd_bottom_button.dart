@@ -4,6 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/mrd_bottom_button.dart
 /// Description:
 ///
+library;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mrd_flutter_framworks/base/config.dart';
@@ -37,7 +38,7 @@ class MrdBottomButton extends StatelessWidget {
     this.isAbsorbBottom = true,
     this.pageContext,
     required this.buttonList,
-  })  : assert(
+  }) : assert(
           (buttonList.length > 0),
           'buttonList不能为空',
         );

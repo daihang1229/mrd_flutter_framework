@@ -17,17 +17,17 @@ class FlutterJDCrash {
     String? filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
-    bool _isDebug = false;
-    assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+    bool isDebug = false;
+    assert(isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack!);
     };
     Isolate.current.addErrorListener(RawReceivePort((dynamic pair) {
       var isolateError = pair as List<dynamic>;
-      var _error = isolateError.first;
-      var _stackTrace = isolateError.last;
-      Zone.current.handleUncaughtError(_error, _stackTrace);
+      var error = isolateError.first;
+      var stackTrace = isolateError.last;
+      Zone.current.handleUncaughtError(error, stackTrace);
     }).sendPort);
     // 在包含了 Dart 2.8 的 Flutter 1.17 中，使用 runZonedGuarded：
     runZonedGuarded<Future<void>>(() async {
@@ -35,7 +35,7 @@ class FlutterJDCrash {
     }, (error, stackTrace) {
       _filterAndUploadException(
         debugUpload,
-        _isDebug,
+        isDebug,
         handler,
         filterRegExp,
         FlutterErrorDetails(exception: error, stack: stackTrace),
@@ -45,14 +45,14 @@ class FlutterJDCrash {
 
   static void _filterAndUploadException(
     debugUpload,
-    _isDebug,
+    isDebug,
     handler,
     filterRegExp,
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
           debugUpload,
-          _isDebug,
+          isDebug,
           handler,
           filterRegExp,
           details,
@@ -63,9 +63,10 @@ class FlutterJDCrash {
     }
   }
 
-  static bool _filterException(bool debugUpload, bool _isDebug, FlutterExceptionHandler? handler, String? filterRegExp, FlutterErrorDetails details) {
+  static bool _filterException(bool debugUpload, bool isDebug, FlutterExceptionHandler? handler, String? filterRegExp,
+      FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
-    if (!debugUpload && _isDebug) {
+    if (!debugUpload && isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }

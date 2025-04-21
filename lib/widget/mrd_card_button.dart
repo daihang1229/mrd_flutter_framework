@@ -15,7 +15,6 @@ enum MrdCardButtonType {
   primaryOrangeType, //主要按钮的橙色
   secondaryType, //有边框：字体颜色#FF483D
   assistType, //辅助按钮类别
-
 }
 
 class MrdCardButton extends StatelessWidget {

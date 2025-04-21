@@ -50,7 +50,7 @@ class MrdNotice extends StatelessWidget {
     this.gotoMore,
     this.moreText,
     this.leading,
-  })  : assert(
+  }) : assert(
           (type == MrdNoticeType.showMore && gotoMore != null) || (type != MrdNoticeType.showMore),
           'type[MrdNoticeType.showMore] gotoMore不能为空',
         );

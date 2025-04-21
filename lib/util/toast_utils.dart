@@ -34,8 +34,7 @@ class ToastUtils {
   static openToast(
     String? content, {
     VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align =
-        Alignment.center, //toastContent区域在MainContent区域的对齐
+    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
     Duration? duration, //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
   }) {
     if (content == null || content.isEmpty) {
@@ -45,8 +44,7 @@ class ToastUtils {
     //提示语超过10字，使用弹框
     if (content.length > 15) {
       if (comNavigatorKey.currentContext != null) {
-        JDDialogCommonUtils.showCommontDialog(
-            comNavigatorKey.currentContext!, content,
+        JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content,
             showLeftBtn: false, btn2String: "好的", btn2Event: () {
           if (comNavigatorKey.currentContext != null) {
             NavigatorUtil.pop(comNavigatorKey.currentContext!);
@@ -60,10 +58,7 @@ class ToastUtils {
         contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
         textStyle: toastTextStyle,
         align: align,
-        duration: duration ??
-            (content.length > 10
-                ? const Duration(seconds: 5)
-                : const Duration(seconds: 3)),
+        duration: duration ?? (content.length > 10 ? const Duration(seconds: 5) : const Duration(seconds: 3)),
         borderRadius: toastBorderRadius,
       ); //popup a text toast;
     }
@@ -74,10 +69,8 @@ class ToastUtils {
     required IconToastType toastType,
     String? content,
     VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align =
-        Alignment.center, //toastContent区域在MainContent区域的对齐
-    Duration? duration = const Duration(
-        seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
+    Duration? duration = const Duration(seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
   }) {
     logI(toastType, needCallInfo: false);
     BotToast.showCustomText(
@@ -88,8 +81,7 @@ class ToastUtils {
         builder: (BuildContext context, BoxConstraints constraints) {
           return Container(
             constraints: constraints.copyWith(maxWidth: 275.w, minWidth: 100.w),
-            padding: EdgeInsets.only(
-                left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
+            padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
             decoration: const BoxDecoration(
               color: Color.fromRGBO(0, 0, 0, 0.7),
               borderRadius: toastBorderRadius,
@@ -133,8 +125,7 @@ class ToastUtils {
   static openLoadingToast({
     String? content,
     VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align =
-        Alignment.center, //toastContent区域在MainContent区域的对齐
+    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
   }) {
     logI('开始loading', needCallInfo: false);
     cancelFunc = BotToast.showCustomLoading(
@@ -149,8 +140,7 @@ class ToastUtils {
         builder: (BuildContext context, BoxConstraints constraints) {
           return Container(
             constraints: constraints.copyWith(maxWidth: 275.w, minWidth: 100.w),
-            padding: EdgeInsets.only(
-                left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
+            padding: EdgeInsets.only(left: 14.w, right: 14.w, top: 14.w, bottom: 14.w),
             decoration: const BoxDecoration(
               color: Color.fromRGBO(0, 0, 0, 0.7),
               borderRadius: toastBorderRadius,
@@ -213,8 +203,7 @@ class ToastUtils {
     required String content,
   }) {
     bgDismiss ??= type == FloatToastType.normal;
-    Size size = content.computeParagraphSize(
-        textStyle: toastTextStyle, minWidth: 100.w, maxWidth: 275.w);
+    Size size = content.computeParagraphSize(textStyle: toastTextStyle, minWidth: 100.w, maxWidth: 275.w);
     double popHeight = size.height + 15.w;
     double popWidth = size.width + 30.w;
     logI('popHeight:$popHeight');
@@ -230,8 +219,7 @@ class ToastUtils {
         widget: Container(
           height: popHeight,
           width: popWidth,
-          padding:
-              EdgeInsets.only(left: 15.w, right: 15.w, top: 7.w, bottom: 7.w),
+          padding: EdgeInsets.only(left: 15.w, right: 15.w, top: 7.w, bottom: 7.w),
           child: Row(
             children: [
               Expanded(

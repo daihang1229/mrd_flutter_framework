@@ -357,5 +357,4 @@ mixin CommonChannel {
     }
     return deviceId;
   }
-
 }

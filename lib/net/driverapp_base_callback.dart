@@ -27,6 +27,6 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
 
   @override
   void onSuccessCallBack(BaseResponse? response, String tag) {
-    subCallback.onSuccessCallBack(response ?? BaseResp(code: 2,message: '响应数据为空',data: null), tag);
+    subCallback.onSuccessCallBack(response ?? BaseResp(code: 2, message: '响应数据为空', data: null), tag);
   }
 }
