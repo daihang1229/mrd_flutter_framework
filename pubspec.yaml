@@ -32,18 +32,6 @@ dependencies:
 
 dependency_overrides:
   meta: ^1.9.1
-  path_provider:
-    git:
-      url: git@coding.jd.com:Jpat-Flutter-UI/path_provider.git
-      ref: dev/v313
-  video_player:
-    git:
-      url: git@coding.jd.com:Jpat-Flutter-UI/video_player.git
-      ref: dev/v313
-  shared_preferences:
-    git:
-      url: git@coding.jd.com:Jpat-Flutter-UI/shared_preferences.git
-      ref: dev/v313
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
