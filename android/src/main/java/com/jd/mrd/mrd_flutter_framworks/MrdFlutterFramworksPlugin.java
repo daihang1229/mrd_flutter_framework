@@ -637,6 +637,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "updateDriverBaseInfo":
                 updateDriverBaseInfo(call, result);
                 break;
+            case "afterSaleSuccess":
+                onAfterSaleSuccess(result);
+                break;
             default:
                 result.notImplemented();
         }
@@ -685,6 +688,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         intent.putExtra("imgPath", imgPath);
         mActivity.setResult(Activity.RESULT_OK, intent);
         mActivity.finish();
+    }
+
+    private void onAfterSaleSuccess(Result result) {
+        mActivity.setResult(Activity.RESULT_OK);
+        mActivity.finish();
+        result.success(true);
     }
 
     //后面用router吧。。

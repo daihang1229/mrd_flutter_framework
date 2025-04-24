@@ -357,4 +357,9 @@ mixin CommonChannel {
     }
     return deviceId;
   }
+
+  static afterSaleSuccess() async {
+    bool afterSaleSuccess = await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
+    return afterSaleSuccess;
+  }
 }
