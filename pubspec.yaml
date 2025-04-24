@@ -30,11 +30,6 @@ dependencies:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
       ref: main
 
-  flutter_widget:
-    git:
-      url: git@coding.jd.com:Jpat-Flutter-UI/flutter_widget.git
-      ref: main
-
 dependency_overrides:
   meta: ^1.9.1
 
