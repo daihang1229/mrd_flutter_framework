@@ -15,8 +15,9 @@ abstract class MrdBasePage extends JpatBasePage {
   const MrdBasePage({super.key, super.params});
 }
 
-abstract class MrdBasePageState<W extends JpatBasePage,
-    T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
+abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
+  bool _disposed = false;
+
   @override
   void initState() {
     super.initState();
@@ -24,14 +25,16 @@ abstract class MrdBasePageState<W extends JpatBasePage,
     CommonChannel.trackBeginPage(runtimeType.toString());
   }
 
+  /// 安全地调用 setState
   void safeSetState(VoidCallback fn) {
-    if (mounted) {
+    if (!_disposed && mounted) {
       setState(fn);
     }
   }
 
   @override
   void dispose() {
+    _disposed = true;
     NavigatorUtil.navigatorMap[widget.toString()] = false;
     CommonChannel.trackEndPage(runtimeType.toString());
     super.dispose();
@@ -69,6 +72,5 @@ abstract class MrdBasePageState<W extends JpatBasePage,
   }
 
   @override
-  double get textScaleFactor =>
-      Provider.of<TextScaleProvider>(context).textScale;
+  double get textScaleFactor => Provider.of<TextScaleProvider>(context).textScale;
 }
