@@ -4,6 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/extention/asperct_raio_image.dart
 /// Description:
 ///
+library;
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -32,25 +33,25 @@ class AsperctRaioImage extends StatelessWidget {
   AsyncImageFileWidgetBuilder<ui.Image>? filebBuilder;
   AsyncImageMemoryWidgetBuilder<ui.Image>? memoryBuilder;
 
-  AsperctRaioImage.network(String url, {Key? key, required this.builder})
+  AsperctRaioImage.network(String url, {super.key, required this.builder})
       : provider = NetworkImage(url),
         type = AsperctRaioImageType.NETWORK,
         url = url;
 
   AsperctRaioImage.file(
     File file, {
-    Key? key,
+    super.key,
     required this.filebBuilder,
   })  : provider = FileImage(file),
         type = AsperctRaioImageType.FILE,
         file = file;
 
-  AsperctRaioImage.asset(String name, {Key? key, required this.builder})
+  AsperctRaioImage.asset(String name, {super.key, required this.builder})
       : provider = AssetImage(name, package: "individual_driver"),
         type = AsperctRaioImageType.ASSET,
         url = name;
 
-  AsperctRaioImage.memory(Uint8List bytes, {Key? key, required this.memoryBuilder})
+  AsperctRaioImage.memory(Uint8List bytes, {super.key, required this.memoryBuilder})
       : provider = MemoryImage(bytes),
         type = AsperctRaioImageType.MEMORY,
         bytes = bytes;

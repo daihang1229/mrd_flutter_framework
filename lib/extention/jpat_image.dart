@@ -25,7 +25,7 @@ class JPatImage {
     if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath.getNotNull;
     }
-    File file = File(filesPath + '/flutterCare/' + name);
+    File file = File('$filesPath/flutterCare/$name');
     //是否存在
     if (file.existsSync()) {
       if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
@@ -76,7 +76,7 @@ class JPatImage {
     if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath.getNotNull;
     }
-    File file = File(filesPath + '/flutterCare/' + name);
+    File file = File('$filesPath/flutterCare/$name');
     //是否存在
     if (file.existsSync()) {
       return FileImage(file);

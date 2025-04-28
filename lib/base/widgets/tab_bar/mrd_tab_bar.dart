@@ -15,7 +15,7 @@ import '../../../mrd_flutter_framworks.dart';
 class MrdTabBar extends StatelessWidget {
   final MrdTabBarViewModel model;
 
-  const MrdTabBar({required this.model, Key? key}) : super(key: key);
+  const MrdTabBar({required this.model, super.key});
 
   @override
   Widget build(BuildContext context) {

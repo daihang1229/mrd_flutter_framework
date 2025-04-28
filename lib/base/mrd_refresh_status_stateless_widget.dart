@@ -19,9 +19,9 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel>
     extends JpatBaseRefreshStatusStatelessWidget<T> {
   MrdRefreshStatusStatelessWidget({
-    Key? key,
+    super.key,
     required model,
-  }) : super(key: key, model: model);
+  }) : super(model: model);
 
   @override
   Widget createLoadingWidget() {
@@ -118,7 +118,7 @@ class MrdRefreshErrorWidget extends StatelessWidget {
   final GestureTapCallback? onOperateTap;
 
   const MrdRefreshErrorWidget({
-    Key? key,
+    super.key,
     required this.icon,
     required this.package,
     required this.operateName,
@@ -127,7 +127,7 @@ class MrdRefreshErrorWidget extends StatelessWidget {
     this.needErrorImage = true,
     this.errorMsg,
     this.onOperateTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +141,7 @@ class MrdRefreshErrorWidget extends StatelessWidget {
           itemCount: 3,
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (BuildContext context, int index) {
-            Widget _widget = Container();
+            Widget widget = Container();
             switch (index) {
               case 0:
                 needErrorImage
@@ -155,7 +155,7 @@ class MrdRefreshErrorWidget extends StatelessWidget {
                       );
                 break;
               case 1:
-                _widget = errorMsg.getNotNull.isEmpty
+                widget = errorMsg.getNotNull.isEmpty
                     ? Container()
                     : Container(
                         width: errorWidgetWidth,
@@ -171,15 +171,15 @@ class MrdRefreshErrorWidget extends StatelessWidget {
               case 2:
                 Container(
                   alignment: Alignment.topCenter,
+                  padding: const EdgeInsets.only(bottom: 2.0),
                   child: JPatTextButton(
                     operateName,
                     onTapHandler: onOperateTap,
                   ),
-                  padding: const EdgeInsets.only(bottom: 2.0),
                 );
                 break;
             }
-            return _widget;
+            return widget;
           }),
     );
   }

@@ -17,17 +17,17 @@ class FlutterJDCrash {
     String? filterRegExp, //异常上报过滤正则，针对message
     bool debugUpload = false,
   }) {
-    bool _isDebug = false;
-    assert(_isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
+    bool isDebug = false;
+    assert(isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
       Zone.current.handleUncaughtError(details.exception, details.stack!);
     };
     Isolate.current.addErrorListener(RawReceivePort((dynamic pair) {
       var isolateError = pair as List<dynamic>;
-      var _error = isolateError.first;
-      var _stackTrace = isolateError.last;
-      Zone.current.handleUncaughtError(_error, _stackTrace);
+      var error = isolateError.first;
+      var stackTrace = isolateError.last;
+      Zone.current.handleUncaughtError(error, stackTrace);
     }).sendPort);
     // 在包含了 Dart 2.8 的 Flutter 1.17 中，使用 runZonedGuarded：
     runZonedGuarded<Future<void>>(() async {
@@ -35,7 +35,7 @@ class FlutterJDCrash {
     }, (error, stackTrace) {
       _filterAndUploadException(
         debugUpload,
-        _isDebug,
+        isDebug,
         handler,
         filterRegExp,
         FlutterErrorDetails(exception: error, stack: stackTrace),
@@ -45,37 +45,29 @@ class FlutterJDCrash {
 
   static void _filterAndUploadException(
     debugUpload,
-    _isDebug,
+    isDebug,
     handler,
     filterRegExp,
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
           debugUpload,
-          _isDebug,
+          isDebug,
           handler,
           filterRegExp,
           details,
         ) &&
         CommonChannel.developModeType == 2) {
       //只有线上环境才上报
-      uploadException(
-          message: details.exception.toString(),
-          detail: details.stack.toString());
+      uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
 
-  static bool _filterException(
-      bool debugUpload,
-      bool _isDebug,
-      FlutterExceptionHandler? handler,
-      String? filterRegExp,
+  static bool _filterException(bool debugUpload, bool isDebug, FlutterExceptionHandler? handler, String? filterRegExp,
       FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
-    if (!debugUpload && _isDebug) {
-      handler == null
-          ? FlutterError.dumpErrorToConsole(details)
-          : handler(details);
+    if (!debugUpload && isDebug) {
+      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
     //异常过滤
@@ -92,8 +84,7 @@ class FlutterJDCrash {
   ///上报自定义异常信息，data为文本附件
   ///Android 错误分析=>跟踪数据=>extraMessage.txt
   ///iOS 错误分析=>跟踪数据=>crash_attach.log
-  static Future<Null> uploadException(
-      {required String message, required String detail}) async {
+  static Future<Null> uploadException({required String message, required String detail}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);

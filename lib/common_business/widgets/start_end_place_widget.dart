@@ -29,7 +29,7 @@ class StartEndPlaceWidget extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
 
   const StartEndPlaceWidget({
-    Key? key,
+    super.key,
     required this.startStr,
     required this.startBottomStr,
     required this.endStr,
@@ -39,7 +39,7 @@ class StartEndPlaceWidget extends StatelessWidget {
     this.padding,
     this.startColor = Colours.textBlack2,
     this.endColor = Colours.textBlack2,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

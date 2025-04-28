@@ -10,19 +10,14 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   String _UrlPath = "";
 
   DriverAppWLWgHttpBuilder({
-    StartCall? start,
+    super.start,
     Error? error,
-    Success? success,
+    super.success,
     Failure? failure,
     Complete? complete,
     WLWGError? wlwgError,
     bool showLog = true,
-  }) : super(
-            wlwgError: wrapWlwgError(wlwgError),
-            start: start,
-            error: wrapError(error),
-            success: success,
-            failure: wrapFailure(failure)) {
+  }) : super(wlwgError: wrapWlwgError(wlwgError), error: wrapError(error), failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
@@ -36,8 +31,6 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true);
-
-    // if (showLog) builder.mHttpParams.interceptors.add(DriverAppLogInterceptor());
   }
 
   static Failure? wrapFailure(Failure? failure) {
@@ -47,13 +40,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     }
     return (BaseResponse? response) {
       if (response?.getResponseCode() == null &&
-          (response?.getResponseMessage() == null ||
-              response?.getResponseMessage() == "")) {
+          (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
         //网关发生错误
         response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       } else {
-        response?.setResponseMessage(
-            NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
+        response?.setResponseMessage(NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
       }
       failure(response);
     };
@@ -82,8 +73,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   }
 
   @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(
-      HttpCallBack callBack) {
+  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(HttpCallBack callBack) {
     return super.setCallBack(DriverAppBaseHttpCallBack(callBack));
   }
 
@@ -94,15 +84,16 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     return setTag(path);
   }
 
+  @override
   getWGUrl() {
     switch (CommonChannel.developModeType) {
       case 0:
-        return "https://test-proxy.jd.com/" + _UrlPath;
+        return "https://test-proxy.jd.com/$_UrlPath";
       case 1:
-        return "https://uat-proxy.jd.com/" + _UrlPath;
+        return "https://uat-proxy.jd.com/$_UrlPath";
       case 2:
       default:
-        return "https://lop-proxy.jd.com/" + _UrlPath;
+        return "https://lop-proxy.jd.com/$_UrlPath";
     }
   }
 }

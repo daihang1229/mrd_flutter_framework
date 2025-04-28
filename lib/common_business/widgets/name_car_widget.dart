@@ -17,12 +17,12 @@ class NameCarWidget extends StatelessWidget {
   final bool needBg; //是否需要渐变色背景
   double? leftPadding; //左边距
   NameCarWidget({
-    Key? key,
+    super.key,
     required this.name,
     required this.phone,
     this.needBg = true,
     this.leftPadding,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +100,7 @@ class NameCarWidget extends StatelessWidget {
       ToastUtils.openToast("电话号码为空");
       return;
     }
-    String url = 'tel:' + phone;
+    String url = 'tel:$phone';
     if (await canLaunch(url)) {
       await launch(url);
     } else {

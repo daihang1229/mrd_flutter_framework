@@ -1,21 +1,18 @@
-import 'dart:async';
+import 'dart:convert';
 import 'dart:isolate';
 
-import 'package:jaguar_resty/jaguar_resty.dart';
-import 'package:jaguar_retrofit/jaguar_retrofit.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_network/src/base/BaseInterceptor.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 //日志拦截器
-class DriverAppLogInterceptor extends Interceptor {
+class DriverAppLogInterceptor extends BaseInterceptor {
   static doWork(SendPort port1) {
     ReceivePort rp2 = ReceivePort();
     SendPort port2 = rp2.sendPort;
     rp2.listen((messages) {
-      // print("doWork message: $message");
       Map<String, dynamic> messageSend = messages as Map<String, dynamic>;
-      bool online = messageSend['online'];
       List<String> messs = messageSend['data'] as List<String>;
-      // Logger.init(online: online);
       logI(messs, needCallInfo: false);
       port1.send([1, "doWork 任务完成"]);
     });
@@ -24,61 +21,67 @@ class DriverAppLogInterceptor extends Interceptor {
   }
 
   @override
-  FutureOr after(Response response) async {
-    ReceivePort rp = ReceivePort();
-    SendPort port1 = rp.sendPort;
-    SendPort? port2;
-    Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
-    rp.listen((message) {
-      if (message[0] == 0) {
-        port2 = message[1];
+  void onResponse(Response response, ResponseInterceptorHandler handler) async {
+    super.onResponse(response, handler);
+    try {
+      ReceivePort rp = ReceivePort();
+      SendPort port1 = rp.sendPort;
+      SendPort? port2;
+      Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
+      rp.listen((message) {
+        if (message[0] == 0) {
+          port2 = message[1];
 
-        List<String> messages = [];
-        messages.add("响应 url:" + response.request!.url.path.toString());
-        messages.add("响应 response code:" + response.statusCode.toString());
-        messages.add("响应 response body:" + response.body);
-        Map<String, dynamic> messageSend = {
-          'online': CommonChannel.developModeType == 2,
-          'data': messages,
-        };
-        port2!.send(messageSend);
-      } else {
-        newIsolate.kill();
-      }
-    });
-    return null;
+          List<String> messages = [];
+          messages.add("响应 url:${response.realUri}");
+          messages.add("响应 response code:${response.statusCode}");
+          messages.add("响应 response body:${jsonEncode(response.data)}");
+          Map<String, dynamic> messageSend = {
+            'online': CommonChannel.developModeType == 2,
+            'data': messages,
+          };
+          port2!.send(messageSend);
+        } else {
+          newIsolate.kill();
+        }
+      });
+    } catch (e) {
+      print("拦截器响应发生错误：$e");
+    }
   }
 
   @override
-  FutureOr<void> before(Method route) async {
-    super.before(route);
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    super.onRequest(options, handler);
+    try {
+      ReceivePort rp = ReceivePort();
+      SendPort port1 = rp.sendPort;
+      SendPort? port2;
 
-    ReceivePort rp = ReceivePort();
-    SendPort port1 = rp.sendPort;
-    SendPort? port2;
-
-    Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
-    rp.listen((message) {
-      if (message[0] == 0) {
-        port2 = message[1];
-        List<String> messages = [];
-        messages.add("请求 head:" + route.getHeaders.toString());
-        messages.add("请求 body Query:" + route.uri.getQuery.toString());
-        messages.add("请求 url:" + route.uri.url.toString());
-        messages.add("请求 metadataMap:" + route.getMetadata.toString());
-        messages.add("请求 cookice:" + route.getCookies.toString());
-        if (route is MethodWithBody) {
-          messages.add("请求 body:" + route.getBody.toString());
+      Isolate newIsolate = await Isolate.spawn<SendPort>(doWork, port1);
+      rp.listen((message) {
+        if (message[0] == 0) {
+          port2 = message[1];
+          List<String> messages = [];
+          messages.add("请求 head:${jsonEncode(options.headers)}");
+          messages.add("请求 body Query:${jsonEncode(options.queryParameters)}");
+          messages.add("请求 url:${options.baseUrl} path；${options.path}");
+          String cookie = options.headers['Cookie'] ?? options.headers['cookie'];
+          messages.add("请求 Cookie：$cookie");
+          if (options.method.toUpperCase() == 'POST') {
+            messages.add("请求 body：${options.data}");
+          }
+          Map<String, dynamic> messageSend = {
+            'online': CommonChannel.developModeType == 2,
+            'data': messages,
+          };
+          port2!.send(messageSend);
+        } else {
+          newIsolate.kill();
         }
-        Map<String, dynamic> messageSend = {
-          'online': CommonChannel.developModeType == 2,
-          'data': messages,
-        };
-        port2!.send(messageSend);
-      } else {
-        newIsolate.kill();
-      }
-    });
-    return null;
+      });
+    } catch (e) {
+      print("拦截器请求发生错误：$e");
+    }
   }
 }

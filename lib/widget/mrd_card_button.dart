@@ -15,7 +15,6 @@ enum MrdCardButtonType {
   primaryOrangeType, //主要按钮的橙色
   secondaryType, //有边框：字体颜色#FF483D
   assistType, //辅助按钮类别
-
 }
 
 class MrdCardButton extends StatelessWidget {
@@ -29,7 +28,7 @@ class MrdCardButton extends StatelessWidget {
   final bool needFollowLargeFont; //是否需要跟谁页面配置的大字体显示 默认是false
   final EdgeInsetsGeometry margin; //外边距 默认0
   const MrdCardButton({
-    Key? key,
+    super.key,
     this.cardButtonType = MrdCardButtonType.primaryType,
     required this.onTap,
     required this.mtaPageName,
@@ -39,7 +38,7 @@ class MrdCardButton extends StatelessWidget {
     this.margin = EdgeInsets.zero,
     this.needFollowLargeFont = false,
     this.sizeType = MrdButtonSizeType.sizeMid,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,6 @@
 part of jd.mrd_flutter_frameworks;
 
-typedef void RequstHandler(dynamic d);
+typedef RequstHandler = void Function(dynamic d);
 
 /*
   简易的EventBus,主要用于回调widget方法
@@ -9,9 +9,7 @@ class EventBusUtils {
   static Map<String, List<RequstHandler>>? list;
 
   static Map<String, List<RequstHandler>> getInstance() {
-    if (list == null) {
-      list = Map();
-    }
+    list ??= Map();
     return list!;
   }
 

@@ -35,7 +35,7 @@ apply plugin: 'com.android.library'
 
 android {
     compileSdkVersion 33
-
+    namespace "com.jd.mrd.mrd_flutter_framworks"
     defaultConfig {
         minSdkVersion 21
     }

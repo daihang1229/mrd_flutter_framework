@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 ///MrdBasePage
 
 abstract class MrdBasePage extends JpatBasePage {
-  const MrdBasePage({Key? key, params}) : super(key: key, params: params);
+  const MrdBasePage({super.key, super.params});
 }
 
 abstract class MrdBasePageState<W extends JpatBasePage,

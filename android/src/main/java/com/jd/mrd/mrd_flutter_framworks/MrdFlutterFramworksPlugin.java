@@ -101,7 +101,6 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
-import io.flutter.plugin.common.PluginRegistry.Registrar;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
 
@@ -167,15 +166,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     /**
      * Plugin registration.
      */
-    public static void registerWith(Registrar registrar) {
-        mActivity = registrar.activity();
-
-        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
-        channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
-        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
-
-        new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
-    }
+//    public static void registerWith(Registrar registrar) {
+//        mActivity = registrar.activity();
+//
+//        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
+//        channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
+//        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
+//
+//        new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
+//    }
 
     /// FlutterPlugin 的两个 方法
     @Override
@@ -638,6 +637,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "updateDriverBaseInfo":
                 updateDriverBaseInfo(call, result);
                 break;
+            case "afterSaleSuccess":
+                onAfterSaleSuccess(result);
+                break;
             default:
                 result.notImplemented();
         }
@@ -686,6 +688,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         intent.putExtra("imgPath", imgPath);
         mActivity.setResult(Activity.RESULT_OK, intent);
         mActivity.finish();
+    }
+
+    private void onAfterSaleSuccess(Result result) {
+        mActivity.setResult(Activity.RESULT_OK);
+        mActivity.finish();
+        result.success(true);
     }
 
     //后面用router吧。。
