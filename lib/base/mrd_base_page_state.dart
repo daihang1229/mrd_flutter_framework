@@ -16,8 +16,6 @@ abstract class MrdBasePage extends JpatBasePage {
 }
 
 abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
-  bool _disposed = false;
-
   @override
   void initState() {
     super.initState();
@@ -25,16 +23,8 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
     CommonChannel.trackBeginPage(runtimeType.toString());
   }
 
-  /// 安全地调用 setState
-  void safeSetState(VoidCallback fn) {
-    if (!_disposed && mounted) {
-      setState(fn);
-    }
-  }
-
   @override
   void dispose() {
-    _disposed = true;
     NavigatorUtil.navigatorMap[widget.toString()] = false;
     CommonChannel.trackEndPage(runtimeType.toString());
     super.dispose();
