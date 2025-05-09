@@ -24,6 +24,7 @@ mixin CommonChannel {
   static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
   static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
 
+  static String? appId;
   static String? pin;
   static String? truthPin;
   static String? a2;
