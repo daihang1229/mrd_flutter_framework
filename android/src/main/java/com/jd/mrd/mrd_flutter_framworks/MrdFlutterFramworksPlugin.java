@@ -38,6 +38,7 @@ import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.eventbus.event.DriverApp2LoginActivityEvent;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
+import com.jd.mrd.jdhelp.base.permission.PermissionRemindUtil;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.lib.mediamaker.picker.MediaPicker;
 import com.jd.lib.mediamaker.picker.entity.LocalMedia;
@@ -1282,7 +1283,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             });
             dialog.setOnRightButtonClickListener(v -> {
                 dialog.dismiss();
-                requestPermissionInternal(result, "定位", Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION);
+                requestPermissionInternal(result,
+                        "位置权限使用说明", "获取您的位置信息为您推荐周边货源",
+                        "定位", Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION);
             });
             if (!mActivity.isFinishing()) {
                 dialog.show();
@@ -1301,7 +1304,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             });
             dialog.setOnRightButtonClickListener(v -> {
                 dialog.dismiss();
-                requestPermissionInternal(result, "电话", Permission.READ_PHONE_STATE);
+                requestPermissionInternal(result, "设备信息权限使用说明", "获取您的设备信息为您完成服务推送。",
+                        "电话", Permission.READ_PHONE_STATE);
             });
             if (!mActivity.isFinishing()) {
                 dialog.show();
@@ -1310,16 +1314,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     @SuppressLint("WrongConstant")
-    private void requestPermissionInternal(Result result, String permissionName, String... permissions) {
+    private void requestPermissionInternal(Result result, String remindTitle, String remindContent,
+                                           String permissionName, String... permissions) {
         if (mActivity == null) {
             result.success(true);
             return;
         }
 
+        PermissionRemindUtil.showTopPopup(mActivity, remindTitle, remindContent);
         AndPermission.with(mActivity)
                 .runtime()
                 .permission(permissions)
                 .onGranted(p1 -> {
+                    PermissionRemindUtil.removeTopPopup(mActivity);
                     if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
                         if (mActivity == null) {
                             result.success(true);
@@ -1337,6 +1344,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                 })
                 .onDenied(p1 -> {
+                    PermissionRemindUtil.removeTopPopup(mActivity);
                     if (AndPermission.hasAlwaysDeniedPermission(mActivity, permissions)) {
                         // 打开权限设置页
                         MRDDialog grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
