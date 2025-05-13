@@ -115,22 +115,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     //正式包要改成false
     private static final boolean isTest = false;
 
-    private int testDevelopModeType = 0; //0 测试  1 预发  2正式
-    private String testPin = "tms4f";
-    private String testA2 = "AAJhzqw3AEAWBhEY5lEPEUyYJt3Yt2k1wxPMBmANo-lyb26FT7Alpaiplz4R7sLp94aUWJgXYtybL-Hh3IU-SvioR3qC0KF8";//tms4f
-//    private String testA2 = "AAJh3SLaAEBiglO5flpmTVxC8HI1NCcuVJTAoheyE1ePvCdYOI5hOuBwgPb5GMkUMThoRDFY5dRse-ttRfU5fAPRvQ7ynjl1";//faping
-
     private static EventChannel.EventSink globalEventSink;
     private static EventSinkBean eventCache;
-    private static MethodChannel channel;
 
-    private static Activity mActivity;
+    private Activity mActivity;
 
     private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
     private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
-
-    private final static String UPLOAD_ADDRESS_OPEN = "1";
-    private final static String UPLOAD_ADDRESS_CLOSE = "2";
 
     private static final int REQUEST_CODE_LOCATION_SETTINGS = 100;
 
@@ -143,46 +134,15 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private FlutterPluginBinding flutterPluginBinding;
 
-    /**
-     * 安全码-天津通联
-     */
-    private static final String appSecurityTianjin = "a760684998994b94a32e52dd50d4bbe2a773cc5bf9794e418e7b3526ccbc9e8cGbDGKRlfUdIXXeY6";
-    /**
-     * 发送码-天津通联
-     */
-    private static final String enterpriseSenderCodeTianjin = "12sCG6r4iM1U3pUjA3E0";
-    /**
-     * 安全码-宿迁通联
-     */
-    private static final String appSecuritySuqian = "1f4c2fc8229e43619904984a67ac67f31f4c2fc8229e43619904984a67ac67f3";
-
-    /**
-     * 发送码-宿迁通联
-     */
-    private static final String enterpriseSenderCodeSuqian = "32104";
-
     private ActivityPluginBinding mActivityPluginBinding;
     private Result mediaResult;
-
-    /**
-     * Plugin registration.
-     */
-//    public static void registerWith(Registrar registrar) {
-//        mActivity = registrar.activity();
-//
-//        MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
-//        channel = new MethodChannel(registrar.messenger(), "mrd_flutter_framworks");
-//        channel.setMethodCallHandler(mrdFlutterFramworksPlugin);
-//
-//        new EventChannel(registrar.messenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
-//    }
 
     /// FlutterPlugin 的两个 方法
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
         flutterPluginBinding = binding;
         MrdFlutterFramworksPlugin mrdFlutterFramworksPlugin = new MrdFlutterFramworksPlugin();
-        channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
+        MethodChannel channel = new MethodChannel(flutterPluginBinding.getBinaryMessenger(), "mrd_flutter_framworks");
         channel.setMethodCallHandler(this);
 
         new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
@@ -206,12 +166,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     @Override
     public void onDetachedFromActivity() {
-        if (mActivity != null) {
-            // 京驿不销毁
-            if (isJY(mActivity.getPackageName())) {
-                return;
-            }
-        }
         mActivity = null;
         mActivityPluginBinding.removeActivityResultListener(this);
     }
@@ -229,10 +183,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     @Override
-    public void onMethodCall(MethodCall call, Result result) {
-        if (result == null) {
-            return;
-        }
+    public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
         String methodName = call.method;
 
         //logX相关
@@ -360,7 +311,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
                 return;
             case "getUserName":
-                result.success(isTest ? testPin : LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
+                result.success(LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
                 return;
             case "getPhoneType":
                 result.success(Build.MODEL);
@@ -662,7 +613,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    private static void getInstalledMap(Result result) {
+    private void getInstalledMap(Result result) {
         CartonThreadPool.getInstance().getExecutor().execute(new Runnable() {
             @Override
             public void run() {
@@ -1407,7 +1358,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      *
      * @return true 表示开启
      */
-    public static boolean isOPenGPS() {
+    public boolean isOPenGPS() {
         LocationManager locationManager
                 = (LocationManager) mActivity.getSystemService(Context.LOCATION_SERVICE);
         // 通过GPS卫星定位，定位级别可以精确到街（通过24颗卫星定位，在室外和空旷的地方定位准确、速度快）
@@ -1418,7 +1369,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     //跳转定位设置页面
-    public static void jumpGPSSetting() {
+    public void jumpGPSSetting() {
         //跳转到设置页面让用户自己手动开启
         Intent locationIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
         mActivity.startActivityForResult(locationIntent, REQUEST_CODE_LOCATION_SETTINGS);
