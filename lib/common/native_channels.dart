@@ -47,6 +47,11 @@ Future<Map<dynamic, dynamic>?> getNativePersonInfo() async {
   return await _COMMON_CHANNEL.invokeMethod("getpersoninfo");
 }
 
+Future<Map<dynamic, dynamic>?> requestNativeLocation() async {
+  return await _COMMON_CHANNEL.invokeMethod("getLocationInfoWGS84");
+}
+
+
 Future<String> getNativeOrgList() async {
   String barcode = "";
   try {
