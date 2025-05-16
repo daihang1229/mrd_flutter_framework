@@ -152,6 +152,17 @@ mixin CommonChannel {
     }
   }
 
+  static requestLocation() async {
+    try {
+      logI('requestLocation 请求定位', isCallSuper: true);
+      if (Platform.isiOS) {
+        await COMMON_CHANNEL.invokeMethod("getLocationInfoWGS84");
+      }
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   static requestPhoneStatePermission() async {
     try {
       logI('requestPhoneStatePermission 获取权限请求', isCallSuper: true);
