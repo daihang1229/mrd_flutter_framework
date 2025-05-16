@@ -155,7 +155,7 @@ mixin CommonChannel {
   static requestLocation() async {
     try {
       logI('requestLocation 请求定位', isCallSuper: true);
-      if (Platform.isiOS) {
+      if (Platform.isIOS) {
         await COMMON_CHANNEL.invokeMethod("getLocationInfoWGS84");
       }
     } on PlatformException catch (e) {
