@@ -33,6 +33,7 @@ const toastBorderRadius = BorderRadius.all(Radius.circular(4));
 class ToastUtils {
   static openToast(
     String? content, {
+    BuildContext? context,
     VoidCallback? onClose, //toast消失时候的回调
     AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
     Duration? duration, //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
@@ -43,11 +44,14 @@ class ToastUtils {
     logI(content, needCallInfo: false);
     //提示语超过10字，使用弹框
     if (content.length > 15) {
-      if (comNavigatorKey.currentContext != null) {
-        JDDialogCommonUtils.showCommontDialog(comNavigatorKey.currentContext!, content,
+      var showContext = comNavigatorKey.currentContext != null
+          ? comNavigatorKey.currentContext
+          : context;
+      if (showContext != null) {
+        JDDialogCommonUtils.showCommontDialog(showContext!, content,
             showLeftBtn: false, btn2String: "好的", btn2Event: () {
-          if (comNavigatorKey.currentContext != null) {
-            NavigatorUtil.pop(comNavigatorKey.currentContext!);
+          if (showContext != null) {
+            NavigatorUtil.pop(showContext!);
           }
         });
       }
