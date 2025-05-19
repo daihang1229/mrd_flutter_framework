@@ -15,6 +15,8 @@ class JDDialogCommonUtils {
     String? title,
     String btn1String = "取消",
     String btn2String = "确定",
+    Color? btn1Color,
+    Color? btn2Color,
     Function? btn1Event,
     Function? btn2Event,
     bool showLeftBtn = true,
@@ -30,6 +32,8 @@ class JDDialogCommonUtils {
         title: title,
         btn1String: btn1String,
         btn2String: btn2String,
+        btn1Color: btn1Color,
+        btn2Color: btn2Color,
         btn1Event: btn1Event,
         btn2Event: btn2Event,
         showLeftBtn: showLeftBtn,
@@ -48,6 +52,8 @@ class JDDialogCommonUtils {
     String? title,
     String btn1String = "取消",
     String btn2String = "确定",
+    Color? btn1Color,
+    Color? btn2Color,
     Function? btn1Event,
     Function? btn2Event,
     bool showLeftBtn = true,
@@ -95,11 +101,14 @@ class JDDialogCommonUtils {
                 ),
                 actions: showLeftBtn
                     ? <Widget>[
-                        JDCupertinoDialogAction(
+                  JDCupertinoDialogAction(
                           child: Text(
                             btn1String,
                             style: TextStyle(
-                                fontSize: FontSize.font_ssp16, color: Colours.textBlack2, fontWeight: FontWeight.bold),
+                              fontSize: FontSize.font_ssp16,
+                              color: btn2Color ?? Colours.textBlack2,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           isDefaultAction: true,
                           onPressed: () {
@@ -115,7 +124,10 @@ class JDDialogCommonUtils {
                         JDCupertinoDialogAction(
                           child: Text(btn2String,
                               style: TextStyle(
-                                  fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
+                                fontSize: FontSize.font_ssp16,
+                                color: btn1Color ?? Colours.textRed1,
+                                fontWeight: FontWeight.bold,
+                              )),
                           isDestructiveAction: true,
                           onPressed: () {
                             if (btn2Event != null) {
