@@ -106,7 +106,7 @@ class JDDialogCommonUtils {
                             btn1String,
                             style: TextStyle(
                               fontSize: FontSize.font_ssp16,
-                              color: btn2Color ?? Colours.textBlack2,
+                              color: btn1Color ?? Colours.textBlack2,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -125,7 +125,7 @@ class JDDialogCommonUtils {
                           child: Text(btn2String,
                               style: TextStyle(
                                 fontSize: FontSize.font_ssp16,
-                                color: btn1Color ?? Colours.textRed1,
+                                color: btn2Color ?? Colours.textRed1,
                                 fontWeight: FontWeight.bold,
                               )),
                           isDestructiveAction: true,
