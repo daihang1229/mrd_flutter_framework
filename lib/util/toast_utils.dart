@@ -42,30 +42,15 @@ class ToastUtils {
       return;
     }
     logI(content, needCallInfo: false);
-    //提示语超过10字，使用弹框
-    if (content.length > 15) {
-      var showContext = comNavigatorKey.currentContext != null
-          ? comNavigatorKey.currentContext
-          : context;
-      if (showContext != null) {
-        JDDialogCommonUtils.showCommontDialog(showContext!, content,
-            showLeftBtn: false, btn2String: "好的", btn2Event: () {
-          if (showContext != null) {
-            NavigatorUtil.pop(showContext!);
-          }
-        });
-      }
-    } else {
-      BotToast.showText(
-        text: content,
-        onClose: onClose,
-        contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
-        textStyle: toastTextStyle,
-        align: align,
-        duration: duration ?? (content.length > 10 ? const Duration(seconds: 5) : const Duration(seconds: 3)),
-        borderRadius: toastBorderRadius,
-      ); //popup a text toast;
-    }
+    BotToast.showText(
+      text: content,
+      onClose: onClose,
+      contentColor: const Color.fromRGBO(0, 0, 0, 0.7),
+      textStyle: toastTextStyle,
+      align: align,
+      duration: duration ?? (content.length > 10 ? const Duration(seconds: 5) : const Duration(seconds: 3)),
+      borderRadius: toastBorderRadius,
+    ); //popup a text toast;
   }
 
 ////打开带有icon的轻提示
@@ -133,8 +118,10 @@ class ToastUtils {
   }) {
     logI('开始loading', needCallInfo: false);
     cancelFunc = BotToast.showCustomLoading(
-      allowClick: true,
-      backButtonBehavior: BackButtonBehavior.none,
+      // loading 出现 不允许toastBuilder外区域点击
+      allowClick: false,
+      // none:不做任何处理,ignore:拦截物理返回键,close:关闭本次loading
+      backButtonBehavior: BackButtonBehavior.ignore,
       duration: null,
       onClose: onClose,
       clickClose: false,
@@ -260,6 +247,8 @@ class ToastUtils {
     );
   }
 
+  // 增加废弃注解
+  @Deprecated('Use openToast() instead')
   static openNativeToast(String content) {
     Toast.showToast(content);
   }
