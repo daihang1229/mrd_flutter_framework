@@ -169,8 +169,7 @@ class ToastUtils {
     );
   }
 
-//关闭loading
-  static cloaseLoading() {
+  static closeLoading() {
     logI(cancelFunc, needCallInfo: false);
     if (cancelFunc != null) {
       cancelFunc!();
