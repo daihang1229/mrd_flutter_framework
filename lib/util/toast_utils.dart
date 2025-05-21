@@ -1,42 +1,53 @@
 part of jd.mrd_flutter_frameworks;
 
+/// 定义带图标的Toast类型
 enum IconToastType {
-  success,
-  failure,
-  warn,
-} //icon轻提示的类型
+  success, // 成功
+  failure, // 失败
+  warn, // 警告
+}
 
+/// 定义浮动Toast类型
 enum FloatToastType {
-  hasClose, //有关闭按钮
-  normal, //普通
-} //openFloatToast的类型
+  hasClose, // 有关闭按钮
+  normal, // 普通（无关闭按钮）
+}
 
-//亮色的的loading
+/// 亮色主题的loading动画
 const mrdLightLoading = SpinKitRing(
   color: Color.fromRGBO(255, 255, 255, 0.5),
   size: 35,
   lineWidth: 5,
 );
 
-//暗色的的loading
+/// 暗色主题的loading动画
 const mrdDarkLoading = SpinKitRing(
   color: Color.fromRGBO(0, 0, 0, 0.5),
   size: 35,
   lineWidth: 5,
 );
-//toast的文本样式
+
+/// Toast的文本样式
 const toastTextStyle = TextStyle(fontSize: 16, color: Colors.white);
-//toast的背景圆角
+
+/// Toast的背景圆角
 const toastBorderRadius = BorderRadius.all(Radius.circular(4));
 
-///普通文本的轻提示
+/// 提供各种Toast提示的工具类
 class ToastUtils {
+  /// 显示普通文本Toast
+  ///
+  /// [content] Toast显示的内容
+  /// [context] 构建上下文（可选）
+  /// [onClose] Toast消失时的回调函数
+  /// [align] Toast在屏幕中的对齐方式，默认居中
+  /// [duration] Toast显示的持续时间，如果为null则不会自动关闭
   static openToast(
     String? content, {
     BuildContext? context,
-    VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
-    Duration? duration, //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+    VoidCallback? onClose,
+    AlignmentGeometry? align = Alignment.center,
+    Duration? duration,
   }) {
     if (content == null || content.isEmpty) {
       return;
@@ -50,16 +61,22 @@ class ToastUtils {
       align: align,
       duration: duration ?? (content.length > 10 ? const Duration(seconds: 5) : const Duration(seconds: 3)),
       borderRadius: toastBorderRadius,
-    ); //popup a text toast;
+    );
   }
 
-////打开带有icon的轻提示
+  /// 显示带图标的Toast
+  ///
+  /// [toastType] Toast的类型，决定显示的图标
+  /// [content] Toast显示的文本内容
+  /// [onClose] Toast消失时的回调函数
+  /// [align] Toast在屏幕中的对齐方式，默认居中
+  /// [duration] Toast显示的持续时间，默认2秒
   static openIconToast({
     required IconToastType toastType,
     String? content,
-    VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
-    Duration? duration = const Duration(seconds: 2), //[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+    VoidCallback? onClose,
+    AlignmentGeometry? align = Alignment.center,
+    Duration? duration = const Duration(seconds: 2),
   }) {
     logI(toastType, needCallInfo: false);
     BotToast.showCustomText(
@@ -108,13 +125,18 @@ class ToastUtils {
     );
   }
 
+  /// 用于取消loading的函数
   static CancelFunc? cancelFunc;
 
-  ////打开loadding
+  /// 显示加载中的Toast
+  ///
+  /// [content] 加载提示的文本内容
+  /// [onClose] Toast消失时的回调函数
+  /// [align] Toast在屏幕中的对齐方式，默认居中
   static openLoadingToast({
     String? content,
-    VoidCallback? onClose, //toast消失时候的回调
-    AlignmentGeometry? align = Alignment.center, //toastContent区域在MainContent区域的对齐
+    VoidCallback? onClose,
+    AlignmentGeometry? align = Alignment.center,
   }) {
     logI('开始loading', needCallInfo: false);
     cancelFunc = BotToast.showCustomLoading(
@@ -169,6 +191,7 @@ class ToastUtils {
     );
   }
 
+  /// 关闭当前显示的loading Toast
   static closeLoading() {
     logI(cancelFunc, needCallInfo: false);
     if (cancelFunc != null) {
@@ -177,18 +200,25 @@ class ToastUtils {
     }
   }
 
-  ///此方法一般使用在dispose里面,防止因为开发人员没有主动去关闭,或者是请求api时的出现异常
-  ///导致CancelFunc方法没有执行到等等,导致用户点击不了app
+  /// 关闭所有正在显示的loading Toast
+  ///
+  /// 此方法通常用于在dispose中调用，防止因开发人员未主动关闭或API请求异常
+  /// 导致CancelFunc方法未执行，从而影响用户交互
   static closeAllLoading() {
     BotToast.closeAllLoading();
   }
 
-  ///打开带有三角的浮层按钮
+  /// 显示带有三角形指示器的浮动Toast
   ///
+  /// [widgetKey] 用于定位Toast位置的GlobalKey
+  /// [type] Toast类型，决定是否显示关闭按钮
+  /// [bgDismiss] 点击背景是否关闭Toast，默认为normal类型时可关闭
+  /// [fromContext] 构建上下文
+  /// [content] Toast显示的文本内容
   static openFloatToast({
-    required GlobalKey widgetKey, //globalKey
+    required GlobalKey widgetKey,
     FloatToastType type = FloatToastType.normal,
-    bool? bgDismiss, //默认FloatToastType.normal情况点击背景可以消失，其他不消失
+    bool? bgDismiss,
     required BuildContext fromContext,
     required String content,
   }) {
@@ -246,7 +276,9 @@ class ToastUtils {
     );
   }
 
-  // 增加废弃注解
+  /// 显示原生Toast（已废弃）
+  ///
+  /// 请使用 openToast() 方法代替
   @Deprecated('Use openToast() instead')
   static openNativeToast(String content) {
     Toast.showToast(content);
