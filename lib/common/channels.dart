@@ -65,11 +65,15 @@ mixin CommonChannel {
   static const MethodChannel COMMON_CHANNEL =
       MethodChannel('mrd_flutter_framworks');
 
+
   /// 事件通道
   ///
   /// 用于原生向Flutter发送事件
   static const EventChannel COMMON_EVENT =
       EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+
+  /// 京东自营司机、三方司机、三方司机
+  static int? driverType;
 
   /// 应用ID
   static int? appId;
@@ -131,6 +135,7 @@ mixin CommonChannel {
     try {
       platformCallBackSet();
 
+      await getDriverType();
       pin = await getPin();
       a2 = await getA2();
       account = await getAccount();
@@ -170,6 +175,18 @@ mixin CommonChannel {
     } on PlatformException catch (e) {
       logE(e.message);
     }
+  }
+
+
+  /// 更新司机类型
+  static Future<int?> getDriverType() async {
+    driverType = await getNativeDriverType();
+    return driverType;
+  }
+
+  /// 更新司机类型
+  static Future<bool> updateDriverType(int driverType) async {
+    return await updateNativeDriverType(driverType);
   }
 
   /// 初始化个人信息
@@ -226,12 +243,7 @@ mixin CommonChannel {
   /// - isShowDisclaimer: bool 是否显示免责声明，默认为false
   /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
-      {String title = "",
-      bool needNav = true,
-      bool isNeedLogin = false,
-      bool needUpdateUA = false,
-      bool isShowDisclaimer = false,
-      String pageId = ""}) async {
+      {String title = "", bool needNav = true, bool isNeedLogin = false, bool needUpdateUA = false, bool isShowDisclaimer = false, String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,

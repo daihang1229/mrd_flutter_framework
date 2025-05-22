@@ -51,6 +51,14 @@ Future<String?> getPin() {
   return _COMMON_CHANNEL.invokeMethod("getPin");
 }
 
+Future<int?> getNativeDriverType() {
+  return _COMMON_CHANNEL.invokeMethod("getDriverType");
+}
+
+Future<bool> updateNativeDriverType(int driverType) async {
+  return await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
+}
+
 /// 获取A2认证信息
 ///
 /// 从原生平台获取A2认证信息
