@@ -271,7 +271,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(CommonBase.getLoginName());
                 return;
             case "getDriverType":
-                result.success(CommonBase.getDriverType());
+                result.success(CommonBase.getDriverCode());
                 return;
             case "updateDriverType":
                 CommonBase.setDriverType(call.arguments());
