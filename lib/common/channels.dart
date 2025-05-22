@@ -177,16 +177,19 @@ mixin CommonChannel {
     }
   }
 
-
-  /// 更新司机类型
+  /// 获取司机类型
   static Future<int?> getDriverType() async {
     driverType = await getNativeDriverType();
     return driverType;
   }
 
   /// 更新司机类型
-  static Future<bool> updateDriverType(int driverType) async {
-    return await updateNativeDriverType(driverType);
+  static Future<bool> updateDriverType(int type) async {
+    bool result = await updateNativeDriverType(type);
+    if (result) {
+      driverType = type;
+    }
+    return result;
   }
 
   /// 初始化个人信息
