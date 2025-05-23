@@ -363,4 +363,80 @@ mixin CommonChannel {
     bool afterSaleSuccess = await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
     return afterSaleSuccess;
   }
+
+  /// 获取 WGS84 坐标
+  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true}) async {
+    final result = await CommonChannel.COMMON_CHANNEL
+        .invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
+    return LocationInfoProxy(result);
+  }
+
+  /// 获取 GCJ02 坐标
+  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true}) async {
+    final result = await CommonChannel.COMMON_CHANNEL
+        .invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
+    return LocationInfoProxy(result);
+  }
+
+  /// 获取定位信息包含定位地址
+  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true}) async {
+    final result = await CommonChannel.COMMON_CHANNEL
+        .invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
+    return LocationInfoProxy(result);
+  }
+}
+
+/// 定位结果的代理类
+class LocationInfoProxy {
+  /// 结果 map
+  Map<String, dynamic>? _resultMap;
+
+  LocationInfoProxy(dynamic result) {
+    if (result is! Map) {
+      return;
+    }
+
+    _resultMap =  Map<String, dynamic>.from(result);
+  }
+
+  /// 获取定位结果
+  /// 0: 失败
+  /// 1: 成功
+  int getCode() => _resultMap?['code'] ?? 0;
+
+  /// 获取 lat
+  double getLat() {
+    final map = _resultMap;
+    if (map == null) {
+      return 0.0;
+    }
+    return map['lat']?.runtimeType == double ? map['lat'] : 0.0;
+  }
+
+  /// 获取 lng
+  double getLng() {
+    final map = _resultMap;
+    if (map == null) {
+      return 0.0;
+    }
+    return map['lng']?.runtimeType == double ? map['lng'] : 0.0;
+  }
+
+  /// 获取地址
+  String getAddress() {
+    final map = _resultMap;
+    if (map == null) {
+      return '';
+    }
+    return map['address'] ?? '';
+  }
+
+  /// 获取名称
+  String getName() {
+    final map = _resultMap;
+    if (map == null) {
+      return '';
+    }
+    return map['name'] ?? '';
+  }
 }

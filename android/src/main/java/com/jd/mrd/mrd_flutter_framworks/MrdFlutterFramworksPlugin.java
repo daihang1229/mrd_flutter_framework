@@ -1207,7 +1207,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void startLocation(int coordinateType) {
         //单次定位
         if (coordinateType == COORDINATE_TYPE_ADDRESS) {
-            com.jd.mrd.location.LocationManager.INSTANCE.startSingleLocationWithAddress(locationListener);
+            com.jd.mrd.location.LocationManager.startSingleLocationWithAddress(locationListener);
         } else {
             com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
         }
