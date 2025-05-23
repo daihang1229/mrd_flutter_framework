@@ -191,6 +191,15 @@ class ToastUtils {
     );
   }
 
+  @Deprecated('Use closeLoading() instead')
+  static cloaseLoading() {
+    logI(cancelFunc, needCallInfo: false);
+    if (cancelFunc != null) {
+      cancelFunc!();
+      cancelFunc = null;
+    }
+  }
+
   /// 关闭当前显示的loading Toast
   static closeLoading() {
     logI(cancelFunc, needCallInfo: false);
