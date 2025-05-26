@@ -14,6 +14,7 @@ enum MrdButtonSizeType {
   sizeBig, //按钮高度48px，最小宽度104px，字体大小18px；建议最多4个字符，左右最小为8px；禁止按钮文字折行
   sizeMid, //按钮高度40px，最小宽度96px，字体大小16px；建议最多4个字符，左右8px；禁止按钮文字折行
   sizeSmall, //按钮高度32px，最小宽度92px，字体大小15px；建议最多4个字符，左右8px；禁止按钮文字折行
+  newSizeMid, //按钮高度40px，最小宽度112px，字体大小16px；建议最多4个字符，左右8px；禁止按钮文字折行
   othter, //不满足请用这个
 } //大小类别分为大中小
 
@@ -233,6 +234,12 @@ class MrdButton extends StatelessWidget {
         textSize = FontSize.font_sp15;
         width = this.width ?? (title.length > maxTitleLength ? null : 92.w);
         borderRadius = 4.w;
+        break;
+      case MrdButtonSizeType.newSizeMid:
+        height = 40.w;
+        textSize = FontSize.font_sp16;
+        width = this.width ?? (title.length > maxTitleLength ? null : 112.w);
+        borderRadius = 8.w;
         break;
       case MrdButtonSizeType.othter:
         height = 32.w;
