@@ -12,6 +12,7 @@ class Colours {
   static const Color bg_common = Color(0xFFEFF1F5);
   static const Color bg_white = Color(0xffffffff);
   static const Color bgBlack = Color(0xff000000);
+  static const Color bg_dotted_line = Color(0xffE4E5E9);
 
   ///京驿红，主色调
   static const Color main = Color(0xffff483d);
@@ -131,6 +132,11 @@ class Colours {
   static const Color bg_fffff5ed = Color(0xFFFFF5ED);
   static const Color bg_ffebebeb = Color(0xFFEBEBEB);
   static const Color bg_b3000000 = Color(0xb3000000);
+  static const Color bg_1A3C6EF0 = Color(0x1A3C6EF0);
+  static const Color bg_3323252B = Color(0x3323252B);
+  static const Color bg_FFE6EBFD = Color(0xFFE6EBFD);
+  static const Color bg_FFF2F6FC = Color(0xFFF2F6FC);
+  static const Color bg_FFF1F5FB = Color(0xFFF1F5FB);
 
   ///背景颜色end
 
