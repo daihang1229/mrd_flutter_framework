@@ -317,13 +317,13 @@ class MrdButton extends StatelessWidget {
                     ? GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
+                          onTap();
                           if (mtaKey.isNotEmpty) {
                             CommonChannel.track(
                               mtaKey,
                               pageName: mtaPageName,
                             );
                           }
-                          onTap();
                         },
                         child: diyButton,
                       )
