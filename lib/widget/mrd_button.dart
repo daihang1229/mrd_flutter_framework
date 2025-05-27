@@ -474,13 +474,13 @@ class MrdButton extends StatelessWidget {
       textColor: textColor,
       width: width,
       onTap: () {
+        onTap();
         if (mtaPageName.isNotEmpty) {
           CommonChannel.track(
             mtaKey.isEmpty ? title : mtaKey,
             pageName: mtaPageName,
           );
         }
-        onTap();
       },
       enable: enable,
       disEnableColor: disEnableColor,
