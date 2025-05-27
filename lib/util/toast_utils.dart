@@ -133,12 +133,24 @@ class ToastUtils {
   /// [content] 加载提示的文本内容
   /// [onClose] Toast消失时的回调函数
   /// [align] Toast在屏幕中的对齐方式，默认居中
-  static openLoadingToast({
+  /// [isCloseAllHistoryLoading] 是否在显示本次 loading 前关闭历史所有 loading，默认 true。
+  ///
+  /// 返回值：
+  /// 返回可选的 [CancelFunc]（即 void Function()），用于关闭当前显示的 loading Toast；如果生成失败则为 null。
+  ///
+  /// 注意事项：
+  /// - 此 Loading 遮罩全屏，期间不可点击 Loading 外部区域，物理返回键被拦截。
+  /// - 若 [isCloseAllHistoryLoading] 为 true，则会自动关闭之前所有的 loading Toast，避免重复堆叠。
+  static CancelFunc? openLoadingToast({
     String? content,
     VoidCallback? onClose,
     AlignmentGeometry? align = Alignment.center,
+    bool isCloseAllHistoryLoading = true
   }) {
     logI('开始loading', needCallInfo: false);
+    if (isCloseAllHistoryLoading) {
+      closeAllLoading();
+    }
     cancelFunc = BotToast.showCustomLoading(
       // loading 出现 不允许toastBuilder外区域点击
       allowClick: false,
@@ -189,6 +201,7 @@ class ToastUtils {
         },
       ),
     );
+    return cancelFunc;
   }
 
   @Deprecated('Use closeLoading() instead')
@@ -200,7 +213,7 @@ class ToastUtils {
     }
   }
 
-  /// 关闭当前显示的loading Toast
+  /// 关闭当前显示的cancelFunc 下的 loading Toast
   static closeLoading() {
     logI(cancelFunc, needCallInfo: false);
     if (cancelFunc != null) {
