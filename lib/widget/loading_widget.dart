@@ -20,13 +20,11 @@ part of '../mrd_flutter_framworks.dart';
 /// - 需要阻塞用户操作的加载场景
 /// - 需要全屏显示加载状态的场景
 class LoadingWidget extends StatelessWidget {
-  /// 构造函数
-  ///
-  /// 创建一个全屏加载组件
-  ///
-  /// 参数:
-  /// - key: 组件标识符
-  const LoadingWidget({super.key});
+
+  /// 背景色
+  final Color? bgColor;
+
+  const LoadingWidget({super.key, this.bgColor,});
 
   /// 构建加载UI
   ///
@@ -43,7 +41,7 @@ class LoadingWidget extends StatelessWidget {
       body: Center(
         child: Container(
           padding: EdgeInsets.all(20.0.w),
-          color: Colours.bg_fff9f9f9,
+          color: bgColor ?? Colours.bg_fff9f9f9,
           child: const Center(
             child: mrdDarkLoading,
           ),
