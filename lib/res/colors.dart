@@ -57,7 +57,7 @@ class Colours {
   static const Color bgPink2 = Color(0xfff3f3f3);
 
   /// Black1/Black2：常用于标题/大标题;back-2替换
-  /// Black3：常用于段落、表单标题、列表内容等
+  /// Black3：常用于段落、表单标题、列表内容等0x1A868D9F
   /// Black4：常用于次要信息、辅助文案
   /// Black5：用于提示性文字，按钮描边
   static const Color bgBlack1 = Color(0xff323232);
@@ -142,6 +142,9 @@ class Colours {
   static const Color bg_1A3C6EF0 = Color(0x1A3C6EF0);
   static const Color bg_FFE6EBFD = Color(0xFFE6EBFD);
   static const Color bg_FFF2F6FC = Color(0xFFF2F6FC);
+  static const Color bg_1A868D9F = Color(0x1A868D9F);
+
+
 
   ///背景颜色end
 
