@@ -143,6 +143,7 @@ class Colours {
   static const Color bg_FFE6EBFD = Color(0xFFE6EBFD);
   static const Color bg_FFF2F6FC = Color(0xFFF2F6FC);
   static const Color bg_1A868D9F = Color(0x1A868D9F);
+  static const Color bg_003C6EF0= Color(0x003C6EF0);
 
 
 
