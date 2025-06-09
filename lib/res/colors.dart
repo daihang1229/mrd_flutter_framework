@@ -18,6 +18,8 @@ class Colours {
   static const Color main = Color(0xffff483d);
   static const Color mainBlue = Color(0xff3c6ef0);
 
+  static const Color mainBtnColor = Color(0xffFC3737);
+
   static const Color textColor1 = Color(0xff23252B);
   static const Color textColor2 = Color(0xff525765);
   static const Color textColor3 = Color(0xff868D9F);
