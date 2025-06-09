@@ -95,6 +95,11 @@ mixin CommonChannel {
     return getNativePersonInfo();
   }
 
+  /// 获取定位信息
+  static Future<Map<dynamic, dynamic>?> requestLocation() {
+    return requestNativeLocation();
+  }
+
   static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
     return nativeTrack(trackEventKey, pageName, arguments: args);
   }
@@ -151,6 +156,7 @@ mixin CommonChannel {
       logE(e.message);
     }
   }
+
 
   static requestPhoneStatePermission() async {
     try {
