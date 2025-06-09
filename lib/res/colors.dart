@@ -59,7 +59,6 @@ class Colours {
   static const Color bgBlue1 = Color(0xff448ee3);
   static const Color bgBlue2 = Color(0xff58a3f8);
   static const Color bgBlue3 = Color(0xffecf3fc);
-  static const Color bgBlue4 = Color(0xff2770F9);
 
   /// Green1：已完成/通过/成功提示
   /// Green渐变色：常用于提示性icon  Green1---Green2
