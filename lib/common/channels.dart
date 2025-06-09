@@ -445,4 +445,9 @@ class LocationInfoProxy {
     }
     return map['name'] ?? '';
   }
+
+  /// 获取原始
+  Map<String, dynamic> getSourceLocationInfo() {
+    return _resultMap ?? {};
+  }
 }
