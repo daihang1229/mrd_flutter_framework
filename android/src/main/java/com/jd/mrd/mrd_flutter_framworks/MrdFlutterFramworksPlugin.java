@@ -289,6 +289,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getAccountName":
                 result.success(CommonBase.getAccountName());
                 return;
+            case "getLastName":
+                result.success(getDriverLastName());
+                return;
             case "getCid":
                 result.success(UUIDUtil.getUUID());
                 return;
@@ -618,6 +621,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             e.printStackTrace();
         }
         result.success(true);
+    }
+
+    // 获取司机姓氏
+    private String getDriverLastName() {
+        String realName = CommonBase.getPersonalRealName();
+        if (TextUtils.isEmpty(realName)) {
+            return "";
+        } else {
+            return realName.substring(0, 1);
+        }
     }
 
     private void getInstalledMap(Result result) {

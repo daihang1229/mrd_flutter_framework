@@ -119,12 +119,11 @@ Future<String?> getAccountName() {
   return _COMMON_CHANNEL.invokeMethod("getAccountName");
 }
 
-/// 获取个人信息
-///
-/// 从原生平台获取用户个人信息
-///
-/// 返回值:
-/// - Future<Map<dynamic, dynamic>?> 个人信息映射
+/// 获取姓氏
+Future<String?> getLastName() {
+  return _COMMON_CHANNEL.invokeMethod("getLastName");
+}
+
 Future<Map<dynamic, dynamic>?> getNativePersonInfo() async {
   return await _COMMON_CHANNEL.invokeMethod("getpersoninfo");
 }

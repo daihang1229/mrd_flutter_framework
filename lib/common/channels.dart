@@ -125,6 +125,7 @@ mixin CommonChannel {
 
   /// 编码后的PIN
   static String? encodePin;
+  static String? lastName; // 姓氏
 
   /// 初始化公共参数
   ///
@@ -154,6 +155,7 @@ mixin CommonChannel {
       accountName = await getAccountName();
       deviceId = await getDeviceId();
       encodePin = Uri.encodeFull(pin ?? '');
+      lastName = await getLastName();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
