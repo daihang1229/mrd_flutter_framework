@@ -31,6 +31,7 @@ mixin CommonChannel {
   static String? account;
   static int? developModeType;
   static String? clientVersion;
+  static String? clientBuild;
   static String? filesPath;
   static String? carrierCode;
   static String? carrierName;
@@ -54,6 +55,7 @@ mixin CommonChannel {
 
       PackageInfo pi = await PackageInfo.fromPlatform();
       clientVersion = pi.version;
+      clientBuild = pi.buildNumber;
 
       carrierCode = await getCarrierCode();
       carrierName = await getCarrierName();
