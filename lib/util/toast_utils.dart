@@ -154,8 +154,8 @@ class ToastUtils {
     cancelFunc = BotToast.showCustomLoading(
       // loading 出现 不允许toastBuilder外区域点击
       allowClick: false,
-      // none:不做任何处理,ignore:拦截物理返回键,close:关闭本次loading
-      backButtonBehavior: BackButtonBehavior.ignore,
+      // none:不做任何处理,返回键会pop当前page; ignore:拦截物理返回键,close:关闭本次loading
+      backButtonBehavior: BackButtonBehavior.none,
       duration: null,
       onClose: onClose,
       clickClose: false,
