@@ -320,6 +320,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getLocationInfoWithAddress":
                 requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
                 return;
+            // 缓存任务操作车牌
+            case "cacheOperatorVehicleNumber":
+                cacheOperatorVehicleNumber(call, result);
+                return;
+            // 获取缓存的任务操作车牌
+            case "getOperatorVehicleNumber":
+                result.success(CommonBase.getPlateNumber());
+                return;
             case "getUserName":
                 result.success(LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
                 return;
@@ -605,6 +613,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             default:
                 result.notImplemented();
         }
+    }
+
+    /**
+     * 缓存任务操作车牌
+     */
+    private static void cacheOperatorVehicleNumber(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("vehicleNumber")) {
+            String cacheVehicleNumber = (String) arguments.get("vehicleNumber");
+            CommonBase.setPlateNumber(cacheVehicleNumber);
+        }
+        result.success(true);
     }
 
     /**
