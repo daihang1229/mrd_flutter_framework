@@ -126,6 +126,7 @@ mixin CommonChannel {
   /// 编码后的PIN
   static String? encodePin;
   static String? lastName; // 姓氏
+  static String? cacheVehicleNum;//缓存车牌
 
   /// 初始化公共参数
   ///
@@ -190,6 +191,21 @@ mixin CommonChannel {
     bool result = await updateNativeDriverType(type);
     if (result) {
       driverType = type;
+    }
+    return result;
+  }
+
+  /// 获取缓存的任务操作车牌
+  static Future<String?> getOperatorVehicleNumber() async {
+    cacheVehicleNum = await getNativeOperatorVehicleNumber();
+    return cacheVehicleNum;
+  }
+
+/// 缓存任务操作车牌
+  static Future<bool> cacheOperatorVehicleNumber(String vehicleNum) async {
+    bool result = await cacheNativeOperatorVehicleNumber(vehicleNum);
+    if (result) {
+      cacheVehicleNum = vehicleNum;
     }
     return result;
   }

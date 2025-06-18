@@ -51,6 +51,21 @@ Future<String?> getPin() {
   return _COMMON_CHANNEL.invokeMethod("getPin");
 }
 
+Future<String?> getNativeOperatorVehicleNumber() {
+  return _COMMON_CHANNEL.invokeMethod("getOperatorVehicleNumber");
+}
+
+Future<bool> cacheNativeOperatorVehicleNumber(String vehicleNum) async {
+   try {
+    Map<String, dynamic> args = {};
+    args["vehicleNumber"] = vehicleNum;
+    return await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber",args);
+  } on PlatformException catch (e) {
+    print(e.message);
+    return false;
+  }
+}
+
 Future<int?> getNativeDriverType() {
   return _COMMON_CHANNEL.invokeMethod("getDriverType");
 }
