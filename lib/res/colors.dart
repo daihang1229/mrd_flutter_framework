@@ -2,13 +2,35 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2020-07-06 11:33:48
 /// FilePath: /mrd_flutter_framworks/lib/res/colors.dart
-/// Description:
+/// Description: 颜色常量定义
+///
+/// 提供应用中使用的颜色常量
+/// 包含背景色、文本色、主题色等各种颜色定义
+/// 颜色命名规则：bg/text_色值，Color(小写的色值)
 ///
 part of jd.mrd_flutter_frameworks;
 
-///格式bg/text_色值  Color(小写的色值)
+/// Colours - 颜色常量类
+///
+/// 提供应用中使用的所有颜色常量
+/// 包含背景色(bg前缀)和文本色(text前缀)两大类
+///
+/// 核心功能:
+/// - 定义统一的颜色规范
+/// - 提供主题色、背景色、文本色等常量
+/// - 支持透明度变化的颜色
+///
+/// 使用场景:
+/// - 应用主题颜色定义
+/// - UI组件颜色设置
+/// - 文本、背景、边框等元素的颜色定义
+///
+/// 命名格式: bg/text_色值  Color(小写的色值)
 class Colours {
-  ///背景颜色start
+  /// 背景颜色 (Background Colors)
+  ///
+  /// 以bg开头的颜色常量，用于各种背景色定义
+  /// 包括通用背景、主题背景、功能背景等
   static const Color bg_common = Color(0xFFEFF1F5);
   static const Color bg_white = Color(0xffffffff);
   static const Color bgBlack = Color(0xff000000);
@@ -134,24 +156,25 @@ class Colours {
   static const Color bg_fffff5ed = Color(0xFFFFF5ED);
   static const Color bg_ffebebeb = Color(0xFFEBEBEB);
   static const Color bg_b3000000 = Color(0xb3000000);
-  static const Color bg_ffE4E5E9= Color(0xffE4E5E9);
-  static const Color bg_3323252B= Color(0x3323252B);
-  static const Color bg_FFF1F5FB= Color(0xFFF1F5FB);
-  static const Color bg_80E4E5E9= Color(0x80E4E5E9);
-  static const Color bg_FFFF7700= Color(0xFFFF7700);
-  static const Color bg_FF12B35D= Color(0xFF12B35D);
+  static const Color bg_ffE4E5E9 = Color(0xffE4E5E9);
+  static const Color bg_3323252B = Color(0x3323252B);
+  static const Color bg_FFF1F5FB = Color(0xFFF1F5FB);
+  static const Color bg_80E4E5E9 = Color(0x80E4E5E9);
+  static const Color bg_FFFF7700 = Color(0xFFFF7700);
+  static const Color bg_FF12B35D = Color(0xFF12B35D);
 
   static const Color bg_1A3C6EF0 = Color(0x1A3C6EF0);
   static const Color bg_FFE6EBFD = Color(0xFFE6EBFD);
   static const Color bg_FFF2F6FC = Color(0xFFF2F6FC);
   static const Color bg_1A868D9F = Color(0x1A868D9F);
-  static const Color bg_003C6EF0= Color(0x003C6EF0);
-
-
+  static const Color bg_003C6EF0 = Color(0x003C6EF0);
 
   ///背景颜色end
 
-  ///字体颜色start
+  /// 文本颜色 (Text Colors)
+  ///
+  /// 以text开头的颜色常量，用于各种文本颜色定义
+  /// 包括标题文本、正文文本、提示文本等不同场景的文本颜色
   /// Red1：京驿红，常用于线性描边按钮/选中字体色
   /// 渐变色：用于主要核心操作按钮  Red1---Red2
   /// Red3：常用于按钮选中底色或者提示颜色

@@ -1,3 +1,9 @@
+///
+/// Author: liyanjun43@jd.com
+/// Date: 2021-04-21 14:39:44
+/// FilePath: /individual_driver/lib/utils/permission_utils.dart
+/// Description: 权限工具类，提供设备权限检查和请求功能
+///
 import 'dart:async';
 import 'dart:io';
 
@@ -9,40 +15,31 @@ import 'package:permission_handler/permission_handler.dart';
 import '../base/config.dart';
 import '../mrd_flutter_framworks.dart';
 
-/// PermissionUtils - 权限管理工具类
+/// PermissionUtils - 权限工具类
 ///
-/// 提供各种系统权限的检查、申请和处理功能，支持Android和iOS平台。
-/// 基于permission_handler库实现，提供友好的权限申请流程和用户提示。
+/// 提供设备权限检查和请求功能，包括定位、相机、相册等权限
+/// 基于permission_handler包实现，提供统一的权限处理接口
 ///
-/// 核心功能：
-/// - 定位权限检查与申请
-/// - 相机权限检查与申请
-/// - 相册/存储权限检查与申请
-/// - GPS状态检查
-/// - 权限设置页面跳转
-/// - 权限提示对话框
+/// 核心功能:
+/// - 权限检查
+/// - 权限请求
+/// - 权限设置引导
+/// - 定位服务检查
 ///
-/// 使用示例：
-/// ```dart
-/// // 检查相机权限
-/// bool hasPermission = await PermissionUtils.checkPermissionCamera();
-///
-/// // 申请相机权限
-/// bool granted = await PermissionUtils.requestPermissionCamera();
-///
-/// // 检查定位权限并提示
-/// bool locationReady = await PermissionUtils.checkTaskLocationStatus();
-/// ```
+/// 使用场景:
+/// - 应用启动时权限检查
+/// - 功能使用前权限验证
+/// - 引导用户开启权限
 class PermissionUtils {
-  /// 弹出权限详情提示对话框
+  /// 显示权限详情对话框
   ///
-  /// 显示权限说明对话框，通常用于权限被拒绝后的提示
+  /// 当权限被拒绝时，显示引导用户前往设置的对话框
   ///
   /// 参数:
-  /// - context: BuildContext 上下文对象
-  /// - content: String 提示内容
-  /// - btn2Event: Function 按钮点击回调
-  /// - btn2EventFunctionWithContext: bool 回调函数是否需要context参数
+  /// - context: BuildContext 上下文
+  /// - content: String 对话框内容文本
+  /// - btn2Event: Function 确认按钮回调函数
+  /// - btn2EventFunctionWithContext: bool 确认按钮回调是否需要上下文参数，默认为false
   static void showPermissionDetailDialog(
       BuildContext context, String content, Function btn2Event,
       {bool btn2EventFunctionWithContext = false}) {
@@ -55,13 +52,21 @@ class PermissionUtils {
 
   /// 检查任务定位权限
   ///
-  /// 检查GPS和定位权限状态，如果未开启则显示提示对话框
+  /// 检查并请求定位权限，如果权限未授予，则显示引导对话框
   ///
   /// 参数:
-  /// - tip: String 提示文本，默认为定位服务开启提示
+  /// - tip: String 提示文本，默认为"请您开启定位服务，以便获取您的轨迹定位"
   ///
   /// 返回值:
   /// - Future<bool> 权限是否已授予
+  ///
+  /// 使用示例:
+  /// ```dart
+  /// bool hasPermission = await PermissionUtils.checkTaskLocationStatus();
+  /// if (hasPermission) {
+  ///   // 执行需要定位权限的操作
+  /// }
+  /// ```
   static Future<bool> checkTaskLocationStatus(
       {String tip = '请您开启定位服务，以便获取您的轨迹定位'}) async {
     Completer<bool> completer = Completer<bool>();
@@ -109,12 +114,12 @@ class PermissionUtils {
     return future;
   }
 
-  /// 检查摄像头权限
+  /// 检查相机权限
   ///
-  /// 检查应用是否有使用设备摄像头的权限
+  /// 检查应用是否有相机使用权限
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否已授予
+  /// - Future<bool> 是否有相机权限
   static Future<bool> checkPermissionCamera() async {
     PermissionStatus permission = await Permission.camera.status;
     return permission == PermissionStatus.granted;
@@ -122,34 +127,34 @@ class PermissionUtils {
 
   /// 检查定位权限
   ///
-  /// 检查应用是否有使用设备位置信息的权限
+  /// 检查应用是否有定位权限
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否已授予
+  /// - Future<bool> 是否有定位权限
   static Future<bool> checkPermissionLocation() async {
     PermissionStatus permission = await Permission.locationWhenInUse.status;
     return permission == PermissionStatus.granted;
   }
 
-  /// 检查用户是否拒绝了定位权限
+  /// 检查用户是否拒绝定位权限
   ///
-  /// 判断定位权限是否被用户拒绝或永久拒绝
+  /// 检查用户是否拒绝了定位权限请求
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否被拒绝
+  /// - Future<bool> 用户是否拒绝了定位权限
   static Future<bool> deniedPermissionLocation() async {
     PermissionStatus permission = await Permission.locationWhenInUse.status;
     return permission == PermissionStatus.denied ||
         permission == PermissionStatus.permanentlyDenied;
   }
 
-  /// 检查GPS是否开启
+  /// 检查GPS权限
   ///
-  /// 检查设备的GPS定位服务是否已开启
-  /// 仅Android平台需要单独检查GPS状态
+  /// 检查设备GPS服务是否开启
+  /// 在Android上通过原生通道获取GPS状态，iOS上默认返回true
   ///
   /// 返回值:
-  /// - Future<bool> GPS是否已开启
+  /// - Future<bool> GPS服务是否开启
   static Future<bool> checkPermissionGPS() async {
     if (Platform.isAndroid) {
       Map<dynamic, dynamic>? privacySettingMap =
@@ -160,13 +165,13 @@ class PermissionUtils {
     return true;
   }
 
-  /// 检查相册/存储权限
+  /// 检查相册权限
   ///
-  /// 检查应用是否有访问相册(iOS)或存储(Android)的权限
-  /// 根据平台不同请求不同的权限
+  /// 检查应用是否有访问相册的权限
+  /// 根据平台不同调用不同的权限检查
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否已授予
+  /// - Future<bool> 是否有相册权限
   static Future<bool> checkPermissionPhotos() async {
     if (Platform.isIOS) {
       PermissionStatus permission = await Permission.photos.status;
@@ -179,16 +184,16 @@ class PermissionUtils {
     return false;
   }
 
-  /// 标记相机权限请求状态，防止重复请求
+  /// 相机权限请求状态标记
   static bool requestCameraIng = false;
 
-  /// 请求摄像头权限
+  /// 请求相机权限
   ///
-  /// 向用户请求使用设备摄像头的权限
-  /// 使用标志位防止重复请求
+  /// 请求应用相机使用权限
+  /// 包含防重复请求逻辑
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否已授予
+  /// - Future<bool> 权限请求是否成功
   static Future<bool> requestPermissionCamera() async {
     logI("请求相机权限");
     if (requestCameraIng) return false;
@@ -200,17 +205,16 @@ class PermissionUtils {
     return statuses[Permission.camera] == PermissionStatus.granted;
   }
 
-  /// 标记相册/存储权限请求状态，防止重复请求
+  /// 权限请求状态标记
   static bool requestPermissionIng = false;
 
-  /// 请求相册/存储权限
+  /// 请求相册权限
   ///
-  /// 向用户请求访问相册(iOS)或存储(Android)的权限
-  /// 根据平台不同请求不同的权限
-  /// 使用标志位防止重复请求
+  /// 请求应用访问相册的权限
+  /// 包含防重复请求逻辑
   ///
   /// 返回值:
-  /// - Future<bool> 权限是否已授予
+  /// - Future<bool> 权限请求是否成功
   static Future<bool> requestPermissionPhotos() async {
     if (requestPermissionIng) return false;
     requestPermissionIng = true;
@@ -224,13 +228,12 @@ class PermissionUtils {
         PermissionStatus.granted;
   }
 
-  /// Android平台同时请求拍照和存储权限
+  /// 同时请求相机和存储权限（Android）
   ///
-  /// 在Android平台上，拍照功能通常需要同时具备相机和存储权限
-  /// 此方法一次性请求两种权限
+  /// 在Android平台上同时请求相机和存储权限
   ///
   /// 返回值:
-  /// - Future<bool> 两种权限是否都已授予
+  /// - Future<bool> 两项权限是否都已授予
   static Future<bool> requestPermissionCameraAndPhotos() async {
     logI("请求相机和存储权限");
     Map<Permission, PermissionStatus> statuses =
@@ -239,9 +242,9 @@ class PermissionUtils {
         statuses[Permission.storage] == PermissionStatus.granted;
   }
 
-  /// 显示权限设置提示并跳转到系统设置页面
+  /// 显示权限设置对话框
   ///
-  /// 当权限被永久拒绝时，显示提示并引导用户前往系统设置页面手动开启权限
+  /// 显示提示并跳转到系统权限设置页面
   ///
   /// 参数:
   /// - content: String 提示内容

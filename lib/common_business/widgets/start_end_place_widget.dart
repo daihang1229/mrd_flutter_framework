@@ -15,19 +15,67 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 /// Author: liyanjun43@jd.com
 /// Date: 2021-06-07 17:39:53
 /// FilePath: /individual_driver/lib/widget/car_owner/start_end_place_widget.dart
-/// Description:
+/// Description: 起点终点展示组件
 ///
+/// 提供一个展示起点和终点信息的组件，支持显示地点名称和附加信息
+/// 中间显示箭头图标，表示从起点到终点的方向
+///
+/// StartEndPlaceWidget - 起点终点展示组件
+///
+/// 展示起点和终点信息，包括地点名称和附加信息
+/// 中间显示箭头图标，表示从起点到终点的方向
+///
+/// 核心功能:
+/// - 展示起点和终点信息
+/// - 支持显示地点名称和附加信息
+/// - 中间显示箭头图标
+/// - 支持自定义颜色和边距
+///
+/// 使用场景:
+/// - 物流运输路线展示
+/// - 行程信息展示
+/// - 导航路线概览
 class StartEndPlaceWidget extends StatelessWidget {
+  /// 起点名称
   final String startStr;
+
+  /// 起点附加信息
   final String startBottomStr;
+
+  /// 起点文本颜色
   final Color startColor;
+
+  /// 终点名称
   final String endStr;
+
+  /// 终点附加信息
   final String endBottomStr;
+
+  /// 终点文本颜色
   final Color endColor;
+
+  /// 箭头上方显示的文本
   final String topStr;
+
+  /// 箭头下方显示的文本
   final String bottomStr;
+
+  /// 组件内边距
   final EdgeInsetsGeometry? padding;
 
+  /// 构造函数
+  ///
+  /// 参数:
+  /// - key: Key? 组件键
+  /// - startStr: String 起点名称
+  /// - startBottomStr: String 起点附加信息
+  /// - endStr: String 终点名称
+  /// - endBottomStr: String 终点附加信息
+  /// - topStr: String 箭头上方显示的文本
+  /// - bottomStr: String 箭头下方显示的文本
+  /// - padding: EdgeInsetsGeometry? 组件内边距，如果为null则使用默认值
+  /// - startColor: Color 起点文本颜色，默认为Colours.textBlack2
+  /// - endColor: Color 终点文本颜色，默认为Colours.textBlack2
   const StartEndPlaceWidget({
     super.key,
     required this.startStr,
@@ -46,7 +94,14 @@ class StartEndPlaceWidget extends StatelessWidget {
     return getDotDistance();
   }
 
-  ///item中间显示网点的布局
+  /// 构建起点终点布局
+  ///
+  /// 创建一个包含起点、终点和中间箭头的布局
+  /// 根据传入的参数显示起点和终点的名称及附加信息
+  /// 如果起点和终点信息都为空，则不显示箭头
+  ///
+  /// 返回值:
+  /// - Widget 构建的起点终点布局组件
   Widget getDotDistance() {
     bool beginAndEndIsNull = false;
     if (startStr.getNotNull.isEmpty &&

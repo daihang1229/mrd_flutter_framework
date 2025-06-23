@@ -9,12 +9,28 @@ import '../../../mrd_flutter_framworks.dart';
 /// Author: liyanjun43@jd.com
 /// Date: 2021-06-08 11:23:48
 /// FilePath: /mrd_flutter_framworks/lib/base/widgets/tab_bar/mrd_tab_bar.dart
-/// Description:顶部tab页签
+/// Description: 自定义顶部Tab页签组件，提供统一的样式和交互行为
 ///
 
+/// MrdTabBar - 京东物流移动研发部自定义Tab栏组件
+///
+/// 提供统一风格的顶部Tab页签，支持自定义指示器样式、滚动行为等
+/// 基于Flutter原生TabBar进行封装，结合MVVM模式实现状态管理
+///
+/// 核心功能:
+/// - 统一的Tab样式（字体、颜色、指示器）
+/// - 支持可滚动和固定两种模式
+/// - 自定义指示器宽度和样式
+/// - 集成状态管理，支持点击切换和滑动切换
 class MrdTabBar extends StatelessWidget {
+  /// Tab栏视图模型，负责状态管理和业务逻辑
   final MrdTabBarViewModel model;
 
+  /// 构造函数
+  ///
+  /// 参数:
+  /// - model: MrdTabBarViewModel Tab栏视图模型
+  /// - key: Key? 组件键
   const MrdTabBar({required this.model, super.key});
 
   @override
@@ -33,7 +49,8 @@ class MrdTabBar extends StatelessWidget {
               //it begins here
               indicatorHeight: 3.w,
               indicatorColor: Colours.bgRed1,
-              indicatorSize: model.indicatorSize //3 different modes tiny-normal-full
+              indicatorSize:
+                  model.indicatorSize //3 different modes tiny-normal-full
               ),
           unselectedLabelColor: Colours.bgBlack4,
           labelColor: Colours.bgRed1,
@@ -55,25 +72,54 @@ class MrdTabBar extends StatelessWidget {
   }
 }
 
-///tabBar viewModel  更新item选中
+/// MrdTabBarViewModel - Tab栏视图模型
+///
+/// 负责Tab栏的状态管理和业务逻辑，包括Tab项的选中状态、切换事件处理等
+/// 基于MVVM模式设计，与UI组件解耦
+///
+/// 核心功能:
+/// - 管理Tab项数据和状态
+/// - 处理Tab切换事件
+/// - 提供Tab状态更新方法
 class MrdTabBarViewModel extends JpatBaseStateModel {
+  /// Tab控制器，用于控制Tab的切换和动画
   TabController tabController;
-  bool isScrollable; //是否可滑动
-  JpatMD2IndicatorSize indicatorSize; //宽度
+
+  /// 是否可滚动，当Tab项较多时设置为true
+  bool isScrollable;
+
+  /// 指示器宽度样式
+  JpatMD2IndicatorSize indicatorSize;
+
+  /// Tab项列表
   List<SCTabBarItemViewModel> tabs;
+
+  /// 当前选中的Tab索引
   int curIndex = 0;
 
-  ///当前索引id
-  ///索引变化监听
+  /// Tab切换回调函数
   final ValueChanged<int>? onChange;
+
+  /// 上次点击时间戳，用于防止快速点击
   int lastTime = 0;
 
+  /// 初始化方法
+  ///
+  /// 在模型初始化时添加Tab控制器监听
   @override
   init(params) {
     super.init(params);
     tabController.addListener(_handlerPageChange);
   }
 
+  /// 构造函数
+  ///
+  /// 参数:
+  /// - tabController: TabController Tab控制器
+  /// - tabs: List<SCTabBarItemViewModel> Tab项列表
+  /// - onChange: ValueChanged<int>? Tab切换回调
+  /// - isScrollable: bool 是否可滚动，默认为false
+  /// - indicatorSize: JpatMD2IndicatorSize 指示器宽度样式，默认为full
   MrdTabBarViewModel(
       {required this.tabController,
       required this.tabs,
@@ -81,7 +127,12 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
       this.isScrollable = false,
       this.indicatorSize = JpatMD2IndicatorSize.full});
 
-  ///点击切换界面，更新tag的选择状态
+  /// 切换页面
+  ///
+  /// 通过索引切换到指定Tab页面，包含防误触逻辑
+  ///
+  /// 参数:
+  /// - position: int 目标Tab索引
   void changePage(int position) async {
     ///防止界面显示不正确，加入防误触
     var curTime = DateTime.now().millisecondsSinceEpoch;
@@ -94,17 +145,28 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     tabController.index = position;
   }
 
+  /// 释放资源
+  ///
+  /// 在模型销毁时移除Tab控制器监听
   @override
   void dispose() {
     tabController.removeListener(_handlerPageChange);
     super.dispose();
   }
 
-  _handlerPageChange() {
+  /// Tab控制器变化处理
+  ///
+  /// 当Tab控制器索引变化时更新选中状态
+  void _handlerPageChange() {
     changeTab(tabController.index);
   }
 
-  ///点击切换界面，更新tag的选择状态
+  /// 更新Tab选中状态
+  ///
+  /// 根据索引更新Tab项的选中状态，并触发回调
+  ///
+  /// 参数:
+  /// - position: int 选中的Tab索引
   void changeTab(int position) {
     curIndex = position;
     if (onChange != null) onChange!(position);
@@ -119,26 +181,42 @@ class MrdTabBarViewModel extends JpatBaseStateModel {
     notifyListeners();
   }
 
-  ///点击切换界面，更新tag的选择状态
+  /// 更新Tab数量
+  ///
+  /// 当Tab项数量变化时刷新UI
   void updateNum() {
     notifyListeners();
   }
 }
 
-///tabBar item 内容
+/// SCTabBarItemViewModel - Tab项视图模型
+///
+/// 表示单个Tab项的数据模型，包含文本内容、选中状态等信息
+///
+/// 核心属性:
+/// - tagContent: Tab显示的文本内容
+/// - tagSelect: Tab是否被选中
+/// - tagNum: Tab显示的数量标记（如未读消息数）
+/// - id: Tab的唯一标识
 class SCTabBarItemViewModel {
-  ///标签文字部分内容
+  /// Tab显示的文本内容
   String? tagContent;
 
-  ///标签是否选择
+  /// Tab是否被选中
   bool? tagSelect;
 
-  ///标签显示的数量
+  /// Tab显示的数量标记（如未读消息数）
   int? tagNum;
 
+  /// Tab的唯一标识
   String? id;
 
-  ///界面显示的内容格式
+  /// 获取Tab显示内容
+  ///
+  /// 返回格式化后的Tab显示文本
+  ///
+  /// 返回值:
+  /// - String Tab显示的文本内容
   String getContent() {
     return "$tagContent";
   }

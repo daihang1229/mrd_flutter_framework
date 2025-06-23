@@ -1,30 +1,36 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06
+/// FilePath: /mrd_flutter_framworks/lib/util/native_utils.dart
+/// Description: 原生功能工具类，提供与设备原生功能交互的方法
+///
 part of jd.mrd_flutter_frameworks;
 
-/// NativeUtils - 原生功能调用工具类
+/// NativeUtils - 原生功能工具类
 ///
-/// 提供Flutter与原生平台功能交互的工具方法，如拨打电话等。
-/// 通过URL Scheme实现与系统功能的交互。
+/// 提供与设备原生功能交互的方法，如拨打电话等
+/// 基于url_launcher包实现功能调用
 ///
-/// 核心功能：
+/// 核心功能:
 /// - 拨打电话
-/// - 其他原生功能调用（可扩展）
 ///
-/// 使用示例：
-/// ```dart
-/// // 拨打电话
-/// NativeUtils.callNum('10086');
-/// ```
+/// 使用场景:
+/// - 需要从应用内拨打电话
+/// - 联系客服或紧急联系人
+/// - 业务流程中需要电话沟通的场景
 class NativeUtils {
   /// 拨打电话
   ///
-  /// 通过tel: URL Scheme调用系统电话功能拨打指定号码
+  /// 调用系统拨号功能拨打指定电话号码
+  /// 如果电话号码为空，则显示提示信息
   ///
   /// 参数:
-  /// - phone: String 需要拨打的电话号码
+  /// - phone: String 要拨打的电话号码
   ///
-  /// 异常处理:
-  /// - 如果电话号码为空，会显示提示并返回
-  /// - 如果无法启动拨号功能，会在控制台输出错误信息
+  /// 使用示例:
+  /// ```dart
+  /// NativeUtils.callNum('10086');
+  /// ```
   static void callNum(String phone) async {
     if (ObjectUtil.isEmpty(phone)) {
       ToastUtils.openToast("电话号码为空");

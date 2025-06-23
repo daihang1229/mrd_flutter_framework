@@ -1,11 +1,37 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06
+/// FilePath: /mrd_flutter_framworks/lib/common/native_channels.dart
+/// Description: 原生通道工具类，提供Flutter与原生平台的底层通信方法
+///
 import 'package:flutter/services.dart';
 
+/// 公共方法通道
+///
+/// 用于Flutter调用原生方法的通道
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
+/// 获取开发模式类型
+///
+/// 从原生平台获取当前应用的开发模式类型
+///
+/// 返回值:
+/// - Future<int?> 开发模式类型
+///   - 0: 开发环境
+///   - 1: 测试环境
+///   - 2: 生产环境
 Future<int?> getDevelopModeType() {
   return _COMMON_CHANNEL.invokeMethod("getDevelopModeType");
 }
 
+/// 获取回归测试标志
+///
+/// 从原生平台获取是否处于回归测试模式
+///
+/// 返回值:
+/// - Future<int> 回归测试标志
+///   - 0: 不是回归测试
+///   - 1: 是回归测试
 Future<int> getReturnTest() async {
   int? returnTest = 0;
   try {
@@ -15,43 +41,102 @@ Future<int> getReturnTest() async {
   return returnTest ?? 0;
 }
 
+/// 获取用户PIN
+///
+/// 从原生平台获取用户的PIN标识
+///
+/// 返回值:
+/// - Future<String?> 用户PIN
 Future<String?> getPin() {
   return _COMMON_CHANNEL.invokeMethod("getPin");
 }
 
+/// 获取A2认证信息
+///
+/// 从原生平台获取A2认证信息
+///
+/// 返回值:
+/// - Future<String?> A2认证信息
 Future<String?> getA2() {
   return _COMMON_CHANNEL.invokeMethod("getA2");
 }
 
+/// 获取账号信息
+///
+/// 从原生平台获取账号信息
+///
+/// 返回值:
+/// - Future<String?> 账号信息
 Future<String?> getAccount() {
   return _COMMON_CHANNEL.invokeMethod("getAccount");
 }
 
+/// 获取运营商代码
+///
+/// 从原生平台获取运营商代码
+///
+/// 返回值:
+/// - Future<String?> 运营商代码
 Future<String?> getCarrierCode() {
   return _COMMON_CHANNEL.invokeMethod("getCarrierCode");
 }
 
+/// 获取运营商名称
+///
+/// 从原生平台获取运营商名称
+///
+/// 返回值:
+/// - Future<String?> 运营商名称
 Future<String?> getCarrierName() {
   return _COMMON_CHANNEL.invokeMethod("getCarrierName");
 }
 
+/// 获取文件路径
+///
+/// 从原生平台获取应用文件存储路径
+///
+/// 返回值:
+/// - Future<String?> 文件路径
 Future<String?> getFilesPath() {
   return _COMMON_CHANNEL.invokeMethod("getFilesPath");
 }
 
+/// 获取账户名称
+///
+/// 从原生平台获取账户名称
+///
+/// 返回值:
+/// - Future<String?> 账户名称
 Future<String?> getAccountName() {
   return _COMMON_CHANNEL.invokeMethod("getAccountName");
 }
 
+/// 获取个人信息
+///
+/// 从原生平台获取用户个人信息
+///
+/// 返回值:
+/// - Future<Map<dynamic, dynamic>?> 个人信息映射
 Future<Map<dynamic, dynamic>?> getNativePersonInfo() async {
   return await _COMMON_CHANNEL.invokeMethod("getpersoninfo");
 }
 
+/// 请求定位信息
+///
+/// 从原生平台获取WGS84坐标系的定位信息
+///
+/// 返回值:
+/// - Future<Map<dynamic, dynamic>?> 定位信息映射
 Future<Map<dynamic, dynamic>?> requestNativeLocation() async {
   return await _COMMON_CHANNEL.invokeMethod("getLocationInfoWGS84");
 }
 
-
+/// 获取组织列表
+///
+/// 从原生平台获取组织列表信息
+///
+/// 返回值:
+/// - Future<String> 组织列表JSON字符串
 Future<String> getNativeOrgList() async {
   String barcode = "";
   try {
@@ -60,7 +145,16 @@ Future<String> getNativeOrgList() async {
   return barcode;
 }
 
-void nativeTrack(String trackEventKey, String pageName, {Map<String, dynamic>? arguments}) {
+/// 原生埋点
+///
+/// 调用原生平台的埋点功能记录用户行为
+///
+/// 参数:
+/// - trackEventKey: String 埋点事件键
+/// - pageName: String 页面名称
+/// - arguments: Map<String, dynamic>? 附加参数
+void nativeTrack(String trackEventKey, String pageName,
+    {Map<String, dynamic>? arguments}) {
   try {
     Map<String, dynamic> args = {};
     args["track_event_key"] = trackEventKey;
@@ -72,7 +166,16 @@ void nativeTrack(String trackEventKey, String pageName, {Map<String, dynamic>? a
   }
 }
 
-void trackPage(String pageName, String actionName, {Map<String, dynamic>? arguments}) async {
+/// 页面埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+///
+/// 参数:
+/// - pageName: String 页面名称
+/// - actionName: String 动作名称，如'trackBeginPage'或'trackEndPage'
+/// - arguments: Map<String, dynamic>? 附加参数
+void trackPage(String pageName, String actionName,
+    {Map<String, dynamic>? arguments}) async {
   try {
     Map<String, dynamic> args = {};
     args["page_name"] = pageName;
@@ -83,6 +186,13 @@ void trackPage(String pageName, String actionName, {Map<String, dynamic>? argume
   }
 }
 
+/// 语音播报
+///
+/// 调用原生平台的语音合成功能播报文本
+///
+/// 参数:
+/// - text: String 要播报的文本
+/// - businessCode: String 业务代码
 void speak(String text, String businessCode) async {
   try {
     Map<String, dynamic> args = {};
@@ -94,7 +204,12 @@ void speak(String text, String businessCode) async {
   }
 }
 
-//角色
+/// 检查是否为自营司机
+///
+/// 从原生平台获取当前司机是否为自营司机
+///
+/// 返回值:
+/// - Future<bool> 是否为自营司机
 Future<bool> isMyDriver() async {
   try {
     bool result = await _COMMON_CHANNEL.invokeMethod("isMyDriver");
@@ -105,6 +220,12 @@ Future<bool> isMyDriver() async {
   }
 }
 
+/// 获取通用线路JSON
+///
+/// 从原生平台获取通用线路JSON数据
+///
+/// 返回值:
+/// - Future<String> 通用线路JSON字符串
 Future<String> getNativeCommonLineJson() async {
   try {
     String? result = await _COMMON_CHANNEL.invokeMethod("getCommonLineJson");
@@ -115,6 +236,9 @@ Future<String> getNativeCommonLineJson() async {
   }
 }
 
+/// 原生登录
+///
+/// 调用原生平台的登录功能
 void nativeLogin() {
   try {
     _COMMON_CHANNEL.invokeMethod("login");
@@ -123,32 +247,66 @@ void nativeLogin() {
   }
 }
 
+/// 原生登出
+///
+/// 调用原生平台的登出功能
+///
+/// 参数:
+/// - promptLoginStateInvalid: bool 是否提示登录状态无效，默认为false
+/// - args: Map? 附加参数
 void nativeLogout({bool promptLoginStateInvalid = false, Map? args}) {
   try {
-    _COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid, "args": args});
+    _COMMON_CHANNEL.invokeMethod("logout",
+        {"promptLoginStateInvalid": promptLoginStateInvalid, "args": args});
   } on PlatformException catch (e) {
     print(e.message);
   }
 }
 
+/// 存储通用线路JSON
+///
+/// 将通用线路JSON数据存储到原生平台
+///
+/// 参数:
+/// - json: String JSON字符串
 void putNativeCommonLineJson(String json) {
   try {
-    _COMMON_CHANNEL.invokeMethod("putCommonLineJson", <String, String>{"json": json});
+    _COMMON_CHANNEL
+        .invokeMethod("putCommonLineJson", <String, String>{"json": json});
   } on PlatformException catch (e) {
     print(e.message);
   }
 }
 
+/// 发送BOSS包装
+///
+/// 将BOSS包装数据发送到原生平台
+///
+/// 参数:
+/// - json: String JSON字符串
 void sendNativeBossPackaging(String json) {
   try {
-    _COMMON_CHANNEL.invokeMethod("sendBossPackaging", <String, String>{"result": json});
+    _COMMON_CHANNEL
+        .invokeMethod("sendBossPackaging", <String, String>{"result": json});
   } on PlatformException {}
 }
 
+/// 获取CID
+///
+/// 从原生平台获取CID
+///
+/// 返回值:
+/// - Future<String?> CID
 Future<String?> getNativeCid() {
   return _COMMON_CHANNEL.invokeMethod("getCid");
 }
 
+/// iOS返回
+///
+/// 调用iOS平台的返回功能
+///
+/// 参数:
+/// - backType: int 返回类型，0表示pop，1表示present，默认为0
 void iosBack({int backType = 0}) {
   _COMMON_CHANNEL.invokeMethod("onBackPress", backType);
 }

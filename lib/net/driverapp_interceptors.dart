@@ -1,3 +1,13 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06
+/// FilePath: /mrd_flutter_framworks/lib/net/driverapp_interceptors.dart
+/// Description: 网络请求拦截器实现
+///
+/// 提供网络请求的日志拦截器，用于记录请求和响应的详细信息
+/// 使用Isolate进行日志处理，避免阻塞主线程
+/// 支持请求和响应的详细日志记录
+///
 import 'dart:convert';
 import 'dart:isolate';
 
@@ -5,8 +15,27 @@ import 'package:dio/dio.dart';
 import 'package:flutter_network/src/base/BaseInterceptor.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
-//日志拦截器
+/// DriverAppLogInterceptor - 日志拦截器
+///
+/// 继承自BaseInterceptor，提供网络请求和响应的日志记录功能
+/// 使用Isolate进行日志处理，避免阻塞主线程
+///
+/// 核心功能:
+/// - 记录请求和响应的详细信息
+/// - 使用Isolate进行日志处理
+/// - 支持线上和开发环境的日志配置
+///
+/// 使用场景:
+/// - 网络请求的调试和监控
+/// - 问题排查和性能分析
 class DriverAppLogInterceptor extends BaseInterceptor {
+  /// Isolate工作函数
+  ///
+  /// 在独立的Isolate中处理日志记录，避免阻塞主线程
+  /// 接收消息并记录日志，完成后发送完成信号
+  ///
+  /// 参数:
+  /// - port1: SendPort 主Isolate的发送端口
   static doWork(SendPort port1) {
     ReceivePort rp2 = ReceivePort();
     SendPort port2 = rp2.sendPort;
@@ -20,6 +49,14 @@ class DriverAppLogInterceptor extends BaseInterceptor {
     port1.send([0, port2]);
   }
 
+  /// 响应拦截处理
+  ///
+  /// 拦截网络请求的响应，记录响应的详细信息
+  /// 使用Isolate进行日志处理，避免阻塞主线程
+  ///
+  /// 参数:
+  /// - response: Response 响应对象
+  /// - handler: ResponseInterceptorHandler 响应处理器
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) async {
     super.onResponse(response, handler);
@@ -50,8 +87,17 @@ class DriverAppLogInterceptor extends BaseInterceptor {
     }
   }
 
+  /// 请求拦截处理
+  ///
+  /// 拦截网络请求，记录请求的详细信息
+  /// 使用Isolate进行日志处理，避免阻塞主线程
+  ///
+  /// 参数:
+  /// - options: RequestOptions 请求选项
+  /// - handler: RequestInterceptorHandler 请求处理器
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
     super.onRequest(options, handler);
     try {
       ReceivePort rp = ReceivePort();
@@ -66,7 +112,8 @@ class DriverAppLogInterceptor extends BaseInterceptor {
           messages.add("请求 head:${jsonEncode(options.headers)}");
           messages.add("请求 body Query:${jsonEncode(options.queryParameters)}");
           messages.add("请求 url:${options.baseUrl} path；${options.path}");
-          String cookie = options.headers['Cookie'] ?? options.headers['cookie'];
+          String cookie =
+              options.headers['Cookie'] ?? options.headers['cookie'];
           messages.add("请求 Cookie：$cookie");
           if (options.method.toUpperCase() == 'POST') {
             messages.add("请求 body：${options.data}");

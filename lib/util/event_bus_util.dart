@@ -1,33 +1,38 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06
+/// FilePath: /mrd_flutter_framworks/lib/util/event_bus_util.dart
+/// Description: 事件总线工具类，提供全局事件总线实例
+///
 import 'package:event_bus/event_bus.dart';
 
 /// EventBusUtil - 事件总线工具类
 ///
-/// 基于第三方event_bus库实现的事件总线工具类，采用单例模式。
-/// 提供应用内组件间的事件通信机制，用于解耦不同模块间的通信。
+/// 提供全局单例的EventBus实例，用于应用内的事件发布和订阅
+/// 采用单例模式实现，确保全局唯一的事件总线实例
 ///
-/// 核心功能：
-/// - 提供全局唯一的EventBus实例
+/// 核心功能:
+/// - 提供全局EventBus单例实例
 /// - 支持同步事件分发
-/// - 实现发布-订阅模式的事件通信
 ///
-/// 使用示例：
+/// 使用场景:
+/// - 组件间通信
+/// - 跨页面数据传递
+/// - 解耦业务逻辑
+/// - 状态变更通知
+///
+/// 使用示例:
 /// ```dart
-/// // 获取EventBus实例
-/// var eventBus = EventBusUtil.getInstance();
+/// // 发布事件
+/// EventBusUtil.getInstance().fire(MyEvent());
 ///
 /// // 订阅事件
-/// var subscription = eventBus.on<MyEvent>().listen((event) {
-///   print('收到事件: ${event.message}');
+/// EventBusUtil.getInstance().on<MyEvent>().listen((event) {
+///   // 处理事件
 /// });
-///
-/// // 发布事件
-/// eventBus.fire(MyEvent('这是一个事件消息'));
-///
-/// // 取消订阅
-/// subscription.cancel();
 /// ```
 class EventBusUtil {
-  /// 私有构造函数，防止外部实例化
+  /// 私有构造函数，防止外部创建实例
   EventBusUtil._();
 
   /// 单例实例
@@ -35,11 +40,11 @@ class EventBusUtil {
 
   /// 获取EventBus单例实例
   ///
-  /// 如果实例不存在则创建新实例，使用同步模式(sync: true)
-  /// 同步模式下，事件会在发布的同一线程中同步分发给所有监听器
+  /// 如果实例不存在，则创建一个新的同步事件总线实例
+  /// 同步事件总线确保事件在发布后立即分发给订阅者
   ///
   /// 返回值:
-  /// - EventBus 全局唯一的事件总线实例
+  /// - EventBus 全局事件总线实例
   static EventBus getInstance() {
     _instance ??= EventBus(sync: true);
     return _instance!;

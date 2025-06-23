@@ -1,66 +1,60 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06
+/// FilePath: /mrd_flutter_framworks/lib/util/event_bus_event.dart
+/// Description: 事件总线事件定义，提供事件数据传递的基础结构
+///
 import 'package:flutter/services.dart';
 
 /// EventBusData - 事件总线数据基类
 ///
-/// 定义事件总线传递的数据模型基类，支持泛型，可传递任意类型的数据。
-/// 每个事件包含一个可选的ID标识和具体的数据内容。
+/// 提供事件总线传递数据的基础结构，支持泛型类型
+/// 包含事件ID和事件数据两个基本属性
 ///
-/// 核心功能：
-/// - 提供事件ID标识
-/// - 支持泛型数据传递
-/// - 作为所有事件数据类型的基类
+/// 泛型参数:
+/// - T: 事件数据类型
 ///
-/// 使用示例：
-/// ```dart
-/// // 创建字符串类型的事件数据
-/// var stringEvent = EventBusData<String>("event_id", "事件内容");
+/// 核心属性:
+/// - id: 事件标识符，用于区分不同事件
+/// - data: 事件携带的数据
 ///
-/// // 创建自定义对象类型的事件数据
-/// var userEvent = EventBusData<User>("user_event", userObject);
-/// ```
+/// 使用场景:
+/// - 组件间通信
+/// - 跨页面数据传递
+/// - 解耦业务逻辑
 class EventBusData<T> {
-  /// 事件ID，用于标识事件类型或来源
+  /// 事件标识符
   String? id;
 
-  /// 事件携带的数据，类型由泛型T决定
+  /// 事件携带的数据
   T data;
 
   /// 构造函数
   ///
   /// 参数:
-  /// - id: String? 事件ID，可选
-  /// - data: T 事件数据，必需
+  /// - id: String? 事件标识符
+  /// - data: T 事件携带的数据
   EventBusData(this.id, this.data);
 }
 
-/// NativeCallFlutterEvent - 原生平台调用Flutter事件
+/// NativeCallFlutterEvent - 原生调用Flutter事件
 ///
-/// 专用于原生平台(Android/iOS)向Flutter发送事件的数据模型。
-/// 继承自EventBusData，数据类型为dynamic，实际使用MethodCall传递方法调用信息。
+/// 用于原生代码（Android/iOS）向Flutter发送事件和数据
+/// 继承自EventBusData，数据类型为MethodCall
 ///
-/// 核心功能：
-/// - 封装原生平台向Flutter的方法调用
-/// - 提供标准化的原生-Flutter通信模型
+/// 核心功能:
+/// - 封装原生向Flutter的方法调用
+/// - 提供统一的事件处理机制
 ///
-/// 使用示例：
-/// ```dart
-/// // 创建原生调用Flutter的事件
-/// var nativeEvent = NativeCallFlutterEvent(
-///   id: "native_call",
-///   data: MethodCall("methodName", {"param": "value"})
-/// );
-///
-/// // 在事件处理中获取方法名和参数
-/// void handleEvent(NativeCallFlutterEvent event) {
-///   String method = event.data.method;
-///   Map arguments = event.data.arguments;
-/// }
-/// ```
+/// 使用场景:
+/// - 原生功能调用Flutter
+/// - 原生向Flutter传递数据
+/// - 原生通知Flutter状态变化
 class NativeCallFlutterEvent extends EventBusData<dynamic> {
   /// 构造函数
   ///
   /// 参数:
-  /// - id: String? 事件ID，可选
+  /// - id: String? 事件标识符，可选
   /// - data: MethodCall 原生方法调用对象，包含方法名和参数
   NativeCallFlutterEvent({String? id, required MethodCall data})
       : super(id, data);

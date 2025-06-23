@@ -2,45 +2,130 @@
 /// Author: liyanjun43@jd.com
 /// Date: 2021-02-02 17:24:22
 /// FilePath: /mrd_flutter_framworks/lib/common/channels.dart
-/// Description:
+/// Description: 通信通道工具类，提供Flutter与原生平台的通信功能
 ///
 part of jd.mrd_flutter_frameworks;
 
+/// 微信分享场景枚举
+///
+/// 定义微信分享的不同场景类型
 enum WXScene {
-  WXSceneSession, // 0,   /**< 聊天界面    */
-  WXSceneTimeline, // 1,   /**< 朋友圈     */
-  WXSceneFavorite, // 2,   /**< 收藏       */
-  WXSceneSpecifiedSession, // 3,   /**< 指定联系人  */
-  WXSceneState, // 4,   /**< 状态  */
+  /// 聊天界面
+  WXSceneSession, // 0
+
+  /// 朋友圈
+  WXSceneTimeline, // 1
+
+  /// 收藏
+  WXSceneFavorite, // 2
+
+  /// 指定联系人
+  WXSceneSpecifiedSession, // 3
+
+  /// 状态
+  WXSceneState, // 4
 }
 
+/// 微信小程序类型枚举
+///
+/// 定义微信小程序的不同版本类型
 enum WXMiniProgramType {
-  release, // 0 正式版
-  test, // 1 开发版
-  preview, //2 体验版
+  /// 正式版
+  release, // 0
+
+  /// 开发版
+  test, // 1
+
+  /// 体验版
+  preview, //2
 }
 
+/// CommonChannel - 通信通道工具类
+///
+/// 提供Flutter与原生平台的通信功能，包括方法调用、事件监听等
+/// 封装了常用的原生交互方法，如登录、分享、定位等
+///
+/// 核心功能:
+/// - 初始化公共参数
+/// - 原生方法调用
+/// - 事件监听
+/// - 页面路由
+/// - 微信分享
+/// - 定位服务
+///
+/// 使用场景:
+/// - 获取用户信息
+/// - 调用原生功能
+/// - 监听原生事件
+/// - 页面跳转
 mixin CommonChannel {
-  static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
-  static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  /// 方法通道
+  ///
+  /// 用于Flutter调用原生方法
+  static const MethodChannel COMMON_CHANNEL =
+      MethodChannel('mrd_flutter_framworks');
 
+  /// 事件通道
+  ///
+  /// 用于原生向Flutter发送事件
+  static const EventChannel COMMON_EVENT =
+      EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+
+  /// 应用ID
   static int? appId;
+
+  /// 用户PIN
   static String? pin;
+
+  /// 真实PIN
   static String? truthPin;
+
+  /// A2认证信息
   static String? a2;
+
+  /// 账号信息
   static String? account;
+
+  /// 开发模式类型
   static int? developModeType;
+
+  /// 客户端版本
   static String? clientVersion;
+
+  /// 客户端构建号
   static String? clientBuild;
+
+  /// 文件路径
   static String? filesPath;
+
+  /// 运营商代码
   static String? carrierCode;
+
+  /// 运营商名称
   static String? carrierName;
+
+  /// 账户名称
   static String? accountName;
+
+  /// 个人信息
   static Map<dynamic, dynamic>? personinfo;
-  static int returnTest = 0; //0 不是回归 1 是回归测试
+
+  /// 回归测试标志
+  ///
+  /// 0: 不是回归测试
+  /// 1: 是回归测试
+  static int returnTest = 0;
+
+  /// 设备ID
   static String? deviceId;
+
+  /// 编码后的PIN
   static String? encodePin;
 
+  /// 初始化公共参数
+  ///
+  /// 从原生平台获取并初始化各种公共参数，如用户信息、设备信息等
+  /// 同时初始化日志系统
   static initCommonParams() async {
     bool isDev = false;
     try {
@@ -87,25 +172,59 @@ mixin CommonChannel {
     }
   }
 
-  /// 添加初始化personInfo方法，如需要使用方在Flutter工程初始化后自己调用。initCommonParams只初始化公共属性
+  /// 初始化个人信息
+  ///
+  /// 从原生平台获取并初始化个人信息
+  /// 需要在Flutter工程初始化后手动调用
   static initPersonInfo() async {
     personinfo = await getPersonInfo();
   }
 
-  /// 京驿获取司机信息
+  /// 获取司机个人信息
+  ///
+  /// 从原生平台获取司机个人信息
+  ///
+  /// 返回值:
+  /// - Future<Map<dynamic, dynamic>?> 司机个人信息
   static Future<Map<dynamic, dynamic>?> getPersonInfo() {
     return getNativePersonInfo();
   }
 
-  /// 获取定位信息
+  /// 请求定位信息
+  ///
+  /// 从原生平台获取当前定位信息
+  ///
+  /// 返回值:
+  /// - Future<Map<dynamic, dynamic>?> 定位信息
   static Future<Map<dynamic, dynamic>?> requestLocation() {
     return requestNativeLocation();
   }
 
-  static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
+  /// 点击埋点
+  ///
+  /// 记录用户点击事件
+  ///
+  /// 参数:
+  /// - trackEventKey: String 埋点事件键
+  /// - pageName: String 页面名称
+  /// - args: Map<String, dynamic>? 附加参数
+  static void clickTrack(String trackEventKey, String pageName,
+      {Map<String, dynamic>? args}) {
     return nativeTrack(trackEventKey, pageName, arguments: args);
   }
 
+  /// 打开WebView页面
+  ///
+  /// 调用原生WebView打开指定URL
+  ///
+  /// 参数:
+  /// - url: String 要打开的URL
+  /// - title: String 页面标题，默认为空
+  /// - needNav: bool 是否需要导航栏，默认为true
+  /// - isNeedLogin: bool 是否需要登录，默认为false
+  /// - needUpdateUA: bool 是否需要更新UA，默认为false
+  /// - isShowDisclaimer: bool 是否显示免责声明，默认为false
+  /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
       {String title = "",
       bool needNav = true,
@@ -123,9 +242,13 @@ mixin CommonChannel {
       "pageId": pageId
     };
     logI('打开webview：$args', isCallSuper: true);
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
+        args: args);
   }
 
+  /// 请求权限（无解释）
+  ///
+  /// 请求应用所需权限，不显示解释
   static requestPermissionNoExplain() async {
     try {
       logI('requestPermissionNoExplain 获取权限请求', isCallSuper: true);
@@ -137,6 +260,9 @@ mixin CommonChannel {
     }
   }
 
+  /// 请求权限
+  ///
+  /// 请求应用所需权限
   static requestPermission() async {
     try {
       logI('requestPermission 获取权限请求', isCallSuper: true);
@@ -148,6 +274,9 @@ mixin CommonChannel {
     }
   }
 
+  /// 请求定位权限
+  ///
+  /// 请求应用定位权限
   static requestLocationPermission() async {
     try {
       logI('requestLocationPermission 获取权限请求', isCallSuper: true);
@@ -159,7 +288,9 @@ mixin CommonChannel {
     }
   }
 
-
+  /// 请求电话状态权限
+  ///
+  /// 请求应用电话状态权限
   static requestPhoneStatePermission() async {
     try {
       logI('requestPhoneStatePermission 获取权限请求', isCallSuper: true);
@@ -171,6 +302,13 @@ mixin CommonChannel {
     }
   }
 
+  /// 路由跳转
+  ///
+  /// 跳转到原生页面
+  ///
+  /// 参数:
+  /// - action: String 路由动作
+  /// - args: Map<String, dynamic>? 附加参数
   static router(String action, {Map<String, dynamic>? args}) async {
     try {
       args ??= {};
@@ -182,6 +320,14 @@ mixin CommonChannel {
     }
   }
 
+  /// 自定义埋点
+  ///
+  /// 记录自定义埋点事件
+  ///
+  /// 参数:
+  /// - trackEventKey: String 埋点事件键
+  /// - pageName: String? 页面名称
+  /// - args: Map<String, String>? 附加参数
   static trackCustom(
     String trackEventKey, {
     String? pageName,
@@ -197,6 +343,16 @@ mixin CommonChannel {
     }
   }
 
+  /// 微信分享网页
+  ///
+  /// 调用微信SDK分享网页
+  ///
+  /// 参数:
+  /// - webpageUrl: String 要分享的网页URL
+  /// - title: String 分享标题，默认为空
+  /// - description: String 分享描述，默认为空
+  /// - mediaTagName: String 媒体标签名，默认为空
+  /// - scene: WXScene 分享场景，默认为聊天界面
   static weChatShareWebpageUrl(String webpageUrl,
       {String title = '',
       String description = '',
@@ -216,6 +372,13 @@ mixin CommonChannel {
     }
   }
 
+  /// 语音播报
+  ///
+  /// 调用语音合成播报文本
+  ///
+  /// 参数:
+  /// - text: String 要播报的文本
+  /// - businessCode: String 业务代码
   static speak(String text, String businessCode) async {
     try {
       Map<String, dynamic> args = {};
@@ -228,6 +391,9 @@ mixin CommonChannel {
     }
   }
 
+  /// 停止语音播报
+  ///
+  /// 停止当前正在播放的语音
   static speakStop() async {
     try {
       logI('speakStop 播放语音停止', isCallSuper: true);
@@ -237,8 +403,23 @@ mixin CommonChannel {
     }
   }
 
-  static StreamSubscription listenEvent(void Function(EventSinkBean event) onData,
-      {Function? onError, void Function()? onDone, bool? cancelOnError}) {
+  /// 监听事件
+  ///
+  /// 监听原生平台发送的事件
+  ///
+  /// 参数:
+  /// - onData: void Function(EventSinkBean event) 数据回调
+  /// - onError: Function? 错误回调
+  /// - onDone: void Function()? 完成回调
+  /// - cancelOnError: bool? 是否在错误时取消
+  ///
+  /// 返回值:
+  /// - StreamSubscription 事件订阅对象
+  static StreamSubscription listenEvent(
+      void Function(EventSinkBean event) onData,
+      {Function? onError,
+      void Function()? onDone,
+      bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
@@ -246,60 +427,149 @@ mixin CommonChannel {
     }, onError: onError);
   }
 
-  static void track(String trackEventKey, {Map<String, dynamic>? args, String? pageName}) {
-    return nativeTrack(trackEventKey, pageName ?? 'click_page', arguments: args);
+  /// 埋点
+  ///
+  /// 记录用户行为埋点
+  ///
+  /// 参数:
+  /// - trackEventKey: String 埋点事件键
+  /// - args: Map<String, dynamic>? 附加参数
+  /// - pageName: String? 页面名称
+  static void track(String trackEventKey,
+      {Map<String, dynamic>? args, String? pageName}) {
+    return nativeTrack(trackEventKey, pageName ?? 'click_page',
+        arguments: args);
   }
 
-  static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
+  /// 页面开始埋点
+  ///
+  /// 记录页面开始访问埋点
+  ///
+  /// 参数:
+  /// - pageName: String 页面名称
+  /// - arguments: Map<String, dynamic>? 附加参数
+  static trackBeginPage(String pageName,
+      {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackBeginPage', arguments: arguments);
   }
 
-  static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
+  /// 页面结束埋点
+  ///
+  /// 记录页面结束访问埋点
+  ///
+  /// 参数:
+  /// - pageName: String 页面名称
+  /// - arguments: Map<String, dynamic>? 附加参数
+  static trackEndPage(String pageName,
+      {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
+  /// 登录
+  ///
+  /// 调用原生登录功能
   static void login() {
     nativeLogin();
   }
 
+  /// 登出
+  ///
+  /// 调用原生登出功能
+  ///
+  /// 参数:
+  /// - promptLoginStateInvalid: bool 是否提示登录状态无效，默认为false
+  /// - args: Map? 附加参数
   static void logout({bool promptLoginStateInvalid = false, Map? args}) {
     nativeLogout(promptLoginStateInvalid: promptLoginStateInvalid, args: args);
   }
 
+  /// 存储通用线路JSON
+  ///
+  /// 将通用线路JSON存储到原生平台
+  ///
+  /// 参数:
+  /// - json: String JSON字符串
   static void putCommonLineJson(String json) {
     putNativeCommonLineJson(json);
   }
 
+  /// 获取通用线路JSON
+  ///
+  /// 从原生平台获取通用线路JSON
+  ///
+  /// 返回值:
+  /// - Future<String> 通用线路JSON字符串
   static Future<String> getCommonLineJson() {
     return getNativeCommonLineJson();
   }
 
+  /// 获取CID
+  ///
+  /// 从原生平台获取CID
+  ///
+  /// 返回值:
+  /// - Future<String?> CID
   static Future<String?> getCid() {
     return getNativeCid();
   }
 
+  /// 扫描
+  ///
+  /// 调用扫描功能
+  ///
+  /// 返回值:
+  /// - Future<String> 扫描结果
   static Future<String> scan() async {
     return await Scan.openScanPage() ?? '';
   }
 
+  /// 发送BOSS包装
+  ///
+  /// 将BOSS包装数据发送到原生平台
+  ///
+  /// 参数:
+  /// - json: String JSON字符串
   static void sendBossPackaging(String json) {
     sendNativeBossPackaging(json);
   }
 
+  /// 语音播报文本（别名方法）
+  ///
+  /// 调用语音合成播报文本，功能与speak相同
+  ///
+  /// 参数:
+  /// - text: String 要播报的文本
+  /// - businessCode: String 业务代码
   static void speakText(String text, String businessCode) {
     speak(text, businessCode);
   }
 
-//是否自营
+  /// 是否自营司机
+  ///
+  /// 检查当前司机是否为自营司机
+  ///
+  /// 返回值:
+  /// - Future<bool> 是否为自营司机
   static Future<bool> isSelfDriver() {
     return isMyDriver();
   }
 
+  /// 获取组织列表
+  ///
+  /// 从原生平台获取组织列表
+  ///
+  /// 返回值:
+  /// - Future<String> 组织列表JSON字符串
   static Future<String> getOrgList() {
     return getNativeOrgList();
   }
 
-//backType: pop 1 present
+  /// 返回上一页
+  ///
+  /// 调用系统返回功能
+  ///
+  /// 参数:
+  /// - backType: int 返回类型，0表示pop，1表示present，默认为0
   static void onBackPress({int backType = 0}) {
     if (Platform.isIOS) {
       iosBack(backType: backType);
@@ -308,6 +578,12 @@ mixin CommonChannel {
     }
   }
 
+  /// 拨打电话
+  ///
+  /// 调用系统拨号功能
+  ///
+  /// 参数:
+  /// - phoneNo: String 电话号码
   static void callPhone(String phoneNo) async {
     Uri uri = Uri.parse('tel:$phoneNo');
     if (await canLaunchUrl(uri)) {
@@ -317,6 +593,12 @@ mixin CommonChannel {
     }
   }
 
+  /// 通过通道拨打电话
+  ///
+  /// 通过原生通道调用拨号功能
+  ///
+  /// 参数:
+  /// - phoneNo: String 电话号码
   static void callPhoneChannel(String phoneNo) async {
     try {
       Map<String, dynamic> args = {};
@@ -327,9 +609,12 @@ mixin CommonChannel {
     }
   }
 
+  /// 平台回调初始化标志
   static bool _platformCallbackInited = false;
 
-  //原生调用flutter
+  /// 设置平台回调
+  ///
+  /// 设置原生平台调用Flutter的回调处理
   static void platformCallBackSet() {
     if (_platformCallbackInited) {
       return;
@@ -345,7 +630,18 @@ mixin CommonChannel {
     });
   }
 
-  static openWXMiniProgram({required String userName, required String path, required WXMiniProgramType type}) async {
+  /// 打开微信小程序
+  ///
+  /// 调用微信SDK打开小程序
+  ///
+  /// 参数:
+  /// - userName: String 小程序原始ID
+  /// - path: String 小程序页面路径
+  /// - type: WXMiniProgramType 小程序类型
+  static openWXMiniProgram(
+      {required String userName,
+      required String path,
+      required WXMiniProgramType type}) async {
     try {
       Map<String, dynamic> args = {
         "userName": userName,
@@ -358,8 +654,15 @@ mixin CommonChannel {
     }
   }
 
+  /// 获取设备ID
+  ///
+  /// 从原生平台获取设备ID
+  ///
+  /// 返回值:
+  /// - Future<String?> 设备ID
   static getDeviceId() async {
-    Map<dynamic, dynamic>? getDeviceInfo = await CommonChannel.COMMON_CHANNEL.invokeMethod('getDeviceInfo');
+    Map<dynamic, dynamic>? getDeviceInfo =
+        await CommonChannel.COMMON_CHANNEL.invokeMethod('getDeviceInfo');
     String? deviceId = "";
     if (getDeviceInfo != null && getDeviceInfo.containsKey('deviceId')) {
       deviceId = getDeviceInfo['deviceId'];
@@ -367,52 +670,112 @@ mixin CommonChannel {
     return deviceId;
   }
 
+  /// 售后成功
+  ///
+  /// 通知原生平台售后成功
+  ///
+  /// 返回值:
+  /// - Future<bool> 是否成功
   static afterSaleSuccess() async {
-    bool afterSaleSuccess = await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
+    bool afterSaleSuccess =
+        await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
     return afterSaleSuccess;
   }
 
-  /// 获取 WGS84 坐标
-  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true}) async {
+  /// 获取WGS84坐标系的定位信息
+  ///
+  /// 从原生平台获取WGS84坐标系的定位信息
+  ///
+  /// 参数:
+  /// - openDialog: bool 是否打开对话框，默认为true
+  ///
+  /// 返回值:
+  /// - Future<LocationInfoProxy> 定位信息代理对象
+  static Future<LocationInfoProxy> getLocationInfoWGS84(
+      {bool openDialog = true}) async {
     final result = await CommonChannel.COMMON_CHANNEL
         .invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 
-  /// 获取 GCJ02 坐标
-  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true}) async {
+  /// 获取GCJ02坐标系的定位信息
+  ///
+  /// 从原生平台获取GCJ02坐标系的定位信息
+  ///
+  /// 参数:
+  /// - openDialog: bool 是否打开对话框，默认为true
+  ///
+  /// 返回值:
+  /// - Future<LocationInfoProxy> 定位信息代理对象
+  static Future<LocationInfoProxy> getLocationInfoGCJ02(
+      {bool openDialog = true}) async {
     final result = await CommonChannel.COMMON_CHANNEL
         .invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 
-  /// 获取定位信息包含定位地址
-  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true}) async {
+  /// 获取包含地址的定位信息
+  ///
+  /// 从原生平台获取包含地址的定位信息
+  ///
+  /// 参数:
+  /// - openDialog: bool 是否打开对话框，默认为true
+  ///
+  /// 返回值:
+  /// - Future<LocationInfoProxy> 定位信息代理对象
+  static Future<LocationInfoProxy> getLocationInfoWithAddress(
+      {bool openDialog = true}) async {
     final result = await CommonChannel.COMMON_CHANNEL
         .invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 }
 
-/// 定位结果的代理类
+/// LocationInfoProxy - 定位信息代理类
+///
+/// 封装定位结果信息，提供便捷的访问方法
+///
+/// 核心功能:
+/// - 解析定位结果
+/// - 提供经纬度、地址等信息的访问方法
+///
+/// 使用场景:
+/// - 获取当前位置信息
+/// - 地图定位
+/// - 位置相关功能
 class LocationInfoProxy {
-  /// 结果 map
+  /// 结果映射
+  ///
+  /// 存储定位结果的原始数据
   Map<String, dynamic>? _resultMap;
 
+  /// 构造函数
+  ///
+  /// 解析原始定位结果
+  ///
+  /// 参数:
+  /// - result: dynamic 原始定位结果
   LocationInfoProxy(dynamic result) {
     if (result is! Map) {
       return;
     }
 
-    _resultMap =  Map<String, dynamic>.from(result);
+    _resultMap = Map<String, dynamic>.from(result);
   }
 
-  /// 获取定位结果
+  /// 获取定位结果代码
+  ///
   /// 0: 失败
   /// 1: 成功
+  ///
+  /// 返回值:
+  /// - int 结果代码
   int getCode() => _resultMap?['code'] ?? 0;
 
-  /// 获取 lat
+  /// 获取纬度
+  ///
+  /// 返回值:
+  /// - double 纬度值，失败时返回0.0
   double getLat() {
     final map = _resultMap;
     if (map == null) {
@@ -421,7 +784,10 @@ class LocationInfoProxy {
     return map['lat']?.runtimeType == double ? map['lat'] : 0.0;
   }
 
-  /// 获取 lng
+  /// 获取经度
+  ///
+  /// 返回值:
+  /// - double 经度值，失败时返回0.0
   double getLng() {
     final map = _resultMap;
     if (map == null) {
@@ -431,6 +797,9 @@ class LocationInfoProxy {
   }
 
   /// 获取地址
+  ///
+  /// 返回值:
+  /// - String 地址字符串，失败时返回空字符串
   String getAddress() {
     final map = _resultMap;
     if (map == null) {
@@ -440,6 +809,9 @@ class LocationInfoProxy {
   }
 
   /// 获取名称
+  ///
+  /// 返回值:
+  /// - String 位置名称，失败时返回空字符串
   String getName() {
     final map = _resultMap;
     if (map == null) {
@@ -448,7 +820,10 @@ class LocationInfoProxy {
     return map['name'] ?? '';
   }
 
-  /// 获取原始
+  /// 获取原始定位信息
+  ///
+  /// 返回值:
+  /// - Map<String, dynamic> 原始定位信息映射，失败时返回空映射
   Map<String, dynamic> getSourceLocationInfo() {
     return _resultMap ?? {};
   }

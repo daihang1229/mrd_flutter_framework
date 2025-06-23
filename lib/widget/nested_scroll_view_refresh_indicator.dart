@@ -1,23 +1,30 @@
+/// 嵌套滚动视图的下拉刷新指示器
+///
 /// 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
 /// git地址:https://github.com/fluttercandies/extended_nested_scroll_view
 /// 使用的版本是0.3.6
 part of jd.mrd_flutter_frameworks;
 
-// The over-scroll distance that moves the indicator to its maximum
-// displacement, as a percentage of the scrollable's container extent.
+/// 下拉刷新指示器的常量配置
 
+/// 指示器达到最大位移的过度滚动距离，作为可滚动容器范围的百分比
+///
+/// 这个值决定了用户需要下拉多远才能触发刷新操作
 const double _kDragContainerExtentPercentage = 0.25;
 
-// How much the scroll's drag gesture can overshoot the RefreshIndicator's
-// displacement; max displacement = _kDragSizeFactorLimit * displacement.
+/// 滚动拖动手势可以超过RefreshIndicator位移的程度
+///
+/// 最大位移 = _kDragSizeFactorLimit * displacement
 const double _kDragSizeFactorLimit = 1.5;
 
-// When the scroll ends, the duration of the refresh indicator's animation
-// to the RefreshIndicator's displacement.
+/// 滚动结束时，刷新指示器动画到RefreshIndicator位移的持续时间
+///
+/// 控制指示器弹回到正确位置的动画速度
 const Duration _kIndicatorSnapDuration = Duration(milliseconds: 150);
 
-// The duration of the ScaleTransition that starts when the refresh action
-// has completed.
+/// 刷新操作完成时ScaleTransition开始的持续时间
+///
+/// 控制指示器完成后缩放消失的动画速度
 const Duration _kIndicatorScaleDuration = Duration(milliseconds: 200);
 
 /// The signature for a function that's called when the user has dragged a
@@ -28,15 +35,28 @@ const Duration _kIndicatorScaleDuration = Duration(milliseconds: 200);
 /// Used by [NestedScrollViewRefreshIndicator.onRefresh].
 typedef NestedScrollViewRefreshCallback = Future<void> Function();
 
-// The state machine moves through these modes only when the scrollable
-// identified by scrollableKey has been scrolled to its min or max limit.
+/// 刷新指示器的状态机模式
+///
+/// 只有当由scrollableKey标识的可滚动组件已滚动到其最小或最大限制时，
+/// 状态机才会通过这些模式进行转换。
 enum _RefreshIndicatorMode {
-  drag, // Pointer is down.
-  armed, // Dragged far enough that an up event will run the onRefresh callback.
-  snap, // Animating to the indicator's final "displacement".
-  refresh, // Running the refresh callback.
-  done, // Animating the indicator's fade-out after refreshing.
-  canceled, // Animating the indicator's fade-out after not arming.
+  /// 拖动状态 - 指针按下并开始拖动
+  drag,
+
+  /// 已准备状态 - 已拖动足够远，松开手指将触发onRefresh回调
+  armed,
+
+  /// 弹回状态 - 正在动画到指示器的最终"位移"位置
+  snap,
+
+  /// 刷新状态 - 正在执行刷新回调
+  refresh,
+
+  /// 完成状态 - 刷新后指示器正在淡出动画
+  done,
+
+  /// 取消状态 - 未达到触发条件，指示器正在淡出动画
+  canceled,
 }
 
 /// A widget that supports the Material "swipe to refresh" idiom.
@@ -134,12 +154,14 @@ class NestedScrollViewRefreshIndicator extends StatefulWidget {
   final String? semanticsValue;
 
   @override
-  NestedScrollViewRefreshIndicatorState createState() => NestedScrollViewRefreshIndicatorState();
+  NestedScrollViewRefreshIndicatorState createState() =>
+      NestedScrollViewRefreshIndicatorState();
 }
 
 /// Contains the state for a [NestedScrollViewRefreshIndicator]. This class can be used to
 /// programmatically show the refresh indicator, see the [show] method.
-class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefreshIndicator>
+class NestedScrollViewRefreshIndicatorState
+    extends State<NestedScrollViewRefreshIndicator>
     with TickerProviderStateMixin<NestedScrollViewRefreshIndicator> {
   late AnimationController _positionController;
   late AnimationController _scaleController;
@@ -153,17 +175,20 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   bool? _isIndicatorAtTop;
   double? _dragOffset;
 
-  static final Animatable<double> _threeQuarterTween = Tween<double>(begin: 0.0, end: 0.75);
-  static final Animatable<double> _kDragSizeFactorLimitTween = Tween<double>(begin: 0.0, end: _kDragSizeFactorLimit);
-  static final Animatable<double> _oneToZeroTween = Tween<double>(begin: 1.0, end: 0.0);
+  static final Animatable<double> _threeQuarterTween =
+      Tween<double>(begin: 0.0, end: 0.75);
+  static final Animatable<double> _kDragSizeFactorLimitTween =
+      Tween<double>(begin: 0.0, end: _kDragSizeFactorLimit);
+  static final Animatable<double> _oneToZeroTween =
+      Tween<double>(begin: 1.0, end: 0.0);
 
   @override
   void initState() {
     super.initState();
     _positionController = AnimationController(vsync: this);
     _positionFactor = _positionController.drive(_kDragSizeFactorLimitTween);
-    _value =
-        _positionController.drive(_threeQuarterTween); // The "value" of the circular progress indicator during a drag.
+    _value = _positionController.drive(
+        _threeQuarterTween); // The "value" of the circular progress indicator during a drag.
 
     _scaleController = AnimationController(vsync: this);
     _scaleFactor = _scaleController.drive(_oneToZeroTween);
@@ -174,9 +199,12 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     final ThemeData theme = Theme.of(context);
     _valueColor = _positionController.drive(
       ColorTween(
-              begin: (widget.color ?? theme.colorScheme.secondary).withOpacity(0.0),
-              end: (widget.color ?? theme.colorScheme.secondary).withOpacity(1.0))
-          .chain(CurveTween(curve: const Interval(0.0, 1.0 / _kDragSizeFactorLimit))),
+              begin: (widget.color ?? theme.colorScheme.secondary)
+                  .withOpacity(0.0),
+              end: (widget.color ?? theme.colorScheme.secondary)
+                  .withOpacity(1.0))
+          .chain(CurveTween(
+              curve: const Interval(0.0, 1.0 / _kDragSizeFactorLimit))),
     );
     super.didChangeDependencies();
   }
@@ -192,7 +220,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
 
   bool _handleScrollNotification(ScrollNotification notification) {
     if (!widget.notificationPredicate(notification)) return false;
-    maxContainerExtent = math.max(notification.metrics.viewportDimension, maxContainerExtent);
+    maxContainerExtent =
+        math.max(notification.metrics.viewportDimension, maxContainerExtent);
     if (notification is ScrollStartNotification &&
         notification.metrics.extentBefore == 0.0 &&
         _mode == null &&
@@ -216,11 +245,13 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
         break;
     }
     if (indicatorAtTopNow != _isIndicatorAtTop) {
-      if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed) {
+      if (_mode == _RefreshIndicatorMode.drag ||
+          _mode == _RefreshIndicatorMode.armed) {
         _dismiss(_RefreshIndicatorMode.canceled);
       }
     } else if (notification is ScrollUpdateNotification) {
-      if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed) {
+      if (_mode == _RefreshIndicatorMode.drag ||
+          _mode == _RefreshIndicatorMode.armed) {
         if (notification.metrics.extentBefore > 0.0) {
           _dismiss(_RefreshIndicatorMode.canceled);
         } else {
@@ -228,14 +259,16 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
           _checkDragOffset(maxContainerExtent);
         }
       }
-      if (_mode == _RefreshIndicatorMode.armed && notification.dragDetails == null) {
+      if (_mode == _RefreshIndicatorMode.armed &&
+          notification.dragDetails == null) {
         // On iOS start the refresh when the Scrollable bounces back from the
         // overscroll (ScrollNotification indicating this don't have dragDetails
         // because the scroll activity is not directly triggered by a drag).
         _show();
       }
     } else if (notification is OverscrollNotification) {
-      if (_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed) {
+      if (_mode == _RefreshIndicatorMode.drag ||
+          _mode == _RefreshIndicatorMode.armed) {
         _dragOffset = _dragOffset! - notification.overscroll / 2.0;
         _checkDragOffset(maxContainerExtent);
       }
@@ -288,11 +321,16 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   }
 
   void _checkDragOffset(double containerExtent) {
-    assert(_mode == _RefreshIndicatorMode.drag || _mode == _RefreshIndicatorMode.armed);
-    double newValue = _dragOffset! / (containerExtent * _kDragContainerExtentPercentage);
-    if (_mode == _RefreshIndicatorMode.armed) newValue = math.max(newValue, 1.0 / _kDragSizeFactorLimit);
-    _positionController.value = newValue.clamp(0.0, 1.0); // this triggers various rebuilds
-    if (_mode == _RefreshIndicatorMode.drag && _valueColor.value!.alpha == 0xFF) _mode = _RefreshIndicatorMode.armed;
+    assert(_mode == _RefreshIndicatorMode.drag ||
+        _mode == _RefreshIndicatorMode.armed);
+    double newValue =
+        _dragOffset! / (containerExtent * _kDragContainerExtentPercentage);
+    if (_mode == _RefreshIndicatorMode.armed)
+      newValue = math.max(newValue, 1.0 / _kDragSizeFactorLimit);
+    _positionController.value =
+        newValue.clamp(0.0, 1.0); // this triggers various rebuilds
+    if (_mode == _RefreshIndicatorMode.drag && _valueColor.value!.alpha == 0xFF)
+      _mode = _RefreshIndicatorMode.armed;
   }
 
   // Stop showing the refresh indicator.
@@ -301,16 +339,19 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     // This can only be called from _show() when refreshing and
     // _handleScrollNotification in response to a ScrollEndNotification or
     // direction change.
-    assert(newMode == _RefreshIndicatorMode.canceled || newMode == _RefreshIndicatorMode.done);
+    assert(newMode == _RefreshIndicatorMode.canceled ||
+        newMode == _RefreshIndicatorMode.done);
     setState(() {
       _mode = newMode;
     });
     switch (_mode) {
       case _RefreshIndicatorMode.done:
-        await _scaleController.animateTo(1.0, duration: _kIndicatorScaleDuration);
+        await _scaleController.animateTo(1.0,
+            duration: _kIndicatorScaleDuration);
         break;
       case _RefreshIndicatorMode.canceled:
-        await _positionController.animateTo(0.0, duration: _kIndicatorScaleDuration);
+        await _positionController.animateTo(0.0,
+            duration: _kIndicatorScaleDuration);
         break;
       default:
         assert(false);
@@ -331,7 +372,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     _pendingRefreshFuture = completer.future;
     _mode = _RefreshIndicatorMode.snap;
     _positionController
-        .animateTo(1.0 / _kDragSizeFactorLimit, duration: _kIndicatorSnapDuration)
+        .animateTo(1.0 / _kDragSizeFactorLimit,
+            duration: _kIndicatorSnapDuration)
         .then<void>((void value) {
       if (mounted && _mode == _RefreshIndicatorMode.snap) {
         setState(() {
@@ -378,7 +420,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   /// actual scroll view. It defaults to showing the indicator at the top. To
   /// show it at the bottom, set `atTop` to false.
   Future<void> show({bool atTop = true}) {
-    if (_mode != _RefreshIndicatorMode.refresh && _mode != _RefreshIndicatorMode.snap) {
+    if (_mode != _RefreshIndicatorMode.refresh &&
+        _mode != _RefreshIndicatorMode.snap) {
       if (_mode == null) _start(atTop ? AxisDirection.down : AxisDirection.up);
       _show();
     }
@@ -407,7 +450,8 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
     assert(_isIndicatorAtTop != null);
 
     final bool showIndeterminateIndicator =
-        _mode == _RefreshIndicatorMode.refresh || _mode == _RefreshIndicatorMode.done;
+        _mode == _RefreshIndicatorMode.refresh ||
+            _mode == _RefreshIndicatorMode.done;
 
     return Stack(
       children: <Widget>[
@@ -424,15 +468,18 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
               padding: _isIndicatorAtTop!
                   ? EdgeInsets.only(top: widget.displacement)
                   : EdgeInsets.only(bottom: widget.displacement),
-              alignment: _isIndicatorAtTop! ? Alignment.topCenter : Alignment.bottomCenter,
+              alignment: _isIndicatorAtTop!
+                  ? Alignment.topCenter
+                  : Alignment.bottomCenter,
               child: ScaleTransition(
                 scale: _scaleFactor,
                 child: AnimatedBuilder(
                   animation: _positionController,
                   builder: (BuildContext context, Widget? child) {
                     return RefreshProgressIndicator(
-                      semanticsLabel:
-                          widget.semanticsLabel ?? MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
+                      semanticsLabel: widget.semanticsLabel ??
+                          MaterialLocalizations.of(context)
+                              .refreshIndicatorSemanticLabel,
                       semanticsValue: widget.semanticsValue,
                       value: showIndeterminateIndicator ? null : _value.value,
                       valueColor: _valueColor,
@@ -449,7 +496,17 @@ class NestedScrollViewRefreshIndicatorState extends State<NestedScrollViewRefres
   }
 }
 
-//return true so that we can handle inner scroll notification
-bool nestedScrollViewScrollNotificationPredicate(ScrollNotification notification) {
+/// 嵌套滚动视图的滚动通知断言函数
+///
+/// 用于判断是否处理特定的滚动通知。在嵌套滚动视图中，
+/// 我们需要处理内部滚动视图的通知，因此该函数始终返回true。
+///
+/// 参数:
+/// - notification: 滚动通知对象
+///
+/// 返回值:
+/// - 始终返回true，表示我们要处理所有滚动通知，包括内部滚动视图的通知
+bool nestedScrollViewScrollNotificationPredicate(
+    ScrollNotification notification) {
   return true;
 }

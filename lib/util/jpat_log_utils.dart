@@ -1,3 +1,9 @@
+///
+/// Author: 京东物流移动研发部
+/// Date: 2021-05-06 09:18:01
+/// FilePath: /mrd_flutter_framworks/lib/util/jpat_log_utils.dart
+/// Description: 日志记录工具类，提供多级别的日志记录功能
+///
 part of jd.mrd_flutter_frameworks;
 
 /// JPatLogUtils - 日志记录工具类
