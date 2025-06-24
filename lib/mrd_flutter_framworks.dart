@@ -68,6 +68,9 @@ export 'package:mrd_flutter_framworks/base/safe_state.dart';
 export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
 
+// 基础状态管理
+export 'package:mrd_flutter_framworks/base/base_page_getx.dart';
+
 // BLoC相关组件
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 
