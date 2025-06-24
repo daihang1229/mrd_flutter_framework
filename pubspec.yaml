@@ -30,7 +30,8 @@ dependencies:
       url: git@coding.jd.com:jdhelp_app/flutter_scan.git
       ref: main
 
-  get: ^4.6.6 # GetX 框架用于状态管理、路由管理和依赖注入
+  # GetX 框架用于状态管理、路由管理和依赖注入
+  get: ^4.6.6
 
 dependency_overrides:
   meta: ^1.9.1
