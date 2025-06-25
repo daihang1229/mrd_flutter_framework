@@ -863,6 +863,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         // 京驿
         if (isJY(mActivity.getPackageName())) {
+            LogUtils.iWithTag("driver app", "driver app mrd logout");
             HashMap<String, Object> arguments = call.arguments();
             boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
             UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
