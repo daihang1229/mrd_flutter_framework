@@ -454,7 +454,7 @@ class MrdButton extends StatelessWidget {
       default:
     }
 
-    return JpatLinearGradientButton(
+    return LinearGradientButton(
       text: title.length == 2
           ? TextUtil.formatDigitPatternEnd(title, digit: 1)
           : title,
