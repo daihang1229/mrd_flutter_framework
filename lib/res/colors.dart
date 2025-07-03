@@ -33,6 +33,7 @@ class Colours {
   /// 包括通用背景、主题背景、功能背景等
   static const Color bg_common = Color(0xFFEFF1F5);
   static const Color bg_white = Color(0xffffffff);
+  static const Color bg_white_five = Color(0x80FFFFFF);
   static const Color bgBlack = Color(0xff000000);
   static const Color bg_dotted_line = Color(0xffE4E5E9);
 
