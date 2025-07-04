@@ -64,14 +64,14 @@ import 'package:flutter_network/flutter_network.dart';
 /// 继承此类可以轻松实现加载状态的管理和UI更新
 abstract class BaseLoadingStateGetXController extends GetxController {
   /// 加载状态，使用Rx包装以实现响应式更新
-  final Rx<LoadingState> loadingState = Rx<LoadingState>(LoadingState.LoadingNone);
+  final Rx<BaseLoadingState> loadingState = Rx<BaseLoadingState>(BaseLoadingState.LoadingNone);
 
   /// 将状态更新为加载中
   /// [sign] 标识符，用于区分不同的加载操作
   /// [any] 可携带的任意数据
   void moveToLoading({int sign = 0, dynamic any}) {
     // 更新状态为加载中，并传递标识符和附加数据
-    loadingState.value = LoadingState.loading(sign, any);
+    loadingState.value = BaseLoadingState.loading(sign, any);
   }
 
   /// 将状态更新为加载失败
@@ -80,7 +80,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
   /// [any] 可携带的任意数据
   void moveToError(BaseLoadingException ex, {int sign = 0, dynamic any}) {
     // 更新状态为加载失败，并传递异常信息、标识符和附加数据
-    loadingState.value = LoadingState.error(ex, sign, any);
+    loadingState.value = BaseLoadingState.error(ex, sign, any);
   }
 
   /// 将状态更新为加载成功
@@ -88,7 +88,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
   /// [any] 可携带的任意数据，通常是加载成功的结果
   void moveToSuccess({int sign = 0, dynamic any}) {
     // 更新状态为加载成功，并传递标识符和附加数据
-    loadingState.value = LoadingState.success(sign, any);
+    loadingState.value = BaseLoadingState.success(sign, any);
   }
 
   /// 标准化的加载流程执行方法
@@ -121,7 +121,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
 
 /// 加载状态的密封类
 /// 使用sealed class确保所有可能的状态都被处理
-sealed class LoadingState {
+sealed class BaseLoadingState {
   /// 标识符，用于区分不同的加载操作
   final int sign;
   
@@ -131,7 +131,7 @@ sealed class LoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  const LoadingState(this.sign, [this.any]);
+  const BaseLoadingState(this.sign, [this.any]);
 
   /// 无状态常量，表示初始状态
   static const LoadingNone = _LoadingNone();
@@ -139,28 +139,28 @@ sealed class LoadingState {
   /// 创建加载中状态的工厂方法
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  factory LoadingState.loading(int sign, [dynamic any]) = Loading;
+  factory BaseLoadingState.loading(int sign, [dynamic any]) = Loading;
 
   /// 创建加载失败状态的工厂方法
   /// [ex] 异常对象
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  factory LoadingState.error(BaseLoadingException ex, int sign, [dynamic any]) = LoadingError;
+  factory BaseLoadingState.error(BaseLoadingException ex, int sign, [dynamic any]) = LoadingError;
 
   /// 创建加载成功状态的工厂方法
   /// [sign] 标识符
   /// [any] 可选的附加数据，通常是加载成功的结果
-  factory LoadingState.success(int sign, [dynamic any]) = LoadingSuccess;
+  factory BaseLoadingState.success(int sign, [dynamic any]) = LoadingSuccess;
 }
 
 /// 无状态类，表示初始或未开始加载的状态
-class _LoadingNone extends LoadingState {
+class _LoadingNone extends BaseLoadingState {
   /// 构造函数，使用最小整数值作为标识符
   const _LoadingNone() : super(-9223372036854775808);
 }
 
 /// 加载中状态类
-class Loading extends LoadingState {
+class Loading extends BaseLoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据
@@ -168,7 +168,7 @@ class Loading extends LoadingState {
 }
 
 /// 加载失败状态类
-class LoadingError extends LoadingState {
+class LoadingError extends BaseLoadingState {
   /// 异常对象，包含错误信息
   final BaseLoadingException ex;
 
@@ -180,7 +180,7 @@ class LoadingError extends LoadingState {
 }
 
 /// 加载成功状态类
-class LoadingSuccess extends LoadingState {
+class LoadingSuccess extends BaseLoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据，通常是加载成功的结果
@@ -222,7 +222,7 @@ class FailureLoadingException extends BaseLoadingException {
 
 /// 加载状态的扩展方法
 /// 提供便捷的状态判断和回调处理
-extension LoadingStateExt on LoadingState {
+extension LoadingStateExt on BaseLoadingState {
   /// 当状态为加载中时执行回调
   /// [run] 需要执行的回调函数，接收Loading状态对象
   void whenLoading(Function(Loading state) run) {
@@ -258,7 +258,7 @@ extension LoadingStateExt on LoadingState {
 
   /// 当加载完成（成功或失败）时执行回调
   /// [run] 需要执行的回调函数，接收LoadingState状态对象
-  void whenComplete(Function(LoadingState state) run) {
+  void whenComplete(Function(BaseLoadingState state) run) {
     // 检查当前是否为完成状态（成功或失败）
     if (!isComplete()) {
       return;
