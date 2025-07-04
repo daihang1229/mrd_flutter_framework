@@ -34,7 +34,9 @@ dependencies:
   get: ^4.6.6
 
 dependency_overrides:
-  meta: ^1.9.1
+  meta: 1.9.1
+#  analyzer: 6.2.0
+#  dart_style: 2.3.6
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:

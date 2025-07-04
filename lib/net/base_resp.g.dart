@@ -13,11 +13,10 @@ BaseResp _$BaseRespFromJson(Map<String, dynamic> json) => BaseResp(
     )..errorResponse = json['error_response'] == null
         ? null
         : WLWgErrorResponse.fromJson(
-            json['error_response'] as Map<String, dynamic>,
-          );
+            json['error_response'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$BaseRespToJson(BaseResp instance) => <String, dynamic>{
-      'error_response': instance.errorResponse,
+      'error_response': instance.errorResponse?.toJson(),
       'code': instance.code,
       'message': instance.message,
       'data': instance.data,
