@@ -64,23 +64,23 @@ import 'package:flutter_network/flutter_network.dart';
 /// 继承此类可以轻松实现加载状态的管理和UI更新
 abstract class BaseLoadingStateGetXController extends GetxController {
   /// 加载状态，使用Rx包装以实现响应式更新
-  final Rx<LoadingState> loadingState = Rx<LoadingState>(LoadingState.None);
+  final Rx<BaseLoadingState> loadingState = Rx<BaseLoadingState>(BaseLoadingState.LoadingNone);
 
   /// 将状态更新为加载中
   /// [sign] 标识符，用于区分不同的加载操作
   /// [any] 可携带的任意数据
   void moveToLoading({int sign = 0, dynamic any}) {
     // 更新状态为加载中，并传递标识符和附加数据
-    loadingState.value = LoadingState.loading(sign, any);
+    loadingState.value = BaseLoadingState.loading(sign, any);
   }
 
   /// 将状态更新为加载失败
   /// [ex] 异常对象，包含错误信息
   /// [sign] 标识符，用于区分不同的加载操作
   /// [any] 可携带的任意数据
-  void moveToError(BaseException ex, {int sign = 0, dynamic any}) {
+  void moveToError(BaseLoadingException ex, {int sign = 0, dynamic any}) {
     // 更新状态为加载失败，并传递异常信息、标识符和附加数据
-    loadingState.value = LoadingState.error(ex, sign, any);
+    loadingState.value = BaseLoadingState.error(ex, sign, any);
   }
 
   /// 将状态更新为加载成功
@@ -88,7 +88,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
   /// [any] 可携带的任意数据，通常是加载成功的结果
   void moveToSuccess({int sign = 0, dynamic any}) {
     // 更新状态为加载成功，并传递标识符和附加数据
-    loadingState.value = LoadingState.success(sign, any);
+    loadingState.value = BaseLoadingState.success(sign, any);
   }
 
   /// 标准化的加载流程执行方法
@@ -108,20 +108,20 @@ abstract class BaseLoadingStateGetXController extends GetxController {
       moveToSuccess(sign: sign, any: t);
     } catch (e) {
       // 捕获异常并处理
-      if (e is BaseException) {
+      if (e is BaseLoadingException) {
         // 如果是已知的BaseException类型异常，直接使用
         moveToError(e, sign: sign, any: errorAny);
         return;
       }
       // 其他类型的异常，包装为ErrorException
-      moveToError(ErrorException(e.toString()), sign: sign);
+      moveToError(ErrorLoadingException(e.toString()), sign: sign);
     }
   }
 }
 
 /// 加载状态的密封类
 /// 使用sealed class确保所有可能的状态都被处理
-sealed class LoadingState {
+sealed class BaseLoadingState {
   /// 标识符，用于区分不同的加载操作
   final int sign;
   
@@ -131,36 +131,36 @@ sealed class LoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  const LoadingState(this.sign, [this.any]);
+  const BaseLoadingState(this.sign, [this.any]);
 
   /// 无状态常量，表示初始状态
-  static const None = _None();
+  static const LoadingNone = _LoadingNone();
 
   /// 创建加载中状态的工厂方法
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  factory LoadingState.loading(int sign, [dynamic any]) = Loading;
+  factory BaseLoadingState.loading(int sign, [dynamic any]) = Loading;
 
   /// 创建加载失败状态的工厂方法
   /// [ex] 异常对象
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  factory LoadingState.error(BaseException ex, int sign, [dynamic any]) = Error;
+  factory BaseLoadingState.error(BaseLoadingException ex, int sign, [dynamic any]) = LoadingError;
 
   /// 创建加载成功状态的工厂方法
   /// [sign] 标识符
   /// [any] 可选的附加数据，通常是加载成功的结果
-  factory LoadingState.success(int sign, [dynamic any]) = Success;
+  factory BaseLoadingState.success(int sign, [dynamic any]) = LoadingSuccess;
 }
 
 /// 无状态类，表示初始或未开始加载的状态
-class _None extends LoadingState {
+class _LoadingNone extends BaseLoadingState {
   /// 构造函数，使用最小整数值作为标识符
-  const _None() : super(-9223372036854775808);
+  const _LoadingNone() : super(-9223372036854775808);
 }
 
 /// 加载中状态类
-class Loading extends LoadingState {
+class Loading extends BaseLoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据
@@ -168,61 +168,61 @@ class Loading extends LoadingState {
 }
 
 /// 加载失败状态类
-class Error extends LoadingState {
+class LoadingError extends BaseLoadingState {
   /// 异常对象，包含错误信息
-  final BaseException ex;
+  final BaseLoadingException ex;
 
   /// 构造函数
   /// [ex] 异常对象
   /// [sign] 标识符
   /// [any] 可选的附加数据
-  Error(this.ex, int sign, [dynamic any]) : super(sign, any);
+  LoadingError(this.ex, int sign, [dynamic any]) : super(sign, any);
 }
 
 /// 加载成功状态类
-class Success extends LoadingState {
+class LoadingSuccess extends BaseLoadingState {
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据，通常是加载成功的结果
-  Success(int sign, [dynamic any]) : super(sign, any);
+  LoadingSuccess(int sign, [dynamic any]) : super(sign, any);
 }
 
 /// 异常基类，所有自定义异常的父类
-abstract class BaseException implements Exception {
+abstract class BaseLoadingException implements Exception {
   /// 异常消息
   final String message;
 
   /// 构造函数
   /// [message] 异常消息
-  BaseException(this.message);
+  BaseLoadingException(this.message);
 }
 
 /// 错误异常类，通常用于表示网络请求或其他操作中的错误
-class ErrorException extends BaseException {
+class ErrorLoadingException extends BaseLoadingException {
   /// 可选的Dio响应对象，包含HTTP响应信息
   final dio.Response? response;
 
   /// 构造函数
   /// [message] 异常消息
   /// [response] 可选的Dio响应对象
-  ErrorException(String message, {this.response}) : super(message);
+  ErrorLoadingException(String message, {this.response}) : super(message);
 }
 
 /// 失败异常类，通常用于表示业务逻辑层面的失败
-class FailureException extends BaseException {
+class FailureLoadingException extends BaseLoadingException {
   /// 可选的基础响应对象，包含业务响应信息
   final BaseResponse? baseResponse;
 
   /// 构造函数
   /// [baseResponse] 可选的基础响应对象
   /// 如果baseResponse为空，则使用默认错误消息
-  FailureException({this.baseResponse})
+  FailureLoadingException({this.baseResponse})
       : super(baseResponse?.getResponseMessage() ?? '网络异常, 请稍后重试');
 }
 
 /// 加载状态的扩展方法
 /// 提供便捷的状态判断和回调处理
-extension LoadingStateExt on LoadingState {
+extension LoadingStateExt on BaseLoadingState {
   /// 当状态为加载中时执行回调
   /// [run] 需要执行的回调函数，接收Loading状态对象
   void whenLoading(Function(Loading state) run) {
@@ -236,29 +236,29 @@ extension LoadingStateExt on LoadingState {
 
   /// 当状态为加载成功时执行回调
   /// [run] 需要执行的回调函数，接收Success状态对象
-  void whenSuccess(Function(Success state) run) {
+  void whenSuccess(Function(LoadingSuccess state) run) {
     // 检查当前是否为加载成功状态
     if (!isSuccess()) {
       return;
     }
     // 执行回调，传入当前状态
-    run(this as Success);
+    run(this as LoadingSuccess);
   }
 
   /// 当状态为加载失败时执行回调
   /// [run] 需要执行的回调函数，接收Error状态对象
-  void whenError(Function(Error state) run) {
+  void whenError(Function(LoadingError state) run) {
     // 检查当前是否为加载失败状态
     if (!isError()) {
       return;
     }
     // 执行回调，传入当前状态
-    run(this as Error);
+    run(this as LoadingError);
   }
 
   /// 当加载完成（成功或失败）时执行回调
   /// [run] 需要执行的回调函数，接收LoadingState状态对象
-  void whenComplete(Function(LoadingState state) run) {
+  void whenComplete(Function(BaseLoadingState state) run) {
     // 检查当前是否为完成状态（成功或失败）
     if (!isComplete()) {
       return;
@@ -278,14 +278,14 @@ extension LoadingStateExt on LoadingState {
   /// 返回布尔值，true表示当前是加载成功状态
   bool isSuccess() {
     // 通过类型检查判断是否为Success类型
-    return this is Success;
+    return this is LoadingSuccess;
   }
 
   /// 判断当前是否为加载失败状态
   /// 返回布尔值，true表示当前是加载失败状态
   bool isError() {
     // 通过类型检查判断是否为Error类型
-    return this is Error;
+    return this is LoadingError;
   }
 
   /// 判断当前是否为加载完成状态（成功或失败）
