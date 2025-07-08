@@ -72,6 +72,11 @@ mixin CommonChannel {
   static const EventChannel COMMON_EVENT =
       EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
 
+  /// 是否是京驿APP
+  static bool isJyApp() {
+    return appId == BaseConfigArgs.Driver_APP_ID;
+  }
+
   /// 京东自营司机、三方司机、三方司机
   static int? driverType;
 
