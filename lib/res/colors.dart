@@ -148,6 +148,8 @@ class Colours {
   static const Color bg_33ff483d = Color(0x33FF483D);
   static const Color bg_ffF5D7D3 = Color(0xFFF5D7D3);
   static const Color bg_fff05741 = Color(0XFFF05741);
+  static const Color bg_fffeebeb = Color(0xfffeebeb);
+  static const Color bg_ffe4e5e9 = Color(0xffe4e5e9);
   static const Color bg_ffe9e9e9 = bgBlack6;
   static const Color bg_ff3c6ef0 = Color(0XFF3C6EF0);
   static const Color bg_fff9f7f7 = Color(0XFFF9F7F7);
@@ -242,6 +244,7 @@ class Colours {
   static const Color text_ffd8d8d8 = Color(0xffd8d8d8);
   static const Color text_ffe34d44 = Color(0xffe34d44);
   static const Color text_ffF9911B = Color(0xffF9911B);
+  static const Color text_ff525765 = Color(0xff525765);
   static const Color text_33404040 = Color(0x33404040);
   static const Color text_99000000 = Color(0x99000000);
   static const Color text_73000000 = Color(0x73000000);
