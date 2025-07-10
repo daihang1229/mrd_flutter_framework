@@ -193,11 +193,13 @@ mixin CommonChannel {
 
   /// 更新司机类型
   static Future<bool> updateDriverType(int type) async {
-    bool result = await updateNativeDriverType(type);
-    if (result) {
+    final dynamic result = await updateNativeDriverType(type);
+    // 兼容 bool、int
+    final isOk = result == true || result == 1;
+    if (isOk) {
       driverType = type;
     }
-    return result;
+    return isOk;
   }
 
   /// 获取缓存的任务操作车牌
@@ -208,11 +210,13 @@ mixin CommonChannel {
 
 /// 缓存任务操作车牌
   static Future<bool> cacheOperatorVehicleNumber(String vehicleNum) async {
-    bool result = await cacheNativeOperatorVehicleNumber(vehicleNum);
-    if (result) {
+    final dynamic result = await cacheNativeOperatorVehicleNumber(vehicleNum);
+    // 兼容 bool、int
+    final isOk = result == true || result == 1;
+    if (isOk) {
       cacheVehicleNum = vehicleNum;
     }
-    return result;
+    return isOk;
   }
 
   /// 初始化个人信息
