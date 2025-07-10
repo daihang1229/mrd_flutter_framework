@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/base_stateful_widget.dart
 /// Description: 基础有状态组件，提供统一的系统UI样式设置
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// BaseStateFulWidget - 基础有状态组件
 ///

@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/common_divider.dart
 /// Description: 通用分隔线组件，提供标准化的分隔线创建功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// CommonDivider - 通用分隔线工具类
 ///

@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/loading_widget.dart
 /// Description: 全屏加载组件，显示居中的加载动画
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// LoadingWidget - 全屏加载组件
 ///

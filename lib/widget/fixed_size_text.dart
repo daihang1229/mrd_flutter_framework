@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/fixed_size_text.dart
 /// Description: 固定大小文本组件，不受系统字体大小设置影响
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// FixedSizeText - 固定大小文本组件
 ///

@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/widget_expansion_tile.dart
 /// Description: 自定义可展开收起的列表项组件，提供手风琴效果的UI展示
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDWLExpansion - 手风琴折叠收起组件
 ///

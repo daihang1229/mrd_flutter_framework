@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/base_state.dart
 /// Description: 基础状态类，提供页面生命周期管理和日志记录功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// BaseState - 基础状态类
 ///

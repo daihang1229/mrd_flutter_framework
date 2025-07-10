@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/loading_translucence_widget.dart
 /// Description: 半透明加载组件，在内容上方显示半透明加载动画
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// LoadingTranslucenceWidget - 半透明加载组件
 ///

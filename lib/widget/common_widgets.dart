@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/common_widgets.dart
 /// Description: 通用UI组件集合，提供标准化的AppBar和分割线等常用组件
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 创建通用AppBar
 ///

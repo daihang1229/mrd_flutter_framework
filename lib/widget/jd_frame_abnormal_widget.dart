@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/jd_frame_abnormal_widget.dart
 /// Description: 异常状态显示组件，用于展示无数据、错误等状态的UI
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JdFrameAbnormalWidget - 异常状态显示组件
 ///

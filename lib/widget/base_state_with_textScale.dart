@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/base_state_with_textScale.dart
 /// Description: 支持文本缩放的基础状态类，提供文本大小控制功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// BaseStateWithTextScale - 支持文本缩放的基础状态类
 ///

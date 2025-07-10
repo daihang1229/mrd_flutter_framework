@@ -3,7 +3,7 @@
 /// 使用网上的三方控件，没有上传到pub，就直接把类clone下来了
 /// git地址:https://github.com/fluttercandies/extended_nested_scroll_view
 /// 使用的版本是0.3.6
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 下拉刷新指示器的常量配置
 

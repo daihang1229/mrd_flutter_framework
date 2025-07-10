@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/jd_stateful_builder_base_frame.dart
 /// Description: 基于StatefulBuilder的页面框架，提供统一的页面状态管理
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDStatefulBuilderBaseFrame - 基于StatefulBuilder的页面框架类
 ///

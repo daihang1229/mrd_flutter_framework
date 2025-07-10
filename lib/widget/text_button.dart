@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/text_button.dart
 /// Description: 自定义文本按钮组件，提供统一的按钮样式和点击事件处理
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 点击事件处理器函数类型
 ///

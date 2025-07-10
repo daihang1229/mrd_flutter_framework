@@ -14,7 +14,7 @@
 //import 'package:flutter/foundation.dart';
 //import 'package:flutter/rendering.dart';
 //import 'package:flutter/widgets.dart';
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 // TODO(abarth): These constants probably belong somewhere more general.
 

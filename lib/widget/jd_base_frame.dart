@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/jd_base_frame.dart
 /// Description: 基础页面框架组件，提供统一的页面状态管理和UI展示
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// UIState - 页面UI状态枚举
 ///

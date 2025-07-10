@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/progress_view.dart
 /// Description: 进度指示器组件
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// ProgressView - 进度指示器组件
 ///

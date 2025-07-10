@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/widget/jd_common_three_btn_dialog.dart
 /// Description: 三按钮对话框组件，提供垂直排列的三个按钮的对话框
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDCommonThreeBtnDialog - 三按钮对话框组件
 ///
