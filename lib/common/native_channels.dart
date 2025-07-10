@@ -59,8 +59,9 @@ Future<bool> cacheNativeOperatorVehicleNumber(String vehicleNum) async {
    try {
     Map<String, dynamic> args = {};
     args["vehicleNumber"] = vehicleNum;
-    return await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber",args);
-  } on PlatformException catch (e) {
+    final result = await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber",args);
+    return result == true || result == 1;
+   } on PlatformException catch (e) {
     print(e.message);
     return false;
   }
@@ -71,7 +72,9 @@ Future<int?> getNativeDriverType() {
 }
 
 Future<bool> updateNativeDriverType(int driverType) async {
-  return await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
+  final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
+  // 兼容 int 和 bool 的返回
+  return result == true || result == 1;
 }
 
 /// 获取A2认证信息
