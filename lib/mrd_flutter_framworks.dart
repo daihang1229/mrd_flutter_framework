@@ -61,6 +61,7 @@ import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
+import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 
 // 导出的公共API
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
@@ -108,6 +109,7 @@ part 'package:mrd_flutter_framworks/res/dimens.dart';
 part 'package:mrd_flutter_framworks/util/cache_utils.dart';
 part 'package:mrd_flutter_framworks/util/double_utils.dart';
 part 'package:mrd_flutter_framworks/util/duration_utils.dart';
+part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_base64_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_constants.dart';
