@@ -1,10 +1,10 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
-/// FilePath: /mrd_flutter_framworks/lib/util/navigator_util.dart
+/// FilePath: /mrd_flutter_framworks/lib/util/navigator_utils.dart
 /// Description: 导航工具类，提供页面导航和路由管理功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// NavigatorUtil - 导航工具类
 ///

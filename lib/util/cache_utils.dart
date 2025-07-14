@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/cache_util.dart
 /// Description: 缓存工具类，提供应用内存缓存功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// CacheUtil - 缓存工具类
 ///

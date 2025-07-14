@@ -1,10 +1,10 @@
 ///
 /// Author: 京东物流移动研发部
 /// Date: 2021-05-06
-/// FilePath: /mrd_flutter_framworks/lib/util/jd_base64_util.dart
+/// FilePath: /mrd_flutter_framworks/lib/util/jd_base64_utils.dart
 /// Description: Base64编解码工具类，提供Base64编码解码和随机字符串生成功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDBase64Util - Base64编解码工具类
 ///

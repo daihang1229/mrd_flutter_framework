@@ -1,10 +1,10 @@
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2021-05-06 09:18:01
-/// FilePath: /mrd_flutter_framworks/lib/util/duration_util.dart
+/// FilePath: /mrd_flutter_framworks/lib/util/duration_utils.dart
 /// Description: 延时工具类，提供延时执行功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// DurationUtil - 延时工具类
 ///

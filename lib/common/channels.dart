@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/common/channels.dart
 /// Description: 通信通道工具类，提供Flutter与原生平台的通信功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 微信分享场景枚举
 ///
@@ -62,14 +62,12 @@ mixin CommonChannel {
   /// 方法通道
   ///
   /// 用于Flutter调用原生方法
-  static const MethodChannel COMMON_CHANNEL =
-      MethodChannel('mrd_flutter_framworks');
+  static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
   /// 事件通道
   ///
   /// 用于原生向Flutter发送事件
-  static const EventChannel COMMON_EVENT =
-      EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+  static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
 
   /// 应用ID
   static int? appId;
@@ -208,8 +206,7 @@ mixin CommonChannel {
   /// - trackEventKey: String 埋点事件键
   /// - pageName: String 页面名称
   /// - args: Map<String, dynamic>? 附加参数
-  static void clickTrack(String trackEventKey, String pageName,
-      {Map<String, dynamic>? args}) {
+  static void clickTrack(String trackEventKey, String pageName, {Map<String, dynamic>? args}) {
     return nativeTrack(trackEventKey, pageName, arguments: args);
   }
 
@@ -242,8 +239,7 @@ mixin CommonChannel {
       "pageId": pageId
     };
     logI('打开webview：$args', isCallSuper: true);
-    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW",
-        args: args);
+    await router("com.jd.mrd.action.individual.driver.COMMON_JDWEBVIEW", args: args);
   }
 
   /// 请求权限（无解释）
@@ -415,11 +411,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - StreamSubscription 事件订阅对象
-  static StreamSubscription listenEvent(
-      void Function(EventSinkBean event) onData,
-      {Function? onError,
-      void Function()? onDone,
-      bool? cancelOnError}) {
+  static StreamSubscription listenEvent(void Function(EventSinkBean event) onData,
+      {Function? onError, void Function()? onDone, bool? cancelOnError}) {
     return COMMON_EVENT.receiveBroadcastStream().listen((dynamic data) {
       String origin = data as String;
       Map<String, dynamic> map = json.decode(origin);
@@ -435,10 +428,8 @@ mixin CommonChannel {
   /// - trackEventKey: String 埋点事件键
   /// - args: Map<String, dynamic>? 附加参数
   /// - pageName: String? 页面名称
-  static void track(String trackEventKey,
-      {Map<String, dynamic>? args, String? pageName}) {
-    return nativeTrack(trackEventKey, pageName ?? 'click_page',
-        arguments: args);
+  static void track(String trackEventKey, {Map<String, dynamic>? args, String? pageName}) {
+    return nativeTrack(trackEventKey, pageName ?? 'click_page', arguments: args);
   }
 
   /// 页面开始埋点
@@ -448,8 +439,7 @@ mixin CommonChannel {
   /// 参数:
   /// - pageName: String 页面名称
   /// - arguments: Map<String, dynamic>? 附加参数
-  static trackBeginPage(String pageName,
-      {Map<String, dynamic>? arguments}) async {
+  static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackBeginPage', arguments: arguments);
   }
 
@@ -460,8 +450,7 @@ mixin CommonChannel {
   /// 参数:
   /// - pageName: String 页面名称
   /// - arguments: Map<String, dynamic>? 附加参数
-  static trackEndPage(String pageName,
-      {Map<String, dynamic>? arguments}) async {
+  static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
   }
 
@@ -638,10 +627,7 @@ mixin CommonChannel {
   /// - userName: String 小程序原始ID
   /// - path: String 小程序页面路径
   /// - type: WXMiniProgramType 小程序类型
-  static openWXMiniProgram(
-      {required String userName,
-      required String path,
-      required WXMiniProgramType type}) async {
+  static openWXMiniProgram({required String userName, required String path, required WXMiniProgramType type}) async {
     try {
       Map<String, dynamic> args = {
         "userName": userName,
@@ -661,8 +647,7 @@ mixin CommonChannel {
   /// 返回值:
   /// - Future<String?> 设备ID
   static getDeviceId() async {
-    Map<dynamic, dynamic>? getDeviceInfo =
-        await CommonChannel.COMMON_CHANNEL.invokeMethod('getDeviceInfo');
+    Map<dynamic, dynamic>? getDeviceInfo = await CommonChannel.COMMON_CHANNEL.invokeMethod('getDeviceInfo');
     String? deviceId = "";
     if (getDeviceInfo != null && getDeviceInfo.containsKey('deviceId')) {
       deviceId = getDeviceInfo['deviceId'];
@@ -677,8 +662,7 @@ mixin CommonChannel {
   /// 返回值:
   /// - Future<bool> 是否成功
   static afterSaleSuccess() async {
-    bool afterSaleSuccess =
-        await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
+    bool afterSaleSuccess = await CommonChannel.COMMON_CHANNEL.invokeMethod('afterSaleSuccess');
     return afterSaleSuccess;
   }
 
@@ -691,10 +675,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWGS84(
-      {bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL
-        .invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true}) async {
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 
@@ -707,10 +689,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoGCJ02(
-      {bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL
-        .invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true}) async {
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 
@@ -723,10 +703,9 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWithAddress(
-      {bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL
-        .invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true}) async {
+    final result =
+        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
     return LocationInfoProxy(result);
   }
 }

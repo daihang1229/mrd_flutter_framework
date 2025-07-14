@@ -42,11 +42,13 @@ import 'package:flutter_network/flutter_network.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:jd_flutter_lifecycle_state/flutter_lifecycle_state.dart';
+import 'package:jdl_flutter_base/utils/event_bus_util.dart';
 import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_triangle_pop_view/index.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:sp_util/sp_util.dart';
@@ -59,7 +61,6 @@ import 'package:mrd_flutter_framworks/extention/asperct_raio_image.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
-import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
 
 // 导出的公共API
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
@@ -104,18 +105,19 @@ part 'package:mrd_flutter_framworks/res/colors.dart';
 part 'package:mrd_flutter_framworks/res/dimens.dart';
 
 // 工具类
-part 'package:mrd_flutter_framworks/util/cache_util.dart';
+part 'package:mrd_flutter_framworks/util/cache_utils.dart';
 part 'package:mrd_flutter_framworks/util/double_utils.dart';
-part 'package:mrd_flutter_framworks/util/duration_util.dart';
+part 'package:mrd_flutter_framworks/util/duration_utils.dart';
 part 'package:mrd_flutter_framworks/util/event_bus_utils.dart';
 part 'package:mrd_flutter_framworks/util/int_utils.dart';
-part 'package:mrd_flutter_framworks/util/jd_base64_util.dart';
+part 'package:mrd_flutter_framworks/util/jd_base64_utils.dart';
 part 'package:mrd_flutter_framworks/util/jd_constants.dart';
 part 'package:mrd_flutter_framworks/util/jd_dialog_common_utils.dart';
 part 'package:mrd_flutter_framworks/util/jpat_log_utils.dart';
 part 'package:mrd_flutter_framworks/util/map_utils.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
-part 'package:mrd_flutter_framworks/util/navigator_util.dart';
+part 'package:mrd_flutter_framworks/util/navigator_utils.dart';
+part 'package:mrd_flutter_framworks/util/permission_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/util/toast_utils.dart';
 
