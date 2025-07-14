@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/toast_utils.dart
 /// Description: Toast提示工具类，提供各种样式的Toast提示功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 定义带图标的Toast类型
 ///

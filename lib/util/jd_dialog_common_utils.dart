@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/jd_dialog_common_utils.dart
 /// Description: 通用对话框工具类，提供标准化的对话框显示功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDDialogCommonUtils - 通用对话框工具类
 ///

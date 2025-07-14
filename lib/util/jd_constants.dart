@@ -1,4 +1,4 @@
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JDConstants - 框架常量定义类
 ///

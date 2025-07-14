@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/string_utils.dart
 /// Description: 字符串工具类，提供字符串处理和验证功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// StringUtils - 字符串工具类
 ///

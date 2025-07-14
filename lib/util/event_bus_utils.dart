@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/event_bus_utils.dart
 /// Description: 简易事件总线工具类，主要用于回调Widget方法
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// 请求处理回调函数类型定义
 ///

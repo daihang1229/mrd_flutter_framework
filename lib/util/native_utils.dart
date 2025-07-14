@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/native_utils.dart
 /// Description: 原生功能工具类，提供与设备原生功能交互的方法
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// NativeUtils - 原生功能工具类
 ///

@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/jpat_log_utils.dart
 /// Description: 日志记录工具类，提供多级别的日志记录功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// JPatLogUtils - 日志记录工具类
 ///

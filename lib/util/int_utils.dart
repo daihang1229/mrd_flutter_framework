@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/int_utils.dart
 /// Description: 整数工具类，提供整数类型检查和处理功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// IntUtils - 整数工具类
 ///

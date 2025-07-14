@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/map_utils.dart
 /// Description: Map工具类，提供Map类型检查和处理功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// MapUtils - Map工具类
 ///

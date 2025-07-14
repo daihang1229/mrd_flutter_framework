@@ -4,7 +4,7 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/double_utils.dart
 /// Description: 浮点数工具类，提供浮点数类型检查和处理功能
 ///
-part of jd.mrd_flutter_frameworks;
+part of '../mrd_flutter_framworks.dart';
 
 /// DoubleUtils - 浮点数工具类
 ///
