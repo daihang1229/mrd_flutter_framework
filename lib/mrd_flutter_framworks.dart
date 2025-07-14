@@ -117,7 +117,8 @@ part 'package:mrd_flutter_framworks/util/jpat_log_utils.dart';
 part 'package:mrd_flutter_framworks/util/map_utils.dart';
 part 'package:mrd_flutter_framworks/util/native_utils.dart';
 part 'package:mrd_flutter_framworks/util/navigator_utils.dart';
-part 'package:mrd_flutter_framworks/util/permission_utils.dart';
+// vehicle_dispatch/ air_transport / Error: 'PermissionUtils' is imported from both 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart' and 'package:vehicle_dispatch/attestation/util/permission_utils.dart'.
+// part 'package:mrd_flutter_framworks/util/permission_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/util/toast_utils.dart';
 

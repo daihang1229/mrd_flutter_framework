@@ -4,7 +4,16 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/permission_utils.dart
 /// Description: 权限工具类，提供设备权限检查和请求功能
 ///
-part of '../mrd_flutter_framworks.dart';
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import 'package:permission_handler/permission_handler.dart';
+
+import '../base/config.dart';
+import '../mrd_flutter_framworks.dart';
 
 /// PermissionUtils - 权限工具类
 ///
