@@ -15,6 +15,7 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 /// - 通过[viewModel]属性访问已注册的ViewModel实例。
 ///
 /// 示例：
+/// ```dart
 /// class _BatchPickUpPageState extends BaseStateGetX<BatchPickUpPage, BatchPickUpViewModel> {
 ///   @override
 ///   void initState() {
@@ -23,10 +24,14 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 ///     registerViewModel(() => BatchPickUpViewModel(transWorkCode: widget.transWorkCode));
 ///   }
 /// }
+/// ```
 ///
 abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController> extends SafeState<T> {
   /// ViewModel实例，由子类通过registerViewModel方法设置
   VM? _viewModel;
+
+  /// 存储ViewModel的tag，用于在dispose时正确清理
+  String? _viewModelTag;
 
   /// 获取ViewModel实例
   VM get viewModel {
@@ -36,20 +41,37 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
     return _viewModel!;
   }
 
+  /// 检查ViewModel是否已注册
+  bool get hasViewModel => _viewModel != null;
+
   /// 注册ViewModel（无构造参数）
-  /// 用法：registerViewModel(() => MyViewModel())
+  ///
+  /// [creator] ViewModel创建函数
   void registerViewModel(VM Function() creator) {
+    if (_viewModel != null) {
+      debugPrint('BaseStateGetX: ViewModel已注册');
+      return;
+    }
     _viewModel = Get.put<VM>(creator());
   }
 
   /// 注册ViewModel（带tag）
-  void registerViewModelWithTag(VM Function() creator, {String? tag}) {
-    _viewModel = Get.put<VM>(creator(), tag: tag);
-  }
-
-  /// 查找已存在的ViewModel
-  void findViewModel({String? tag}) {
-    _viewModel = Get.find<VM>(tag: tag);
+  ///
+  /// [creator] ViewModel创建函数
+  /// [tag] 标识符，用于区分同类型的不同实例
+  void registerViewModelWithTag(
+    VM Function() creator, {
+    String? tag,
+  }) {
+    if (_viewModel != null) {
+      debugPrint('BaseStateGetX: ViewModel已注册');
+      return;
+    }
+    _viewModelTag = tag;
+    _viewModel = Get.put<VM>(
+      creator(),
+      tag: tag,
+    );
   }
 
   /// 处理返回操作：
@@ -79,11 +101,13 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
     // 自动清理ViewModel
     if (_viewModel != null) {
       try {
-        if (Get.isRegistered<VM>()) {
-          Get.delete<VM>();
+        final String? tag = _viewModelTag;
+        if (Get.isRegistered<VM>(tag: tag)) {
+          debugPrint('BaseStateGetX(${widget.runtimeType}): 清理ViewModel(${_viewModel.runtimeType})');
+          Get.delete<VM>(tag: tag);
         }
       } catch (e) {
-        debugPrint('BaseStateGetX: 清理ViewModel时发生异常: $e');
+        debugPrint('BaseStateGetX(${widget.runtimeType}): 清理ViewModel(${_viewModel.runtimeType})时发生异常: $e');
       }
     }
     CommonChannel.trackEndPage(runtimeType.toString());
