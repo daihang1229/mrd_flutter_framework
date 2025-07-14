@@ -4,8 +4,6 @@
 /// FilePath: /mrd_flutter_framworks/lib/util/event_bus_utils.dart
 /// Description: 简易事件总线工具类，主要用于回调Widget方法
 ///
-part of '../mrd_flutter_framworks.dart';
-
 /// 请求处理回调函数类型定义
 ///
 /// 用于定义事件处理的回调函数类型
@@ -73,8 +71,7 @@ class EventBusUtils {
   /// 参数:
   /// - key: String 事件键名
   /// - requstHandleList: List<RequstHandler> 事件处理器列表
-  static void registerHandleList(
-      String key, List<RequstHandler> requstHandleList) {
+  static void registerHandleList(String key, List<RequstHandler> requstHandleList) {
     if (!getInstance().containsKey(key)) {
       getInstance().addAll({key: requstHandleList});
     } else {
