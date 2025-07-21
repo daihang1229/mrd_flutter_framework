@@ -292,17 +292,23 @@ extension LoadingStateExt on BaseLoadingState {
   }
 
 
-  /// 当加载完成（成功或失败）时执行回调
+  /// 当加载为空 时执行回调
   /// [run] 需要执行的回调函数，接收LoadingState状态对象
   void whenEmpty(Function(BaseLoadingState state) run) {
     // 检查当前是否为完成状态（成功或失败）
-    if (!isComplete()) {
+    if (!isEmpty()) {
       return;
     }
     // 执行回调，传入当前状态
     run(this as LoadingEmpty);
   }
 
+  /// 判断当前是否为空状态
+  /// 返回布尔值，true表示当前是空状态
+  bool isEmpty() {
+    // 通过类型检查判断是否为Loading类型
+    return this is LoadingEmpty;
+  }
   /// 判断当前是否为加载中状态
   /// 返回布尔值，true表示当前是加载中状态
   bool isLoading() {
