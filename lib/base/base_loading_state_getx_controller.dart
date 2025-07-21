@@ -91,6 +91,15 @@ abstract class BaseLoadingStateGetXController extends GetxController {
     loadingState.value = BaseLoadingState.success(sign, any);
   }
 
+
+  /// 将状态更新为空状态
+  /// [sign] 标识符，用于区分不同的加载操作
+  /// [any] 可携带的任意数据，通常是加载成功的结果
+  void moveToEmpty({int sign = 0, dynamic any}) {
+    // 更新状态为加载成功，并传递标识符和附加数据
+    loadingState.value = BaseLoadingState.empty(sign, any);
+  }
+
   /// 标准化的加载流程执行方法
   /// 自动处理加载状态的转换和异常捕获
   /// [run] 需要执行的操作函数
@@ -151,6 +160,11 @@ sealed class BaseLoadingState {
   /// [sign] 标识符
   /// [any] 可选的附加数据，通常是加载成功的结果
   factory BaseLoadingState.success(int sign, [dynamic any]) = LoadingSuccess;
+
+  /// 创建加载成功状态的工厂方法,但是数据为空
+  /// [sign] 标识符
+  /// [any] 可选的附加数据，通常是加载成功的结果
+  factory BaseLoadingState.empty(int sign, [dynamic any]) = LoadingEmpty;
 }
 
 /// 无状态类，表示初始或未开始加载的状态
@@ -177,6 +191,16 @@ class LoadingError extends BaseLoadingState {
   /// [sign] 标识符
   /// [any] 可选的附加数据
   LoadingError(this.ex, int sign, [dynamic any]) : super(sign, any);
+}
+
+
+/// 请求到数据，但是数据空状态类
+class LoadingEmpty extends BaseLoadingState {
+
+  /// 构造函数
+  /// [sign] 标识符
+  /// [any] 可选的附加数据
+  LoadingEmpty(int sign, [dynamic any]) : super(sign, any);
 }
 
 /// 加载成功状态类
@@ -265,6 +289,18 @@ extension LoadingStateExt on BaseLoadingState {
     }
     // 执行回调，传入当前状态
     run(this);
+  }
+
+
+  /// 当加载完成（成功或失败）时执行回调
+  /// [run] 需要执行的回调函数，接收LoadingState状态对象
+  void whenEmpty(Function(BaseLoadingState state) run) {
+    // 检查当前是否为完成状态（成功或失败）
+    if (!isComplete()) {
+      return;
+    }
+    // 执行回调，传入当前状态
+    run(this as LoadingEmpty);
   }
 
   /// 判断当前是否为加载中状态
