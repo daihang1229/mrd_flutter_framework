@@ -1,8 +1,8 @@
 import 'package:common_utils/src/text_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:jpat_linear_gradient_button/jpat_linear_gradient_button.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/widget/linear_gradient_button.dart';
 
 ///
 /// Author: liyanjun43@jd.com
@@ -317,13 +317,13 @@ class MrdButton extends StatelessWidget {
                     ? GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
+                          onTap();
                           if (mtaKey.isNotEmpty) {
                             CommonChannel.track(
                               mtaKey,
                               pageName: mtaPageName,
                             );
                           }
-                          onTap();
                         },
                         child: diyButton,
                       )
@@ -454,7 +454,7 @@ class MrdButton extends StatelessWidget {
       default:
     }
 
-    return JpatLinearGradientButton(
+    return LinearGradientButton(
       text: title.length == 2
           ? TextUtil.formatDigitPatternEnd(title, digit: 1)
           : title,
@@ -474,13 +474,13 @@ class MrdButton extends StatelessWidget {
       textColor: textColor,
       width: width,
       onTap: () {
+        onTap();
         if (mtaPageName.isNotEmpty) {
           CommonChannel.track(
             mtaKey.isEmpty ? title : mtaKey,
             pageName: mtaPageName,
           );
         }
-        onTap();
       },
       enable: enable,
       disEnableColor: disEnableColor,

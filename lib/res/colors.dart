@@ -33,6 +33,7 @@ class Colours {
   /// 包括通用背景、主题背景、功能背景等
   static const Color bg_common = Color(0xFFEFF1F5);
   static const Color bg_white = Color(0xffffffff);
+  static const Color bg_white_five = Color(0x80FFFFFF);
   static const Color bgBlack = Color(0xff000000);
   static const Color bg_dotted_line = Color(0xffE4E5E9);
 
@@ -103,6 +104,7 @@ class Colours {
   static const Color bg_ffe3eefb = Color(0xffe3eefb);
   static const Color bg_ffe34d44 = Color(0xffe34d44);
   static const Color bg_ffff643f = Color(0xffff643f);
+  static const Color bg_fffdeeed = Color(0xfffdeeed);
   static const Color bg_ffff483d = main;
   static const Color bg_fff4f4f4 = bgBlack7;
   static const Color bg_ff888888 = bgBlack4;
@@ -170,10 +172,21 @@ class Colours {
   static const Color bg_FF12B35D = Color(0xFF12B35D);
 
   static const Color bg_1A3C6EF0 = Color(0x1A3C6EF0);
+  static const Color bg_ffABB9DA = Color(0xffABB9DA);
+  static const Color bg_1AFC3737 = Color(0x1AFC3737);
   static const Color bg_FFE6EBFD = Color(0xFFE6EBFD);
   static const Color bg_FFF2F6FC = Color(0xFFF2F6FC);
   static const Color bg_1A868D9F = Color(0x1A868D9F);
   static const Color bg_003C6EF0 = Color(0x003C6EF0);
+  static const Color bg_FFD29000 = Color(0xFFD29000);
+  static const Color bg_FFFFF6E3 = Color(0xFFFFF6E3);
+  static const Color bg_FFFC3737 = Color(0xFFFC3737);
+  static const Color bg_FF868D9F = Color(0xFF868D9F);
+  static const Color bg_1aFF7700 = Color(0x1aFF7700);
+  static const Color bg_ff525765 = Color(0xff525765);
+  static const Color bg_ffF1F2F4 = Color(0xffF1F2F4);
+
+
 
   ///背景颜色end
 
@@ -279,6 +292,7 @@ class Colours {
   static const Color text_1a3c6ef0 = Color(0x1A3C6EF0);
   static const Color text_fff9f7f7 = Color(0XFFF9F7F7);
   static const Color text_ccccccff = Color(0xCCCCCCFF);
+  static const Color text_ffbabec7 = Color(0xFFBABEC7);
 
   ///字体颜色end
 }

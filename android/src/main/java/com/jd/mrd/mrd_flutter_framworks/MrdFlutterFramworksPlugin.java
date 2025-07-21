@@ -270,6 +270,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getLoginName":
                 result.success(CommonBase.getLoginName());
                 return;
+            case "getDriverType":
+                result.success(CommonBase.getDriverType());
+                return;
+            case "updateDriverType":
+                CommonBase.setDriverType(call.arguments());
+                result.success(true);
+                return;
             case "getAccount":
                 result.success(CommonBase.getDriverCode() == null ? "" : CommonBase.getDriverCode());
                 return;
@@ -281,6 +288,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "getAccountName":
                 result.success(CommonBase.getAccountName());
+                return;
+            case "getLastName":
+                result.success(getDriverLastName());
                 return;
             case "getCid":
                 result.success(UUIDUtil.getUUID());
@@ -309,6 +319,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             //获取定位的地址
             case "getLocationInfoWithAddress":
                 requestLocation(COORDINATE_TYPE_ADDRESS, call, result);
+                return;
+            // 缓存任务操作车牌
+            case "cacheOperatorVehicleNumber":
+                cacheOperatorVehicleNumber(call, result);
+                return;
+            // 获取缓存的任务操作车牌
+            case "getOperatorVehicleNumber":
+                result.success(CommonBase.getPlateNumber());
                 return;
             case "getUserName":
                 result.success(LoginUtils.getHelper(mActivity.getApplication(), UUID.readDeviceUUIDBySync(mActivity)).getUserAccount());
@@ -598,6 +616,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     /**
+     * 缓存任务操作车牌
+     */
+    private static void cacheOperatorVehicleNumber(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("vehicleNumber")) {
+            String cacheVehicleNumber = (String) arguments.get("vehicleNumber");
+            CommonBase.setPlateNumber(cacheVehicleNumber);
+        }
+        result.success(true);
+    }
+
+    /**
      * 更新司机基础信息
      */
     private static void updateDriverBaseInfo(MethodCall call, Result result) {
@@ -611,6 +641,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             e.printStackTrace();
         }
         result.success(true);
+    }
+
+    // 获取司机姓氏
+    private String getDriverLastName() {
+        String realName = CommonBase.getPersonalRealName();
+        if (TextUtils.isEmpty(realName)) {
+            return "";
+        } else {
+            return realName.substring(0, 1);
+        }
     }
 
     private void getInstalledMap(Result result) {
@@ -823,6 +863,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         // 京驿
         if (isJY(mActivity.getPackageName())) {
+            LogUtils.iWithTag("driver app", "driver app mrd logout");
             HashMap<String, Object> arguments = call.arguments();
             boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
             UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);

@@ -106,6 +106,9 @@ class JDBaseFrame {
   /// 网络错误状态图片所在包名
   final String netErrorImagePackage;
 
+  /// loading背景颜色
+  final Color? loadingBgColor;
+
   /// 当前UI状态
   ///
   /// 控制页面显示的内容
@@ -153,7 +156,9 @@ class JDBaseFrame {
       this.wrongDataImagePackage = JDConstants.frame_image_package,
       this.netErrorImagePath = JDConstants.frame_net_error_image_path,
       this.netErrorImagePackage = JDConstants.frame_image_package,
-      this.buttonText = JDConstants.frame_button_text});
+      this.buttonText = JDConstants.frame_button_text,
+      this.loadingBgColor,
+      });
 
   /// 显示无数据状态
   ///
@@ -303,7 +308,7 @@ class JDBaseFrame {
           imagePackage: netErrorImagePackage,
         );
       case UIState.STATE_LOADING:
-        return const LoadingWidget();
+        return LoadingWidget(bgColor: loadingBgColor);
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,

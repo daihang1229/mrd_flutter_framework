@@ -131,6 +131,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   static WLWGError? wrapWlwgError(WLWGError? wlwgError) {
     return (WLWgErrorResponse? wlWgErrorReponse) {
       if (wlWgErrorReponse != null && 143 == wlWgErrorReponse.code) {
+        print('driver app wlWgErrorReponse.code 143');
         CommonChannel.logout(promptLoginStateInvalid: true);
       }
       if (wlwgError != null) {

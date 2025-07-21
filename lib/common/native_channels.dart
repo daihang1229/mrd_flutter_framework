@@ -51,6 +51,32 @@ Future<String?> getPin() {
   return _COMMON_CHANNEL.invokeMethod("getPin");
 }
 
+Future<String?> getNativeOperatorVehicleNumber() {
+  return _COMMON_CHANNEL.invokeMethod("getOperatorVehicleNumber");
+}
+
+Future<bool> cacheNativeOperatorVehicleNumber(String vehicleNum) async {
+   try {
+    Map<String, dynamic> args = {};
+    args["vehicleNumber"] = vehicleNum;
+    final result = await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber",args);
+    return result == true || result == 1;
+   } on PlatformException catch (e) {
+    print(e.message);
+    return false;
+  }
+}
+
+Future<int?> getNativeDriverType() {
+  return _COMMON_CHANNEL.invokeMethod("getDriverType");
+}
+
+Future<bool> updateNativeDriverType(int driverType) async {
+  final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
+  // 兼容 int 和 bool 的返回
+  return result == true || result == 1;
+}
+
 /// 获取A2认证信息
 ///
 /// 从原生平台获取A2认证信息
@@ -111,12 +137,11 @@ Future<String?> getAccountName() {
   return _COMMON_CHANNEL.invokeMethod("getAccountName");
 }
 
-/// 获取个人信息
-///
-/// 从原生平台获取用户个人信息
-///
-/// 返回值:
-/// - Future<Map<dynamic, dynamic>?> 个人信息映射
+/// 获取姓氏
+Future<String?> getLastName() {
+  return _COMMON_CHANNEL.invokeMethod("getLastName");
+}
+
 Future<Map<dynamic, dynamic>?> getNativePersonInfo() async {
   return await _COMMON_CHANNEL.invokeMethod("getpersoninfo");
 }

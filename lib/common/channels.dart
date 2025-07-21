@@ -64,10 +64,19 @@ mixin CommonChannel {
   /// 用于Flutter调用原生方法
   static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
+
   /// 事件通道
   ///
   /// 用于原生向Flutter发送事件
   static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
+
+  /// 是否是京驿APP
+  static bool isJyApp() {
+    return appId == BaseConfigArgs.Driver_APP_ID;
+  }
+
+  /// 京东自营司机、三方司机、三方司机
+  static int? driverType;
 
   /// 应用ID
   static int? appId;
@@ -119,6 +128,8 @@ mixin CommonChannel {
 
   /// 编码后的PIN
   static String? encodePin;
+  static String? lastName; // 姓氏
+  static String? cacheVehicleNum;//缓存车牌
 
   /// 初始化公共参数
   ///
@@ -129,6 +140,7 @@ mixin CommonChannel {
     try {
       platformCallBackSet();
 
+      await getDriverType();
       pin = await getPin();
       a2 = await getA2();
       account = await getAccount();
@@ -147,6 +159,7 @@ mixin CommonChannel {
       accountName = await getAccountName();
       deviceId = await getDeviceId();
       encodePin = Uri.encodeFull(pin ?? '');
+      lastName = await getLastName();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -168,6 +181,40 @@ mixin CommonChannel {
     } on PlatformException catch (e) {
       logE(e.message);
     }
+  }
+
+  /// 获取司机类型
+  static Future<int?> getDriverType() async {
+    driverType = await getNativeDriverType();
+    return driverType;
+  }
+
+  /// 更新司机类型
+  static Future<bool> updateDriverType(int type) async {
+    final dynamic result = await updateNativeDriverType(type);
+    // 兼容 bool、int
+    final isOk = result == true || result == 1;
+    if (isOk) {
+      driverType = type;
+    }
+    return isOk;
+  }
+
+  /// 获取缓存的任务操作车牌
+  static Future<String?> getOperatorVehicleNumber() async {
+    cacheVehicleNum = await getNativeOperatorVehicleNumber();
+    return cacheVehicleNum;
+  }
+
+/// 缓存任务操作车牌
+  static Future<bool> cacheOperatorVehicleNumber(String vehicleNum) async {
+    final dynamic result = await cacheNativeOperatorVehicleNumber(vehicleNum);
+    // 兼容 bool、int
+    final isOk = result == true || result == 1;
+    if (isOk) {
+      cacheVehicleNum = vehicleNum;
+    }
+    return isOk;
   }
 
   /// 初始化个人信息
@@ -223,12 +270,7 @@ mixin CommonChannel {
   /// - isShowDisclaimer: bool 是否显示免责声明，默认为false
   /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
-      {String title = "",
-      bool needNav = true,
-      bool isNeedLogin = false,
-      bool needUpdateUA = false,
-      bool isShowDisclaimer = false,
-      String pageId = ""}) async {
+      {String title = "", bool needNav = true, bool isNeedLogin = false, bool needUpdateUA = false, bool isShowDisclaimer = false, String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
