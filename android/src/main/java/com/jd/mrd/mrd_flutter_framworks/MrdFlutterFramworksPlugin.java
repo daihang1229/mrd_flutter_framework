@@ -1457,6 +1457,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return false;
             }
             mediaResult.success(list.get(0).getPath());
+            mediaResult = null;
             return false;
         }
         return false;
