@@ -66,6 +66,7 @@ import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
 import com.jingdong.jdma.minterface.PvInterfaceParam;
+import com.jingdong.jdma.minterface.ExposureInterfaceParam;
 import com.jingdong.app.mall.bundle.mobileConfig.JDMobileConfig;
 import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
@@ -230,6 +231,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "trackEndPage":
                     result.success(true);
                     return;
+
+//                case "trackExposureEvent":
+//                    trackExposureEvent(call, result);
+//                    return ;
             }
         }
 
@@ -817,6 +822,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
+
+//    public  void trackExposureEvent(MethodCall call, Result result) {
+//        String key = call.argument("track_event_key");
+//        ExposureInterfaceParam customInterfaceParam = new ExposureInterfaceParam();
+//        customInterfaceParam.eventId = key;
+//        customInterfaceParam.pin = CommonBase.getKeyPin();
+//        customInterfaceParam.page_name = call.argument("page_name");
+//        customInterfaceParam.map = call.argument("page_args");
+//        JDMA.sendExposureData(mActivity.getApplicationContext(), customInterfaceParam);
+//    }
+
 
     //自定义事件埋点
     private void trackCustom(MethodCall call, Result result) {

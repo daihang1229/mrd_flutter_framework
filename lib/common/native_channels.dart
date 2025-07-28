@@ -211,6 +211,26 @@ void trackPage(String pageName, String actionName,
   }
 }
 
+
+/// 曝光埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+///
+/// 参数:
+/// - actionName: String 动作名称，如'trackBeginPage'或'trackEndPage'
+/// - arguments: Map<String, dynamic>? 附加参数
+// void trackExposureEvent(String exposureEvent,
+//     {Map<String, dynamic>? arguments}) async {
+//   try {
+//     Map<String, dynamic> args = {};
+//     args["track_event_key"] = exposureEvent;
+//     args["page_args"] = arguments ?? {};
+//     await _COMMON_CHANNEL.invokeMethod("trackExposureEvent", args);
+//   } on PlatformException catch (e) {
+//     print(e.message);
+//   }
+// }
+
 /// 语音播报
 ///
 /// 调用原生平台的语音合成功能播报文本
