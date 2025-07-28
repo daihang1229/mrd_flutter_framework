@@ -131,6 +131,9 @@ mixin CommonChannel {
   static String? lastName; // 姓氏
   static String? cacheVehicleNum;//缓存车牌
 
+  /// 车队名称
+  static String? carrierTeamName;
+
   /// 初始化公共参数
   ///
   /// 从原生平台获取并初始化各种公共参数，如用户信息、设备信息等
@@ -160,6 +163,7 @@ mixin CommonChannel {
       deviceId = await getDeviceId();
       encodePin = Uri.encodeFull(pin ?? '');
       lastName = await getLastName();
+      carrierTeamName = await getCarrierTeamName();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(

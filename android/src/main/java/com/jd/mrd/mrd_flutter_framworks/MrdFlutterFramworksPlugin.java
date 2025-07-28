@@ -297,6 +297,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getLastName":
                 result.success(getDriverLastName());
                 return;
+            case "getCarrierTeamName":
+                result.success(CommonBase.getCarrierTeamName());
+                return;
             case "getCid":
                 result.success(UUIDUtil.getUUID());
                 return;

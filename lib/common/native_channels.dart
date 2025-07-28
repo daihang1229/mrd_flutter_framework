@@ -142,6 +142,11 @@ Future<String?> getLastName() {
   return _COMMON_CHANNEL.invokeMethod("getLastName");
 }
 
+/// 获取车队名称
+Future<String?> getCarrierTeamName() {
+  return _COMMON_CHANNEL.invokeMethod("getCarrierTeamName");
+}
+
 Future<Map<dynamic, dynamic>?> getNativePersonInfo() async {
   return await _COMMON_CHANNEL.invokeMethod("getpersoninfo");
 }
