@@ -50,8 +50,10 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     Failure? failure,
     Complete? complete,
     WLWGError? wlwgError,
+    bool Function(Response response)? sourceResponse,
     bool showLog = true,
   }) : super(
+            sourceResponse: sourceResponse,
             wlwgError: wrapWlwgError(wlwgError),
             error: wrapError(error),
             failure: wrapFailure(failure)) {
