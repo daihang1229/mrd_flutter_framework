@@ -47,6 +47,6 @@ android {
 
     dependencies {
         // 原生base
-        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:7.0.0-SNAPSHOT'
+        api 'com.jingdong.wireless.driverapp_androidsdk:driverapp_base:8.8.8-SNAPSHOT'
     }
 }

@@ -721,8 +721,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true, Map<String, dynamic>? locationExtra}) async {
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog, "locationExtra": locationExtra});
     return LocationInfoProxy(result);
   }
 
@@ -735,8 +735,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true, Map<String, dynamic>? locationExtra}) async {
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog, "locationExtra": locationExtra});
     return LocationInfoProxy(result);
   }
 
@@ -749,9 +749,9 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true}) async {
+  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true, Map<String, dynamic>? locationExtra}) async {
     final result =
-        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
+        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog, "locationExtra": locationExtra});
     return LocationInfoProxy(result);
   }
 }
