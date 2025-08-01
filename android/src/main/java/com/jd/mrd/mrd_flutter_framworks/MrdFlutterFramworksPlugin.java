@@ -1226,13 +1226,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
                     @Override
                     public void onFailure(int i, String s, Throwable throwable) {
-                        hashMap.put("code", 0);
-                        reportLocationError("system onFailure");
-                        try {
-                            result.success(hashMap);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                        systemLocationFail(hashMap, result);
                     }
                 });
 
@@ -1250,7 +1244,24 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onProviderDisabled(String provider) {
             }
         };
-        locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener);
+
+        if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener);
+        } else if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener);
+        } else {
+            systemLocationFail(hashMap, result);
+        }
+    }
+
+    private void systemLocationFail(HashMap<String, Object> hashMap, MethodChannel.Result result) {
+        hashMap.put("code", 0);
+        reportLocationError("system onFailure");
+        try {
+            result.success(hashMap);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void reportLocationError(String reason) {
