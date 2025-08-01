@@ -192,11 +192,18 @@ class NavigatorUtil {
   /// NavigatorUtil.pop(context);
   /// NavigatorUtil.pop(context, 'result data');
   /// ```
+  /// pop 增强：如果可以pop则pop，不能则调用CommonChannel.onBackPress()返回原生
   static void pop<T extends Object?>(BuildContext context, [T? result]) {
     try {
       State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return;
-      Navigator.of(context).pop(result);
+      final nav = Navigator.of(context);
+      if (nav.canPop()) {
+        nav.pop(result);
+      } else {
+        // 注意：CommonChannel.onBackPress() 请确保主库已正确import对应实现
+        CommonChannel.onBackPress();
+      }
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
     }
@@ -216,15 +223,22 @@ class NavigatorUtil {
   /// NavigatorUtil.popBack(context);
   /// NavigatorUtil.popBack(context, {'result': 'success'});
   /// ```
+  /// popBack 增强：如果可以pop则pop，否则调用CommonChannel.onBackPress()返回原生
   static popBack(BuildContext? context, {Object? obj}) async {
     context = context ?? comNavigatorKey.currentContext!;
     try {
       State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return;
-      if (obj == null) {
-        Navigator.pop(context);
+      final nav = Navigator.of(context);
+      if (nav.canPop()) {
+        if (obj == null) {
+          nav.pop();
+        } else {
+          nav.pop(obj);
+        }
       } else {
-        Navigator.of(context).pop(obj);
+        // 注意：CommonChannel.onBackPress() 请确保主库已正确import对应实现
+        CommonChannel.onBackPress();
       }
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
