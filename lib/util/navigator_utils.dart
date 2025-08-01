@@ -201,7 +201,6 @@ class NavigatorUtil {
       if (nav.canPop()) {
         nav.pop(result);
       } else {
-        // 注意：CommonChannel.onBackPress() 请确保主库已正确import对应实现
         CommonChannel.onBackPress();
       }
     } catch (e) {
@@ -237,7 +236,6 @@ class NavigatorUtil {
           nav.pop(obj);
         }
       } else {
-        // 注意：CommonChannel.onBackPress() 请确保主库已正确import对应实现
         CommonChannel.onBackPress();
       }
     } catch (e) {
