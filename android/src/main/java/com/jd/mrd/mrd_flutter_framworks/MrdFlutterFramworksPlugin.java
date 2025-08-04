@@ -33,6 +33,7 @@ import com.hdgq.locationlib.listener.OnSendResultListener;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+import com.jd.mrd.jdhelp.base.constans.RoleTypeConstants;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.eventbus.event.DriverApp2LoginActivityEvent;
@@ -794,7 +795,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     PvInterfaceParam pvInterfaceParam = new PvInterfaceParam();
                     pvInterfaceParam.page_name = call.argument("page_name");
                     pvInterfaceParam.map = call.argument("page_args");
-                    pvInterfaceParam.pin = CommonBase.getKeyPin();
+                    Integer roleType = CommonBase.getDriverType();
+                    if (CommonBase.isJyApp() && roleType != null && roleType == RoleTypeConstants.JD_DRIVER) {
+                        pvInterfaceParam.pin = CommonBase.getErp();
+                    } else  {
+                        pvInterfaceParam.pin = CommonBase.getKeyPin();
+                    }
                     JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -814,7 +820,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             String key = call.argument("track_event_key");
             ClickInterfaceParam clickInterfaceParam = new ClickInterfaceParam();
             clickInterfaceParam.event_id = key;
-            clickInterfaceParam.pin = CommonBase.getKeyPin();
+            Integer roleType = CommonBase.getDriverType();
+            if (CommonBase.isJyApp() && roleType != null && roleType == RoleTypeConstants.JD_DRIVER) {
+                clickInterfaceParam.pin = CommonBase.getErp();
+            } else  {
+                clickInterfaceParam.pin = CommonBase.getKeyPin();
+            }
             clickInterfaceParam.page_name = call.argument("page_name");
             clickInterfaceParam.map = call.argument("page_args");
             JDMA.sendClickData(mActivity.getApplicationContext(), clickInterfaceParam);
