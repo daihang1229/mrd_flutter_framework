@@ -16,6 +16,11 @@ class LocationExtraInfoBuilder {
 
   /// 界面
   LocationExtraInfoBuilder page(Type clazz) {
+    return page2(clazz.toString());
+  }
+
+  /// 界面, 可以传入 String 类型
+  LocationExtraInfoBuilder page2(String clazz) {
     _info['page'] = clazz.toString();
     return this;
   }
