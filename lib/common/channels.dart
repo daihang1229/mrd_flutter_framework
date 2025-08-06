@@ -721,8 +721,14 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWGS84', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+    final params = {};
+    params["openDialog"] = openDialog;
+    if (customParams != null) {
+      params.addAll(customParams);
+    }
+    params["locationExtra"] = locationExtra;
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWGS84', params);
     return LocationInfoProxy(result);
   }
 
@@ -735,8 +741,14 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true}) async {
-    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoGCJ02', {"openDialog": openDialog});
+  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+    final params = {};
+    params["openDialog"] = openDialog;
+    if (customParams != null) {
+      params.addAll(customParams);
+    }
+    params["locationExtra"] = locationExtra;
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoGCJ02', params);
     return LocationInfoProxy(result);
   }
 
@@ -749,9 +761,15 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true}) async {
+  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+    final params = {};
+    params["openDialog"] = openDialog;
+    if (customParams != null) {
+      params.addAll(customParams);
+    }
+    params["locationExtra"] = locationExtra;
     final result =
-        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', {"openDialog": openDialog});
+        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', params);
     return LocationInfoProxy(result);
   }
 }

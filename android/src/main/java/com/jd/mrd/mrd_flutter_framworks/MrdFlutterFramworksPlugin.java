@@ -1081,6 +1081,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (arguments != null && !arguments.isEmpty() && arguments.containsKey("openDialog")) {
             openDialog = (boolean) arguments.get("openDialog");
         }
+
+        // 获取定位的额外参数
+        Object locationExtra = arguments.get("locationExtra");
+        Map<Object, Object> locationExtraMap;
+        if (locationExtra instanceof Map) {
+            locationExtraMap = (Map<Object, Object>) locationExtra;
+        } else {
+            locationExtraMap = null;
+        }
+
         locationListener = new JdLocationListener() {
             @Override
             public void locationSuccess(@NonNull JDLocation jdLocation) {
@@ -1117,7 +1127,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             }
         };
         if (AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
-            startLocation(coordinateType);
+            startLocation(coordinateType, locationExtraMap);
             return;
         }
         if (!openDialog) {
@@ -1144,7 +1154,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             AndPermission.with(mActivity)
                     .runtime()
                     .permission(Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)
-                    .onGranted(p1 -> startLocation(coordinateType))
+                    .onGranted(p1 -> startLocation(coordinateType, locationExtraMap))
                     .onDenied(p1 -> {
                         // 判断用户是不是不再显示权限弹窗了，若不再显示的话进入权限设置页
                         if (AndPermission.hasAlwaysDeniedPermission(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
@@ -1286,12 +1296,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private void startLocation(int coordinateType) {
+    private void startLocation(int coordinateType, Map locationExtraMap) {
         //单次定位
         if (coordinateType == COORDINATE_TYPE_ADDRESS) {
-            com.jd.mrd.location.LocationManager.startSingleLocationWithAddress(locationListener);
+            com.jd.mrd.location.LocationManager.startSingleLocationWithAddress(locationExtraMap, locationListener);
         } else {
-            com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationListener);
+            com.jd.mrd.location.LocationManager.startSingleLocationWithDriverApp(locationExtraMap, locationListener);
         }
     }
 
