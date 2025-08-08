@@ -18,6 +18,7 @@ import android.os.Message;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -89,6 +90,7 @@ import com.yanzhenjie.permission.runtime.Permission;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1076,17 +1078,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(hashMap);
             return;
         }
-        boolean openDialog = false;
-        HashMap<String, Object> arguments = call.arguments();
-        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("openDialog")) {
-            openDialog = (boolean) arguments.get("openDialog");
-        }
 
-        // 获取定位的额外参数
-        Object locationExtra = arguments.get("locationExtra");
+        boolean openDialog = false;
         Map<Object, Object> locationExtraMap;
-        if (locationExtra instanceof Map) {
-            locationExtraMap = (Map<Object, Object>) locationExtra;
+        HashMap<String, Object> arguments = call.arguments();
+        if (arguments != null && !arguments.isEmpty()) {
+
+            if (arguments.containsKey("openDialog")) {
+                openDialog = (boolean) arguments.get("openDialog");
+            }
+
+            // 获取定位的额外参数
+            Object locationExtra = arguments.get("locationExtra");
+            if (locationExtra instanceof Map) {
+                locationExtraMap = (Map<Object, Object>) locationExtra;
+            } else {
+                locationExtraMap = null;
+            }
         } else {
             locationExtraMap = null;
         }
@@ -1201,7 +1209,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
     private LocationListener mSystemLocationListener;
 
-    private void startLocationWithSystem(HashMap<String, Object> hashMap, MethodChannel.Result result) {
+    private void startLocationWithSystem(HashMap<String, Object> hashMap, Result result) {
         if (mActivity == null) {
             hashMap.put("code", 0);
             reportLocationError("mActivity null");
@@ -1216,7 +1224,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         mSystemLocationListener = new LocationListener() {
             @Override
             public void onLocationChanged(@NonNull Location location) {
-                android.util.Log.i(TAG, "startLocationWithSystem: " + location);
+                Log.i(TAG, "startLocationWithSystem: " + location);
                 locationManager.removeUpdates(this);
                 mSystemLocationListener = null;
                 double latitude = location.getLatitude();
@@ -1238,7 +1246,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                             hashMap.put("address", obj.result.address);
                         }
                         try {
-                            android.util.Log.i(TAG, "result: " + result.hashCode());
+                            Log.i(TAG, "result: " + result.hashCode());
                             result.success(hashMap);
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -1275,7 +1283,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private void systemLocationFail(HashMap<String, Object> hashMap, MethodChannel.Result result) {
+    private void systemLocationFail(HashMap<String, Object> hashMap, Result result) {
         hashMap.put("code", 0);
         reportLocationError("system onFailure");
         try {
