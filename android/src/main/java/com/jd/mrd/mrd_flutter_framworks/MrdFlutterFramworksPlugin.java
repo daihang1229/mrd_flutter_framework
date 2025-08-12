@@ -1325,7 +1325,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             // 有提示次数限制，若已设置不在提示
             if (arguments.containsKey("hasTimesLimit") && "1".equals(arguments.get("hasTimesLimit"))) {
                 // 每24小时提示一次
-                if (Math.abs(System.currentTimeMillis() - CommonBase.getLastLocationTipTime()) > 24 * 60 * 60 * 1000) {
+                if (Math.abs(System.currentTimeMillis() - CommonBase.getLastLocationTipTime()) < 24 * 60 * 60 * 1000) {
                     sendLocationApplyDenied();
                     return;
                 }
