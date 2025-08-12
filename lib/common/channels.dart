@@ -318,12 +318,13 @@ mixin CommonChannel {
 
   /// 请求定位权限
   ///
-  /// 请求应用定位权限
-  static requestLocationPermission() async {
+  /// [hasTimesLimit] 是否有限制次数
+  static requestLocationPermission({bool hasTimesLimit = false}) async {
     try {
+      var args = {"hasTimesLimit": hasTimesLimit == true ? "1" : "0"};
       logI('requestLocationPermission 获取权限请求', isCallSuper: true);
       if (Platform.isAndroid) {
-        await COMMON_CHANNEL.invokeMethod("requestLocationPermission");
+        await COMMON_CHANNEL.invokeMethod("requestLocationPermission", args);
       }
     } on PlatformException catch (e) {
       logE(e.message);

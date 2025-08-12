@@ -488,7 +488,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 return;
             case "requestLocationPermission":
-                requestLocationPermission(result);
+                requestLocationPermission(call, result);
                 return;
             case "requestPhoneStatePermission":
                 //目前target>=29，安卓10及以上，READ_PHONE_STATE不用申请了，反正拿不到设备信息
@@ -1313,12 +1313,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    private void requestLocationPermission(Result result) {
+    private void sendLocationApplyDenied() {
+        EventSinkBean eventSinkBean = new EventSinkBean();
+        eventSinkBean.moduleName = "locationApplyDenied";
+        sendEventToFlutter(eventSinkBean);
+    }
+
+    private void requestLocationPermission(MethodCall call, Result result) {
         if (!AndPermission.hasPermissions(mActivity, Permission.ACCESS_FINE_LOCATION, Permission.ACCESS_COARSE_LOCATION)) {
+            HashMap<String, String> arguments = call.arguments();
+            // 有提示次数限制，若已设置不在提示
+            if (arguments.containsKey("hasTimesLimit") && "1".equals(arguments.get("hasTimesLimit"))) {
+                // 每24小时提示一次
+                if (Math.abs(System.currentTimeMillis() - CommonBase.getLastLocationTipTime()) > 24 * 60 * 60 * 1000) {
+                    sendLocationApplyDenied();
+                    return;
+                }
+            }
             if (CommonBase.isLocationApplyDeny()) {
-                EventSinkBean eventSinkBean = new EventSinkBean();
-                eventSinkBean.moduleName = "locationApplyDenied";
-                sendEventToFlutter(eventSinkBean);
+                sendLocationApplyDenied();
                 return;
             }
             final MRDDialog dialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
@@ -1327,9 +1340,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     "同意");
             dialog.setOnLeftButtonClickListener(v -> {
                 CommonBase.setDenyLocationApply(true);
-                EventSinkBean eventSinkBean = new EventSinkBean();
-                eventSinkBean.moduleName = "locationApplyDenied";
-                sendEventToFlutter(eventSinkBean);
+                sendLocationApplyDenied();
                 dialog.dismiss();
             });
             dialog.setOnRightButtonClickListener(v -> {
@@ -1340,6 +1351,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             });
             if (!mActivity.isFinishing()) {
                 dialog.show();
+                CommonBase.setLastLocationTipTime();
             }
         }
     }
