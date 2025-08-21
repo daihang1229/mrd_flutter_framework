@@ -35,13 +35,14 @@ abstract class AbsNode {
   /// 节点的执行
   /// @return 返回执行结果
   @nonVirtual
-  Future<bool> run(BuildContext context) async {
+  Future<bool> run(BuildContext context,
+      {Map<String, Map<String, dynamic>>? request}) async {
     // 做些准备工作
     // 如果准备失败了, 直接失败返回
     if (!context.mounted) {
       return false;
     }
-    if (!await prepare(context)) {
+    if (!await prepare(context, request: request)) {
       return false;
     }
     // 对逻辑节点进行排序, 优先级高的先执行
@@ -53,7 +54,7 @@ abstract class AbsNode {
         return false;
       }
       // run logic node
-      if (!(await node.run(context))) {
+      if (!(await node.run(context, request: request))) {
         return false;
       }
     }
@@ -63,17 +64,19 @@ abstract class AbsNode {
     }
 
     // 执行最终要做的事情, 回归
-    return await work(context);
+    return await work(context, request: request);
   }
 
   /// 执行前的准备工作
-  Future<bool> prepare(BuildContext context) async {
+  Future<bool> prepare(BuildContext context,
+      {Map<String, Map<String, dynamic>>? request}) async {
     return true;
   }
 
   /// 最终要做的事情
   /// 走到这里, 说明已经所有的逻辑节点都执行完了
-  Future<bool> work(BuildContext context) async {
+  Future<bool> work(BuildContext context,
+      {Map<String, Map<String, dynamic>>? request}) async {
     return true;
   }
 }

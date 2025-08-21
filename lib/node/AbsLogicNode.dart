@@ -1,3 +1,4 @@
+import 'package:mrd_flutter_framworks/node/AbsMainNode.dart';
 import 'package:mrd_flutter_framworks/node/AbsNode.dart';
 
 ///
@@ -6,6 +7,8 @@ import 'package:mrd_flutter_framworks/node/AbsNode.dart';
 abstract class AbsLogicNode extends AbsNode {
   /// 优先级, 优先级越高越先执行
   final int priority;
+  /// 当前所属的主节点
+  final AbsMainNode mainNode;
 
-  AbsLogicNode(super.sign, this.priority);
+  AbsLogicNode(super.sign, this.priority, this.mainNode);
 }
