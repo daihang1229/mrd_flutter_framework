@@ -481,7 +481,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "callPhone":
                 try {
                     String phoneNumber = call.argument("phoneNo");
-                    Intent Intent = new Intent(android.content.Intent.ACTION_DIAL, Uri.parse("tel:" + phoneNumber));
+                    String resultNumber = call.argument("result");
+                    Intent Intent = new Intent(android.content.Intent.ACTION_DIAL, Uri.parse("tel:" +
+                            (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber)));
                     mActivity.startActivity(Intent);
                 } catch (Exception e) {
                     e.printStackTrace();
