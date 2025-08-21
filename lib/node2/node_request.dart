@@ -1,12 +1,12 @@
 ///
 /// Node 的请求参数
 ///
-class Request {
+class NodeRequest {
   /// 传递的参数
   /// 参数的格式为: 节点标识 -> 参数
   final Map<String, Map<String, dynamic>> _params;
 
-  Request(this._params);
+  NodeRequest(this._params);
 
   /// 重新创建一个新的 builder 构造者
   NodeRequestBuilder newBuilder() {
@@ -25,7 +25,7 @@ class NodeRequestBuilder {
   /// 参数的格式为: 节点标识 -> 参数
   final Map<String, Map<String, dynamic>> _params = {};
 
-  NodeRequestBuilder({Request? request}) {
+  NodeRequestBuilder({NodeRequest? request}) {
     final params = request?._params ?? {};
     _params.addAll(params);
   }
@@ -46,7 +46,7 @@ class NodeRequestBuilder {
   }
 
   /// 构建请求参数
-  Request build() {
-    return Request(_params);
+  NodeRequest build() {
+    return NodeRequest(_params);
   }
 }

@@ -1,5 +1,5 @@
-import 'package:mrd_flutter_framworks/node/AbsMainNode.dart';
-import 'package:mrd_flutter_framworks/node/AbsNode.dart';
+import 'package:mrd_flutter_framworks/node/abs_main_node.dart';
+import 'package:mrd_flutter_framworks/node/abs_node.dart';
 
 ///
 /// 逻辑节点

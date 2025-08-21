@@ -1,8 +1,8 @@
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:mrd_flutter_framworks/node2/ILogicNode.dart';
-import 'package:mrd_flutter_framworks/node2/INode.dart';
-import 'package:mrd_flutter_framworks/node2/request.dart';
-import 'package:mrd_flutter_framworks/node2/response.dart';
+import 'package:mrd_flutter_framworks/node2/i_logic_node.dart';
+import 'package:mrd_flutter_framworks/node2/i_node.dart';
+import 'package:mrd_flutter_framworks/node2/node_request.dart';
+import 'package:mrd_flutter_framworks/node2/node_response.dart';
 
 ///
 /// 真正的节点执行
@@ -15,7 +15,7 @@ class RealNodeChain implements IChain {
   final int _index;
 
   /// 参数
-  final Request _request;
+  final NodeRequest _request;
 
   /// 节点列表(逻辑节点)
   final List<ILogicNode> _nodes;
@@ -23,7 +23,7 @@ class RealNodeChain implements IChain {
   RealNodeChain(this._context, this._index, this._request, this._nodes);
 
   @override
-  Future<Response> proceed(Request request) {
+  Future<NodeResponse> proceed(NodeRequest request) {
     // index 不可能比节点数量还大
     if (_index >= _nodes.length) {
       throw Exception('节点执行异常, 节点索引越界');
@@ -35,7 +35,7 @@ class RealNodeChain implements IChain {
   }
 
   @override
-  Request request() {
+  NodeRequest request() {
     return _request;
   }
 

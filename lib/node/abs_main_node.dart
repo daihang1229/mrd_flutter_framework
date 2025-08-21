@@ -1,4 +1,4 @@
-import 'package:mrd_flutter_framworks/node/AbsNode.dart';
+import 'package:mrd_flutter_framworks/node/abs_node.dart';
 
 ///
 /// 主节点逻辑

@@ -1,6 +1,6 @@
 ///
 /// node 节点的相应返回值
-class Response {
+class NodeResponse {
   /// 最终处理结果
   final bool success;
 
@@ -10,7 +10,7 @@ class Response {
   /// 结果
   final Map<String, Map<String, dynamic>> _result;
 
-  Response(this.success, this._result, {this.message});
+  NodeResponse(this.success, this._result, {this.message});
 
   /// 查找某个节点结果
   Map<String, dynamic> findNodeResult(String nodeSign) {

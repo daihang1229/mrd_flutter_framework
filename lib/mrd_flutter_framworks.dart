@@ -75,6 +75,17 @@ export 'package:mrd_flutter_framworks/base/base_loading_state_getx_controller.da
 // 基础状态管理
 export 'package:mrd_flutter_framworks/base/base_page_getx.dart';
 
+// 导出 node 相关
+export 'package:mrd_flutter_framworks/node2/abs_logic_node.dart';
+export 'package:mrd_flutter_framworks/node2/abs_main_node.dart';
+export 'package:mrd_flutter_framworks/node2/abs_multiple_ui_main_node.dart';
+export 'package:mrd_flutter_framworks/node2/abs_ui_main_node.dart';
+export 'package:mrd_flutter_framworks/node2/i_logic_node.dart';
+export 'package:mrd_flutter_framworks/node2/i_main_node.dart';
+export 'package:mrd_flutter_framworks/node2/i_node.dart';
+export 'package:mrd_flutter_framworks/node2/node_request.dart';
+export 'package:mrd_flutter_framworks/node2/node_response.dart';
+
 // Builder
 export 'package:mrd_flutter_framworks/builder/location_extra_info.dart';
 

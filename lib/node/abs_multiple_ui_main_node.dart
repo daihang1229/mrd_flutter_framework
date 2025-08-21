@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/node2/AbsMaiNode.dart';
+
+import 'abs_main_node.dart';
 
 ///
-/// 多 UI 的主节点
+/// 多 ui 主节点
 ///
 abstract class AbsMultipleUiMainNode extends AbsMainNode {
   AbsMultipleUiMainNode(super.sign, {super.logicNodes});

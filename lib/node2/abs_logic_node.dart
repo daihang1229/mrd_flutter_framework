@@ -1,4 +1,4 @@
-import 'package:mrd_flutter_framworks/node2/ILogicNode.dart';
+import 'package:mrd_flutter_framworks/node2/i_logic_node.dart';
 
 ///
 /// 逻辑节点

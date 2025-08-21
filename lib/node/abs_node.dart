@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/node/AbsMainNode.dart';
+import 'package:mrd_flutter_framworks/node/abs_main_node.dart';
 
-import 'AbsLogicNode.dart';
+import 'abs_logic_node.dart';
 
 ///
 /// 节点的顶层协议

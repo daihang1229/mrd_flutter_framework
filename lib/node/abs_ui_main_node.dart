@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'AbsMainNode.dart';
+import 'abs_main_node.dart';
 
 ///
 /// ui 主节点
