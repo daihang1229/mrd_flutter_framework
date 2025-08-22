@@ -28,4 +28,16 @@ class NodeResponse {
     final result = _result[nodeSign] ??= {};
     result[key] = value;
   }
+
+  /// 错误构造
+  factory NodeResponse.error(
+      {String? message, Map<String, Map<String, dynamic>>? result}) {
+    return NodeResponse(false, result ?? {}, message: message);
+  }
+
+  /// 成功构造
+  factory NodeResponse.success(
+      {String? message, Map<String, Map<String, dynamic>>? result}) {
+    return NodeResponse(true, result ?? {}, message: message);
+  }
 }

@@ -10,9 +10,23 @@ import 'package:mrd_flutter_framworks/node2/node_response.dart';
 /// 主节点
 ///
 abstract class AbsMainNode extends IMainNode {
-  final List<AbsLogicNode>? logicNodes;
+  List<AbsLogicNode>? logicNodes;
 
   AbsMainNode(super.sign, {this.logicNodes});
+
+  /// 添加逻辑节点
+  void addLogicNode(AbsLogicNode logicNode) {
+    // 为空的话, 初始化下
+    logicNodes ??= [];
+    // 添加进去
+    logicNodes?.add(logicNode);
+  }
+
+  /// 移除逻辑节点
+  void removeLogicNode(AbsLogicNode logicNode) {
+    // 去除
+    logicNodes?.remove(logicNode);
+  }
 
   /// 工作流
   /// 不允许继承再次重写
