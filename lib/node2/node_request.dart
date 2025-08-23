@@ -36,6 +36,11 @@ class NodeRequest {
     return _params[_mainNodeSign]?[key];
   }
 
+  /// 获取参数, 优先从 sign 节点中获取, 如果 sign 节点中没有, 再从 main 节点中获取
+  dynamic getParamInSignNodeOrMainNode(String sign, String key) {
+    return getNodeParam(sign, key) ?? getMainNodeParam(key);
+  }
+
   /// 获取参数
   /// main -> every other 顺序
   dynamic getParam(String key) {
