@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/node2/abs_logic_node.dart';
+import 'package:mrd_flutter_framworks/node2/final_logic_node.dart';
+import 'package:mrd_flutter_framworks/node2/i_logic_node.dart';
 import 'package:mrd_flutter_framworks/node2/i_main_node.dart';
 import 'package:mrd_flutter_framworks/node2/real_node_chain.dart';
 import 'package:mrd_flutter_framworks/node2/node_request.dart';
@@ -33,13 +35,21 @@ abstract class AbsMainNode extends IMainNode {
   @override
   @nonVirtual
   Future<NodeResponse> work(BuildContext context, NodeRequest request) async {
+    // 合并逻辑节点
+    List<ILogicNode> logicNodes = [];
+    if (this.logicNodes != null) {
+      logicNodes.addAll(this.logicNodes!);
+    }
+    // 添加下尾部的节点
+    logicNodes.add(FinalLogicNode());
+
     // 节点的开头
-    final chain = RealNodeChain(context, 0, request, logicNodes ?? []);
+    final chain = RealNodeChain(context, 0, request, logicNodes);
     // 等待链式执行完成
     final response = await chain.proceed(request);
     // 如果 context 失效了, 那么返回错误
     if (!context.mounted) {
-      return NodeResponse(false, {}, message: "context is not mounted.");
+      return NodeResponse(sign, false, {}, message: "context is not mounted.");
     }
     // 处理结果
     return process(context, request, response);

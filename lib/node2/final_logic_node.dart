@@ -12,6 +12,6 @@ class FinalLogicNode extends ILogicNode {
   /// 把结果赋予空值
   @override
   Future<NodeResponse> work(IChain chain) {
-    return Future(() => NodeResponse(true, {}));
+    return Future(() => NodeResponse(sign, true, {}));
   }
 }
