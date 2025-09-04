@@ -221,6 +221,29 @@ mixin CommonChannel {
     return isOk;
   }
 
+  //选视频，type:0相册 1 拍摄
+  // 录制时长：minSecond - maxSecond（3s-10分钟）
+  //maxSize : 500M
+  static Future<String?> openMedia({
+    int type = 1,
+    int? minSecond,
+    int? maxSecond,
+    int? maxSize,
+  }) async {
+    {
+      try {
+        return COMMON_CHANNEL.invokeMethod<String>('openMedia', <String, dynamic>{
+          'type': type,
+          'minSecond': minSecond?? 3,
+          'maxSecond': maxSecond?? 600,
+          'maxSize': maxSize?? 500
+        });
+      } on PlatformException {
+        return '';
+      }
+    }
+  }
+
   /// 初始化个人信息
   ///
   /// 从原生平台获取并初始化个人信息
