@@ -158,6 +158,7 @@ mixin CommonChannel {
 
       carrierCode = await getCarrierCode();
       carrierName = await getCarrierName();
+      print("track initCommonParams $carrierCode,$carrierName");
 
       filesPath = await getFilesPath();
       accountName = await getAccountName();
