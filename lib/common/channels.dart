@@ -151,6 +151,7 @@ mixin CommonChannel {
       developModeType = await getDevelopModeType();
       returnTest = await getReturnTest();
 
+      print("track initCommonParams ");
       PackageInfo pi = await PackageInfo.fromPlatform();
       clientVersion = pi.version;
       clientBuild = pi.buildNumber;
