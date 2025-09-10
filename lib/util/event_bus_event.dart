@@ -73,6 +73,6 @@ class FlutterToFlutterEvent extends EventBusData<dynamic> {
   ///
   /// 参数:
   /// - id: String? 事件标识符，可选
-  /// - data: dynamic 原生方法调用对象，包含方法名和参数
+  /// - data: dynamic 自定义数据类型，需确保发送/接收方类型一致
   FlutterToFlutterEvent({String? id, required dynamic data}) : super(id, data);
 }
