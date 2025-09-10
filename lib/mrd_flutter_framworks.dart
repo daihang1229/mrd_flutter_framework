@@ -61,6 +61,7 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
+export 'package:mrd_flutter_framworks/constant/event_bus_key.dart';
 
 // 导出的公共API
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
