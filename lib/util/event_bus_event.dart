@@ -56,6 +56,23 @@ class NativeCallFlutterEvent extends EventBusData<dynamic> {
   /// 参数:
   /// - id: String? 事件标识符，可选
   /// - data: MethodCall 原生方法调用对象，包含方法名和参数
-  NativeCallFlutterEvent({String? id, required MethodCall data})
-      : super(id, data);
+  NativeCallFlutterEvent({String? id, required MethodCall data}) : super(id, data);
+}
+
+/// FlutterToFlutterEvent - 用于跨项目的 flutter 的消息通信，防止相互依赖的场景
+///
+/// 核心功能:
+/// - 封装跨项目 flutter 的消息通信
+/// - 提供统一的事件处理机制
+///
+/// 使用场景:
+/// - 子项目要跳主项目的页面
+/// - 两个项目页面的相互跳转
+class FlutterToFlutterEvent extends EventBusData<dynamic> {
+  /// 构造函数
+  ///
+  /// 参数:
+  /// - id: String? 事件标识符，可选
+  /// - data: MethodCall 原生方法调用对象，包含方法名和参数
+  FlutterToFlutterEvent({String? id, dynamic data}) : super(id, data);
 }
