@@ -87,6 +87,17 @@ Future<String?> getA2() {
   return _COMMON_CHANNEL.invokeMethod("getA2");
 }
 
+/// 获取keypin
+///
+/// 从原生平台获取获取keypin
+///
+/// 返回值:
+/// - Future<String?> 获取keypin
+Future<String?> getKeyPin() {
+  return _COMMON_CHANNEL.invokeMethod("getKeyPin");
+}
+
+
 /// 获取账号信息
 ///
 /// 从原生平台获取账号信息

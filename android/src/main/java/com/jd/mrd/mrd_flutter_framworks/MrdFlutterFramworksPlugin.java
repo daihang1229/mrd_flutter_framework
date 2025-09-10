@@ -805,6 +805,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     } else  {
                         pvInterfaceParam.pin = CommonBase.getKeyPin();
                     }
+                    LogUtils.vWithTag("track", "pin = " + CommonBase.getKeyPin());
+                    LogUtils.vWithTag("track", "page_name = " + pvInterfaceParam.page_name);
+                    LogUtils.vWithTag("track", "carrier name = " + pvInterfaceParam.map.get("carrier_name"));
+                    LogUtils.vWithTag("track", "carrier code = " + pvInterfaceParam.map.get("carrier_code"));
+
                     JDMA.sendPvData(mActivity.getApplicationContext(), pvInterfaceParam);
                 } catch (Exception e) {
                     e.printStackTrace();
