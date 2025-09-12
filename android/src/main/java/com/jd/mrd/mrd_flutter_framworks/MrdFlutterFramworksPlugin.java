@@ -38,7 +38,6 @@ import com.jd.mrd.jdhelp.base.constans.RoleTypeConstants;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.eventbus.event.DriverApp2LoginActivityEvent;
-import com.jd.mrd.jdhelp.base.eventbus.event.EventSinkBeanEvent;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.permission.PermissionRemindUtil;
@@ -89,8 +88,6 @@ import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
 
 import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -161,9 +158,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         mActivity = activityPluginBinding.getActivity();
         mActivityPluginBinding = activityPluginBinding;
         mActivityPluginBinding.addActivityResultListener(this);
-        if (!EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().register(this);
-        }
     }
 
     @Override
@@ -178,9 +172,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public void onDetachedFromActivity() {
         mActivity = null;
         mActivityPluginBinding.removeActivityResultListener(this);
-        if (EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().unregister(this);
-        }
     }
 
     private boolean isJY(String packageName) {
@@ -1549,18 +1540,4 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         return false;
     }
-
-    // region event
-    /**
-     * 发车登记取消event通知
-     */
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void eventSinkBeanEventBus(EventSinkBeanEvent event) {
-        EventSinkBean eventSinkBean = new EventSinkBean();
-        eventSinkBean.moduleName = event.getModuleName();
-        eventSinkBean.data = event.getData();
-        eventSinkBean.code = event.getCode();
-        MrdFlutterFramworksPlugin.sendEventToFlutter(eventSinkBean);
-    }
-    // endregion
 }
