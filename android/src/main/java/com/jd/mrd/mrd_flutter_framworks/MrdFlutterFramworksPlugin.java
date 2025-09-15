@@ -367,6 +367,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     CarrierDriverBaseInfoDto dto = CommonBase.getLoginInfo();
                     if (dto != null) {
                         map.put("carrierCode", dto.carrierCode);
+                        map.put("carrierName", dto.carrierName);
                         map.put("carrierType", dto.carrierType != null ? dto.carrierType.toString() : "");
                         map.put("personalName", dto.personalName);
                         map.put("personalIdCard", dto.personalIdCard);

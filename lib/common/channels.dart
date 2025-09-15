@@ -252,6 +252,18 @@ mixin CommonChannel {
   /// 需要在Flutter工程初始化后手动调用
   static initPersonInfo() async {
     personinfo = await getPersonInfo();
+
+    if (carrierCode == null || carrierCode!.isEmpty) {
+      carrierCode = personinfo?['carrierCode'];
+    }
+
+    if (carrierName == null || carrierName!.isEmpty) {
+      carrierName = personinfo?['carrierName'];
+    }
+
+    if (accountName == null || accountName!.isEmpty) {
+      accountName = personinfo?['personalRealName'];
+    }
   }
 
   /// 获取司机个人信息
