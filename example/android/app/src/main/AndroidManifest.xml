@@ -3,7 +3,6 @@
     package="com.example.mrd_flutter_framworks_example">
     <application
         android:label="mrd_flutter_framworks_example"
-        android:name="com.example.mrd_logistics_login.PluginApplication"
         tools:replace="android:icon,android:label"
         android:icon="@mipmap/ic_launcher">
         <activity
