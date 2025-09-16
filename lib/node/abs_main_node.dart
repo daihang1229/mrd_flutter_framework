@@ -1,23 +1,61 @@
-import 'package:mrd_flutter_framworks/node/abs_node.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/node/abs_logic_node.dart';
+import 'package:mrd_flutter_framworks/node/final_logic_node.dart';
+import 'package:mrd_flutter_framworks/node/i_logic_node.dart';
+import 'package:mrd_flutter_framworks/node/i_main_node.dart';
+import 'package:mrd_flutter_framworks/node/real_node_chain.dart';
+import 'package:mrd_flutter_framworks/node/node_request.dart';
+import 'package:mrd_flutter_framworks/node/node_response.dart';
 
 ///
-/// 主节点逻辑
+/// 主节点
 ///
-abstract class AbsMainNode extends AbsNode {
-  /// 保存各个节点执行的结果
-  final Map<String, Map<String, dynamic>> _result = {};
+abstract class AbsMainNode extends IMainNode {
+  List<AbsLogicNode>? logicNodes;
 
-  /// 主节点构造函数, 传入节点的唯一标识和可能存在的逻辑节点
-  AbsMainNode(super.sign, {super.logicNodes});
+  AbsMainNode(super.sign, {this.logicNodes});
 
-  /// 保存结果
-  void addResults(String nodeSign, Map<String, dynamic> result) {
-    _result[nodeSign] = result;
+  /// 添加逻辑节点
+  void addLogicNode(AbsLogicNode logicNode) {
+    // 为空的话, 初始化下
+    logicNodes ??= [];
+    // 添加进去
+    logicNodes?.add(logicNode);
   }
 
-  /// 保存结果
-  void addResult(String nodeSign, String key, dynamic value) {
-    _result[nodeSign] ??= {};
-    _result[nodeSign]![key] = value;
+  /// 移除逻辑节点
+  void removeLogicNode(AbsLogicNode logicNode) {
+    // 去除
+    logicNodes?.remove(logicNode);
   }
+
+  /// 工作流
+  /// 不允许继承再次重写
+  @override
+  @nonVirtual
+  Future<NodeResponse> work(BuildContext context, NodeRequest request) async {
+    // 合并逻辑节点
+    List<ILogicNode> logicNodes = [];
+    if (this.logicNodes != null) {
+      logicNodes.addAll(this.logicNodes!);
+    }
+    // 添加下尾部的节点
+    logicNodes.add(FinalLogicNode());
+
+    // 节点的开头
+    final chain = RealNodeChain(context, 0, request, logicNodes);
+    // 等待链式执行完成
+    final response = await chain.proceed(request);
+    // 如果 context 失效了, 那么返回错误
+    if (!context.mounted) {
+      return NodeResponse(sign, false, {}, message: "context is not mounted.");
+    }
+    // 处理结果
+    return process(context, request, response);
+  }
+
+  /// 处理结果
+  Future<NodeResponse> process(
+      BuildContext context, NodeRequest request, NodeResponse response);
 }

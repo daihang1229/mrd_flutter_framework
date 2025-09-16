@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/node2/abs_main_node.dart';
-import 'package:mrd_flutter_framworks/node2/abs_main_node_2.dart';
+import 'package:mrd_flutter_framworks/node/abs_main_node_2.dart';
 
 ///
 /// 带 UI 的主节点

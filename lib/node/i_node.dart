@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mrd_flutter_framworks/node2/node_request.dart';
-import 'package:mrd_flutter_framworks/node2/node_response.dart';
+import 'package:mrd_flutter_framworks/node/node_request.dart';
+import 'package:mrd_flutter_framworks/node/node_response.dart';
 
 ///
 /// 节点定义

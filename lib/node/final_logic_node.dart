@@ -1,6 +1,6 @@
-import 'package:mrd_flutter_framworks/node2/i_logic_node.dart';
-import 'package:mrd_flutter_framworks/node2/i_node.dart';
-import 'package:mrd_flutter_framworks/node2/node_response.dart';
+import 'package:mrd_flutter_framworks/node/i_logic_node.dart';
+import 'package:mrd_flutter_framworks/node/i_node.dart';
+import 'package:mrd_flutter_framworks/node/node_response.dart';
 
 ///
 /// 最终逻辑节点

@@ -1,4 +1,4 @@
-import 'package:mrd_flutter_framworks/node2/node_response.dart';
+import 'package:mrd_flutter_framworks/node/node_response.dart';
 
 import 'i_node.dart';
 
