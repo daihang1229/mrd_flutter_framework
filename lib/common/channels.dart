@@ -70,6 +70,11 @@ mixin CommonChannel {
   /// 用于原生向Flutter发送事件
   static const EventChannel COMMON_EVENT = EventChannel('plugins.flutter.io/mrd_flutter_framworks_event');
 
+  /// 方法通道
+  ///
+  /// 司机登录插件通道
+  static const MethodChannel INDIVIDUAL_DRIVER_LOGIN_CHANNEL = MethodChannel('individual_driver_login_plugin');
+
   /// 是否是京驿APP
   static bool isJyApp() {
     return appId == BaseConfigArgs.Driver_APP_ID;
