@@ -165,10 +165,7 @@ class MrdBottomButton extends StatelessWidget {
         color: Colours.bg_white,
         // color: Color.fromRGBO(Random().nextInt(256), Random().nextInt(256), Random().nextInt(256), 1),
         alignment: Alignment.center,
-        height: 64.w +
-            MediaQuery.of(pageContext ?? comNavigatorKey.currentContext!)
-                .padding
-                .bottom,
+        height: 64.w + getBottomPadding(pageContext),
         child: SafeArea(
             child: Container(
           alignment: Alignment.topCenter,
@@ -195,6 +192,14 @@ class MrdBottomButton extends StatelessWidget {
       ),
     );
   }
+}
+
+double getBottomPadding(BuildContext? pageContext) {
+  final context = pageContext ?? comNavigatorKey.currentContext;
+  if (context == null) {
+    return 0.0;
+  }
+  return MediaQuery.of(context).padding.bottom;
 }
 
 /// MrdBottomButtonModel - 底部按钮模型
