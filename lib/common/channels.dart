@@ -729,6 +729,16 @@ mixin CommonChannel {
     }
   }
 
+  /// 重启Flutter页面
+  static restartFlutterPage() {
+    try {
+      print('flutter framworks restartFlutterPage channel');
+      INDIVIDUAL_DRIVER_LOGIN_CHANNEL.invokeMethod("restartFlutterPage");
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   /// 获取设备ID
   ///
   /// 从原生平台获取设备ID
