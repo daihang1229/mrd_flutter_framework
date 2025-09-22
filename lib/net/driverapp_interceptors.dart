@@ -96,8 +96,7 @@ class DriverAppLogInterceptor extends BaseInterceptor {
   /// - options: RequestOptions 请求选项
   /// - handler: RequestInterceptorHandler 请求处理器
   @override
-  void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     super.onRequest(options, handler);
     try {
       ReceivePort rp = ReceivePort();
@@ -112,8 +111,7 @@ class DriverAppLogInterceptor extends BaseInterceptor {
           messages.add("请求 head:${jsonEncode(options.headers)}");
           messages.add("请求 body Query:${jsonEncode(options.queryParameters)}");
           messages.add("请求 url:${options.baseUrl} path；${options.path}");
-          String cookie =
-              options.headers['Cookie'] ?? options.headers['cookie'];
+          String cookie = options.headers['Cookie'] ?? options.headers['cookie'];
           messages.add("请求 Cookie：$cookie");
           if (options.method.toUpperCase() == 'POST') {
             messages.add("请求 body：${options.data}");

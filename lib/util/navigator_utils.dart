@@ -48,8 +48,7 @@ class NavigatorUtil {
   /// ```dart
   /// NavigatorUtil.pushPage(context, DetailPage());
   /// ```
-  static Future pushPage(BuildContext? context, Widget page,
-      {String? routeSettingName, Object? arguments}) {
+  static Future pushPage(BuildContext? context, Widget page, {String? routeSettingName, Object? arguments}) {
     context = context ?? comNavigatorKey.currentContext!;
     try {
       State? state = context.findAncestorStateOfType();
@@ -57,9 +56,7 @@ class NavigatorUtil {
       return Navigator.push(
           context,
           cupertino.CupertinoPageRoute<void>(
-              settings:
-                  RouteSettings(name: routeSettingName, arguments: arguments),
-              builder: (ctx) => page));
+              settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
       return Future.value();
@@ -84,16 +81,12 @@ class NavigatorUtil {
   /// ```dart
   /// NavigatorUtil.pushReplacement(context, HomePage());
   /// ```
-  static Future pushReplacement(BuildContext context, Widget page,
-      {String? routeSettingName, Object? arguments}) {
+  static Future pushReplacement(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
     try {
       State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return Future.value();
-      return Navigator.of(context).pushReplacement(
-          cupertino.CupertinoPageRoute<void>(
-              settings:
-                  RouteSettings(name: routeSettingName, arguments: arguments),
-              builder: (ctx) => page));
+      return Navigator.of(context).pushReplacement(cupertino.CupertinoPageRoute<void>(
+          settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page));
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
       return Future.value();
@@ -118,16 +111,13 @@ class NavigatorUtil {
   /// ```dart
   /// NavigatorUtil.pushAndRemoveUntil(context, LoginPage());
   /// ```
-  static Future pushAndRemoveUntil(BuildContext context, Widget page,
-      {String? routeSettingName, Object? arguments}) {
+  static Future pushAndRemoveUntil(BuildContext context, Widget page, {String? routeSettingName, Object? arguments}) {
     try {
       State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return Future.value();
       return Navigator.of(context).pushAndRemoveUntil(
           cupertino.CupertinoPageRoute<void>(
-              settings:
-                  RouteSettings(name: routeSettingName, arguments: arguments),
-              builder: (ctx) => page),
+              settings: RouteSettings(name: routeSettingName, arguments: arguments), builder: (ctx) => page),
           (cupertino.Route<dynamic> route) => false);
     } catch (e) {
       //如果已经释放  会产生异常Looking up a deactivated widget's ancestor is unsafe.
@@ -152,8 +142,7 @@ class NavigatorUtil {
   /// ```dart
   /// NavigatorUtil.popUntilToSpecifyPage(context, '/home');
   /// ```
-  static void popUntilToSpecifyPage(
-      BuildContext context, String pageIdentifying) {
+  static void popUntilToSpecifyPage(BuildContext context, String pageIdentifying) {
     try {
       State? state = context.findAncestorStateOfType();
       if (!(state?.mounted ?? false)) return;

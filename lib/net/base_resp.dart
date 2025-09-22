@@ -82,8 +82,7 @@ class BaseResp extends WLWgResponseAndBusinessBean {
   ///
   /// 返回值:
   /// - BaseResp 创建的BaseResp对象
-  factory BaseResp.fromJson(Map<String, dynamic> json) =>
-      _$BaseRespFromJson(json);
+  factory BaseResp.fromJson(Map<String, dynamic> json) => _$BaseRespFromJson(json);
 
   /// 将BaseResp对象转换为JSON
   ///

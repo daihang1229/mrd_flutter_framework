@@ -122,8 +122,7 @@ class JdFrameAbnormalWidget extends StatelessWidget {
                           textContent: StringUtils.checkStringEmpty(buttonText),
                           onTapHandler: onTapHandler,
                         ),
-                        margin: EdgeInsets.only(
-                            top: 15.0.w, left: 130.0.w, right: 130.0.w),
+                        margin: EdgeInsets.only(top: 15.0.w, left: 130.0.w, right: 130.0.w),
                         padding: EdgeInsets.only(bottom: 2.0.w),
                       );
                 break;

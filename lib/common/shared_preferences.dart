@@ -1,7 +1,7 @@
 /// Author: zhangwanyu12
 /// Date: 6/24/2025
 /// Description: 提供对SharedPreferences的封装，实现单例模式的缓存管理类
-/// 
+///
 /// 示例:
 /// ```dart
 /// final cache = await SharedPreferencesCache.getInstance();
@@ -20,7 +20,7 @@ class SharedPreferencesCache {
   static SharedPreferences? _prefs;
 
   /// 获取SharedPreferencesCache的单例实例
-  /// 
+  ///
   /// 如果实例不存在，则创建一个新的实例并初始化
   /// 返回SharedPreferencesCache的单例实例
   static Future<SharedPreferencesCache> getInstance() async {
@@ -41,7 +41,7 @@ class SharedPreferencesCache {
   }
 
   /// 检查是否包含指定的键
-  /// 
+  ///
   /// [key] 要检查的键
   /// 返回布尔值，表示是否包含指定的键
   bool containsKey(String key) {
@@ -53,7 +53,7 @@ class SharedPreferencesCache {
   }
 
   /// 清除指定键的值
-  /// 
+  ///
   /// [key] 要清除的键
   clear(String key) {
     if (_prefs == null) {
@@ -70,7 +70,7 @@ class SharedPreferencesCache {
   }
 
   /// 获取指定键的字符串值
-  /// 
+  ///
   /// [key] 要获取的键
   /// 返回与键关联的字符串值，如果不存在则返回null
   String? getString(String key) {
@@ -83,7 +83,7 @@ class SharedPreferencesCache {
   }
 
   /// 设置指定键的字符串值
-  /// 
+  ///
   /// [key] 要设置的键
   /// [value] 要设置的字符串值
   setString(String key, String value) {
@@ -98,7 +98,7 @@ class SharedPreferencesCache {
   }
 
   /// 获取指定键的整数值
-  /// 
+  ///
   /// [key] 要获取的键
   /// 返回与键关联的整数值，如果不存在则返回null
   int? getInt(String key) {
@@ -111,7 +111,7 @@ class SharedPreferencesCache {
   }
 
   /// 设置指定键的整数值
-  /// 
+  ///
   /// [key] 要设置的键
   /// [value] 要设置的整数值
   setInt(String key, int value) {

@@ -38,8 +38,7 @@ class JPatLogUtils {
   /// - tag: String 日志标签，默认为"driverapp"
   static void i(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL
-          .invokeMethod('logXInfo', <String, String>{"tag": tag, "msg": msg});
+      CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": tag, "msg": msg});
     } else {
       print(msg);
     }
@@ -54,8 +53,7 @@ class JPatLogUtils {
   /// - tag: String 日志标签，默认为"driverapp"
   static void d(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL
-          .invokeMethod('logXDebug', <String, String>{"tag": tag, "msg": msg});
+      CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": tag, "msg": msg});
     } else {
       print(msg);
     }
@@ -70,8 +68,7 @@ class JPatLogUtils {
   /// - tag: String 日志标签，默认为"driverapp"
   static void v(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL.invokeMethod(
-          'logXVerbose', <String, String>{"tag": tag, "msg": msg});
+      CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": tag, "msg": msg});
     } else {
       print(msg);
     }
@@ -86,8 +83,7 @@ class JPatLogUtils {
   /// - tag: String 日志标签，默认为"driverapp"
   static void w(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL
-          .invokeMethod('logXWarn', <String, String>{"tag": tag, "msg": msg});
+      CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": tag, "msg": msg});
     } else {
       print(msg);
     }
@@ -102,8 +98,7 @@ class JPatLogUtils {
   /// - tag: String 日志标签，默认为"driverapp"
   static void e(String msg, {String tag = "driverapp"}) {
     if (BaseConfigArgs.isOnline()) {
-      CommonChannel.COMMON_CHANNEL
-          .invokeMethod('logXError', <String, String>{"tag": tag, "msg": msg});
+      CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": tag, "msg": msg});
     } else {
       print(msg);
     }

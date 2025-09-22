@@ -24,8 +24,7 @@ import 'package:flutter/material.dart';
 /// - context: BuildContext 构建上下文
 /// - snapshot: AsyncSnapshot<T> 图片加载的异步快照
 /// - url: String 图片URL或资源路径
-typedef AsyncImageWidgetBuilder<T> = Widget Function(
-    BuildContext context, AsyncSnapshot<T> snapshot, String url);
+typedef AsyncImageWidgetBuilder<T> = Widget Function(BuildContext context, AsyncSnapshot<T> snapshot, String url);
 
 /// 文件图片构建器函数类型
 ///
@@ -35,8 +34,7 @@ typedef AsyncImageWidgetBuilder<T> = Widget Function(
 /// - context: BuildContext 构建上下文
 /// - snapshot: AsyncSnapshot<T> 图片加载的异步快照
 /// - file: File 图片文件
-typedef AsyncImageFileWidgetBuilder<T> = Widget Function(
-    BuildContext context, AsyncSnapshot<T> snapshot, File file);
+typedef AsyncImageFileWidgetBuilder<T> = Widget Function(BuildContext context, AsyncSnapshot<T> snapshot, File file);
 
 /// 内存图片构建器函数类型
 ///
@@ -156,8 +154,7 @@ class AsperctRaioImage extends StatelessWidget {
   /// - bytes: Uint8List 图片字节数据
   /// - key: Key? 组件键
   /// - memoryBuilder: AsyncImageMemoryWidgetBuilder<ui.Image> 图片构建器回调
-  AsperctRaioImage.memory(Uint8List bytes,
-      {super.key, required this.memoryBuilder})
+  AsperctRaioImage.memory(Uint8List bytes, {super.key, required this.memoryBuilder})
       : provider = MemoryImage(bytes),
         type = AsperctRaioImageType.MEMORY,
         bytes = bytes;

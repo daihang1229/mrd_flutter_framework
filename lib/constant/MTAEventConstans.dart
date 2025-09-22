@@ -1,5 +1,3 @@
-
-
 class MTAEventConstants {
   /// 表示是游客
   static const String accountNone = "account_none_";

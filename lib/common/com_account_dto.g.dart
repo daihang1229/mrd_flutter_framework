@@ -6,8 +6,7 @@ part of 'com_account_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-CommonAccountDto _$CommonAccountDtoFromJson(Map<String, dynamic> json) =>
-    CommonAccountDto(
+CommonAccountDto _$CommonAccountDtoFromJson(Map<String, dynamic> json) => CommonAccountDto(
       accountType: (json['accountType'] as num?)?.toInt(),
       accountCode: json['accountCode'] as String?,
       carrierCode: json['carrierCode'] as String?,

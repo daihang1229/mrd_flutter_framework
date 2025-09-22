@@ -91,8 +91,7 @@ class NodeRequestBuilder {
   }
 
   /// 一次性添加多个节点参数
-  NodeRequestBuilder addNodeParams(
-      String nodeSign, Map<String, dynamic> param) {
+  NodeRequestBuilder addNodeParams(String nodeSign, Map<String, dynamic> param) {
     final params = _params[nodeSign] ??= {};
     params.addAll(param);
     return this;

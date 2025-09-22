@@ -1,4 +1,3 @@
-
 enum DriverRole {
   /// 游客角色
   ///
@@ -38,7 +37,6 @@ enum DriverRole {
   /// - desc: '三方和个体司机' (角色描述)
   /// - accountType: -1 (账号类型，无效类型，双角色无法判断具体类型)
   thirdPartyAndIndividualDriver(4, '承运商和个体司机', -1);
-
 
   /// 角色对应的整数值标识
   ///

@@ -72,9 +72,7 @@ abstract class MrdRefreshStatusStatelessWidget<T extends JpatBaseStateModel>
             icon: JpatConstant.frame_no_data_image_path,
             operateName: '点击刷新',
             package: Config.PACKAGE_MRD,
-            errorMsg: model.errorMessage.getNotNull.isEmpty
-                ? '暂无数据'
-                : model.errorMessage,
+            errorMsg: model.errorMessage.getNotNull.isEmpty ? '暂无数据' : model.errorMessage,
           ),
         ));
   }

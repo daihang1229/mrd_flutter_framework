@@ -112,9 +112,7 @@ class FlutterJDCrash {
         ) &&
         CommonChannel.developModeType == 2) {
       //只有线上环境才上报
-      uploadException(
-          message: details.exception.toString(),
-          detail: details.stack.toString());
+      uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
   }
 
@@ -132,17 +130,11 @@ class FlutterJDCrash {
   ///
   /// 返回值:
   /// - bool 是否过滤掉此异常（true表示过滤，不上报）
-  static bool _filterException(
-      bool debugUpload,
-      bool isDebug,
-      FlutterExceptionHandler? handler,
-      String? filterRegExp,
+  static bool _filterException(bool debugUpload, bool isDebug, FlutterExceptionHandler? handler, String? filterRegExp,
       FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
     if (!debugUpload && isDebug) {
-      handler == null
-          ? FlutterError.dumpErrorToConsole(details)
-          : handler(details);
+      handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
       return true;
     }
     //异常过滤
@@ -181,8 +173,7 @@ class FlutterJDCrash {
   ///   );
   /// }
   /// ```
-  static Future<Null> uploadException(
-      {required String message, required String detail}) async {
+  static Future<Null> uploadException({required String message, required String detail}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);

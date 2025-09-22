@@ -1,5 +1,6 @@
 // ignore_for_file: library_private_types_in_public_api
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 class LinearGradientButton extends StatefulWidget {
@@ -76,6 +77,7 @@ class LinearGradientButton extends StatefulWidget {
 
   ///内容Widget,可自定义widget
   final Widget? bodyWidget;
+
   const LinearGradientButton({
     super.key,
     // 默认值
@@ -169,8 +171,12 @@ class _LinearGradientButtonState extends State<LinearGradientButton> {
                       : null,
                   gradient: LinearGradient(
                     colors: [
-                      widget.enable ? (press ? widget.rightGradientColor : widget.leftGradientColor) : widget.disEnableColor,
-                      widget.enable ? (press ? widget.rightGradientColor : widget.rightGradientColor) : widget.disEnableColor,
+                      widget.enable
+                          ? (press ? widget.rightGradientColor : widget.leftGradientColor)
+                          : widget.disEnableColor,
+                      widget.enable
+                          ? (press ? widget.rightGradientColor : widget.rightGradientColor)
+                          : widget.disEnableColor,
                     ],
                   ),
                   borderRadius: BorderRadius.circular(widget.borderRadius),

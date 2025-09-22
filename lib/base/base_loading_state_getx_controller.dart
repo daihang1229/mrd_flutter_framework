@@ -1,7 +1,7 @@
 /// Author: zhuxiaoan1
 /// Date: 2025-06-24
 /// Description: 基于GetX的加载状态控制器，提供统一的加载状态管理机制
-/// 
+///
 /// 示例:
 /// ```dart
 /// class MyController extends BaseLoadingStateGetXController {
@@ -54,9 +54,9 @@
 ///
 /// ```
 
-import 'package:get/get.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter_network/flutter_network.dart';
+import 'package:get/get.dart';
 
 /// vm 的基层, 包含了状态态的设置
 /// 基于GetX的加载状态控制器基类
@@ -91,7 +91,6 @@ abstract class BaseLoadingStateGetXController extends GetxController {
     loadingState.value = BaseLoadingState.success(sign, any);
   }
 
-
   /// 将状态更新为空状态
   /// [sign] 标识符，用于区分不同的加载操作
   /// [any] 可携带的任意数据，通常是加载成功的结果
@@ -106,8 +105,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
   /// [sign] 标识符，用于区分不同的加载操作
   /// [loadingAny] 加载中状态可携带的数据
   /// [errorAny] 错误状态可携带的数据
-  void standardizedProcess<T>(T? Function() run,
-      {int sign = 0, dynamic loadingAny, dynamic errorAny}) {
+  void standardizedProcess<T>(T? Function() run, {int sign = 0, dynamic loadingAny, dynamic errorAny}) {
     try {
       // 首先将状态设置为加载中
       moveToLoading(sign: sign, any: loadingAny);
@@ -133,7 +131,7 @@ abstract class BaseLoadingStateGetXController extends GetxController {
 sealed class BaseLoadingState {
   /// 标识符，用于区分不同的加载操作
   final int sign;
-  
+
   /// 可携带的任意数据，根据不同状态可能有不同含义
   final dynamic any;
 
@@ -193,10 +191,8 @@ class LoadingError extends BaseLoadingState {
   LoadingError(this.ex, int sign, [dynamic any]) : super(sign, any);
 }
 
-
 /// 请求到数据，但是数据空状态类
 class LoadingEmpty extends BaseLoadingState {
-
   /// 构造函数
   /// [sign] 标识符
   /// [any] 可选的附加数据
@@ -240,8 +236,7 @@ class FailureLoadingException extends BaseLoadingException {
   /// 构造函数
   /// [baseResponse] 可选的基础响应对象
   /// 如果baseResponse为空，则使用默认错误消息
-  FailureLoadingException({this.baseResponse})
-      : super(baseResponse?.getResponseMessage() ?? '网络异常, 请稍后重试');
+  FailureLoadingException({this.baseResponse}) : super(baseResponse?.getResponseMessage() ?? '网络异常, 请稍后重试');
 }
 
 /// 加载状态的扩展方法
@@ -291,7 +286,6 @@ extension LoadingStateExt on BaseLoadingState {
     run(this);
   }
 
-
   /// 当加载为空 时执行回调
   /// [run] 需要执行的回调函数，接收LoadingState状态对象
   void whenEmpty(Function(BaseLoadingState state) run) {
@@ -309,6 +303,7 @@ extension LoadingStateExt on BaseLoadingState {
     // 通过类型检查判断是否为Loading类型
     return this is LoadingEmpty;
   }
+
   /// 判断当前是否为加载中状态
   /// 返回布尔值，true表示当前是加载中状态
   bool isLoading() {

@@ -64,7 +64,6 @@ mixin CommonChannel {
   /// 用于Flutter调用原生方法
   static const MethodChannel COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
-
   /// 事件通道
   ///
   /// 用于原生向Flutter发送事件
@@ -134,7 +133,7 @@ mixin CommonChannel {
   /// 编码后的PIN
   static String? encodePin;
   static String? lastName; // 姓氏
-  static String? cacheVehicleNum;//缓存车牌
+  static String? cacheVehicleNum; //缓存车牌
 
   /// 车队名称
   static String? carrierTeamName;
@@ -217,7 +216,7 @@ mixin CommonChannel {
     return cacheVehicleNum;
   }
 
-/// 缓存任务操作车牌
+  /// 缓存任务操作车牌
   static Future<bool> cacheOperatorVehicleNumber(String vehicleNum) async {
     final dynamic result = await cacheNativeOperatorVehicleNumber(vehicleNum);
     // 兼容 bool、int
@@ -241,9 +240,9 @@ mixin CommonChannel {
       try {
         return COMMON_CHANNEL.invokeMethod<String>('openMedia', <String, dynamic>{
           'type': type,
-          'minSecond': minSecond?? 3,
-          'maxSecond': maxSecond?? 600,
-          'maxSize': maxSize?? 500
+          'minSecond': minSecond ?? 3,
+          'maxSecond': maxSecond ?? 600,
+          'maxSize': maxSize ?? 500
         });
       } on PlatformException {
         return '';
@@ -316,7 +315,12 @@ mixin CommonChannel {
   /// - isShowDisclaimer: bool 是否显示免责声明，默认为false
   /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
-      {String title = "", bool needNav = true, bool isNeedLogin = false, bool needUpdateUA = false, bool isShowDisclaimer = false, String pageId = ""}) async {
+      {String title = "",
+      bool needNav = true,
+      bool isNeedLogin = false,
+      bool needUpdateUA = false,
+      bool isShowDisclaimer = false,
+      String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
@@ -774,7 +778,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWGS84({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+  static Future<LocationInfoProxy> getLocationInfoWGS84(
+      {bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
     final params = {};
     params["openDialog"] = openDialog;
     if (customParams != null) {
@@ -794,7 +799,8 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoGCJ02({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+  static Future<LocationInfoProxy> getLocationInfoGCJ02(
+      {bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
     final params = {};
     params["openDialog"] = openDialog;
     if (customParams != null) {
@@ -814,15 +820,15 @@ mixin CommonChannel {
   ///
   /// 返回值:
   /// - Future<LocationInfoProxy> 定位信息代理对象
-  static Future<LocationInfoProxy> getLocationInfoWithAddress({bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
+  static Future<LocationInfoProxy> getLocationInfoWithAddress(
+      {bool openDialog = true, Map<String, dynamic>? customParams, Map<String, dynamic>? locationExtra}) async {
     final params = {};
     params["openDialog"] = openDialog;
     if (customParams != null) {
       params.addAll(customParams);
     }
     params["locationExtra"] = locationExtra;
-    final result =
-        await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', params);
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', params);
     return LocationInfoProxy(result);
   }
 }

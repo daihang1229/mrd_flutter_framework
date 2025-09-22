@@ -74,18 +74,14 @@ class MRDTextButtonState extends State<MRDTextButton> {
           child: Center(
               child: Text(
             widget.textContent,
-            style: TextStyle(
-                fontSize: FontSize.font_sp14, color: Colours.text_white),
+            style: TextStyle(fontSize: FontSize.font_sp14, color: Colours.text_white),
           )),
           width: 160.0.w,
           height: 40.0.w,
           margin: EdgeInsets.only(bottom: 1.0.w),
           decoration: const BoxDecoration(
             shape: BoxShape.rectangle,
-            gradient: LinearGradient(colors: [
-              Colours.bg_ffe34d44,
-              Colours.bg_ffff643f
-            ]), // 红色到橙色的渐变背景
+            gradient: LinearGradient(colors: [Colours.bg_ffe34d44, Colours.bg_ffff643f]), // 红色到橙色的渐变背景
             borderRadius: BorderRadius.all(Radius.circular(25.0)), // 圆角边框
           ),
         ));

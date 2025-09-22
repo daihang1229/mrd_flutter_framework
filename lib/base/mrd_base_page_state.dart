@@ -43,8 +43,7 @@ abstract class MrdBasePage extends JpatBasePage {
 /// - 统一的AppBar样式
 /// - 统一的加载状态UI
 /// - 文本缩放因子管理
-abstract class MrdBasePageState<W extends JpatBasePage,
-    T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
+abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateModel> extends JpatBasePageState<W, T> {
   /// 初始化状态
   ///
   /// 在页面创建时自动调用，完成以下操作:
@@ -125,6 +124,5 @@ abstract class MrdBasePageState<W extends JpatBasePage,
   /// 返回值:
   /// - double 文本缩放因子
   @override
-  double get textScaleFactor =>
-      Provider.of<TextScaleProvider>(context).textScale;
+  double get textScaleFactor => Provider.of<TextScaleProvider>(context).textScale;
 }

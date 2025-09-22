@@ -187,8 +187,6 @@ class Colours {
   static const Color bg_ff525765 = Color(0xff525765);
   static const Color bg_ffF1F2F4 = Color(0xffF1F2F4);
 
-
-
   ///背景颜色end
 
   /// 文本颜色 (Text Colors)

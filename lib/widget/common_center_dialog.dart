@@ -190,8 +190,7 @@ class _BaseDialogState extends State<BaseDialog> {
     return SizedBox(
       width: width,
       child: Card(
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(4))),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
         color: const Color(0xFFFFFFFF),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -204,10 +203,7 @@ class _BaseDialogState extends State<BaseDialog> {
                       ? Container()
                       : Text(
                           widget.title,
-                          style: const TextStyle(
-                              fontSize: 15,
-                              color: Color(0xFF323232),
-                              fontWeight: FontWeight.w500),
+                          style: const TextStyle(fontSize: 15, color: Color(0xFF323232), fontWeight: FontWeight.w500),
                         ),
                   widget.contentWidget == null
                       ? Container(
@@ -235,8 +231,7 @@ class _BaseDialogState extends State<BaseDialog> {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            if (widget.dismissByCallBack)
-                              Navigator.of(context).pop(false);
+                            if (widget.dismissByCallBack) Navigator.of(context).pop(false);
                             if (widget.cancelCallback != null) {
                               widget.cancelCallback!();
                             }
@@ -246,13 +241,11 @@ class _BaseDialogState extends State<BaseDialog> {
                               height: 50,
                               child: Text(
                                 widget.cancelButtonTitle,
-                                style: const TextStyle(
-                                    fontSize: 17, color: Color(0xFF646464)),
+                                style: const TextStyle(fontSize: 17, color: Color(0xFF646464)),
                               )),
                         ),
                       ),
-                (widget.okButtonTitle.getNotNull.isEmpty ||
-                        widget.cancelButtonTitle.getNotNull.isEmpty)
+                (widget.okButtonTitle.getNotNull.isEmpty || widget.cancelButtonTitle.getNotNull.isEmpty)
                     ? Container()
                     : Container(
                         color: const Color(0xFFE6E6E6),
@@ -265,8 +258,7 @@ class _BaseDialogState extends State<BaseDialog> {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            if (widget.dismissByCallBack)
-                              Navigator.of(context).pop(true);
+                            if (widget.dismissByCallBack) Navigator.of(context).pop(true);
                             if (widget.okCallback != null) {
                               widget.okCallback!();
                             }
@@ -276,8 +268,7 @@ class _BaseDialogState extends State<BaseDialog> {
                               height: 50,
                               child: Text(
                                 widget.okButtonTitle,
-                                style: const TextStyle(
-                                    fontSize: 17, color: Color(0xFFF51616)),
+                                style: const TextStyle(fontSize: 17, color: Color(0xFFF51616)),
                               )),
                         ),
                       ),

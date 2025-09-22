@@ -129,8 +129,7 @@ mixin AbstractBaseBlocMix<T> on AbstractBaseBloc {
     int relpacePageSize = replacePage * pageSize;
     if (resultList.length >= relpacePageSize) {
       // 替换中间页面的数据
-      resultList.replaceRange(
-          relpacePageSize - pageSize, relpacePageSize, responseList);
+      resultList.replaceRange(relpacePageSize - pageSize, relpacePageSize, responseList);
     } else {
       // 处理最后一页的情况
       if ((resultList.length / pageSize).ceil() == replacePage) {
@@ -217,8 +216,7 @@ class BlocProvider<T extends AbstractBaseBloc> extends StatefulWidget {
 /// BlocProvider的状态类
 ///
 /// 管理BLoC的生命周期，确保在组件销毁时正确释放资源
-class _BlocProviderState<T extends AbstractBaseBloc>
-    extends State<BlocProvider<T>> {
+class _BlocProviderState<T extends AbstractBaseBloc> extends State<BlocProvider<T>> {
   /// 释放资源
   ///
   /// 在组件销毁时，根据userDispose标志决定是否释放BLoC资源
@@ -234,8 +232,7 @@ class _BlocProviderState<T extends AbstractBaseBloc>
   @override
   Widget build(BuildContext context) {
     if (widget.bloc != null) {
-      return ChangeNotifierProvider<T>.value(
-          value: widget.bloc!, child: widget.child);
+      return ChangeNotifierProvider<T>.value(value: widget.bloc!, child: widget.child);
     }
     return Container();
   }

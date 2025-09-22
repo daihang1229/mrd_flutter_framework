@@ -74,8 +74,8 @@ class JDCommonThreeBtnDialog extends Dialog {
   /// - secondBtnColor: 第二个按钮文本颜色，默认为红色
   /// - thirdBtnColor: 第三个按钮文本颜色，默认为灰色
   /// - clickBackGroundDismiss: 点击背景是否关闭对话框，默认为true
-  JDCommonThreeBtnDialog(this._title, this._content, this._firstBtnCallBack,
-      this._secondBtnCallBack, this._thirdBtnCallBack,
+  JDCommonThreeBtnDialog(
+      this._title, this._content, this._firstBtnCallBack, this._secondBtnCallBack, this._thirdBtnCallBack,
       {super.key,
       this.firstBtnText = '批量',
       this.secondBtnText = '仅此单',
@@ -138,8 +138,7 @@ class JDCommonThreeBtnDialog extends Dialog {
                   ),
                   Expanded(
                     child: Container(
-                      margin: EdgeInsets.only(
-                          top: 14.0.w, left: 15.0.w, right: 15.0.w),
+                      margin: EdgeInsets.only(top: 14.0.w, left: 15.0.w, right: 15.0.w),
                       alignment: Alignment.topCenter,
                       child: Text(
                         _content.isEmpty ? '' : _content,

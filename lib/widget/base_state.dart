@@ -83,8 +83,7 @@ abstract class BaseState<T extends StatefulWidget> extends State<T> {
 /// - 需要监听应用生命周期事件的页面
 /// - 需要在前后台切换时执行特定逻辑的场景
 /// - 需要统一管理页面生命周期的场景
-abstract class BaseStateWithLifecycle<T extends StatefulWidget>
-    extends StateWithLifecycle<T> {
+abstract class BaseStateWithLifecycle<T extends StatefulWidget> extends StateWithLifecycle<T> {
   /// 组件销毁时调用
   ///
   /// 重写父类方法，添加以下功能:

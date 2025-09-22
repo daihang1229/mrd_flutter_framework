@@ -128,8 +128,7 @@ class JDBaseFrameDto<T> {
   /// 参数:
   /// - message: String 要显示的消息内容
   /// - showButton: bool 是否显示按钮，默认为true
-  void showMessageNoImageWidget(
-      {required String message, bool showButton = true}) {
+  void showMessageNoImageWidget({required String message, bool showButton = true}) {
     this.message = message;
     _showButton = showButton;
     _uiState = UIState.STATE_SHOW_MESSAGE_NO_IMAGE;

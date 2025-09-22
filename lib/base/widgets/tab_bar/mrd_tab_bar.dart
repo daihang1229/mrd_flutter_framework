@@ -49,8 +49,7 @@ class MrdTabBar extends StatelessWidget {
               //it begins here
               indicatorHeight: 3.w,
               indicatorColor: Colours.bgRed1,
-              indicatorSize:
-                  model.indicatorSize //3 different modes tiny-normal-full
+              indicatorSize: model.indicatorSize //3 different modes tiny-normal-full
               ),
           unselectedLabelColor: Colours.bgBlack4,
           labelColor: Colours.bgRed1,

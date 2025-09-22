@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
-
 ///
 /// Author: liyanjun43@jd.com
 /// Date: 2020-03-24 10:55:18

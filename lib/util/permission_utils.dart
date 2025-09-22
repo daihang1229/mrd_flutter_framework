@@ -9,7 +9,6 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:permission_handler/permission_handler.dart';
 
 import '../base/config.dart';
@@ -40,8 +39,7 @@ class PermissionUtils {
   /// - content: String 对话框内容文本
   /// - btn2Event: Function 确认按钮回调函数
   /// - btn2EventFunctionWithContext: bool 确认按钮回调是否需要上下文参数，默认为false
-  static void showPermissionDetailDialog(
-      BuildContext context, String content, Function btn2Event,
+  static void showPermissionDetailDialog(BuildContext context, String content, Function btn2Event,
       {bool btn2EventFunctionWithContext = false}) {
     JDDialogCommonUtils.showCommontDialog(context, content,
         btn2String: '我知道了',
@@ -67,8 +65,7 @@ class PermissionUtils {
   ///   // 执行需要定位权限的操作
   /// }
   /// ```
-  static Future<bool> checkTaskLocationStatus(
-      {String tip = '请您开启定位服务，以便获取您的轨迹定位'}) async {
+  static Future<bool> checkTaskLocationStatus({String tip = '请您开启定位服务，以便获取您的轨迹定位'}) async {
     Completer<bool> completer = Completer<bool>();
     Future<bool> future = completer.future;
     BuildContext context = comNavigatorKey.currentContext!;
@@ -144,8 +141,7 @@ class PermissionUtils {
   /// - Future<bool> 用户是否拒绝了定位权限
   static Future<bool> deniedPermissionLocation() async {
     PermissionStatus permission = await Permission.locationWhenInUse.status;
-    return permission == PermissionStatus.denied ||
-        permission == PermissionStatus.permanentlyDenied;
+    return permission == PermissionStatus.denied || permission == PermissionStatus.permanentlyDenied;
   }
 
   /// 检查GPS权限
@@ -157,8 +153,7 @@ class PermissionUtils {
   /// - Future<bool> GPS服务是否开启
   static Future<bool> checkPermissionGPS() async {
     if (Platform.isAndroid) {
-      Map<dynamic, dynamic>? privacySettingMap =
-          await CommonChannel.COMMON_CHANNEL.invokeMethod('getGPSPermission');
+      Map<dynamic, dynamic>? privacySettingMap = await CommonChannel.COMMON_CHANNEL.invokeMethod('getGPSPermission');
       bool isOpen = privacySettingMap?['gps'] ?? false;
       return isOpen;
     }
@@ -224,8 +219,7 @@ class PermissionUtils {
     ].request();
     logI('statuses==$statuses');
     requestPermissionIng = false;
-    return statuses[Platform.isIOS ? Permission.photos : Permission.storage] ==
-        PermissionStatus.granted;
+    return statuses[Platform.isIOS ? Permission.photos : Permission.storage] == PermissionStatus.granted;
   }
 
   /// 同时请求相机和存储权限（Android）
@@ -236,8 +230,7 @@ class PermissionUtils {
   /// - Future<bool> 两项权限是否都已授予
   static Future<bool> requestPermissionCameraAndPhotos() async {
     logI("请求相机和存储权限");
-    Map<Permission, PermissionStatus> statuses =
-        await [Permission.camera, Permission.storage].request();
+    Map<Permission, PermissionStatus> statuses = await [Permission.camera, Permission.storage].request();
     return statuses[Permission.camera] == PermissionStatus.granted &&
         statuses[Permission.storage] == PermissionStatus.granted;
   }

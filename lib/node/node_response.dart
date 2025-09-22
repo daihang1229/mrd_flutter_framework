@@ -2,8 +2,7 @@
 /// node 节点的相应返回值
 class NodeResponse {
   /// 虚拟的默认的公共结果 sign
-  static const signDefaultCommonResponseResult =
-      "signDefaultCommonResponseResult";
+  static const signDefaultCommonResponseResult = "signDefaultCommonResponseResult";
 
   final String sign;
 
@@ -56,14 +55,12 @@ class NodeResponse {
   }
 
   /// 错误构造
-  factory NodeResponse.error(String sign,
-      {String? message, Map<String, Map<String, dynamic>>? result}) {
+  factory NodeResponse.error(String sign, {String? message, Map<String, Map<String, dynamic>>? result}) {
     return NodeResponse(sign, false, result ?? {}, message: message);
   }
 
   /// 成功构造
-  factory NodeResponse.success(String sign,
-      {String? message, Map<String, Map<String, dynamic>>? result}) {
+  factory NodeResponse.success(String sign, {String? message, Map<String, Map<String, dynamic>>? result}) {
     return NodeResponse(sign, true, result ?? {}, message: message);
   }
 }

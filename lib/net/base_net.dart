@@ -225,8 +225,7 @@ class BaseNet<T> {
         completer.completeError(ResponseError(-3, '解析失败'));
       }
     }, failure: (resp) {
-      completer.completeError(ResponseError(
-          resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
+      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
     }, error: (resp, msg) {
       completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
@@ -294,8 +293,7 @@ class BaseNet<T> {
         completer.completeError(ResponseError(-3, '解析失败'));
       }
     }, failure: (resp) {
-      completer.completeError(ResponseError(
-          resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
+      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
     }, error: (resp, msg) {
       completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
@@ -363,10 +361,7 @@ class BaseNet<T> {
   static String modeLopDn(LopDnType type) {
     Map map = {
       LopDnType.vehicle: {0: 'vehicle.mrd.com', 1: 'vehicle.mrd.com'},
-      LopDnType.transmit: {
-        0: 'transmit.mrd.jd.com',
-        1: 'returntest.transmit.mrd.jd.com'
-      },
+      LopDnType.transmit: {0: 'transmit.mrd.jd.com', 1: 'returntest.transmit.mrd.jd.com'},
       LopDnType.airline: {0: 'airline.mrd.jd.com', 1: 'airline.mrd.jd.com'},
       LopDnType.railway: {0: 'railway.mrd.jd.com', 1: 'railway.mrd.jd.com'},
     };

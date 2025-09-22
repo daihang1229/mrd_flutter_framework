@@ -73,8 +73,7 @@ class EventBusUtils {
   /// 参数:
   /// - key: String 事件键名
   /// - requstHandleList: List<RequstHandler> 事件处理器列表
-  static void registerHandleList(
-      String key, List<RequstHandler> requstHandleList) {
+  static void registerHandleList(String key, List<RequstHandler> requstHandleList) {
     if (!getInstance().containsKey(key)) {
       getInstance().addAll({key: requstHandleList});
     } else {

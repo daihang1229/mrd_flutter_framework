@@ -4,9 +4,9 @@ import 'package:mrd_flutter_framworks/node/abs_logic_node.dart';
 import 'package:mrd_flutter_framworks/node/final_logic_node.dart';
 import 'package:mrd_flutter_framworks/node/i_logic_node.dart';
 import 'package:mrd_flutter_framworks/node/i_main_node.dart';
-import 'package:mrd_flutter_framworks/node/real_node_chain.dart';
 import 'package:mrd_flutter_framworks/node/node_request.dart';
 import 'package:mrd_flutter_framworks/node/node_response.dart';
+import 'package:mrd_flutter_framworks/node/real_node_chain.dart';
 
 ///
 /// 主节点
@@ -56,6 +56,5 @@ abstract class AbsMainNode extends IMainNode {
   }
 
   /// 处理结果
-  Future<NodeResponse> process(
-      BuildContext context, NodeRequest request, NodeResponse response);
+  Future<NodeResponse> process(BuildContext context, NodeRequest request, NodeResponse response);
 }

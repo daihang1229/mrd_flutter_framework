@@ -33,12 +33,10 @@ class JDConstants {
   static const String frame_net_error_text = '世界上最遥远的距离是没有网！';
 
   /// 无数据时显示的图片资源路径
-  static const String frame_no_data_image_path =
-      'resources/no_date_task_icon.png';
+  static const String frame_no_data_image_path = 'resources/no_date_task_icon.png';
 
   /// 数据错误时显示的图片资源路径
-  static const String frame_wrong_data_image_path =
-      "resources/no_date_task_icon.png";
+  static const String frame_wrong_data_image_path = "resources/no_date_task_icon.png";
 
   /// 网络错误时显示的图片资源路径
   static const String frame_net_error_image_path = "resources/no_wifi.png";

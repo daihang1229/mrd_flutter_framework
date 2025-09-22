@@ -57,12 +57,7 @@ class JPatImage {
   }) {
     //只有Android 加此判断
     if (Platform.isIOS) {
-      return Image.asset(name,
-          width: width,
-          height: height,
-          alignment: alignment,
-          fit: fit,
-          package: package);
+      return Image.asset(name, width: width, height: height, alignment: alignment, fit: fit, package: package);
     }
     if (filesPath.isEmpty) {
       filesPath = CommonChannel.filesPath.getNotNull;
@@ -70,8 +65,7 @@ class JPatImage {
     File file = File('$filesPath/flutterCare/$name');
     //是否存在
     if (file.existsSync()) {
-      if ((width == null && height == null) ||
-          (width == 0.0 && height == 0.0)) {
+      if ((width == null && height == null) || (width == 0.0 && height == 0.0)) {
         return AsperctRaioImage.file(
           file,
           filebBuilder: (context, snapshot, file) {

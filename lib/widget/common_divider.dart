@@ -27,10 +27,7 @@ class CommonDivider {
   ///
   /// 返回值:
   /// - Widget 分隔线组件
-  static Widget makeDivider(
-      {double height = 0.5, Color color = const Color(0xffD9D9D9)}) {
-    return Container(
-        height: height,
-        decoration: BoxDecoration(shape: BoxShape.rectangle, color: color));
+  static Widget makeDivider({double height = 0.5, Color color = const Color(0xffD9D9D9)}) {
+    return Container(height: height, decoration: BoxDecoration(shape: BoxShape.rectangle, color: color));
   }
 }

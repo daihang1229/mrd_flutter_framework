@@ -1,5 +1,6 @@
 import 'package:mrd_flutter_framworks/constant/DriverRole.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+
 import '../constant/MTAEventConstans.dart';
 
 /// 账户埋点工具类
@@ -15,10 +16,8 @@ class AccountTrackUtils {
   /// 埋点参数 key：承运商名称
   static const carrier_name = 'carrier_name';
 
-
   /// 埋点参数 key：承运商编码
   static const carrier_code = 'carrier_code';
-
 
   /// 通用事件埋点
   /// [trackEventKey] 事件关键字
@@ -41,7 +40,7 @@ class AccountTrackUtils {
   /// 页面访问埋点
   /// [pageName]   页面名称
   /// [arguments]  事件参数，可选，自动添加团队名称
-  static void trackPage(String pageName,  int driverType, {Map<String, dynamic>? args}) {
+  static void trackPage(String pageName, int driverType, {Map<String, dynamic>? args}) {
     String eventPage = _generateEventId(pageName, driverType); // 生成带有角色前缀的事件ID（此处变量有误，需与track方法保持一致，建议修正）
     args ??= {};
     // 自营司机添加车队名称
@@ -75,6 +74,4 @@ class AccountTrackUtils {
 
     return prefix + trackEventKey;
   }
-
-
 }

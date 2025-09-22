@@ -146,19 +146,21 @@ class JDBaseFrame {
   /// - netErrorImagePath: 网络错误状态图片路径，默认为JDConstants.frame_net_error_image_path
   /// - netErrorImagePackage: 网络错误状态图片所在包名，默认为JDConstants.frame_image_package
   /// - buttonText: 按钮文字，默认为JDConstants.frame_button_text
-  JDBaseFrame(this.myState, this.onTapHandler,
-      {this.noDataText = JDConstants.frame_no_data_text,
-      this.wrongDataText = JDConstants.frame_wrong_data_text,
-      this.netErrorText = JDConstants.frame_net_error_text,
-      this.noDataImagePath = JDConstants.frame_no_data_image_path,
-      this.noDataImagePackage = JDConstants.frame_image_package,
-      this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
-      this.wrongDataImagePackage = JDConstants.frame_image_package,
-      this.netErrorImagePath = JDConstants.frame_net_error_image_path,
-      this.netErrorImagePackage = JDConstants.frame_image_package,
-      this.buttonText = JDConstants.frame_button_text,
-      this.loadingBgColor,
-      });
+  JDBaseFrame(
+    this.myState,
+    this.onTapHandler, {
+    this.noDataText = JDConstants.frame_no_data_text,
+    this.wrongDataText = JDConstants.frame_wrong_data_text,
+    this.netErrorText = JDConstants.frame_net_error_text,
+    this.noDataImagePath = JDConstants.frame_no_data_image_path,
+    this.noDataImagePackage = JDConstants.frame_image_package,
+    this.wrongDataImagePath = JDConstants.frame_wrong_data_image_path,
+    this.wrongDataImagePackage = JDConstants.frame_image_package,
+    this.netErrorImagePath = JDConstants.frame_net_error_image_path,
+    this.netErrorImagePackage = JDConstants.frame_image_package,
+    this.buttonText = JDConstants.frame_button_text,
+    this.loadingBgColor,
+  });
 
   /// 显示无数据状态
   ///
@@ -279,8 +281,7 @@ class JDBaseFrame {
   ///
   /// 返回值:
   /// - Widget 根据当前状态构建的组件
-  Widget buidStateWidget(Widget contentWidget,
-      {ContentWidgetBuilder? builder}) {
+  Widget buidStateWidget(Widget contentWidget, {ContentWidgetBuilder? builder}) {
     switch (uiState) {
       case UIState.STATE_CONTENT:
         return builder?.call() ?? contentWidget;
@@ -312,9 +313,7 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? wrongDataText
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
           buttonText: buttonText,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
@@ -322,18 +321,14 @@ class JDBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? wrongDataText
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
           imagePath: wrongDataImagePath,
           imagePackage: wrongDataImagePackage,
         );
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? wrongDataText
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? wrongDataText : message,
           buttonText: showButton ? buttonText : "",
         );
       case UIState.STATE_SHOW_TRANSLUCENCE_LOADING:

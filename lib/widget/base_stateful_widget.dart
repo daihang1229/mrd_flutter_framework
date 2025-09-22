@@ -63,7 +63,6 @@ class _BaseStateFulWidgetState extends State<BaseStateFulWidget> {
   /// - Widget 应用了系统UI样式的子组件
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-        child: widget.child, value: _systemUiOverlayStyle);
+    return AnnotatedRegion<SystemUiOverlayStyle>(child: widget.child, value: _systemUiOverlayStyle);
   }
 }

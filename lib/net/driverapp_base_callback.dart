@@ -70,8 +70,7 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
   /// - tag: String 请求标识
   @override
   void onFailureCallBack(String failureMsg, String tag) {
-    subCallback.onFailureCallBack(
-        NetWorkString.fixOverflowChar(failureMsg), tag);
+    subCallback.onFailureCallBack(NetWorkString.fixOverflowChar(failureMsg), tag);
   }
 
   /// 请求开始回调
@@ -94,7 +93,6 @@ class DriverAppBaseHttpCallBack implements HttpCallBack {
   /// - tag: String 请求标识
   @override
   void onSuccessCallBack(BaseResponse? response, String tag) {
-    subCallback.onSuccessCallBack(
-        response ?? BaseResp(code: 2, message: '响应数据为空', data: null), tag);
+    subCallback.onSuccessCallBack(response ?? BaseResp(code: 2, message: '响应数据为空', data: null), tag);
   }
 }

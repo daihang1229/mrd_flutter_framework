@@ -223,9 +223,7 @@ class JDDialogCommonUtils {
                         JDCupertinoDialogAction(
                           child: Text(btn2String,
                               style: TextStyle(
-                                  fontSize: FontSize.font_ssp16,
-                                  color: Colours.textRed1,
-                                  fontWeight: FontWeight.bold)),
+                                  fontSize: FontSize.font_ssp16, color: Colours.textRed1, fontWeight: FontWeight.bold)),
                           isDestructiveAction: true,
                           onPressed: () {
                             if (btn2Event != null) {
@@ -260,13 +258,8 @@ class JDDialogCommonUtils {
   /// - secondBtnColor: Color 第二个按钮颜色，默认为红色
   /// - thirdBtnColor: Color 第三个按钮颜色，默认为灰色
   /// - clickBackGroundDismiss: bool 点击背景是否可关闭对话框，默认为true
-  static void showCommonThreeBtnDialog(
-      BuildContext context,
-      String title,
-      String content,
-      Function()? firstBtnCallBack,
-      Function()? secondBtnCallBack,
-      Function()? thirdBtnCallBack,
+  static void showCommonThreeBtnDialog(BuildContext context, String title, String content, Function()? firstBtnCallBack,
+      Function()? secondBtnCallBack, Function()? thirdBtnCallBack,
       {String firstBtnText = '批量',
       String secondBtnText = '仅此单',
       String thirdBtnText = '取消',

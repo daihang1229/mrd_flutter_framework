@@ -20,8 +20,8 @@ part of '../mrd_flutter_framworks.dart';
 /// - 需要控制文本大小的页面
 /// - 需要保持页面状态的场景
 /// - 需要统一文本缩放比例的应用
-abstract class BaseStateWithTextScale<T extends StatefulWidget>
-    extends BaseState<T> with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithTextScale<T extends StatefulWidget> extends BaseState<T>
+    with AutomaticKeepAliveClientMixin {
   /// 构建页面主体内容
   ///
   /// 子类必须实现此方法，提供页面的具体内容
@@ -49,8 +49,7 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget>
     super.build(context);
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
-        data:
-            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+        data: MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });
@@ -83,8 +82,8 @@ abstract class BaseStateWithTextScale<T extends StatefulWidget>
 /// - 需要控制文本大小并监听生命周期的页面
 /// - 需要保持页面状态的场景
 /// - 需要统一文本缩放比例的应用
-abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget>
-    extends BaseStateWithLifecycle<T> with AutomaticKeepAliveClientMixin {
+abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget> extends BaseStateWithLifecycle<T>
+    with AutomaticKeepAliveClientMixin {
   /// 构建页面主体内容
   ///
   /// 子类必须实现此方法，提供页面的具体内容
@@ -112,8 +111,7 @@ abstract class BaseStateWithLifecycleWithTextScale<T extends StatefulWidget>
     super.build(context);
     return Consumer<TextScaleProvider>(builder: (context, appInfo, _) {
       return MediaQuery(
-        data:
-            MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
+        data: MediaQuery.of(context).copyWith(textScaleFactor: appInfo.textScale),
         child: buildBodyWidget(context),
       );
     });

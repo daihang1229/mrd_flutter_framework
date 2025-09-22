@@ -114,6 +114,7 @@ class MrdNotice extends StatelessWidget {
   /// 自定义"查看更多"的文本内容
   /// 默认为"查看更多"
   final String? moreText;
+
   const MrdNotice({
     super.key,
     required this.tipContent,
@@ -124,8 +125,7 @@ class MrdNotice extends StatelessWidget {
     this.moreText,
     this.leading,
   }) : assert(
-          (type == MrdNoticeType.showMore && gotoMore != null) ||
-              (type != MrdNoticeType.showMore),
+          (type == MrdNoticeType.showMore && gotoMore != null) || (type != MrdNoticeType.showMore),
           'type[MrdNoticeType.showMore] gotoMore不能为空',
         );
 
@@ -341,9 +341,7 @@ class _MrdNoticeWiget extends StatelessWidget {
     bool isMarquee = type == MrdNoticeType.marquee;
 
     return Container(
-      color: noticeColorType == MrdNoticeColorType.orange
-          ? _orangeBgColor
-          : _redBgColor,
+      color: noticeColorType == MrdNoticeColorType.orange ? _orangeBgColor : _redBgColor,
       padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 5.w),
       width: isMarquee ? MediaQuery.of(context).size.width : null,
       height: isMarquee ? 40.w : null,
@@ -376,9 +374,7 @@ class _MrdNoticeWiget extends StatelessWidget {
         type == MrdNoticeType.marquee
             ? Text(
                 tipContent,
-                style: noticeColorType == MrdNoticeColorType.orange
-                    ? _orangeStyle
-                    : _redStyle,
+                style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
               )
             : type == MrdNoticeType.showMore
                 ? Expanded(
@@ -386,17 +382,13 @@ class _MrdNoticeWiget extends StatelessWidget {
                       tipContent,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
-                      style: noticeColorType == MrdNoticeColorType.orange
-                          ? _orangeStyle
-                          : _redStyle,
+                      style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                     ),
                   )
                 : Expanded(
                     child: Text(
                       tipContent,
-                      style: noticeColorType == MrdNoticeColorType.orange
-                          ? _orangeStyle
-                          : _redStyle,
+                      style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                     ),
                   ),
         type == MrdNoticeType.showMore
@@ -414,9 +406,7 @@ class _MrdNoticeWiget extends StatelessWidget {
                       Text(
                         moreText ?? '查看更多',
                         overflow: TextOverflow.ellipsis,
-                        style: noticeColorType == MrdNoticeColorType.orange
-                            ? _orangeStyle
-                            : _redStyle,
+                        style: noticeColorType == MrdNoticeColorType.orange ? _orangeStyle : _redStyle,
                       ),
                       JPatImage.loadImageFromFileOrResource(
                         noticeColorType == MrdNoticeColorType.orange

@@ -235,8 +235,7 @@ class LogCallback implements JpatLogCallback {
   /// - args: Map? 附加参数
   @override
   void logD(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod(
-        'logXDebug', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXDebug', <String, String>{"tag": appTag, "msg": message});
   }
 
   /// 转发错误级别(Error)日志到原生平台
@@ -248,8 +247,7 @@ class LogCallback implements JpatLogCallback {
   /// - args: Map? 附加参数
   @override
   void logE(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod(
-        'logXError', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXError', <String, String>{"tag": appTag, "msg": message});
   }
 
   /// 转发信息级别(Info)日志到原生平台
@@ -261,8 +259,7 @@ class LogCallback implements JpatLogCallback {
   /// - args: Map? 附加参数
   @override
   void logI(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod(
-        'logXInfo', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXInfo', <String, String>{"tag": appTag, "msg": message});
   }
 
   /// 转发详细级别(Verbose)日志到原生平台
@@ -274,8 +271,7 @@ class LogCallback implements JpatLogCallback {
   /// - args: Map? 附加参数
   @override
   void logV(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod(
-        'logXVerbose', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXVerbose', <String, String>{"tag": appTag, "msg": message});
   }
 
   /// 转发警告级别(Warning)日志到原生平台
@@ -287,7 +283,6 @@ class LogCallback implements JpatLogCallback {
   /// - args: Map? 附加参数
   @override
   void logW(String message, String appTag, String moduleTag, {Map? args}) {
-    CommonChannel.COMMON_CHANNEL.invokeMethod(
-        'logXWarn', <String, String>{"tag": appTag, "msg": message});
+    CommonChannel.COMMON_CHANNEL.invokeMethod('logXWarn', <String, String>{"tag": appTag, "msg": message});
   }
 }

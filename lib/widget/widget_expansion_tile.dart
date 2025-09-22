@@ -41,8 +41,7 @@ class JDWLExpansion extends StatefulWidget {
   _JDWLExpansionState createState() => _JDWLExpansionState();
 
   /// 生成标题控件
-  static Widget getTitleWidget(String title,
-      {titleImagePath, titleImagePackage}) {
+  static Widget getTitleWidget(String title, {titleImagePath, titleImagePackage}) {
     Widget titleWdiget;
     if (titleImagePath != null && titleImagePath != '') {
       titleWdiget = Row(
@@ -52,9 +51,7 @@ class JDWLExpansion extends StatefulWidget {
         children: <Widget>[
           Image.asset(
             titleImagePath,
-            package: titleImagePackage == null || titleImagePackage == ''
-                ? null
-                : titleImagePackage,
+            package: titleImagePackage == null || titleImagePackage == '' ? null : titleImagePackage,
             width: 24.0,
             height: 24.0,
           ),
@@ -62,10 +59,7 @@ class JDWLExpansion extends StatefulWidget {
             padding: const EdgeInsets.only(left: 4.0),
             child: Text(
               title,
-              style: const TextStyle(
-                  fontSize: 16.0,
-                  color: Color(0xff333333),
-                  fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -73,10 +67,7 @@ class JDWLExpansion extends StatefulWidget {
     } else {
       titleWdiget = Text(
         title,
-        style: const TextStyle(
-            fontSize: 16.0,
-            color: Color(0xff333333),
-            fontWeight: FontWeight.w600),
+        style: const TextStyle(fontSize: 16.0, color: Color(0xff333333), fontWeight: FontWeight.w600),
       );
     }
     return titleWdiget;
@@ -98,23 +89,20 @@ class JDWLExpansion extends StatefulWidget {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item = getOnlyTitleItemWidget(
-          itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
+      Widget item = getOnlyTitleItemWidget(itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
       itemList.add(item);
     }
     return itemList;
   }
 
   /// 生成只有一行文字的item且无分隔线样式widget集合
-  static List<Widget> getOnlyTitleNoDividerItemWidgetList(
-      List<String> itemTitleList) {
+  static List<Widget> getOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.isEmpty) {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item =
-          getOnlyTitleItemWidget(itemTitleList.elementAt(i), true, true);
+      Widget item = getOnlyTitleItemWidget(itemTitleList.elementAt(i), true, true);
       itemList.add(item);
     }
     return itemList;
@@ -129,15 +117,13 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - List<Widget> 构建的列表项组件集合
-  static List<Widget> getDotOnlyTitleItemWidgetList(
-      List<String> itemTitleList) {
+  static List<Widget> getDotOnlyTitleItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.isEmpty) {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item = getDotOnlyTitleItemWidget(
-          itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
+      Widget item = getDotOnlyTitleItemWidget(itemTitleList.elementAt(i), i != 0, i == itemTitleList.length - 1);
       itemList.add(item);
     }
     return itemList;
@@ -152,15 +138,13 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - List<Widget> 构建的列表项组件集合
-  static List<Widget> getDotOnlyTitleNoDividerItemWidgetList(
-      List<String> itemTitleList) {
+  static List<Widget> getDotOnlyTitleNoDividerItemWidgetList(List<String> itemTitleList) {
     List<Widget> itemList = [];
     if (itemTitleList.isEmpty) {
       return itemList;
     }
     for (int i = 0; i < itemTitleList.length; i++) {
-      Widget item =
-          getDotOnlyTitleItemWidget(itemTitleList.elementAt(i), true, true);
+      Widget item = getDotOnlyTitleItemWidget(itemTitleList.elementAt(i), true, true);
       itemList.add(item);
     }
     return itemList;
@@ -177,8 +161,7 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - Widget 构建的列表项组件
-  static Widget getOnlyTitleItemWidget(
-      String title, bool topDividerOffstage, bool bottomDividerOffstage) {
+  static Widget getOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = Container(
       width: double.infinity,
       color: Colors.white,
@@ -200,10 +183,7 @@ class JDWLExpansion extends StatefulWidget {
             padding: const EdgeInsets.only(left: 29.0),
             child: Text(
               title,
-              style: const TextStyle(
-                  fontSize: 14.0,
-                  color: Color(0xff333333),
-                  fontWeight: FontWeight.w300),
+              style: const TextStyle(fontSize: 14.0, color: Color(0xff333333), fontWeight: FontWeight.w300),
             ),
           ),
           Padding(
@@ -233,8 +213,7 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - Widget 构建的列表项组件
-  static Widget getDotOnlyTitleItemWidget(
-      String title, bool topDividerOffstage, bool bottomDividerOffstage) {
+  static Widget getDotOnlyTitleItemWidget(String title, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = Container(
       width: double.infinity,
       color: Colors.white,
@@ -243,8 +222,7 @@ class JDWLExpansion extends StatefulWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding:
-                const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
+            padding: const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
             child: Offstage(
               offstage: topDividerOffstage,
               child: const Divider(
@@ -299,12 +277,8 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - Widget 构建的列表项组件
-  static Widget getIconTitleItemWidget(
-      String title,
-      String titleImagePath,
-      String titleImagePackage,
-      bool topDividerOffstage,
-      bool bottomDividerOffstage) {
+  static Widget getIconTitleItemWidget(String title, String titleImagePath, String titleImagePackage,
+      bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = Container(
       width: double.infinity,
       color: Colors.white,
@@ -313,8 +287,7 @@ class JDWLExpansion extends StatefulWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding:
-                const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
+            padding: const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
             child: Offstage(
               offstage: topDividerOffstage,
               child: const Divider(
@@ -374,13 +347,8 @@ class JDWLExpansion extends StatefulWidget {
   ///
   /// 返回值:
   /// - Widget 构建的列表项组件
-  static Widget getIconTowTitleItemWidget(
-      String title,
-      String subTitle,
-      String titleImagePath,
-      String titleImagePackage,
-      bool topDividerOffstage,
-      bool bottomDividerOffstage) {
+  static Widget getIconTowTitleItemWidget(String title, String subTitle, String titleImagePath,
+      String titleImagePackage, bool topDividerOffstage, bool bottomDividerOffstage) {
     Widget item = Container(
       width: double.infinity,
       color: Colors.white,
@@ -389,8 +357,7 @@ class JDWLExpansion extends StatefulWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding:
-                const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
+            padding: const EdgeInsets.only(left: 10.0, bottom: 12.0, right: 10.0),
             child: Offstage(
               offstage: topDividerOffstage,
               child: const Divider(
@@ -574,15 +541,12 @@ class JDExpansionTile extends StatefulWidget {
 /// _JDExpansionTileState - JDExpansionTile的状态类
 ///
 /// 负责管理展开/收起动画和状态
-class _JDExpansionTileState extends State<JDExpansionTile>
-    with SingleTickerProviderStateMixin {
+class _JDExpansionTileState extends State<JDExpansionTile> with SingleTickerProviderStateMixin {
   // 动画曲线，使用easeIn效果
-  static final Animatable<double> _easeInTween =
-      CurveTween(curve: Curves.easeIn);
+  static final Animatable<double> _easeInTween = CurveTween(curve: Curves.easeIn);
 
   // 用于图标旋转的补间动画，从0到0.5（对应0到90度旋转）
-  static final Animatable<double> _halfTween =
-      Tween<double>(begin: 0.0, end: 0.5);
+  static final Animatable<double> _halfTween = Tween<double>(begin: 0.0, end: 0.5);
 
   // 颜色补间动画，用于边框、标题、图标和背景色的变化
   final ColorTween _borderColorTween = ColorTween();
@@ -615,8 +579,7 @@ class _JDExpansionTileState extends State<JDExpansionTile>
     _iconColor = _controller.drive(_iconColorTween.chain(_easeInTween));
     // _backgroundColor = _controller.drive(_backgroundColorTween.chain(_easeOutTween));
 
-    _isExpanded =
-        PageStorage.of(context).readState(context) ?? widget.initiallyExpanded;
+    _isExpanded = PageStorage.of(context).readState(context) ?? widget.initiallyExpanded;
     if (_isExpanded) _controller.value = 1.0;
   }
 

@@ -56,12 +56,12 @@ Future<String?> getNativeOperatorVehicleNumber() {
 }
 
 Future<bool> cacheNativeOperatorVehicleNumber(String vehicleNum) async {
-   try {
+  try {
     Map<String, dynamic> args = {};
     args["vehicleNumber"] = vehicleNum;
-    final result = await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber",args);
+    final result = await _COMMON_CHANNEL.invokeMethod("cacheOperatorVehicleNumber", args);
     return result == true || result == 1;
-   } on PlatformException catch (e) {
+  } on PlatformException catch (e) {
     print(e.message);
     return false;
   }
@@ -96,7 +96,6 @@ Future<String?> getA2() {
 Future<String?> getKeyPin() {
   return _COMMON_CHANNEL.invokeMethod("getKeyPin");
 }
-
 
 /// 获取账号信息
 ///
@@ -194,8 +193,7 @@ Future<String> getNativeOrgList() async {
 /// - trackEventKey: String 埋点事件键
 /// - pageName: String 页面名称
 /// - arguments: Map<String, dynamic>? 附加参数
-void nativeTrack(String trackEventKey, String pageName,
-    {Map<String, dynamic>? arguments}) {
+void nativeTrack(String trackEventKey, String pageName, {Map<String, dynamic>? arguments}) {
   try {
     Map<String, dynamic> args = {};
     args["track_event_key"] = trackEventKey;
@@ -215,8 +213,7 @@ void nativeTrack(String trackEventKey, String pageName,
 /// - pageName: String 页面名称
 /// - actionName: String 动作名称，如'trackBeginPage'或'trackEndPage'
 /// - arguments: Map<String, dynamic>? 附加参数
-void trackPage(String pageName, String actionName,
-    {Map<String, dynamic>? arguments}) async {
+void trackPage(String pageName, String actionName, {Map<String, dynamic>? arguments}) async {
   try {
     Map<String, dynamic> args = {};
     args["page_name"] = pageName;
@@ -226,7 +223,6 @@ void trackPage(String pageName, String actionName,
     print(e.message);
   }
 }
-
 
 /// 曝光埋点
 ///
@@ -317,8 +313,7 @@ void nativeLogin() {
 /// - args: Map? 附加参数
 void nativeLogout({bool promptLoginStateInvalid = false, Map? args}) {
   try {
-    _COMMON_CHANNEL.invokeMethod("logout",
-        {"promptLoginStateInvalid": promptLoginStateInvalid, "args": args});
+    _COMMON_CHANNEL.invokeMethod("logout", {"promptLoginStateInvalid": promptLoginStateInvalid, "args": args});
   } on PlatformException catch (e) {
     print(e.message);
   }
@@ -332,8 +327,7 @@ void nativeLogout({bool promptLoginStateInvalid = false, Map? args}) {
 /// - json: String JSON字符串
 void putNativeCommonLineJson(String json) {
   try {
-    _COMMON_CHANNEL
-        .invokeMethod("putCommonLineJson", <String, String>{"json": json});
+    _COMMON_CHANNEL.invokeMethod("putCommonLineJson", <String, String>{"json": json});
   } on PlatformException catch (e) {
     print(e.message);
   }
@@ -347,8 +341,7 @@ void putNativeCommonLineJson(String json) {
 /// - json: String JSON字符串
 void sendNativeBossPackaging(String json) {
   try {
-    _COMMON_CHANNEL
-        .invokeMethod("sendBossPackaging", <String, String>{"result": json});
+    _COMMON_CHANNEL.invokeMethod("sendBossPackaging", <String, String>{"result": json});
   } on PlatformException {}
 }
 

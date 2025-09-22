@@ -46,13 +46,6 @@ import 'package:jpat_flutter_appbar/jpat_appbar_widgets.dart';
 import 'package:jpat_flutter_base_pkg/jpat_flutter_base_pkg.dart';
 import 'package:jpat_flutter_log_pkg/jpat_flutter_log_pkg.dart';
 import 'package:jpat_triangle_pop_view/index.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
-import 'package:sp_util/sp_util.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 // 项目内部导入
 import 'package:mrd_flutter_framworks/base/config.dart';
 import 'package:mrd_flutter_framworks/common/native_channels.dart';
@@ -61,21 +54,26 @@ import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:mrd_flutter_framworks/net/base_resp.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_event.dart';
 import 'package:mrd_flutter_framworks/util/event_bus_util.dart';
-export 'package:mrd_flutter_framworks/constant/event_bus_key.dart';
-
-// 导出的公共API
-export 'package:mrd_flutter_framworks/extention/any_extention.dart';
-export 'package:mrd_flutter_framworks/extention/number_extention.dart';
-export 'package:mrd_flutter_framworks/base/safe_state.dart';
-export 'package:scan/scan.dart';
-export 'package:toast/toast.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
+import 'package:rxdart/rxdart.dart';
+import 'package:sp_util/sp_util.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 // base
 export 'package:mrd_flutter_framworks/base/base_loading_state_getx_controller.dart';
-
 // 基础状态管理
 export 'package:mrd_flutter_framworks/base/base_page_getx.dart';
-
+export 'package:mrd_flutter_framworks/base/safe_state.dart';
+// Builder
+export 'package:mrd_flutter_framworks/builder/location_extra_info.dart';
+export 'package:mrd_flutter_framworks/constant/event_bus_key.dart';
+// 导出的公共API
+export 'package:mrd_flutter_framworks/extention/any_extention.dart';
+export 'package:mrd_flutter_framworks/extention/number_extention.dart';
+export 'package:mrd_flutter_framworks/node/abs_bound_request_main_node.dart';
+export 'package:mrd_flutter_framworks/node/abs_bound_request_multiple_ui_main_node.dart';
+export 'package:mrd_flutter_framworks/node/abs_bound_request_ui_main_node.dart';
 // 导出 node 相关
 export 'package:mrd_flutter_framworks/node/abs_logic_node.dart';
 export 'package:mrd_flutter_framworks/node/abs_main_node.dart';
@@ -86,16 +84,11 @@ export 'package:mrd_flutter_framworks/node/i_main_node.dart';
 export 'package:mrd_flutter_framworks/node/i_node.dart';
 export 'package:mrd_flutter_framworks/node/node_request.dart';
 export 'package:mrd_flutter_framworks/node/node_response.dart';
-export 'package:mrd_flutter_framworks/node/abs_bound_request_main_node.dart';
-export 'package:mrd_flutter_framworks/node/abs_bound_request_multiple_ui_main_node.dart';
-export 'package:mrd_flutter_framworks/node/abs_bound_request_ui_main_node.dart';
-
-// Builder
-export 'package:mrd_flutter_framworks/builder/location_extra_info.dart';
+export 'package:scan/scan.dart';
+export 'package:toast/toast.dart';
 
 // BLoC相关组件
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
-
 // 通用组件和工具
 part 'package:mrd_flutter_framworks/common/base_frame_dto.dart';
 part 'package:mrd_flutter_framworks/common/channels.dart';
@@ -103,25 +96,19 @@ part 'package:mrd_flutter_framworks/common/event_sink_bean.dart';
 part 'package:mrd_flutter_framworks/common/extension_compat.dart';
 part 'package:mrd_flutter_framworks/common/funcs.dart';
 part 'package:mrd_flutter_framworks/common/text_scale_provider.dart';
-
 // 常量定义
 part 'package:mrd_flutter_framworks/constant/base_config.dart';
-
 // 扩展方法
 part 'package:mrd_flutter_framworks/extention/jpat_image.dart';
-
 // 日志工具
 part 'package:mrd_flutter_framworks/log/logger.dart';
-
 // 网络请求相关
 part 'package:mrd_flutter_framworks/net/driverapp_base_callback.dart';
 part 'package:mrd_flutter_framworks/net/driverapp_builder.dart';
 part 'package:mrd_flutter_framworks/net/net_work_string.dart';
-
 // 资源定义
 part 'package:mrd_flutter_framworks/res/colors.dart';
 part 'package:mrd_flutter_framworks/res/dimens.dart';
-
 // 工具类
 part 'package:mrd_flutter_framworks/util/cache_utils.dart';
 part 'package:mrd_flutter_framworks/util/double_utils.dart';
@@ -139,12 +126,10 @@ part 'package:mrd_flutter_framworks/util/navigator_utils.dart';
 // part 'package:mrd_flutter_framworks/util/permission_utils.dart';
 part 'package:mrd_flutter_framworks/util/string_utils.dart';
 part 'package:mrd_flutter_framworks/util/toast_utils.dart';
-
 // 基础状态管理
 part 'package:mrd_flutter_framworks/widget/base_state.dart';
 part 'package:mrd_flutter_framworks/widget/base_state_with_textScale.dart';
 part 'package:mrd_flutter_framworks/widget/base_stateful_widget.dart';
-
 // UI组件
 part 'package:mrd_flutter_framworks/widget/common_divider.dart';
 part 'package:mrd_flutter_framworks/widget/common_widgets.dart';

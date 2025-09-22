@@ -9,5 +9,4 @@ class ComAccountUtil {
         clientVersion: CommonChannel.clientVersion,
         source: 'zhongduan');
   }
-
 }

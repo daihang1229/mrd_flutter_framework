@@ -9,5 +9,4 @@ abstract class AbsUiMainNode extends AbsMainNode {
 
   /// 构建UI
   Widget build(BuildContext context);
-
 }

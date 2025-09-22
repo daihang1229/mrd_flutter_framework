@@ -36,8 +36,7 @@ class JDBase64Util {
   /// String randomStr = JDBase64Util.randomBit(8); // 生成8位随机字符串
   /// ```
   static String randomBit(int len) {
-    String scope =
-        '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'; //首位
+    String scope = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'; //首位
     String result = '';
     for (int i = 0; i < len; i++) {
       result = result + scope[Random().nextInt(scope.length)];

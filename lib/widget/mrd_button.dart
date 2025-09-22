@@ -218,18 +218,15 @@ class MrdButton extends StatelessWidget {
     this.maxTitleLength = 4,
     this.width,
   })  : assert(
-          (buttonType == MrdButtonType.diyType && diyButton != null) ||
-              (buttonType != MrdButtonType.diyType),
+          (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
           'buttonType为[MrdButtonType.diyType] diyButton不能为空',
         ),
         assert(
-          (buttonType != MrdButtonType.diyType && title.length > 0) ||
-              (buttonType == MrdButtonType.diyType),
+          (buttonType != MrdButtonType.diyType && title.length > 0) || (buttonType == MrdButtonType.diyType),
           'buttonType不为[MrdButtonType.diyType] title必须有值',
         ),
         assert(
-          (sizeType == MrdButtonSizeType.othter && textSize != null) ||
-              (sizeType != MrdButtonSizeType.othter),
+          (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
           'sizeType[MrdButtonSizeType.othter] textSize不能为空',
         );
 
@@ -265,18 +262,15 @@ class MrdButton extends StatelessWidget {
     this.maxTitleLength = 4,
   })  : needFollowLargeFont = true,
         assert(
-          (buttonType == MrdButtonType.diyType && diyButton != null) ||
-              (buttonType != MrdButtonType.diyType),
+          (buttonType == MrdButtonType.diyType && diyButton != null) || (buttonType != MrdButtonType.diyType),
           'buttonType为[MrdButtonType.diyType] diyButton不能为空',
         ),
         assert(
-          (buttonType != MrdButtonType.diyType && title.length > 0) ||
-              (buttonType == MrdButtonType.diyType),
+          (buttonType != MrdButtonType.diyType && title.length > 0) || (buttonType == MrdButtonType.diyType),
           'buttonType不为[MrdButtonType.diyType] title必须有值',
         ),
         assert(
-          (sizeType == MrdButtonSizeType.othter && textSize != null) ||
-              (sizeType != MrdButtonSizeType.othter),
+          (sizeType == MrdButtonSizeType.othter && textSize != null) || (sizeType != MrdButtonSizeType.othter),
           'sizeType[MrdButtonSizeType.othter] textSize不能为空',
         );
 
@@ -291,8 +285,7 @@ class MrdButton extends StatelessWidget {
       return _content();
     }
     return MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
+      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
       child: _content(),
     );
   }
@@ -418,8 +411,7 @@ class MrdButton extends StatelessWidget {
     double textSize = this.textSize ?? FontSize.font_sp18;
     double? width;
     double borderRadius = 4.w;
-    EdgeInsetsGeometry paddingTemp =
-        padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
+    EdgeInsetsGeometry paddingTemp = padding ?? EdgeInsets.only(left: 8.w, right: 8.w);
     switch (sizeType) {
       case MrdButtonSizeType.sizeBig:
         height = 48.w;
@@ -455,9 +447,7 @@ class MrdButton extends StatelessWidget {
     }
 
     return LinearGradientButton(
-      text: title.length == 2
-          ? TextUtil.formatDigitPatternEnd(title, digit: 1)
-          : title,
+      text: title.length == 2 ? TextUtil.formatDigitPatternEnd(title, digit: 1) : title,
       height: height,
       textSize: textSize,
       padding: paddingTemp,

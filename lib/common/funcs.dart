@@ -78,8 +78,7 @@ typedef ResponseToJson<T> = Map<dynamic, dynamic>? Function(T body);
 ///
 /// 返回值:
 /// - List<T>? 转换后的列表，如果源集合为null则返回null
-List<T>? codeIterable<T>(Iterable? values, T callback(value)) =>
-    values?.map<T>(callback).toList();
+List<T>? codeIterable<T>(Iterable? values, T callback(value)) => values?.map<T>(callback).toList();
 
 /// 格式化数字为四位数字符串
 ///

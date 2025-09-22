@@ -88,13 +88,11 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     }
     return (BaseResponse? response) {
       if (response?.getResponseCode() == null &&
-          (response?.getResponseMessage() == null ||
-              response?.getResponseMessage() == "")) {
+          (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
         //网关发生错误
         response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       } else {
-        response?.setResponseMessage(
-            NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
+        response?.setResponseMessage(NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
       }
       failure(response);
     };
@@ -152,8 +150,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
   /// 返回值:
   /// - WLWgHttpBuilder<WLWgResponseAndBusinessBean> 当前构建器实例
   @override
-  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(
-      HttpCallBack callBack) {
+  WLWgHttpBuilder<WLWgResponseAndBusinessBean> setCallBack(HttpCallBack callBack) {
     return super.setCallBack(DriverAppBaseHttpCallBack(callBack));
   }
 

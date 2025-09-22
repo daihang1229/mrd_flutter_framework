@@ -129,8 +129,7 @@ class MrdCardButton extends StatelessWidget {
       return _content(context);
     }
     return MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
+      data: MediaQuery.of(context).copyWith(textScaleFactor: TextScaleProvider.TEXT_SCALE_STANDARD),
       child: _content(context),
     );
   }
@@ -156,12 +155,8 @@ class MrdCardButton extends StatelessWidget {
           : cardButtonType == MrdCardButtonType.secondaryType
               ? MrdButtonType.secondaryType
               : MrdButtonType.primaryType,
-      leftGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType
-          ? const Color(0xFFFF8727)
-          : null,
-      rightGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType
-          ? const Color(0xFFFFA533)
-          : null,
+      leftGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFF8727) : null,
+      rightGradientColor: cardButtonType == MrdCardButtonType.primaryOrangeType ? const Color(0xFFFFA533) : null,
       mtaPageName: mtaPageName,
       mtaKey: mtaKey,
     );

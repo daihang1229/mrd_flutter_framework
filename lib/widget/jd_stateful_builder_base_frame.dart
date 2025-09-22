@@ -129,8 +129,7 @@ class JDStatefulBuilderBaseFrame {
   ///
   /// 返回值:
   /// - Widget 根据当前状态构建的组件
-  Widget buidStateWidget(Widget contentWidget, UIState uiState,
-      StateSetter myState, OnTapHandler onTapHandler) {
+  Widget buidStateWidget(Widget contentWidget, UIState uiState, StateSetter myState, OnTapHandler onTapHandler) {
     this.uiState = uiState;
     this.myState = myState;
     switch (uiState) {
@@ -167,9 +166,7 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_MESSAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? JDConstants.frame_wrong_data_text
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
           buttonText: JDConstants.frame_button_text,
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
@@ -178,9 +175,7 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_BUTTON:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? JDConstants.frame_wrong_data_text
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
           imagePath: JDConstants.frame_wrong_data_image_path,
           imagePackage: JDConstants.frame_image_package,
         );
@@ -188,9 +183,7 @@ class JDStatefulBuilderBaseFrame {
       case UIState.STATE_SHOW_MESSAGE_NO_IMAGE:
         return JdFrameAbnormalWidget(
           onTapHandler: onTapHandler,
-          text: StringUtils.checkStringEmpty(message).isEmpty
-              ? JDConstants.frame_wrong_data_text
-              : message,
+          text: StringUtils.checkStringEmpty(message).isEmpty ? JDConstants.frame_wrong_data_text : message,
           buttonText: showButton ? JDConstants.frame_button_text : "",
         );
 
