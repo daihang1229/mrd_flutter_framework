@@ -56,7 +56,6 @@ public class MapUtils {
 
     /**
      * 查看是否安装高德地图
-     *
      */
     public static boolean checkGaoDeMapIsInstalled(List<PackageInfo> packageInfos) {
         return checkAppInstalled(packageInfos, PN_GAODE_MAP);
@@ -64,7 +63,6 @@ public class MapUtils {
 
     /**
      * 查看是否安装百度地图
-     *
      */
     public static boolean checkBaiDuMapIsInstalled(List<PackageInfo> packageInfos) {
         return checkAppInstalled(packageInfos, PN_BAIDU_MAP);
@@ -72,7 +70,6 @@ public class MapUtils {
 
     /**
      * 查看是否安装腾讯地图
-     *
      */
     public static boolean checkTencentMapIsInstalled(List<PackageInfo> packageInfos) {
         return checkAppInstalled(packageInfos, PN_TENCENT_MAP);
@@ -137,9 +134,9 @@ public class MapUtils {
         } else {
             Uri uri = null;
             if (!TextUtils.isEmpty(slat) && !TextUtils.isEmpty(slon) && !TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
-                uri = Uri.parse("amapuri://route/plan/?slat=" + slat + "&slon=" + slon + "&dlat=" + endlatitude + "&dlon=" + endlongititude + "&dname=" + "" + "&dev=0&t=0");
+                uri = Uri.parse("amapuri://route/plan/?slat=" + slat + "&slon=" + slon + "&dlat=" + endlatitude + "&dlon=" + endlongititude + "&dname=" + "&dev=0&t=0");
             } else if (!TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
-                uri = Uri.parse("amapuri://route/plan/?dlat=" + endlatitude + "&dlon=" + endlongititude + "&dname=" + "" + "&dev=0&t=0");
+                uri = Uri.parse("amapuri://route/plan/?dlat=" + endlatitude + "&dlon=" + endlongititude + "&dname=" + "&dev=0&t=0");
             }
             if (uri != null) {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
@@ -193,9 +190,9 @@ public class MapUtils {
             JZLocationConverter.LatLng endLatLng = JZLocationConverter.gcj02ToBd09(endLatitude);
             Uri uri = null;
             if (startLatLng != null && endLatLng != null) {
-                uri = Uri.parse("baidumap://map/direction?origin=latlng:" + startLatLng.latitude + "," + startLatLng.longitude + "&destination=latlng:" + endLatLng.latitude + "," + endLatLng.longitude + "|name:" + "" + "&mode=driving");
+                uri = Uri.parse("baidumap://map/direction?origin=latlng:" + startLatLng.latitude + "," + startLatLng.longitude + "&destination=latlng:" + endLatLng.latitude + "," + endLatLng.longitude + "|name:" + "&mode=driving");
             } else if (endLatLng != null) {
-                uri = Uri.parse("baidumap://map/direction?destination=latlng:" + endLatLng.latitude + "," + endLatLng.longitude + "|name:" + "" + "&mode=driving");
+                uri = Uri.parse("baidumap://map/direction?destination=latlng:" + endLatLng.latitude + "," + endLatLng.longitude + "|name:" + "&mode=driving");
             }
             if (uri != null) {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
@@ -219,9 +216,9 @@ public class MapUtils {
         } else {
             Uri uri = null;
             if (!TextUtils.isEmpty(slat) && !TextUtils.isEmpty(slon) && !TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
-                uri = Uri.parse("qqmap://map/routeplan?type=drive&fromcoord=" + slat + "," + slon + "&tocoord=" + endlatitude + "," + endlongititude + "&to=" + "");
+                uri = Uri.parse("qqmap://map/routeplan?type=drive&fromcoord=" + slat + "," + slon + "&tocoord=" + endlatitude + "," + endlongititude + "&to=");
             } else if (!TextUtils.isEmpty(endlatitude) && !TextUtils.isEmpty(endlongititude)) {
-                uri = Uri.parse("qqmap://map/routeplan?type=drive&tocoord=" + endlatitude + "," + endlongititude + "&to=" + "");
+                uri = Uri.parse("qqmap://map/routeplan?type=drive&tocoord=" + endlatitude + "," + endlongititude + "&to=");
             }
             if (uri != null) {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);

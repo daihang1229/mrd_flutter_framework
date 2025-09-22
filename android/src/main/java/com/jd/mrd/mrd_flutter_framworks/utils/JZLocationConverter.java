@@ -1,6 +1,13 @@
 package com.jd.mrd.mrd_flutter_framworks.utils;
 
 public class JZLocationConverter {
+    private static final double RANGE_LON_MAX = 137.8347;
+    private static final double RANGE_LON_MIN = 72.004;
+    private static final double RANGE_LAT_MAX = 55.8271;
+    private static final double RANGE_LAT_MIN = 0.8293;
+    private static final double jzA = 6378245.0;
+    private static final double jzEE = 0.00669342162296594323;
+
     private static double LAT_OFFSET_0(double x, double y) {
         return -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
     }
@@ -32,14 +39,6 @@ public class JZLocationConverter {
     private static double LON_OFFSET_3(double x, double y) {
         return (150.0 * Math.sin(x / 12.0 * Math.PI) + 300.0 * Math.sin(x / 30.0 * Math.PI)) * 2.0 / 3.0;
     }
-
-    private static double RANGE_LON_MAX = 137.8347;
-    private static double RANGE_LON_MIN = 72.004;
-    private static double RANGE_LAT_MAX = 55.8271;
-    private static double RANGE_LAT_MIN = 0.8293;
-
-    private static double jzA  = 6378245.0;
-    private static double jzEE = 0.00669342162296594323;
 
     public static double transformLat(double x, double y) {
         double ret = LAT_OFFSET_0(x, y);
@@ -121,8 +120,8 @@ public class JZLocationConverter {
     /**
      * @param location 世界标准地理坐标(WGS-84)
      * @return 中国国测局地理坐标（GCJ-02）<火星坐标>
-     * @brief 世界标准地理坐标(WGS-84) 转换成 中国国测局地理坐标（GCJ-02）<火星坐标>
-     *
+     * @brief 世界标准地理坐标(WGS - 84) 转换成 中国国测局地理坐标（GCJ-02）<火星坐标>
+     * <p>
      * ####只在中国大陆的范围的坐标有效，以外直接返回世界标准坐标
      */
     public static LatLng wgs84ToGcj02(LatLng location) {
@@ -133,7 +132,7 @@ public class JZLocationConverter {
      * @param location 中国国测局地理坐标（GCJ-02）
      * @return 世界标准地理坐标（WGS-84）
      * @brief 中国国测局地理坐标（GCJ-02） 转换成 世界标准地理坐标（WGS-84）
-     *
+     * <p>
      * ####此接口有1－2米左右的误差，需要精确定位情景慎用
      */
     public static LatLng gcj02ToWgs84(LatLng location) {
@@ -143,7 +142,7 @@ public class JZLocationConverter {
     /**
      * @param location 世界标准地理坐标(WGS-84)
      * @return 百度地理坐标（BD-09)
-     * @brief 世界标准地理坐标(WGS-84) 转换成 百度地理坐标（BD-09)
+     * @brief 世界标准地理坐标(WGS - 84) 转换成 百度地理坐标（BD-09)
      */
     public static LatLng wgs84ToBd09(LatLng location) {
         LatLng gcj02Pt = gcj02Encrypt(location.latitude, location.longitude);
@@ -172,7 +171,7 @@ public class JZLocationConverter {
      * @param location 百度地理坐标（BD-09)
      * @return 世界标准地理坐标（WGS-84）
      * @brief 百度地理坐标（BD-09) 转换成 世界标准地理坐标（WGS-84）
-     *
+     * <p>
      * ####此接口有1－2米左右的误差，需要精确定位情景慎用
      */
     public static LatLng bd09ToWgs84(LatLng location) {

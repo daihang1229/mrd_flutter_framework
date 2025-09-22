@@ -114,32 +114,71 @@ import jd.wjlogin_sdk.common.WJLoginHelper;
  */
 public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandler, EventChannel.StreamHandler, ActivityAware,
         PluginRegistry.ActivityResultListener {
-    private static final String TAG = "MrdFlutterFramworksPlugin";
-    private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
-    //正式包要改成false
-    private static final boolean isTest = false;
-
-    private static EventChannel.EventSink globalEventSink;
-    private static EventSinkBean eventCache;
-
-    private Activity mActivity;
-
-    private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
-    private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
-
-    private static final int REQUEST_CODE_LOCATION_SETTINGS = 100;
-
     //GPS坐标系
     public static final int COORDINATE_TYPE_WGS84 = 0;
     //火星坐标系
     public static final int COORDINATE_TYPE_GCJ02 = 1;
     //获取定位地址
     public static final int COORDINATE_TYPE_ADDRESS = 2;
+    private static final String TAG = "MrdFlutterFramworksPlugin";
+    private static final String EVENT_CHANNEL = "plugins.flutter.io/mrd_flutter_framworks_event";
+    //正式包要改成false
+    private static final boolean isTest = false;
+    private final static int SYSTEM_PERMISSION_IS_CLOSE = 1;
+    private final static int SYSTEM_PERMISSION_IS_OPEN = 2;
 
+    private static final int REQUEST_CODE_LOCATION_SETTINGS = 100;
+    private static EventChannel.EventSink globalEventSink;
+    private static EventSinkBean eventCache;
+    private final Pattern TRACE_PATTERN = Pattern.compile("(#[0-9]+ +[\\S]+)\\.(.+ )\\((package:[\\S]+):([0-9]+)\\)");
+    private Activity mActivity;
     private FlutterPluginBinding flutterPluginBinding;
-
     private ActivityPluginBinding mActivityPluginBinding;
     private Result mediaResult;
+    private MRDDialog requestPermissionDialog;
+    private MRDDialog grantDialog;
+    private JdLocationListener locationListener;
+    private LocationListener mSystemLocationListener;
+
+    /**
+     * 缓存任务操作车牌
+     */
+    private static void cacheOperatorVehicleNumber(MethodCall call, Result result) {
+        HashMap<String, Object> arguments = call.arguments();
+        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("vehicleNumber")) {
+            String cacheVehicleNumber = (String) arguments.get("vehicleNumber");
+            CommonBase.setPlateNumber(cacheVehicleNumber);
+        }
+        result.success(true);
+    }
+
+    /**
+     * 更新司机基础信息
+     */
+    private static void updateDriverBaseInfo(MethodCall call, Result result) {
+        try {
+            CarrierDriverBaseInfoDto dto = GsonKtKt.parseObject(new Gson(), call.arguments, CarrierDriverBaseInfoDto.class);
+            if (dto != null) {
+                UserInfoUtils.saveLoginInfo(dto);
+                UserInfoUtils.saveVehicleNumberClear(dto.vehicleNumberClear);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        result.success(true);
+    }
+
+    public static void sendEventToFlutter(EventSinkBean eventSinkBean) {
+        if (eventSinkBean == null) {
+            return;
+        }
+        if (globalEventSink != null) {
+            globalEventSink.success(JSON.toJSONString(eventSinkBean));
+            eventCache = null;
+        } else {
+            eventCache = eventSinkBean;
+        }
+    }
 
     /// FlutterPlugin 的两个 方法
     @Override
@@ -152,7 +191,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         new EventChannel(flutterPluginBinding.getBinaryMessenger(), EVENT_CHANNEL).setStreamHandler(mrdFlutterFramworksPlugin);
     }
 
-    ///activity 生命周期
+    /// activity 生命周期
     @Override
     public void onAttachedToActivity(ActivityPluginBinding activityPluginBinding) {
         mActivity = activityPluginBinding.getActivity();
@@ -175,11 +214,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     private boolean isJY(String packageName) {
-        if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
-            return true;
-        } else {
-            return false;
-        }
+        return "com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName);
     }
 
     @Override
@@ -629,34 +664,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
-    /**
-     * 缓存任务操作车牌
-     */
-    private static void cacheOperatorVehicleNumber(MethodCall call, Result result) {
-        HashMap<String, Object> arguments = call.arguments();
-        if (arguments != null && !arguments.isEmpty() && arguments.containsKey("vehicleNumber")) {
-            String cacheVehicleNumber = (String) arguments.get("vehicleNumber");
-            CommonBase.setPlateNumber(cacheVehicleNumber);
-        }
-        result.success(true);
-    }
-
-    /**
-     * 更新司机基础信息
-     */
-    private static void updateDriverBaseInfo(MethodCall call, Result result) {
-        try {
-            CarrierDriverBaseInfoDto dto = GsonKtKt.parseObject(new Gson(), call.arguments, CarrierDriverBaseInfoDto.class);
-            if (dto != null) {
-                UserInfoUtils.saveLoginInfo(dto);
-                UserInfoUtils.saveVehicleNumberClear(dto.vehicleNumberClear);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        result.success(true);
-    }
-
     // 获取司机姓氏
     private String getDriverLastName() {
         String realName = CommonBase.getPersonalRealName();
@@ -803,7 +810,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     Integer roleType = CommonBase.getDriverType();
                     if (CommonBase.isJyApp() && roleType != null && roleType == RoleTypeConstants.JD_DRIVER) {
                         pvInterfaceParam.pin = CommonBase.getErp();
-                    } else  {
+                    } else {
                         pvInterfaceParam.pin = CommonBase.getKeyPin();
                     }
                     LogUtils.vWithTag("track", "pin = " + CommonBase.getKeyPin());
@@ -833,7 +840,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Integer roleType = CommonBase.getDriverType();
             if (CommonBase.isJyApp() && roleType != null && roleType == RoleTypeConstants.JD_DRIVER) {
                 clickInterfaceParam.pin = CommonBase.getErp();
-            } else  {
+            } else {
                 clickInterfaceParam.pin = CommonBase.getKeyPin();
             }
             clickInterfaceParam.page_name = call.argument("page_name");
@@ -846,17 +853,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         result.success(true);
     }
-
-//    public  void trackExposureEvent(MethodCall call, Result result) {
-//        String key = call.argument("track_event_key");
-//        ExposureInterfaceParam customInterfaceParam = new ExposureInterfaceParam();
-//        customInterfaceParam.eventId = key;
-//        customInterfaceParam.pin = CommonBase.getKeyPin();
-//        customInterfaceParam.page_name = call.argument("page_name");
-//        customInterfaceParam.map = call.argument("page_args");
-//        JDMA.sendExposureData(mActivity.getApplicationContext(), customInterfaceParam);
-//    }
-
 
     //自定义事件埋点
     private void trackCustom(MethodCall call, Result result) {
@@ -961,18 +957,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         result.success(true);
     }
 
-    public static void sendEventToFlutter(EventSinkBean eventSinkBean) {
-        if (eventSinkBean == null) {
-            return;
-        }
-        if (globalEventSink != null) {
-            globalEventSink.success(JSON.toJSONString(eventSinkBean));
-            eventCache = null;
-        } else {
-            eventCache = eventSinkBean;
-        }
-    }
-
     @Override
     public void onListen(Object o, EventChannel.EventSink eventSink) {
         globalEventSink = eventSink;
@@ -1070,10 +1054,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(false);
         }
     }
-
-    private MRDDialog requestPermissionDialog;
-    private MRDDialog grantDialog;
-    private JdLocationListener locationListener;
 
     //单次定位
     public void requestLocation(int coordinateType, MethodCall call, Result result) {
@@ -1214,8 +1194,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             requestPermissionDialog.show();
         }
     }
-
-    private LocationListener mSystemLocationListener;
 
     private void startLocationWithSystem(HashMap<String, Object> hashMap, Result result) {
         if (mActivity == null) {
@@ -1444,14 +1422,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .start();
     }
 
-
     private void getDeviceInfo(Result result) {
         Map<String, Object> map = new HashMap<>();
         map.put("deviceId", isTest ? "" : TextUtils.isEmpty(UUID.readDeviceUUIDBySync(mActivity)) ? CommonBase.getPhoneNumber() : UUID.readDeviceUUIDBySync(mActivity));
         result.success(map);
     }
-
-    private final Pattern TRACE_PATTERN = Pattern.compile("(#[0-9]+ +[\\S]+)\\.(.+ )\\((package:[\\S]+):([0-9]+)\\)");
 
     private Throwable createThrowable(String crashMessage, String crashStack) {
         Matcher matcher = TRACE_PATTERN.matcher(crashStack);

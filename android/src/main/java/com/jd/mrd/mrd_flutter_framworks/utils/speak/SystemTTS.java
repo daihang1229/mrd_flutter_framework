@@ -8,11 +8,11 @@ import com.jd.mrd.mrdframework.core.MrdApplication;
 import java.util.Locale;
 
 class SystemTTS implements ITTS {
+    private static TextToSpeech tts;
+
     SystemTTS() {
         getTTSInstance(Locale.CHINESE);
     }
-
-    private static TextToSpeech tts;
 
     private static TextToSpeech getTTSInstance(final Locale loc) {
         if (tts == null) {
