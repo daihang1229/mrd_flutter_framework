@@ -12,6 +12,12 @@ buildscript {
 }
 
 allprojects {
+    configurations.configureEach {
+        resolutionStrategy {
+            cacheChangingModulesFor 0, 'minutes'
+            cacheDynamicVersionsFor 0, 'minutes'
+        }
+    }
     repositories {
         google()
         mavenCentral()

@@ -33,6 +33,7 @@ import com.hdgq.locationlib.listener.OnResultListener;
 import com.hdgq.locationlib.listener.OnSendResultListener;
 import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.common.carton.CartonThreadPool;
+import com.jd.mrd.common.network.AppHttpParam;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
 import com.jd.mrd.jdhelp.base.constans.RoleTypeConstants;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
@@ -269,10 +270,6 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 case "trackEndPage":
                     result.success(true);
                     return;
-
-//                case "trackExposureEvent":
-//                    trackExposureEvent(call, result);
-//                    return ;
             }
         }
 
@@ -659,9 +656,65 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "afterSaleSuccess":
                 onAfterSaleSuccess(result);
                 break;
+            case "getServerHttpDnsConfig":
+                getServerHttpDnsConfig(result);
+                break;
+            case "getLocalHttpDnsConfig":
+                getLocalHttpDnsConfig(call, result);
+                break;
+            case "updateLocalHttpDnsConfig":
+                updateLocalHttpDnsConfig(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    /**
+     * 更新本地HttpDns配置信息，同时更新到变量中
+     */
+    private void updateLocalHttpDnsConfig(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(false);
+            return;
+        }
+        String key = (String) arguments.get("key");
+        Boolean value = (Boolean) arguments.get("value");
+        if (TextUtils.equals(key, "httpDnsRootEnable")) {
+            AppHttpParam.INSTANCE.setLocalHttpDnsRootEnable(value);
+            CommonBase.getJdSharedPreferences().edit().putBoolean(key, value).apply();
+            result.success(true);
+            return;
+        }
+        result.success(false);
+    }
+
+    /**
+     * 获取本地HttpDns配置信息
+     */
+    private void getLocalHttpDnsConfig(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(false);
+            return;
+        }
+        String key = (String) arguments.get("key");
+        if (TextUtils.equals(key, "httpDnsRootEnable")) {
+            result.success(AppHttpParam.INSTANCE.getLocalHttpDnsRootEnable());
+            return;
+        }
+
+        result.success(false);
+    }
+
+    /**
+     * 获取服务器HttpDns配置信息
+     */
+    private void getServerHttpDnsConfig(Result result) {
+        Map<String, Boolean> map = new HashMap<>();
+        map.put("httpDnsRootEnable", AppHttpParam.INSTANCE.getServerHttpDnsRootEnable());
+        result.success(map);
     }
 
     // 获取司机姓氏
