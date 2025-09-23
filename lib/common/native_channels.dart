@@ -364,3 +364,35 @@ Future<String?> getNativeCid() {
 void iosBack({int backType = 0}) {
   _COMMON_CHANNEL.invokeMethod("onBackPress", backType);
 }
+
+/// 获取云端HttpDns配置
+Future<Map?>? getNativeServerHttpDnsConfig() async {
+  try {
+    Map result = await _COMMON_CHANNEL.invokeMethod("getServerHttpDnsConfig");
+    return result;
+  } on PlatformException {
+    return null;
+  }
+}
+
+/// 获取本地HttpDns配置
+Future<dynamic>? getNativeLocalHttpDnsConfig(String key) async {
+  try {
+    dynamic result = await _COMMON_CHANNEL.invokeMethod("getLocalHttpDnsConfig", <String, String>{"key": key});
+    return result;
+  } on PlatformException {
+    return null;
+  }
+}
+
+/// 更新本地HttpDns配置
+void updateNativeLocalHttpDnsConfig(String key, dynamic value) {
+  try {
+    Map<String, dynamic> args = {};
+    args["key"] = key;
+    args["value"] = value;
+    _COMMON_CHANNEL.invokeMethod("updateLocalHttpDnsConfig", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}

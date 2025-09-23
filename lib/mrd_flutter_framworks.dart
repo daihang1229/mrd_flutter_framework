@@ -87,6 +87,8 @@ export 'package:mrd_flutter_framworks/node/node_response.dart';
 export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
 
+export 'package:mrd_flutter_framworks/net/http_dns_setting_page.dart';
+
 // BLoC相关组件
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
 // 通用组件和工具

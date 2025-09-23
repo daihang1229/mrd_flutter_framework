@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/base/safe_state.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:sp_util/sp_util.dart';
 
-void main() {
+Future<void> main() async {
+  await _initAsync();
   runApp(MyApp());
+}
+
+Future _initAsync() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SpUtil.getInstance();
 }
 
 class MyApp extends StatelessWidget {
@@ -38,6 +46,12 @@ class MyHomePageState extends SafeState<MyHomePage> {
     });
   }
 
+  void _openDnsPage() {
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+      return const HttpDnsSettingPage();
+    }));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,8 +73,8 @@ class MyHomePageState extends SafeState<MyHomePage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: '增加',
+        onPressed: _openDnsPage,
+        tooltip: 'httpDns设置',
         child: const Icon(Icons.add),
       ),
     );

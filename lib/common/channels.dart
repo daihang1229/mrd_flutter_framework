@@ -138,6 +138,15 @@ mixin CommonChannel {
   /// 车队名称
   static String? carrierTeamName;
 
+  /// 是否使用HttpDns
+  static bool useHttpDns = false;
+
+  /// 云端下发的HttpDns总开关
+  static bool serverHttpDnsRootEnable = false;
+
+  /// 本地存储的HttpDns总开关
+  static bool localHttpDnsRootEnable = false;
+
   /// 初始化公共参数
   ///
   /// 从原生平台获取并初始化各种公共参数，如用户信息、设备信息等
@@ -170,6 +179,11 @@ mixin CommonChannel {
       encodePin = Uri.encodeFull(pin ?? '');
       lastName = await getLastName();
       carrierTeamName = await getCarrierTeamName();
+
+      serverHttpDnsRootEnable = await getServerHttpDnsConfig('httpDnsRootEnable');
+      localHttpDnsRootEnable = await getLocalHttpDnsConfig('httpDnsRootEnable');
+      useHttpDns = serverHttpDnsRootEnable && localHttpDnsRootEnable;
+
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -238,12 +252,8 @@ mixin CommonChannel {
   }) async {
     {
       try {
-        return COMMON_CHANNEL.invokeMethod<String>('openMedia', <String, dynamic>{
-          'type': type,
-          'minSecond': minSecond ?? 3,
-          'maxSecond': maxSecond ?? 600,
-          'maxSize': maxSize ?? 500
-        });
+        return COMMON_CHANNEL.invokeMethod<String>(
+            'openMedia', <String, dynamic>{'type': type, 'minSecond': minSecond ?? 3, 'maxSecond': maxSecond ?? 600, 'maxSize': maxSize ?? 500});
       } on PlatformException {
         return '';
       }
@@ -443,10 +453,7 @@ mixin CommonChannel {
   /// - mediaTagName: String 媒体标签名，默认为空
   /// - scene: WXScene 分享场景，默认为聊天界面
   static weChatShareWebpageUrl(String webpageUrl,
-      {String title = '',
-      String description = '',
-      String mediaTagName = '',
-      WXScene scene = WXScene.WXSceneSession}) async {
+      {String title = '', String description = '', String mediaTagName = '', WXScene scene = WXScene.WXSceneSession}) async {
     try {
       Map<String, dynamic> args = {
         "webpageUrl": webpageUrl,
@@ -830,6 +837,23 @@ mixin CommonChannel {
     params["locationExtra"] = locationExtra;
     final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', params);
     return LocationInfoProxy(result);
+  }
+
+  /// 获取云端的HttpDns配置
+  static Future<bool> getServerHttpDnsConfig(String key, {bool defValue = false}) async {
+    Map<dynamic, dynamic>? map = await getNativeServerHttpDnsConfig();
+    return map?[key] ?? defValue;
+  }
+
+  /// 获取本地持久化存储的HttpDns配置
+  static Future<bool> getLocalHttpDnsConfig(String key, {bool defValue = false}) async {
+    bool? value = getNativeLocalHttpDnsConfig(key) as bool?;
+    return value ?? defValue;
+  }
+
+  /// 更新本地HttpDns配置
+  static void updateLocalHttpDnsConfig(String key, bool value) {
+    updateNativeLocalHttpDnsConfig(key, value);
   }
 }
 
