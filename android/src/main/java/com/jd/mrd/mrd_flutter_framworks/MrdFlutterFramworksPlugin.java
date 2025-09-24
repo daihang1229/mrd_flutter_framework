@@ -73,6 +73,8 @@ import com.jingdong.jdma.minterface.ExposureInterfaceParam;
 import com.jingdong.app.mall.bundle.mobileConfig.JDMobileConfig;
 import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
+import com.jingdong.sdk.jdhttpdns.JDHttpDnsToolkit;
+import com.jingdong.sdk.jdhttpdns.pojo.IpModel;
 import com.jingdong.sdk.uuid.UUID;
 import com.jpat.facediscern.FaceVerifyPage;
 import com.jpat.facediscern.test.LoadAccessTokenApi;
@@ -91,6 +93,7 @@ import com.yanzhenjie.permission.runtime.Permission;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -665,9 +668,41 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "updateLocalHttpDnsConfig":
                 updateLocalHttpDnsConfig(call, result);
                 break;
+            case "getIpListByHost":
+                getIpListByHost(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    /**
+     * 通过原生获取HttpDns解析Host后的结果
+     */
+    private void getIpListByHost(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(null);
+            return;
+        }
+        String host = (String) arguments.get("host");
+        IpModel ipModel = JDHttpDnsToolkit.getInstance().getIpModelByHost(host);
+        ArrayList<String> ipList = new ArrayList<>();
+        if (ipModel != null) {
+            if (!TextUtils.isEmpty(ipModel.master)) {
+                ipList.add(ipModel.master);
+            }
+            if (!TextUtils.isEmpty(ipModel.masterV2)) {
+                ipList.add(ipModel.masterV2);
+            }
+            if (ipModel.v4 != null && ipModel.v4.length > 0) {
+                ipList.addAll(Arrays.asList(ipModel.v4));
+            }
+            if (ipModel.v6 != null && ipModel.v6.length > 0) {
+                ipList.addAll(Arrays.asList(ipModel.v6));
+            }
+        }
+        result.success(ipList);
     }
 
     /**

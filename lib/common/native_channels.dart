@@ -365,6 +365,16 @@ void iosBack({int backType = 0}) {
   _COMMON_CHANNEL.invokeMethod("onBackPress", backType);
 }
 
+/// 获取HttpDns解析出来的ip结果
+Future<List<String>?>? getNativeIpListByHost(String host) async {
+  try {
+    List<String>? result = await _COMMON_CHANNEL.invokeMethod("getIpListByHost", <String, String>{"host": host});
+    return result;
+  } on PlatformException {
+    return null;
+  }
+}
+
 /// 获取云端HttpDns配置
 Future<Map?>? getNativeServerHttpDnsConfig() async {
   try {

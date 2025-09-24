@@ -52,21 +52,20 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
     WLWGError? wlwgError,
     bool Function(Response response)? sourceResponse,
     bool showLog = true,
-  }) : super(
-            sourceResponse: sourceResponse,
-            wlwgError: wrapWlwgError(wlwgError),
-            error: wrapError(error),
-            failure: wrapFailure(failure)) {
+  }) : super(sourceResponse: sourceResponse, wlwgError: wrapWlwgError(wlwgError), error: wrapError(error), failure: wrapFailure(failure)) {
     setAppId(BaseConfigArgs.APP_ID.toString())
         .setCookie("ws_key=${CommonChannel.a2}")
         .setClient(Platform.isAndroid ? "android" : "ios")
         .setTicketType('app')
         .setSimpleHead('Connection', 'keep-alive')
-        .setNetworkType(BaseConfigArgs.isReturnTest()
-            ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST
-            : CommonChannel.developModeType.getNotNull) //如果是回归测试环境，使用测试环境的域名
+        .setNetworkType(//如果是回归测试环境，使用测试环境的域名
+            BaseConfigArgs.isReturnTest() ? BaseConfigArgs.DEVELOP_MODE_TYPE_TEST : CommonChannel.developModeType.getNotNull)
         .setShowLog(BaseConfigArgs.isTest())
         .setUrl(getWGUrl())
+        .setHttpDnsRootEnable(CommonChannel.useHttpDns)
+        .setHttpDnsApiEnable(true)
+        .setHost(CommonChannel.getHost())
+        .setIpList(CommonChannel.httpDnsIpList ?? [])
         .setSuccessCode(1)
         .setClientVersion(CommonChannel.clientVersion ?? '')
         .setIsPostJson(true);
@@ -87,8 +86,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
       return null;
     }
     return (BaseResponse? response) {
-      if (response?.getResponseCode() == null &&
-          (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
+      if (response?.getResponseCode() == null && (response?.getResponseMessage() == null || response?.getResponseMessage() == "")) {
         //网关发生错误
         response?.setResponseMessage(NetWorkString.NETWORK_LOG_OVERFLOW);
       } else {

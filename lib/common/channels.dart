@@ -147,6 +147,9 @@ mixin CommonChannel {
   /// 本地存储的HttpDns总开关
   static bool localHttpDnsRootEnable = false;
 
+  /// HttpDns解析出来的ip列表
+  static List<String>? httpDnsIpList;
+
   /// 初始化公共参数
   ///
   /// 从原生平台获取并初始化各种公共参数，如用户信息、设备信息等
@@ -180,6 +183,7 @@ mixin CommonChannel {
       lastName = await getLastName();
       carrierTeamName = await getCarrierTeamName();
 
+      httpDnsIpList = await getIpListByHost(getHost());
       serverHttpDnsRootEnable = await getServerHttpDnsConfig('httpDnsRootEnable');
       localHttpDnsRootEnable = await getLocalHttpDnsConfig('httpDnsRootEnable');
       useHttpDns = serverHttpDnsRootEnable && localHttpDnsRootEnable;
@@ -204,6 +208,24 @@ mixin CommonChannel {
       );
     } on PlatformException catch (e) {
       logE(e.message);
+    }
+  }
+
+  /// 获取完整Host
+  ///
+  /// 根据当前环境类型返回对应的完整URL
+  ///
+  /// 返回值:
+  /// - String 完整的Host
+  static getHost() {
+    switch (CommonChannel.developModeType) {
+      case 0:
+        return "test-proxy.jd.com";
+      case 1:
+        return "uat-proxy.jd.com";
+      case 2:
+      default:
+        return "lop-proxy.jd.com";
     }
   }
 
@@ -326,11 +348,11 @@ mixin CommonChannel {
   /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
       {String title = "",
-      bool needNav = true,
-      bool isNeedLogin = false,
-      bool needUpdateUA = false,
-      bool isShowDisclaimer = false,
-      String pageId = ""}) async {
+        bool needNav = true,
+        bool isNeedLogin = false,
+        bool needUpdateUA = false,
+        bool isShowDisclaimer = false,
+        String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
@@ -427,8 +449,7 @@ mixin CommonChannel {
   /// - trackEventKey: String 埋点事件键
   /// - pageName: String? 页面名称
   /// - args: Map<String, String>? 附加参数
-  static trackCustom(
-    String trackEventKey, {
+  static trackCustom(String trackEventKey, {
     String? pageName,
     Map<String, String>? args,
   }) async {
@@ -837,6 +858,12 @@ mixin CommonChannel {
     params["locationExtra"] = locationExtra;
     final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getLocationInfoWithAddress', params);
     return LocationInfoProxy(result);
+  }
+
+  /// 获取HttpDns解析出来的ip结果
+  static Future<List<String>?>? getIpListByHost(String host) async {
+    List<String>? ipList = await getNativeIpListByHost(host);
+    return ipList ?? [];
   }
 
   /// 获取云端的HttpDns配置
