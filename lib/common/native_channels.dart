@@ -366,7 +366,7 @@ void iosBack({int backType = 0}) {
 }
 
 /// 获取HttpDns解析出来的ip结果
-Future<List<String>?>? getNativeIpListByHost(String host) async {
+Future<List<String>?> getNativeIpListByHost(String host) async {
   try {
     List result = await _COMMON_CHANNEL.invokeMethod("getIpListByHost", <String, String>{"host": host});
     List<String> ipList = result.map((e) => e as String).toList();
@@ -387,9 +387,9 @@ Future<Map?>? getNativeServerHttpDnsConfig() async {
 }
 
 /// 获取本地HttpDns配置
-Future<dynamic>? getNativeLocalHttpDnsConfig(String key) async {
+Future<bool?> getNativeLocalHttpDnsConfig(String key) async {
   try {
-    dynamic result = await _COMMON_CHANNEL.invokeMethod("getLocalHttpDnsConfig", <String, String>{"key": key});
+    bool? result = await _COMMON_CHANNEL.invokeMethod("getLocalHttpDnsConfig", <String, String>{"key": key});
     return result;
   } on PlatformException {
     return null;

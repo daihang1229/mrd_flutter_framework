@@ -348,11 +348,11 @@ mixin CommonChannel {
   /// - pageId: String 页面ID，默认为空
   static openWebViewActivity(String url,
       {String title = "",
-        bool needNav = true,
-        bool isNeedLogin = false,
-        bool needUpdateUA = false,
-        bool isShowDisclaimer = false,
-        String pageId = ""}) async {
+      bool needNav = true,
+      bool isNeedLogin = false,
+      bool needUpdateUA = false,
+      bool isShowDisclaimer = false,
+      String pageId = ""}) async {
     Map<String, dynamic> args = {
       'url': url,
       'title': title,
@@ -449,7 +449,8 @@ mixin CommonChannel {
   /// - trackEventKey: String 埋点事件键
   /// - pageName: String? 页面名称
   /// - args: Map<String, String>? 附加参数
-  static trackCustom(String trackEventKey, {
+  static trackCustom(
+    String trackEventKey, {
     String? pageName,
     Map<String, String>? args,
   }) async {
@@ -861,7 +862,7 @@ mixin CommonChannel {
   }
 
   /// 获取HttpDns解析出来的ip结果
-  static Future<List<String>?>? getIpListByHost(String host) async {
+  static Future<List<String>?> getIpListByHost(String host) async {
     List<String>? ipList = await getNativeIpListByHost(host);
     return ipList ?? [];
   }
@@ -874,7 +875,7 @@ mixin CommonChannel {
 
   /// 获取本地持久化存储的HttpDns配置
   static Future<bool> getLocalHttpDnsConfig(String key, {bool defValue = false}) async {
-    bool? value = getNativeLocalHttpDnsConfig(key) as bool?;
+    bool? value = await getNativeLocalHttpDnsConfig(key);
     return value ?? defValue;
   }
 
