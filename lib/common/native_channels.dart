@@ -368,8 +368,9 @@ void iosBack({int backType = 0}) {
 /// 获取HttpDns解析出来的ip结果
 Future<List<String>?>? getNativeIpListByHost(String host) async {
   try {
-    List<String>? result = await _COMMON_CHANNEL.invokeMethod("getIpListByHost", <String, String>{"host": host});
-    return result;
+    List result = await _COMMON_CHANNEL.invokeMethod("getIpListByHost", <String, String>{"host": host});
+    List<String> ipList = result.map((e) => e as String).toList();
+    return ipList;
   } on PlatformException {
     return null;
   }
