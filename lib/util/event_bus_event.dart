@@ -68,11 +68,11 @@ class NativeCallFlutterEvent extends EventBusData<dynamic> {
 /// 使用场景:
 /// - 子项目要跳主项目的页面
 /// - 两个项目页面的相互跳转
-class FlutterToFlutterEvent extends EventBusData<dynamic> {
+class FlutterToFlutterEvent extends EventBusData<Map?> {
   /// 构造函数
   ///
   /// 参数:
   /// - id: String? 事件标识符，可选
-  /// - data: dynamic 自定义数据类型，需确保发送/接收方类型一致
-  FlutterToFlutterEvent({String? id, required dynamic data}) : super(id, data);
+  /// - data: Map? Map数据类型，事件携带的参数，需确保发送/接收方类型一致
+  FlutterToFlutterEvent({String? id, required Map? data}) : super(id, data);
 }
