@@ -37,11 +37,6 @@ dependency_overrides:
   meta: 1.9.1
 #  analyzer: 6.2.0
 #  dart_style: 2.3.6
-  # 临时指定，上线前合入main后删除
-  flutter_network:
-    git:
-      url: git@coding.jd.com:Jpat-Flutter-Basic/flutter_net.git
-      ref: dev/httpdns
 
 #解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
