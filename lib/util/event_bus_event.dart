@@ -5,6 +5,7 @@
 /// Description: 事件总线事件定义，提供事件数据传递的基础结构
 ///
 import 'package:flutter/services.dart';
+import 'package:mrd_flutter_framworks/constant/enum.dart';
 
 /// EventBusData - 事件总线数据基类
 ///
@@ -68,11 +69,11 @@ class NativeCallFlutterEvent extends EventBusData<dynamic> {
 /// 使用场景:
 /// - 子项目要跳主项目的页面
 /// - 两个项目页面的相互跳转
-class FlutterToFlutterEvent extends EventBusData<Map?> {
+class FlutterToFlutterEvent {
   /// 构造函数
   ///
   /// 参数:
-  /// - id: String? 事件标识符，可选
+  /// - id: String? 事件标识符 如 [EventBusPublicKey.jumpToPage]
   /// - data: Map? Map数据类型，事件携带的参数，需确保发送/接收方类型一致
-  FlutterToFlutterEvent({String? id, required Map? data}) : super(id, data);
+  FlutterToFlutterEvent({EventBusPublicKey? id, Map? data});
 }

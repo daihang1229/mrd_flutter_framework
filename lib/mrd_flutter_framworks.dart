@@ -67,7 +67,6 @@ export 'package:mrd_flutter_framworks/base/base_page_getx.dart';
 export 'package:mrd_flutter_framworks/base/safe_state.dart';
 // Builder
 export 'package:mrd_flutter_framworks/builder/location_extra_info.dart';
-export 'package:mrd_flutter_framworks/constant/event_bus_key.dart';
 // 导出的公共API
 export 'package:mrd_flutter_framworks/extention/any_extention.dart';
 export 'package:mrd_flutter_framworks/extention/number_extention.dart';
@@ -88,6 +87,9 @@ export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
 
 export 'package:mrd_flutter_framworks/net/http_dns_setting_page.dart';
+
+// 共用的枚举值
+export 'package:mrd_flutter_framworks/constant/enum.dart';
 
 // BLoC相关组件
 part 'package:mrd_flutter_framworks/bloc/bloc_provider.dart';
