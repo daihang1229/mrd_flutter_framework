@@ -668,6 +668,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "updateLocalHttpDnsConfig":
                 updateLocalHttpDnsConfig(call, result);
                 break;
+            case "updateServerHttpDnsConfig":
+                updateServerHttpDnsConfig(call, result);
+                break;
             case "getIpListByHost":
                 getIpListByHost(call, result);
                 break;
@@ -740,6 +743,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
 
+        result.success(false);
+    }
+
+    /**
+     * 更新远端配置信息到原生变量
+     */
+    private void updateServerHttpDnsConfig(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(false);
+            return;
+        }
+        String key = (String) arguments.get("key");
+        Boolean value = (Boolean) arguments.get("value");
+        if (TextUtils.equals(key, "httpDnsRootEnable")) {
+            AppHttpParam.INSTANCE.setServerHttpDnsRootEnable(value);
+            result.success(true);
+            return;
+        }
         result.success(false);
     }
 

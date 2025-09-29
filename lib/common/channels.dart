@@ -883,6 +883,12 @@ mixin CommonChannel {
   static void updateLocalHttpDnsConfig(String key, bool value) {
     updateNativeLocalHttpDnsConfig(key, value);
   }
+
+  /// 更新远端HttpDns配置
+  static void updateServerHttpDnsConfig(String key, bool value) {
+    updateNativeServerHttpDnsConfig(key, value);
+  }
+
 }
 
 /// LocationInfoProxy - 定位信息代理类
