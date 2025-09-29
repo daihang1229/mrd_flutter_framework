@@ -407,3 +407,16 @@ void updateNativeLocalHttpDnsConfig(String key, dynamic value) {
     print(e.message);
   }
 }
+
+/// 更新远端HttpDns配置给原生
+void updateNativeServerHttpDnsConfig(String key, dynamic value) {
+  try {
+    Map<String, dynamic> args = {};
+    args["key"] = key;
+    args["value"] = value;
+    _COMMON_CHANNEL.invokeMethod("updateServerHttpDnsConfig", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+
+}
