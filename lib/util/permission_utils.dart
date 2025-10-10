@@ -30,6 +30,10 @@ import '../mrd_flutter_framworks.dart';
 /// - 功能使用前权限验证
 /// - 引导用户开启权限
 class PermissionUtils {
+
+  /// 定位权限请求状态标记，防止重复请求
+  static bool requestLocation = false;
+
   /// 显示权限详情对话框
   ///
   /// 当权限被拒绝时，显示引导用户前往设置的对话框
@@ -84,9 +88,14 @@ class PermissionUtils {
             completer.complete(false);
           });
     } else if (await PermissionUtils.checkPermissionLocation() == false) {
+      if (requestLocation) {
+        return false;
+      }
+      requestLocation = true;
       Map<Permission, PermissionStatus> statuses = await [
         Permission.locationWhenInUse,
       ].request();
+      requestLocation = false;
 
       if (statuses[Permission.locationWhenInUse] == PermissionStatus.granted) {
         completer.complete(true);
