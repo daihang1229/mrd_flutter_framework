@@ -187,7 +187,7 @@ mixin CommonChannel {
       serverHttpDnsRootEnable = await getServerHttpDnsConfig('httpDnsRootEnable');
       localHttpDnsRootEnable = await getLocalHttpDnsConfig('httpDnsRootEnable');
       useHttpDns = serverHttpDnsRootEnable && localHttpDnsRootEnable;
-
+      NetGlobalVariables.colorGateWayHeaders = await getColorGateWayHeader();
       //线上环境且不为debug模式，不打日志
       Logger.init(online: developModeType == 2 && !isDev);
       JpatLogger.initialize(
@@ -877,6 +877,20 @@ mixin CommonChannel {
   static Future<bool> getLocalHttpDnsConfig(String key, {bool defValue = false}) async {
     bool? value = await getNativeLocalHttpDnsConfig(key);
     return value ?? defValue;
+  }
+
+  /// 获取染色环境headers
+  ///
+  /// 从原生平台获取染色环境headers
+  ///
+  /// 返回值:map：<k:v>
+  static Future<Map?> getColorGateWayHeader() async {
+    try {
+      return nativeGetColorGateWayHeader();
+    } on PlatformException {
+      return null;
+    }
+
   }
 
   /// 更新本地HttpDns配置

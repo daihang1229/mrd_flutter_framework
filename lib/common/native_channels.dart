@@ -396,6 +396,20 @@ Future<bool?> getNativeLocalHttpDnsConfig(String key) async {
   }
 }
 
+/// 获取染色环境headers
+///
+/// 从原生平台获取染色环境headers
+///
+/// 返回值:map：<k:v>
+Future<Map?> nativeGetColorGateWayHeader() async {
+  Map? colorGateWayHeader = {};
+  try {
+    colorGateWayHeader =
+        await _COMMON_CHANNEL.invokeMethod("getColorGateWayHeader") ?? {};
+  } on PlatformException {}
+  return colorGateWayHeader;
+}
+
 /// 更新本地HttpDns配置
 void updateNativeLocalHttpDnsConfig(String key, dynamic value) {
   try {
