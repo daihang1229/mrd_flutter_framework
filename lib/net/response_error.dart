@@ -1,3 +1,5 @@
+import 'package:flutter_network/flutter_network.dart';
+import 'package:mrd_flutter_framworks/net/base_resp.dart';
 ///
 /// Author: 京东物流移动研发部
 /// Date: 2021-05-06
@@ -37,11 +39,24 @@ class ResponseError {
   /// 可选的额外错误信息
   String? ext;
 
+  /// 原始响应
+  /// baseResponse: BaseResponse? 原始响应对象
+  BaseResponse? baseResponse;
+
   /// 构造函数
   ///
   /// 参数:
   /// - code: int 错误码
   /// - message: String 错误消息
   /// - ext: String? 扩展信息（可选）
-  ResponseError(this.code, this.message, {this.ext});
+  ResponseError(this.code, this.message, {this.ext, this.baseResponse});
+
+  BaseResponse transBaseResponse() {
+    final baseResponse = this.baseResponse;
+    if (baseResponse != null) {
+      return baseResponse;
+    }
+
+    return BaseResp(code: code, message: message, data: null);
+  }
 }

@@ -219,13 +219,13 @@ class BaseNet<T> {
 
           completer.complete(result);
         } else {
-          completer.completeError(ResponseError(-4, '内容为空'));
+          completer.completeError(ResponseError(-4, '内容为空', baseResponse: resp));
         }
       } catch (e) {
-        completer.completeError(ResponseError(-3, '解析失败'));
+        completer.completeError(ResponseError(-3, '解析失败', baseResponse: resp));
       }
     }, failure: (resp) {
-      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
+      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? '', baseResponse: resp));
     }, error: (resp, msg) {
       completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
@@ -287,13 +287,13 @@ class BaseNet<T> {
           T t = _respFormat?.call(data as Map<String, dynamic>) as T;
           completer.complete(t);
         } else {
-          completer.completeError(ResponseError(-4, '内容为空'));
+          completer.completeError(ResponseError(-4, '内容为空', baseResponse: resp));
         }
       } catch (e) {
-        completer.completeError(ResponseError(-3, '解析失败'));
+        completer.completeError(ResponseError(-3, '解析失败', baseResponse: resp));
       }
     }, failure: (resp) {
-      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? ''));
+      completer.completeError(ResponseError(resp?.getResponseCode() ?? -1, resp?.getResponseMessage() ?? '', baseResponse: resp));
     }, error: (resp, msg) {
       completer.completeError(ResponseError(-2, msg, ext: resp?.statusMessage));
     });
@@ -427,5 +427,27 @@ MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDNyQgKhSvYaVe9Z6zNzwyXVzMuHhW7/R91jXIvZ6dg
       default:
     }
     return '';
+  }
+
+  static void handleException(Object e, {bool showToast = true, String apiKeyDes = ''}) {
+    if (!showToast) return;
+    String prefix = apiKeyDes.isEmpty ? '' : '$apiKeyDes: ';
+    if (e is ResponseError) {
+      String msg = '$prefix${e.message}';
+      ToastUtils.openToast(msg);
+    } else {
+      ToastUtils.openToast('$prefix网络连接失败');
+    }
+  }
+
+  static String getExceptionMsg(Object e, {String apiKeyDes = ''}) {
+    String prefix = apiKeyDes.isEmpty ? '' : '$apiKeyDes: ';
+    String msg = '';
+    if (e is ResponseError) {
+      msg = '$prefix${e.message}';
+    } else {
+      msg = '$prefix网络连接失败';
+    }
+    return msg;
   }
 }
