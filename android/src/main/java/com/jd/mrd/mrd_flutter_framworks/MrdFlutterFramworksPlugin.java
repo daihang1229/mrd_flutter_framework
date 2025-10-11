@@ -26,6 +26,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.google.gson.Gson;
 import com.hdgq.locationlib.LocationOpenApi;
 import com.hdgq.locationlib.entity.ShippingNoteInfo;
@@ -673,6 +674,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
             case "getIpListByHost":
                 getIpListByHost(call, result);
+                break;
+
+            case "getColorGateWayHeader":
+                Map<String, String> map = new HashMap<>();
+                // 从CommonBase获取已存储的HTTP头部信息
+                String headerJson = CommonBase.getHttpHeader();
+                if (headerJson != null && !headerJson.isEmpty()) {
+                    try {
+                        JSONObject jsonObject = JSON.parseObject(headerJson);
+                        // 将JSON对象转换为HeaderItem列表
+                        for (Map.Entry<String, Object> entry : jsonObject.entrySet()) {
+                            map.put(entry.getKey(), entry.getValue().toString());
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                result.success(map);
                 break;
             default:
                 result.notImplemented();
