@@ -36,6 +36,7 @@ import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.common.network.AppHttpParam;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
+import com.jd.mrd.jdhelp.base.config.CommonFunctionConfig;
 import com.jd.mrd.jdhelp.base.constans.RoleTypeConstants;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
@@ -694,8 +695,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
                 result.success(map);
                 break;
+
+            case "updateCommonFunctionConfig":
+                updateCommonFunctionConfig(call);
+                break;
             default:
                 result.notImplemented();
+        }
+    }
+
+    private void updateCommonFunctionConfig(MethodCall call) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            return;
+        }
+        Integer usePickFrame = (Integer) arguments.get("usePickFrame");
+        if (usePickFrame != null) {
+            CommonFunctionConfig.INSTANCE.updateUsePickFrame(usePickFrame);
         }
     }
 

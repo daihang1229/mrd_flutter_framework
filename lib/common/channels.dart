@@ -861,6 +861,15 @@ mixin CommonChannel {
     return LocationInfoProxy(result);
   }
 
+  /// 更新通用配置
+  static updateCommonFunctionConfig(Map<String, dynamic>? configMap) {
+    try {
+      COMMON_CHANNEL.invokeMethod("updateCommonFunctionConfig", configMap);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   /// 获取HttpDns解析出来的ip结果
   static Future<List<String>?> getIpListByHost(String host) async {
     List<String>? ipList = await getNativeIpListByHost(host);
@@ -890,7 +899,6 @@ mixin CommonChannel {
     } on PlatformException {
       return null;
     }
-
   }
 
   /// 更新本地HttpDns配置
@@ -902,7 +910,6 @@ mixin CommonChannel {
   static void updateServerHttpDnsConfig(String key, bool value) {
     updateNativeServerHttpDnsConfig(key, value);
   }
-
 }
 
 /// LocationInfoProxy - 定位信息代理类
