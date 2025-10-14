@@ -435,6 +435,9 @@ MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDNyQgKhSvYaVe9Z6zNzwyXVzMuHhW7/R91jXIvZ6dg
     if (e is ResponseError) {
       String msg = '$prefix${e.message}';
       ToastUtils.openToast(msg);
+    } else if (e is BaseLoadingException) {
+      String msg = '$prefix${e.message}';
+      ToastUtils.openToast(msg);
     } else if (e is BaseResponse) {
       String msg = '$prefix${e.getResponseMessage()}';
       ToastUtils.openToast(msg);
@@ -448,7 +451,9 @@ MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDNyQgKhSvYaVe9Z6zNzwyXVzMuHhW7/R91jXIvZ6dg
     String msg = '';
     if (e is ResponseError) {
       msg = '$prefix${e.message}';
-    } else if (e is BaseResponse) {
+    } else if (e is BaseLoadingException) {
+      msg = '$prefix${e.message}';
+    }  else if (e is BaseResponse) {
       msg = '$prefix${e.getResponseMessage()}';
     }  else {
       msg = '$prefix网络连接失败';
