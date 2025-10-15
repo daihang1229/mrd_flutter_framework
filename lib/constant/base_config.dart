@@ -48,6 +48,9 @@ class BaseConfigArgs {
   /// 回归测试环境类型常量
   static const int DEVELOP_MODE_TYPE_RETURN_TEST = 3;
 
+  /// 应用相册存储常量定义
+  static const String albumStorageKey = "ALBUM_STORAGE_KEY";
+
   /// 判断是否为测试环境
   ///
   /// 返回值:
