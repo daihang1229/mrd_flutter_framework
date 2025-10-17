@@ -45,6 +45,7 @@ import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
 import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.permission.PermissionRemindUtil;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
+import com.jd.mrd.jdhelp.base.manager.FloatingWindowManager;
 import com.jd.lib.mediamaker.picker.MediaPicker;
 import com.jd.lib.mediamaker.picker.entity.LocalMedia;
 import com.jd.lib.mediamaker.pub.Constants;
@@ -676,6 +677,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getIpListByHost":
                 getIpListByHost(call, result);
                 break;
+            case "showHttpHeaderFloat":
+                showHttpHeaderFloat();
+                break;
 
             case "getColorGateWayHeader":
                 Map<String, String> map = new HashMap<>();
@@ -714,6 +718,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             CommonFunctionConfig.INSTANCE.updateUsePickFrame(usePickFrame);
         }
     }
+
+    /**
+     * 显示请求头悬浮窗
+     */
+    private void showHttpHeaderFloat() {
+        if (!CommonBase.isOnline()) {
+            FloatingWindowManager.show(
+                    mActivity
+            );
+        }
+    }
+
 
     /**
      * 通过原生获取HttpDns解析Host后的结果
