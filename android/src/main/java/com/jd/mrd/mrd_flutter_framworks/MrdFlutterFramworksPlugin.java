@@ -724,7 +724,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
      */
     private void showHttpHeaderFloat() {
         if (!CommonBase.isOnline()) {
-            FloatingWindowManager.show(
+            FloatingWindowManager.INSTANCE.show(
                     mActivity
             );
         }
