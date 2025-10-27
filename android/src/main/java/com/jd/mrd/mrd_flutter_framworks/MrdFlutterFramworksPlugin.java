@@ -453,7 +453,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 result.success(mActivity == null ? "" : mActivity.getFilesDir().getAbsolutePath());
                 return;
             case "getVersionName":
-                result.success(mActivity == null ? "3.9.0.0" : CommonUtil.getAppVersionName(mActivity));
+                result.success(mActivity == null ? "3.9.0.0" : CommonUtil.getAppVersionName());
                 return;
             case "router":
                 router(call, result);
@@ -498,7 +498,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
                     Map<String, String> map = new HashMap<>();
                     JdCrashReport.postFlutterException(throwable,
-                            "individual_driver_module", CommonUtil.getAppVersionName(mActivity), map);
+                            "individual_driver_module", CommonUtil.getAppVersionName(), map);
                 }
                 // 京管家
                 else {
