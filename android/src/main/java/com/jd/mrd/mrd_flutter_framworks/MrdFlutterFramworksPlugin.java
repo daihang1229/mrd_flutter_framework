@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.Message;
 import android.provider.MediaStore;
 import android.provider.Settings;
@@ -21,6 +22,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -145,7 +147,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private MRDDialog requestPermissionDialog;
     private MRDDialog grantDialog;
     private JdLocationListener locationListener;
-    private LocationListener mSystemLocationListener;
+
+    private LocationListenerExt mSystemLocationListener;
 
     /**
      * 缓存任务操作车牌
@@ -218,6 +221,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public void onDetachedFromActivity() {
         mActivity = null;
         mActivityPluginBinding.removeActivityResultListener(this);
+
+        // 防止内存泄漏, 那么在 onDetachedFromActivity 尝试再次停止
+        LocationListenerExt systemLocationListener = mSystemLocationListener;
+        if (systemLocationListener != null) {
+            systemLocationListener.quitSafely();
+            mSystemLocationListener = null;
+        }
     }
 
     private boolean isJY(String packageName) {
@@ -1369,7 +1379,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         LocationManager locationManager = (LocationManager) mActivity.getSystemService(Context.LOCATION_SERVICE);
-        mSystemLocationListener = new LocationListener() {
+        mSystemLocationListener = new LocationListenerExt("systemLocationListener") {
             @Override
             public void onLocationChanged(@NonNull Location location) {
                 Log.i(TAG, "startLocationWithSystem: " + location);
@@ -1423,9 +1433,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         };
 
         if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener);
+            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener, mSystemLocationListener.getLooper());
         } else if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener);
+            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener, mSystemLocationListener.getLooper());
         } else {
             systemLocationFail(hashMap, result);
         }
@@ -1677,5 +1687,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return false;
         }
         return false;
+    }
+
+    /**
+     * 定位监听的一个扩展, 具备 HandlerThread 的能力, 并在 onLocationChanged 中停止
+     * 在定位发送改变的时候会自动退出 looper, 所以是一次性
+     */
+    private static abstract class LocationListenerExt extends HandlerThread implements LocationListener {
+
+        public LocationListenerExt(String name) {
+            super(name);
+            // new 出来就开启线程
+            start();
+        }
+
+        @CallSuper
+        @Override
+        public void onLocationChanged(@NonNull Location location) {
+            // 如果有定位数据发生改变的话, 则停止线程
+            quitSafely();
+        }
     }
 }
