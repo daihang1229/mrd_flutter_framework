@@ -705,13 +705,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
 
             case "cacheTrainVehicleNumber":
-                HashMap<String, Object> arguments = call.arguments();
+                HashMap<String, Object> arg = call.arguments();
 
-                if (arguments == null) {
+                if (arg == null) {
                     result.success(null);
                     return;
                 }
-                String vehicleNumber = (String) arguments.get("vehicleNumber");
+                String vehicleNumber = (String) arg.get("vehicleNumber");
                 CommonBase.setTrainVehicleNumber(vehicleNumber);
                 break;
             default:
