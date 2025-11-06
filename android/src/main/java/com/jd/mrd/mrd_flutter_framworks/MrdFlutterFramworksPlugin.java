@@ -703,6 +703,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "updateCommonFunctionConfig":
                 updateCommonFunctionConfig(call);
                 break;
+
+            case "cacheTrainVehicleNumber":
+                HashMap<String, Object> arguments = call.arguments();
+
+                if (arguments == null) {
+                    result.success(null);
+                    return;
+                }
+                String vehicleNumber = (String) arguments.get("vehicleNumber");
+                CommonBase.setTrainVehicleNumber(vehicleNumber);
+                break;
             default:
                 result.notImplemented();
         }

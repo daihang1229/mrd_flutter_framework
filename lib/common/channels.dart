@@ -840,6 +840,18 @@ mixin CommonChannel {
     return LocationInfoProxy(result);
   }
 
+  /// 缓存城配的任务车牌
+  static void cacheTrainVehicleNumber(String vehicleNumber) async {
+    try {
+      final params = {};
+      params["vehicleNumber"] = vehicleNumber;
+      logI('cacheTrainVehicleNumber 缓存城配车牌', isCallSuper: true);
+      await COMMON_CHANNEL.invokeMethod("cacheTrainVehicleNumber", params);
+    } on PlatformException catch (e) {
+      logE(e.message);
+    }
+  }
+
   /// 获取包含地址的定位信息
   ///
   /// 从原生平台获取包含地址的定位信息
