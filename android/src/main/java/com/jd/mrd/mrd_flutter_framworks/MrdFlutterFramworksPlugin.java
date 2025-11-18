@@ -48,6 +48,7 @@ import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.permission.PermissionRemindUtil;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.manager.FloatingWindowManager;
+import com.jd.mrd.jdhelp.base.util.CallPermissionXUtils;
 import com.jd.lib.mediamaker.picker.MediaPicker;
 import com.jd.lib.mediamaker.picker.entity.LocalMedia;
 import com.jd.lib.mediamaker.pub.Constants;
@@ -531,10 +532,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 try {
                     String phoneNumber = call.argument("phoneNo");
                     String resultNumber = call.argument("result");
-                    Intent Intent = new Intent(android.content.Intent.ACTION_DIAL, Uri.parse("tel:" +
-                            (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber)));
-                    mActivity.startActivity(Intent);
-                } catch (Exception e) {
+                    CallPermissionXUtils.callPhone(mActivity,  (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
+                } catch (Throwable e) {
                     e.printStackTrace();
                 }
                 return;
