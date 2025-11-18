@@ -532,7 +532,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 try {
                     String phoneNumber = call.argument("phoneNo");
                     String resultNumber = call.argument("result");
-                    CallPermissionXUtils.callPhone(mActivity,  (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
+                    CallPermissionXUtils.call(mActivity,  (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
                 } catch (Throwable e) {
                     e.printStackTrace();
                 }
