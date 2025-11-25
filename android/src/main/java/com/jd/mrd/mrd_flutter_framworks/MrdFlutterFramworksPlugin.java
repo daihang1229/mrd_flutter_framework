@@ -723,9 +723,30 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String vehicleNumber = (String) arg.get("vehicleNumber");
                 CommonBase.setTrainVehicleNumber(vehicleNumber);
                 break;
+            case "updatePhotoTakeConfigEnable":
+                updatePhotoTakeConfigEnable(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+    /**
+     * 更新图片拍摄的开关
+     * @param call
+     * @param result
+     */
+    private void updatePhotoTakeConfigEnable(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            return;
+        }
+        Object photoTakeEnable = arguments.get("photoTakeEnable");
+        if (!(photoTakeEnable instanceof Boolean)) {
+            return;
+        }
+        // 保存起来
+        CommonBase.updatePhotoTakeConfigEnable(photoTakeEnable);
     }
 
     private void updateCommonFunctionConfig(MethodCall call) {
