@@ -714,6 +714,28 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String vehicleNumber = (String) arg.get("vehicleNumber");
                 CommonBase.setTrainVehicleNumber(vehicleNumber);
                 break;
+
+            case "Flutter_create":
+                HashMap<String, Object> args = call.arguments();
+                if (args == null) {
+                    result.success(null);
+                    return;
+                }
+                String page_name = (String) args.get("page_name");
+
+                result.success(null);
+                break;
+            case "Flutter_destroy" :
+                HashMap<String, Object> args1 = call.arguments();
+
+                if (args1 == null) {
+                    result.success(null);
+                    return;
+                }
+                String pageName = (String) args1.get("page_name");
+
+                result.success(null);
+                break;
             default:
                 result.notImplemented();
         }

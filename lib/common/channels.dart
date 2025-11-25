@@ -246,6 +246,16 @@ mixin CommonChannel {
     return isOk;
   }
 
+  /// 打开flutter页面
+  static void createPage(String name) async {
+     createNativePage(name);
+  }
+
+  /// 关闭flutter页面
+  static void destroyPage(String name) {
+    destroyNativePage(name);
+  }
+
   /// 获取缓存的任务操作车牌
   static Future<String?> getOperatorVehicleNumber() async {
     cacheVehicleNum = await getNativeOperatorVehicleNumber();

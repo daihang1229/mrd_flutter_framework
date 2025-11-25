@@ -4,6 +4,8 @@
 /// FilePath: /mrd_flutter_framworks/lib/common/native_channels.dart
 /// Description: 原生通道工具类，提供Flutter与原生平台的底层通信方法
 ///
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 
 /// 公共方法通道
@@ -75,6 +77,44 @@ Future<bool> updateNativeDriverType(int driverType) async {
   final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
   // 兼容 int 和 bool 的返回
   return result == true || result == 1;
+}
+
+/// 页面埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+/// 参数:
+/// - pageName: String 页面名称
+void createNativePage(String pageName) async {
+  if (!Platform.isAndroid) {
+    return;
+  }
+  try {
+    Map<String, dynamic> args = {};
+    args["page_name"] = pageName;
+    await _COMMON_CHANNEL.invokeMethod('Flutter_create', args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
+
+
+/// 页面埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+///
+/// 参数:
+/// - pageName: String 页面名称
+void destroyNativePage(String pageName) async {
+  if (!Platform.isAndroid) {
+    return;
+  }
+  try {
+    Map<String, dynamic> args = {};
+    args["page_name"] = pageName;
+    await _COMMON_CHANNEL.invokeMethod('Flutter_destroy', args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
 }
 
 /// 获取A2认证信息
@@ -432,5 +472,4 @@ void updateNativeServerHttpDnsConfig(String key, dynamic value) {
   } on PlatformException catch (e) {
     print(e.message);
   }
-
 }

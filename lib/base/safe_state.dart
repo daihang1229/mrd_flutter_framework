@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 /// SafeState - 安全状态基类
 ///
@@ -37,6 +38,18 @@ abstract class SafeState<T extends StatefulWidget> extends State<T> {
   void dispose() {
     _disposed = true;
     super.dispose();
+    CommonChannel.destroyPage(getPageName());
+  }
+
+
+  String getPageName() {
+    return runtimeType.toString();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    CommonChannel.createPage(getPageName());
   }
 
   /// 安全地调用setState
