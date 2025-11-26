@@ -169,8 +169,17 @@ mixin CommonChannel {
 
       print("track initCommonParams ");
       PackageInfo pi = await PackageInfo.fromPlatform();
-      clientVersion = pi.version;
-      clientBuild = pi.buildNumber;
+      // 优先使用 channel 传递过来的 version name 和 version code
+      // 如果 Android 的话, 优先取 version code, 否则取 buildNumber
+      // 其他的取 buildNumber
+      if (Platform.isAndroid) {
+        clientVersion = await getVersionName() ?? pi.version;
+        final versionCode = await getVersionCode();
+        clientBuild = versionCode == null ? pi.buildNumber : versionCode.toString();
+      } else {
+        clientVersion = pi.version;
+        clientBuild = pi.buildNumber;
+      }
 
       carrierCode = await getCarrierCode();
       carrierName = await getCarrierName();
@@ -873,6 +882,29 @@ mixin CommonChannel {
     return LocationInfoProxy(result);
   }
 
+  /// 获取版本名称
+  /// 当前只支持 Android
+  /// 为了防止有老版本问题, 这里对基础写死的版本判断, 如果是默认的就返回 null
+  static Future<String?> getVersionName() async {
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getVersionName');
+    if (result is String) {
+      return result == '3.9.0.0' ? null : result;
+    }
+    return null;
+  }
+
+  /// 获取版本 code
+  static Future<int?> getVersionCode() async {
+    if (!Platform.isAndroid) {
+      return null;
+    }
+    final result = await CommonChannel.COMMON_CHANNEL.invokeMethod('getVersionCode');
+    if (result is int) {
+      return result == 39000 ? null : result;
+    }
+    return null;
+  }
+
   /// 更新通用配置
   static updateCommonFunctionConfig(Map<String, dynamic>? configMap) {
     try {
@@ -922,6 +954,7 @@ mixin CommonChannel {
   static void updateServerHttpDnsConfig(String key, bool value) {
     updateNativeServerHttpDnsConfig(key, value);
   }
+
 }
 
 /// LocationInfoProxy - 定位信息代理类

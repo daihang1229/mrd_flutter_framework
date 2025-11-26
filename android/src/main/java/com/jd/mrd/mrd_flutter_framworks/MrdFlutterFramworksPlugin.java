@@ -466,6 +466,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "getVersionName":
                 result.success(mActivity == null ? "3.9.0.0" : CommonUtil.getAppVersionName());
                 return;
+            case "getVersionCode":
+                result.success(mActivity == null ? 39000 : CommonUtil.getAppVersionCode(mActivity));
+                break;
             case "router":
                 router(call, result);
                 return;
