@@ -744,11 +744,20 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (arguments == null) {
             return;
         }
-        Boolean photoTakeEnable = (Boolean) arguments.get("photoTakeEnable");
-        if (photoTakeEnable != null) {
-            // 保存起来
-            CommonBase.updatePhotoTakeConfigEnable(photoTakeEnable);
+        String key = (String) arguments.get("key");
+        if (TextUtils.isEmpty(key)) {
+            return;
         }
+        if (key != "photoTakeEnable") {
+            return;
+        }
+
+        Boolean photoTakeEnable = (Boolean) arguments.get("value");
+        if (photoTakeEnable == null) {
+            return;
+        }
+        // 保存起来
+        CommonBase.updatePhotoTakeConfigEnable(photoTakeEnable);
     }
 
     private void updateCommonFunctionConfig(MethodCall call) {
