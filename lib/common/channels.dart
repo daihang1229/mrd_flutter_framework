@@ -206,10 +206,13 @@ mixin CommonChannel {
         //日志的回调
         // callback: LogCallback(),
       );
+      final loginName = await getLoginName();
+      initWebView(pin, a2, loginName, clientVersion);
     } on PlatformException catch (e) {
       logE(e.message);
     }
   }
+
 
   /// 获取完整Host
   ///

@@ -7,11 +7,29 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:jpat_webview_page/src/yl_webview/cookie/yl_cookie_helper.dart';
 
 /// 公共方法通道
 ///
 /// 用于Flutter调用原生方法的通道
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
+
+///初始化weiview cookie公共参数
+void initWebView(String? pin, String? a2, String? loginName, String? appVersion) {
+  YLCookieHelper.initializeCookieParams(
+      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '');
+}
+
+/// 获取用户名称
+///
+/// 从原生平台获取用户的名称
+///
+/// 返回值:
+/// - Future<String?> 用户登录名称
+Future<String?> getLoginName() {
+  return _COMMON_CHANNEL.invokeMethod("getLoginName");
+}
+
 
 /// 获取开发模式类型
 ///
