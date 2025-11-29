@@ -243,6 +243,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
         String methodName = call.method;
 
+        Log.d("mrd_flutter_framworks: ", " channel method call: " + methodName + " -> " + call.arguments);
+
         //logX相关
         if (methodName.startsWith("logX")) {
             String tag = call.argument("tag");
@@ -744,20 +746,24 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         if (arguments == null) {
             return;
         }
+        Log.d("mrd_flutter_framworks: ", "updatePhotoTakeConfigEnable: start");
         String key = (String) arguments.get("key");
+        Log.d("mrd_flutter_framworks: ", "updatePhotoTakeConfigEnable key -> " + key);
         if (TextUtils.isEmpty(key)) {
             return;
         }
-        if (key != "photoTakeEnable") {
+        if (!"photoTakeEnable".equals(key)) {
             return;
         }
 
         Boolean photoTakeEnable = (Boolean) arguments.get("value");
+        Log.d("mrd_flutter_framworks: ", "updatePhotoTakeConfigEnable value -> " + photoTakeEnable);
         if (photoTakeEnable == null) {
             return;
         }
         // 保存起来
         CommonBase.updatePhotoTakeConfigEnable(photoTakeEnable);
+        Log.d("mrd_flutter_framworks: ", "updatePhotoTakeConfigEnable end");
     }
 
     private void updateCommonFunctionConfig(MethodCall call) {
