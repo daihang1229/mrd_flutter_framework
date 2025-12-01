@@ -215,10 +215,13 @@ mixin CommonChannel {
         //日志的回调
         // callback: LogCallback(),
       );
+      final loginName = await getLoginName();
+      initWebView(pin, a2, loginName, clientVersion);
     } on PlatformException catch (e) {
       logE(e.message);
     }
   }
+
 
   /// 获取完整Host
   ///
@@ -253,6 +256,16 @@ mixin CommonChannel {
       driverType = type;
     }
     return isOk;
+  }
+
+  /// 打开flutter页面
+  static void createPage(String name) async {
+     createNativePage(name);
+  }
+
+  /// 关闭flutter页面
+  static void destroyPage(String name) {
+    destroyNativePage(name);
   }
 
   /// 获取缓存的任务操作车牌

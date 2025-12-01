@@ -4,12 +4,32 @@
 /// FilePath: /mrd_flutter_framworks/lib/common/native_channels.dart
 /// Description: 原生通道工具类，提供Flutter与原生平台的底层通信方法
 ///
+import 'dart:io';
+
 import 'package:flutter/services.dart';
+import 'package:jpat_webview_page/src/yl_webview/cookie/yl_cookie_helper.dart';
 
 /// 公共方法通道
 ///
 /// 用于Flutter调用原生方法的通道
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
+
+///初始化weiview cookie公共参数
+void initWebView(String? pin, String? a2, String? loginName, String? appVersion) {
+  YLCookieHelper.initializeCookieParams(
+      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '');
+}
+
+/// 获取用户名称
+///
+/// 从原生平台获取用户的名称
+///
+/// 返回值:
+/// - Future<String?> 用户登录名称
+Future<String?> getLoginName() {
+  return _COMMON_CHANNEL.invokeMethod("getLoginName");
+}
+
 
 /// 获取开发模式类型
 ///
@@ -75,6 +95,44 @@ Future<bool> updateNativeDriverType(int driverType) async {
   final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
   // 兼容 int 和 bool 的返回
   return result == true || result == 1;
+}
+
+/// 页面埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+/// 参数:
+/// - pageName: String 页面名称
+void createNativePage(String pageName) async {
+  if (!Platform.isAndroid) {
+    return;
+  }
+  try {
+    Map<String, dynamic> args = {};
+    args["page_name"] = pageName;
+    await _COMMON_CHANNEL.invokeMethod('Flutter_create', args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
+}
+
+
+/// 页面埋点
+///
+/// 调用原生平台的页面埋点功能记录页面访问
+///
+/// 参数:
+/// - pageName: String 页面名称
+void destroyNativePage(String pageName) async {
+  if (!Platform.isAndroid) {
+    return;
+  }
+  try {
+    Map<String, dynamic> args = {};
+    args["page_name"] = pageName;
+    await _COMMON_CHANNEL.invokeMethod('Flutter_destroy', args);
+  } on PlatformException catch (e) {
+    print(e.message);
+  }
 }
 
 /// 获取A2认证信息
@@ -432,5 +490,4 @@ void updateNativeServerHttpDnsConfig(String key, dynamic value) {
   } on PlatformException catch (e) {
     print(e.message);
   }
-
 }

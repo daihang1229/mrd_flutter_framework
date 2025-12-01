@@ -55,6 +55,12 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
     super.initState();
     NavigatorUtil.navigatorMap[widget.toString()] = true;
     CommonChannel.trackBeginPage(runtimeType.toString());
+
+    CommonChannel.createPage(getPageName());
+  }
+
+  String getPageName() {
+    return runtimeType.toString();
   }
 
   /// 释放资源
@@ -67,6 +73,7 @@ abstract class MrdBasePageState<W extends JpatBasePage, T extends JpatBaseStateM
   void dispose() {
     NavigatorUtil.navigatorMap[widget.toString()] = false;
     CommonChannel.trackEndPage(runtimeType.toString());
+    CommonChannel.destroyPage(getPageName());
     super.dispose();
   }
 
