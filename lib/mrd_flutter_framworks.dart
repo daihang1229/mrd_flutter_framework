@@ -88,9 +88,6 @@ export 'package:toast/toast.dart';
 
 export 'package:mrd_flutter_framworks/net/http_dns_setting_page.dart';
 
-/// 导出 UI
-export 'package:mrd_flutter_framworks/constant/theme.dart';
-
 // 共用的枚举值
 export 'package:mrd_flutter_framworks/constant/enum.dart';
 import 'package:flutter_network/src/factory/net_global_variables.dart';
