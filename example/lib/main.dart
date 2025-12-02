@@ -3,6 +3,8 @@ import 'package:mrd_flutter_framworks/base/safe_state.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 import 'package:sp_util/sp_util.dart';
 
+GlobalKey<NavigatorState> coKey = GlobalKey();
+
 Future<void> main() async {
   await _initAsync();
   runApp(MyApp());
@@ -18,12 +20,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Example',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return JDLUIKit(
+      navigatorKey: coKey,
+      ///导航器key，此属性必填
+      theme: AppThemes.getM2ThemeData(),
+      child: MaterialApp(
+        navigatorKey: coKey,
+        title: 'Flutter Example',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: MyHomePage(title: '测试'),
       ),
-      home: MyHomePage(title: '测试'),
     );
   }
 }

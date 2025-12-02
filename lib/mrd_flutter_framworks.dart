@@ -60,6 +60,9 @@ import 'package:rxdart/rxdart.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+// 导出 pda_design_flutter 的所有功能，让使用者无需单独添加依赖
+export 'package:pda_design_flutter/pda_design_flutter.dart';
+
 // base
 export 'package:mrd_flutter_framworks/base/base_loading_state_getx_controller.dart';
 // 基础状态管理
@@ -87,6 +90,9 @@ export 'package:scan/scan.dart';
 export 'package:toast/toast.dart';
 
 export 'package:mrd_flutter_framworks/net/http_dns_setting_page.dart';
+
+/// 导出 UI
+export 'package:mrd_flutter_framworks/constant/theme.dart';
 
 // 共用的枚举值
 export 'package:mrd_flutter_framworks/constant/enum.dart';
@@ -150,3 +156,4 @@ part 'package:mrd_flutter_framworks/widget/nested_scroll_view_refresh_indicator.
 part 'package:mrd_flutter_framworks/widget/progress_view.dart';
 part 'package:mrd_flutter_framworks/widget/text_button.dart';
 part 'package:mrd_flutter_framworks/widget/widget_expansion_tile.dart';
+

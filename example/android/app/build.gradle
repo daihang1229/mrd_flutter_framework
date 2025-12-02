@@ -65,6 +65,18 @@ flutter {
     source '../..'
 }
 
+configurations.configureEach {
+    exclude module: 'flutter_embedding_release'
+    // 解决 libflutter.so 冲突
+    exclude group: 'io.flutter', module: 'armeabi_v7a_debug'
+    exclude group: 'io.flutter', module: 'armeabi_v7a_release'
+}
+
+android.packagingOptions {
+    pickFirst '**/libflutter.so'
+    pickFirst '**/libc++_shared.so'
+}
+
 dependencies {
     testImplementation("junit:junit:4.12")
     androidTestImplementation("androidx.test.ext:junit:1.1.1")
