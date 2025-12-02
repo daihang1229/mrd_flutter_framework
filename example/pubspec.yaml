@@ -11,7 +11,6 @@ dependencies:
 
 dependency_overrides:
   meta: 1.9.1
-  photo_view: ^0.15.0
 #  analyzer: 6.2.0
 #  dart_style: 2.3.6
   mrd_flutter_framworks:
