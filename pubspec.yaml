@@ -33,8 +33,14 @@ dependencies:
   # GetX 框架用于状态管理、路由管理和依赖注入
   get: ^4.6.6
 
+  pda_design_flutter:
+    git:
+      url: git@coding.jd.com:jdl_pda/pda_design_flutter.git
+      ref: release/2.0.0-031309
+
 dependency_overrides:
   meta: 1.9.1
+  photo_view: ^0.15.0
 #  analyzer: 6.2.0
 #  dart_style: 2.3.6
 
