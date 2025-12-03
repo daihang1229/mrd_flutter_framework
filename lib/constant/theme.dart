@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+import 'package:jdl_design_flutter/jdl_design_flutter.dart';
+
+class AppThemes {
+  static JDLUIKitThemeData getM2ThemeData({
+    Color primaryColor = const Color(0xFFFC3737),
+    double scaleFactor = 1.0,
+    List<JDLThemeType> excludeThemes = const [],
+  }) {
+    return JDLUIKitThemeData(
+      colorTheme: JDLColorThemeData(primary: primaryColor, placeholder: const Color(0xFFBABEC7)),
+      appBarTheme: JDLAppBarThemeData(height: 44, titleTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white)),
+      appBarActionTheme: JDLAppBarActionThemeData(
+        iconSize: 24,
+        fontSize: 16,
+      ),
+      sizeTheme: JDLSizeThemeData(
+        spacingMini: 4 / scaleFactor,
+        spacingSmall: 8 / scaleFactor,
+        spacing: 12 / scaleFactor,
+        spacingLarge: 16 / scaleFactor,
+        spacingLargeExtra: 20 / scaleFactor,
+        radiusMini: 2 / scaleFactor,
+        radiusSmall: 4 / scaleFactor,
+        radius: 8 / scaleFactor,
+        radiusLarge: 12 / scaleFactor,
+        radiusLargeExtra: 16 / scaleFactor,
+        scaleSize: 1,
+      ),
+      tabBarTheme: JDLTabBarThemeData(
+        tabHeight: 44,
+        numberBadgeType: JDLTabBarNumberBadgeType.pureNumber,
+        maxShowNumber: 99,
+      ),
+      dialogHeaderTheme:
+          JDLDialogHeaderThemeData(titleCenter: false, sizeConfig: JDLDialogHeaderSizeConfigure(sizeStyle: JDLDialogHeaderSizeStyle(hPadding: 12 / scaleFactor, height: 40))),
+      textFieldTheme: JDLTextFieldThemeData(
+        // scanCode: JdeScanCode.scanQrCode, // 外部自己用么？
+        discardSoftKeyboard: false,
+        onFocusSelectAll: false,
+        showScanButton: false,
+        sizeConfig: JDLInputSizeConfig(
+          normal: JDLInputNormalSizeStyle(
+            fontSize: 14,
+          ),
+        ),
+      ),
+      alertTheme: JDLAlertThemeData(
+        showDivider: false,
+      ),
+      bottomBarTheme: JDLBottomBarThemeData(
+        moreBtnPopType: JDLBottomBarMoreButtonPopType.popMenu,
+        moreBtnText: '更多',
+        moreBtnStyleType: JDLBottomBarMoreButtonStyle.withArrow,
+        maxButtonCount: 3,
+        sizeConfig: JDLBottomBarSizeConfigure(
+          padding: JDLEdgeInsetsDirectional.all(12 / scaleFactor),
+        ),
+      ),
+      buttonTheme: JDLButtonThemeData(
+        sizeConfig: JDLButtonSizeConfig(
+          largeExtra: JDLLargeExtraButtonStyle(
+            fontSize: 14,
+            height: 48,
+            hPadding: 24 / scaleFactor,
+            cornerRadius: 8 / scaleFactor,
+            iconSize: 18,
+            gap: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.w600,
+          ),
+          large: JDLLargeButtonStyle(
+            fontSize: 14,
+            height: 40,
+            hPadding: 24 / scaleFactor,
+            cornerRadius: 8 / scaleFactor,
+            iconSize: 18,
+            gap: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.normal,
+          ),
+          normal: JDLNormalButtonStyle(
+            hPadding: 16 / scaleFactor,
+            fontSize: 14,
+            height: 36,
+            cornerRadius: 8 / scaleFactor,
+            iconSize: 18,
+            gap: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.normal,
+          ),
+          small: JDLSmallButtonStyle(
+            fontSize: 14,
+            height: 32,
+            hPadding: 16 / scaleFactor,
+            cornerRadius: 8 / scaleFactor,
+            iconSize: 16,
+            gap: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.normal,
+          ),
+          mini: JDLMiniButtonStyle(
+            fontSize: 14,
+            height: 28,
+            hPadding: 12 / scaleFactor,
+            cornerRadius: 8 / scaleFactor,
+            iconSize: 16,
+            gap: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.normal,
+          ),
+        ),
+      ),
+      selectButtonTheme: JDLSelectButtonThemeData(
+        defaultSize: JDLSelectButtonSize.large,
+      ),
+      labelTheme: JDLLabelThemeData(
+        sizeConfig: JDLLabelSizeConfig(
+          mini: JDLMiniLabelStyle(
+            height: 14,
+            fontSize: 8,
+            iconSize: 10,
+            hPadding: 8 / scaleFactor,
+            gap: 2 / scaleFactor,
+            cornerRadius: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.w400,
+          ),
+          small: JDLSmallLabelStyle(
+            hPadding: 8 / scaleFactor,
+            height: 16,
+            fontSize: 10,
+            iconSize: 12,
+            gap: 2 / scaleFactor,
+            cornerRadius: 2 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.w400,
+          ),
+          normal: JDLNormalLabelStyle(
+            hPadding: 8 / scaleFactor,
+            height: 22,
+            fontSize: 12,
+            iconSize: 14,
+            gap: 4 / scaleFactor,
+            cornerRadius: 4 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.w500,
+          ),
+          large: JDLLargeLabelStyle(
+            hPadding: 8 / scaleFactor,
+            height: 26,
+            fontSize: 14,
+            iconSize: 16,
+            gap: 4 / scaleFactor,
+            cornerRadius: 4 / scaleFactor,
+            borderWidth: 1 / scaleFactor,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+      dotBadgeTheme: JDLDotBadgeThemeData(
+        color: JDLColors.red,
+        showBorder: false,
+        size: 6 * scaleFactor,
+      ),
+      badgeTheme: JDLBadgeThemeData(
+        backgroundColor: JDLColors.red,
+        fontSize: 12 * scaleFactor,
+      ),
+      cardTheme: JDLCardThemeData(
+        borderRadius: const BorderRadiusDirectional.all(Radius.circular(8)),
+        itemTheme: JDLCardItemThemeData(
+          titleValueAlignment: JDLCardItemTitleValueAlignment.baseline,
+          titleValueSpacing: 8,
+          verticalSpacing: 8,
+          titleStyle: TextStyle(
+            fontSize: 14 * scaleFactor,
+            color: JDLColors.placeholder,
+          ),
+          valueStyle: TextStyle(
+            fontSize: 14 * scaleFactor,
+            color: JDLColors.black,
+          ),
+        ),
+      ),
+    ).scale(scaleFactor, excludeThemes: excludeThemes);
+  }
+}

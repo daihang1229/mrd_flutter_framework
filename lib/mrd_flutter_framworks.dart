@@ -60,6 +60,11 @@ import 'package:rxdart/rxdart.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+/// 导出 jdl_design_flutter 的所有功能，让使用者无需单独添加依赖
+export 'package:jdl_design_flutter/jdl_design_flutter.dart';
+/// 导出 UI
+export 'package:mrd_flutter_framworks/constant/theme.dart';
+
 // base
 export 'package:mrd_flutter_framworks/base/base_loading_state_getx_controller.dart';
 // 基础状态管理
