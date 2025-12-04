@@ -773,13 +773,14 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     private void compressPhoto(MethodCall call, Result result) {
         Map<String, Object> arguments = call.arguments();
         if (arguments == null) {
+            result.success(null);
             return;
         }
         String path = (String) arguments.get("path");
         if (TextUtils.isEmpty(path)) {
+            result.success(null);
             return;
         }
-
         DispatcherExecutor.getCPUExecutor().submit(new Runnable() {
             @Override
             public void run() {
