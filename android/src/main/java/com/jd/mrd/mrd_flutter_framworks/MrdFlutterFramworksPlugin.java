@@ -98,6 +98,7 @@ import com.yanzhenjie.permission.runtime.Permission;
 
 import org.greenrobot.eventbus.EventBus;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -118,6 +119,7 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
+import com.jd.mrd.jdhelp.base.util.ImageUtils;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -753,9 +755,43 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
                 result.success(null);
                 break;
+            case "compressPhoto":
+                compressPhoto(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+
+
+    /**
+     * 图片压缩
+     * @param call
+     * @param result
+     */
+    private void compressPhoto(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            return;
+        }
+        String path = (String) arguments.get("path");
+        if (TextUtils.isEmpty(path)) {
+            return;
+        }
+
+        File compressRootPath = new File(mActivity.getExternalFilesDir(null), "tmp");
+        if (!compressRootPath.exists()) {
+            compressRootPath.mkdirs();
+        }
+        File compressFile = new File(compressRootPath, "compress_tmp" + System.currentTimeMillis() + "_img.jpg");
+        String compressResult = ImageUtils.compressImagePath(compressFile.getAbsolutePath(), path);
+        LogUtils.d("updatePicture compressResult = " + compressResult);
+
+        if (compressResult == null || compressResult.isEmpty()) {
+            result.success(null);
+            return;
+        }
+        result.success(compressFile.getAbsolutePath());
     }
 
     /**

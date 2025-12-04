@@ -434,6 +434,23 @@ Future<List<String>?> getNativeIpListByHost(String host) async {
   }
 }
 
+
+/// 图片压缩
+///
+/// 图片压缩调用原生能力
+///
+/// 参数:
+/// - path: 文件路径
+Future<String?> compressPhotoNative(String path) async{
+  _COMMON_CHANNEL.invokeMethod("compressPhoto", path);
+  try {
+    String? result = await _COMMON_CHANNEL.invokeMethod("compressPhoto", <String, String>{"path": path});
+    return result;
+  } on PlatformException {
+    return null;
+  }
+}
+
 /// 获取云端HttpDns配置
 Future<Map?>? getNativeServerHttpDnsConfig() async {
   try {

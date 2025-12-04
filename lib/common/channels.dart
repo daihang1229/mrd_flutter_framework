@@ -646,6 +646,17 @@ mixin CommonChannel {
     return getNativeCid();
   }
 
+  /// 图片压缩
+  ///
+  /// 图片压缩调用原生能力
+  ///
+  /// 参数:
+  /// - path: 文件路径
+  static Future<String?> compressPhoto(String path) async{
+    return await compressPhotoNative(path);
+  }
+
+
   /// 扫描
   ///
   /// 调用扫描功能
