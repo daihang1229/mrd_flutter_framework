@@ -120,6 +120,7 @@ import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
+import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -779,19 +780,25 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
 
-        File compressRootPath = new File(mActivity.getExternalFilesDir(null), "tmp");
-        if (!compressRootPath.exists()) {
-            compressRootPath.mkdirs();
-        }
-        File compressFile = new File(compressRootPath, "compress_tmp" + System.currentTimeMillis() + "_img.jpg");
-        String compressResult = ImageUtils.compressImagePath(compressFile.getAbsolutePath(), path);
-        LogUtils.d("updatePicture compressResult = " + compressResult);
+        DispatcherExecutor.getCPUExecutor().submit(new Runnable() {
+            @Override
+            public void run() {
+                File compressRootPath = new File(mActivity.getExternalFilesDir(null), "tmp");
+                if (!compressRootPath.exists()) {
+                    compressRootPath.mkdirs();
+                }
+                File compressFile = new File(compressRootPath, "compress_tmp" + System.currentTimeMillis() + "_img.jpg");
+                String compressResult = ImageUtils.compressImagePath(compressFile.getAbsolutePath(), path);
+                LogUtils.d("updatePicture compressResult = " + compressResult);
 
-        if (compressResult == null || compressResult.isEmpty()) {
-            result.success(null);
-            return;
-        }
-        result.success(compressFile.getAbsolutePath());
+                if (compressResult == null || compressResult.isEmpty()) {
+                    result.success(null);
+                    return;
+                }
+                result.success(compressFile.getAbsolutePath());
+            }
+        });
+
     }
 
     /**
