@@ -1,5 +1,6 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
+import android.annotation.Nullable;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ContentUris;
@@ -15,6 +16,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
+import android.os.Looper;
 import android.os.Message;
 import android.provider.MediaStore;
 import android.provider.Settings;
@@ -119,6 +121,7 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
+
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
 import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
 
@@ -540,7 +543,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 try {
                     String phoneNumber = call.argument("phoneNo");
                     String resultNumber = call.argument("result");
-                    CallPermissionXUtils.call(mActivity,  (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
+                    CallPermissionXUtils.call(mActivity, (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
                 } catch (Throwable e) {
                     e.printStackTrace();
                 }
@@ -745,7 +748,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
                 result.success(null);
                 break;
-            case "Flutter_destroy" :
+            case "Flutter_destroy":
                 HashMap<String, Object> args1 = call.arguments();
 
                 if (args1 == null) {
@@ -1547,11 +1550,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         };
 
         if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, mSystemLocationListener, mSystemLocationListener.getLooper());
+            safeRequestLocationUpdates(locationManager, LocationManager.NETWORK_PROVIDER,
+                    0, 0, mSystemLocationListener);
         } else if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, mSystemLocationListener, mSystemLocationListener.getLooper());
+            safeRequestLocationUpdates(locationManager, LocationManager.GPS_PROVIDER,
+                    0, 0, mSystemLocationListener);
         } else {
             systemLocationFail(hashMap, result);
+        }
+    }
+
+    private void safeRequestLocationUpdates(LocationManager locationManager, String provider,
+                                            long minTimeMs, float minDistanceM,
+                                            LocationListenerExt listener) {
+        if (listener != null) {
+            locationManager.requestLocationUpdates(provider, minTimeMs, minDistanceM, listener,
+                    listener.getLooper());
         }
     }
 
@@ -1734,6 +1748,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         return throwable;
 
     }
+
     /**
      * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
      *
