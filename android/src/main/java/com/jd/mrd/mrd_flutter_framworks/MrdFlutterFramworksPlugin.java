@@ -1,6 +1,5 @@
 package com.jd.mrd.mrd_flutter_framworks;
 
-import android.annotation.Nullable;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ContentUris;
