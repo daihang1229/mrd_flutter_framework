@@ -13,15 +13,11 @@ import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.HandlerThread;
-import android.os.Looper;
-import android.os.Message;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.Toast;
 
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
@@ -31,11 +27,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.google.gson.Gson;
-import com.hdgq.locationlib.LocationOpenApi;
-import com.hdgq.locationlib.entity.ShippingNoteInfo;
-import com.hdgq.locationlib.listener.OnResultListener;
-import com.hdgq.locationlib.listener.OnSendResultListener;
-import com.jd.feedback.FeedbackSDK;
 import com.jd.mrd.common.carton.CartonThreadPool;
 import com.jd.mrd.common.network.AppHttpParam;
 import com.jd.mrd.jdhelp.base.bean.CarrierDriverBaseInfoDto;
@@ -45,7 +36,6 @@ import com.jd.mrd.jdhelp.base.dialog.MRDDialog;
 import com.jd.mrd.jdhelp.base.dialog.MRDDialogFactory;
 import com.jd.mrd.jdhelp.base.eventbus.event.DriverApp2LoginActivityEvent;
 import com.jd.mrd.jdhelp.base.login.util.LoginUtils;
-import com.jd.mrd.jdhelp.base.manager.UploadLocationManager;
 import com.jd.mrd.jdhelp.base.permission.PermissionRemindUtil;
 import com.jd.mrd.jdhelp.base.util.BaseConstants;
 import com.jd.mrd.jdhelp.base.manager.FloatingWindowManager;
@@ -66,7 +56,6 @@ import com.jd.mrd.jdhelp.base.util.TTSUtil;
 import com.jd.mrd.jdhelp.base.util.UUIDUtil;
 import com.jd.mrd.jdhelp.base.util.UserInfoUtils;
 import com.jd.mrd.jdhelp.base.util.WxShareUtils;
-import com.jd.mrd.jdhelp.base.util.feedback.FeedbackUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
@@ -76,15 +65,11 @@ import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
 import com.jingdong.jdma.minterface.PvInterfaceParam;
-import com.jingdong.jdma.minterface.ExposureInterfaceParam;
-import com.jingdong.app.mall.bundle.mobileConfig.JDMobileConfig;
 import com.jingdong.lib.userAnalysis.UserAnalysis;
 import com.jingdong.sdk.jdcrashreport.JdCrashReport;
 import com.jingdong.sdk.jdhttpdns.JDHttpDnsToolkit;
 import com.jingdong.sdk.jdhttpdns.pojo.IpModel;
 import com.jingdong.sdk.uuid.UUID;
-import com.jpat.facediscern.FaceVerifyPage;
-import com.jpat.facediscern.test.LoadAccessTokenApi;
 import com.tencent.lbssearch.HttpResponseListener;
 import com.tencent.lbssearch.TencentSearch;
 import com.tencent.lbssearch.httpresponse.BaseObject;
@@ -100,15 +85,15 @@ import com.yanzhenjie.permission.runtime.Permission;
 import org.greenrobot.eventbus.EventBus;
 
 import java.io.File;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.Objects;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
@@ -119,7 +104,6 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
-import jd.wjlogin_sdk.common.WJLoginHelper;
 
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
 import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
@@ -663,8 +647,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 }
                 break;
             case "jumpCommonWebView":
-                String jumpUrl = call.argument("url");
-                jumpWebActivity(jumpUrl);
+                jumpCommonWebView(call, result);
                 break;
             case "mediaUploadRes":
                 String errMsg = call.argument("errMsg");
@@ -766,6 +749,73 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
     }
 
+    /**
+     * 跳转公共的 WebView 页面
+     *
+     * 此方法用于从 Flutter 端调用，启动 Android 原生的 WebView 页面来显示指定的 URL。
+     * 支持传递 Cookie 信息以保持用户会话状态。
+     *
+     * @param call Flutter 方法调用对象，包含以下参数：
+     *             - "url" (String): 必需参数，要在 WebView 中加载的目标 URL
+     *             - "cookie" (Map<String, Object>): 可选参数，要设置的 Cookie 信息
+     * @param result Flutter 回调结果对象，用于向 Flutter 端返回执行结果
+     *
+     * 调用示例（Flutter 端）：
+     * await platform.invokeMethod('jumpCommonWebView', {
+     *   'url': 'https://example.com',
+     *   'cookie': {'sessionId': 'abc123', 'userId': '456'}
+     * });
+     *
+     * 注意事项：
+     * - 如果 call 参数为 null，方法会返回 false 并终止执行
+     * - URL 参数不能为空，否则返回 false
+     * - Cookie 参数会进行类型检查，只有 Map 类型才会被处理
+     * - 只有 String 类型的 key 才会被添加到 Cookie 中
+     * - 实际的页面跳转由 jumpWebActivity 方法执行，该方法会启动 CommonMrdWebActivity
+     * - 成功启动后返回 true，失败返回 false
+     */
+    private void jumpCommonWebView(MethodCall call, Result result) {
+        // 参数校验：确保方法调用对象不为空
+        if (call == null) {
+            result.success(false);
+            return;
+        }
+        
+        // 提取目标 URL 参数并进行非空校验
+        // 跳转 url 不能为空哈
+        String jumpUrl = call.argument("url");
+        if (TextUtils.isEmpty(jumpUrl)) {
+            result.success(false);
+            return;
+        }
+
+        // 提取 Cookie 参数（可能为任意类型的 Object）
+        Object cookieO = call.argument("cookie");
+        
+        // 初始化 Cookie Map，使用泛型确保类型安全
+        Map<String, Object> cookie = new HashMap<>();
+        
+        // 类型检查和安全处理：只有当 cookieO 不为空且是 Map 类型时才进行处理
+        if (cookieO != null && cookieO instanceof Map) {
+            // 获取原始 Map 对象
+            @SuppressWarnings("unchecked")
+            Map<Object, Object> cookieMap = (Map<Object, Object>) cookieO;
+            
+            // 遍历原始 Map，只添加 String 类型的 key 到目标 Cookie Map 中
+            // 这样可以避免类型转换异常，确保 Cookie 的 key 都是字符串类型
+            cookieMap.forEach((key, value) -> {
+                if (key instanceof String) {
+                    cookie.put((String) key, value);
+                }
+            });
+        }
+
+        // 调用实际的跳转方法，启动 WebView Activity
+        jumpWebActivity(jumpUrl, cookie);
+        
+        // 返回成功结果给 Flutter 端
+        result.success(true);
+    }
 
     /**
      * 图片压缩
@@ -998,10 +1048,13 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
     }
 
     //后面用router吧。。
-    private void jumpWebActivity(String url) {
+    private void jumpWebActivity(String url, Map cookie) {
         try {
             Intent intent = new Intent(mActivity, Class.forName("com.jd.mrd.jdhelp.deliveryfleet.h5.CommonMrdWebActivity"));
             intent.putExtra("url", url);
+            if (cookie != null && !cookie.isEmpty()) {
+                intent.putExtra("cookie", (Serializable) cookie);
+            }
             mActivity.startActivity(intent);
         } catch (Exception e) {
             e.printStackTrace();
