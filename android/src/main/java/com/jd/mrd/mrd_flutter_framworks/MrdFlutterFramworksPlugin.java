@@ -804,7 +804,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             // 遍历原始 Map，只添加 String 类型的 key 到目标 Cookie Map 中
             // 这样可以避免类型转换异常，确保 Cookie 的 key 都是字符串类型
             cookieMap.forEach((key, value) -> {
-                if (key instanceof String) {
+                if (key instanceof String && value instanceof String) {
                     cookie.put((String) key, value);
                 }
             });
