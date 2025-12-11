@@ -5,11 +5,20 @@ class AppThemes {
   static JDLUIKitThemeData getM2ThemeData({
     Color primaryColor = const Color(0xFFFC3737),
     double scaleFactor = 1.0,
-    List<JDLThemeType> excludeThemes = const [],
   }) {
     return JDLUIKitThemeData(
-      colorTheme: JDLColorThemeData(primary: primaryColor, placeholder: const Color(0xFFBABEC7)),
-      appBarTheme: JDLAppBarThemeData(height: 44, titleTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white)),
+      colorTheme: JDLColorThemeData(
+        primary: primaryColor,
+        placeholder: const Color(0xFFBABEC7),
+      ),
+      appBarTheme: JDLAppBarThemeData(
+        height: 44,
+        titleTextStyle: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+      ),
       appBarActionTheme: JDLAppBarActionThemeData(
         iconSize: 24,
         fontSize: 16,
@@ -32,8 +41,12 @@ class AppThemes {
         numberBadgeType: JDLTabBarNumberBadgeType.pureNumber,
         maxShowNumber: 99,
       ),
-      dialogHeaderTheme:
-          JDLDialogHeaderThemeData(titleCenter: false, sizeConfig: JDLDialogHeaderSizeConfigure(sizeStyle: JDLDialogHeaderSizeStyle(hPadding: 12 / scaleFactor, height: 40))),
+      dialogHeaderTheme: JDLDialogHeaderThemeData(
+        titleCenter: false,
+        sizeConfig: JDLDialogHeaderSizeConfigure(
+          sizeStyle: JDLDialogHeaderSizeStyle(hPadding: 12 / scaleFactor, height: 40),
+        ),
+      ),
       textFieldTheme: JDLTextFieldThemeData(
         // scanCode: JdeScanCode.scanQrCode, // 外部自己用么？
         discardSoftKeyboard: false,
@@ -183,6 +196,6 @@ class AppThemes {
           ),
         ),
       ),
-    ).scale(scaleFactor, excludeThemes: excludeThemes);
+    ).scale(scaleFactor);
   }
 }
