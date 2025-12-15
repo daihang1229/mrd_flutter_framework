@@ -57,7 +57,7 @@ class FlutterJDCrash {
     T Function() callback, {
     FlutterExceptionHandler? handler,
     String? filterRegExp,
-    bool debugUpload = false,
+    bool debugUpload = true,
   }) {
     bool isDebug = false;
     assert(isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
@@ -76,7 +76,7 @@ class FlutterJDCrash {
       callback();
     }, (error, stackTrace) {
       _filterAndUploadException(
-        debugUpload,
+        true,
         isDebug,
         handler,
         filterRegExp,
@@ -104,13 +104,12 @@ class FlutterJDCrash {
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
-          debugUpload,
-          isDebug,
-          handler,
-          filterRegExp,
-          details,
-        ) &&
-        CommonChannel.developModeType == 2) {
+      debugUpload,
+      isDebug,
+      handler,
+      filterRegExp,
+      details,
+    )) {
       //只有线上环境才上报
       uploadException(message: details.exception.toString(), detail: details.stack.toString());
     }
