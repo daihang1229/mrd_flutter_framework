@@ -508,7 +508,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 return;
             case "postCatchedException":
                 //线上环境才开启
-                if (isTest || CommonBase.getDevelopModeType() != CommonBase.environment_online || mActivity == null) {
+                if (mActivity == null) {
                     return;
                 }
                 String packageName = mActivity.getPackageName();
