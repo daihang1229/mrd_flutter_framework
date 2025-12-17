@@ -780,7 +780,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             result.success(false);
             return;
         }
-        
+
         // 提取目标 URL 参数并进行非空校验
         // 跳转 url 不能为空哈
         String jumpUrl = call.argument("url");
@@ -791,28 +791,28 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
 
         // 提取 Cookie 参数（可能为任意类型的 Object）
         Object cookieO = call.argument("cookie");
-        
+
         // 初始化 Cookie Map，使用泛型确保类型安全
         Map<String, Object> cookie = new HashMap<>();
-        
+
         // 类型检查和安全处理：只有当 cookieO 不为空且是 Map 类型时才进行处理
         if (cookieO != null && cookieO instanceof Map) {
             // 获取原始 Map 对象
             @SuppressWarnings("unchecked")
             Map<Object, Object> cookieMap = (Map<Object, Object>) cookieO;
-            
+
             // 遍历原始 Map，只添加 String 类型的 key 到目标 Cookie Map 中
             // 这样可以避免类型转换异常，确保 Cookie 的 key 都是字符串类型
             cookieMap.forEach((key, value) -> {
-                if (key instanceof String && value instanceof String) {
-                    cookie.put((String) key, value);
+                if (key instanceof String) {
+                    cookie.put((String) key, String.valueOf(value));
                 }
             });
         }
 
         // 调用实际的跳转方法，启动 WebView Activity
         jumpWebActivity(jumpUrl, cookie);
-        
+
         // 返回成功结果给 Flutter 端
         result.success(true);
     }
@@ -1052,7 +1052,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         try {
             Intent intent = new Intent(mActivity, Class.forName("com.jd.mrd.jdhelp.deliveryfleet.h5.CommonMrdWebActivity"));
             intent.putExtra("url", url);
-            if (cookie != null && !cookie.isEmpty()) {
+            if (cookie != null && !cookie.isEmpty() && cookie instanceof Serializable) {
                 intent.putExtra("cookie", (Serializable) cookie);
             }
             mActivity.startActivity(intent);
