@@ -44,6 +44,9 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
   /// 检查ViewModel是否已注册
   bool get hasViewModel => _viewModel != null;
 
+  /// 当前vm实例的hashCode
+  int _currentVMHashCode = 0;
+
   /// 注册ViewModel（无构造参数）
   ///
   /// [creator] ViewModel创建函数
@@ -53,6 +56,7 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
       return;
     }
     _viewModel = Get.put<VM>(creator());
+    _currentVMHashCode = _viewModel.hashCode;
   }
 
   /// 注册ViewModel（带tag）
@@ -72,6 +76,7 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
       creator(),
       tag: tag,
     );
+    _currentVMHashCode = _viewModel.hashCode;
   }
 
   /// 处理返回操作：
@@ -103,8 +108,15 @@ abstract class BaseStateGetX<T extends StatefulWidget, VM extends GetxController
       try {
         final String? tag = _viewModelTag;
         if (Get.isRegistered<VM>(tag: tag)) {
-          debugPrint('BaseStateGetX(${widget.runtimeType}): 清理ViewModel(${_viewModel.runtimeType})');
-          Get.delete<VM>(tag: tag);
+          // Get维护的实例对象
+          final getRealVMHashCode = Get.find<VM>(tag: tag).hashCode;
+          debugPrint('BaseStateGetX(${widget.runtimeType}): getRealVMHashCode=$getRealVMHashCode , _currentVMHashCode=${_currentVMHashCode}');
+          if (getRealVMHashCode == _currentVMHashCode) {
+            debugPrint('BaseStateGetX(${widget.runtimeType}): 清理ViewModel(${_viewModel.runtimeType})');
+            Get.delete<VM>(tag: tag);
+          } else {
+            debugPrint('BaseStateGetX(${widget.runtimeType}): hashCode inconsistency, cancel cleanup');
+          }
         }
       } catch (e) {
         debugPrint('BaseStateGetX(${widget.runtimeType}): 清理ViewModel(${_viewModel.runtimeType})时发生异常: $e');
