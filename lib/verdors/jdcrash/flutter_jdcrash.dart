@@ -10,6 +10,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks/verdors/engine/route/flutter_route_recorder_engine.dart';
 
 /// FlutterJDCrash - Flutter崩溃捕获和上报工具
 ///
@@ -75,11 +76,13 @@ class FlutterJDCrash {
     runZonedGuarded<Future<void>>(() async {
       callback();
     }, (error, stackTrace) {
+      String flutterRouteRecordStr = FlutterRouteRecorderEngine.instance.getRouteHistoryString();
       _filterAndUploadException(
         true,
         isDebug,
         handler,
         filterRegExp,
+        flutterRouteRecordStr,
         FlutterErrorDetails(exception: error, stack: stackTrace),
       );
     });
@@ -101,6 +104,7 @@ class FlutterJDCrash {
     isDebug,
     handler,
     filterRegExp,
+    flutterRouteRecordStr,
     FlutterErrorDetails details,
   ) {
     if (!_filterException(
@@ -111,7 +115,11 @@ class FlutterJDCrash {
       details,
     )) {
       //只有线上环境才上报
-      uploadException(message: details.exception.toString(), detail: details.stack.toString());
+      uploadException(
+        message: details.exception.toString(),
+        detail: details.stack.toString(),
+        flutterRouteRecordStr: flutterRouteRecordStr,
+      );
     }
   }
 
@@ -129,8 +137,7 @@ class FlutterJDCrash {
   ///
   /// 返回值:
   /// - bool 是否过滤掉此异常（true表示过滤，不上报）
-  static bool _filterException(bool debugUpload, bool isDebug, FlutterExceptionHandler? handler, String? filterRegExp,
-      FlutterErrorDetails details) {
+  static bool _filterException(bool debugUpload, bool isDebug, FlutterExceptionHandler? handler, String? filterRegExp, FlutterErrorDetails details) {
     //默认debug下打印异常，不上传异常
     if (!debugUpload && isDebug) {
       handler == null ? FlutterError.dumpErrorToConsole(details) : handler(details);
@@ -172,10 +179,11 @@ class FlutterJDCrash {
   ///   );
   /// }
   /// ```
-  static Future<Null> uploadException({required String message, required String detail}) async {
+  static Future<Null> uploadException({required String message, required String detail, required String flutterRouteRecordStr}) async {
     var map = {};
     map.putIfAbsent("crash_message", () => message);
     map.putIfAbsent("crash_detail", () => detail);
+    map.putIfAbsent("flutter_route_records", () => flutterRouteRecordStr);
 
     await _channel.invokeMethod('postCatchedException', map); //jdflutter
   }

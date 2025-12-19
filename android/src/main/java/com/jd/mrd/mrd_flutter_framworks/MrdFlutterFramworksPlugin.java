@@ -514,16 +514,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String packageName = mActivity.getPackageName();
                 String crashMessage = call.argument("crash_message");
                 String crashDetail = call.argument("crash_detail");
+                String routeRecords = call.argument("flutter_route_records");
                 Throwable throwable = createThrowable(crashMessage, crashDetail);
                 // 京驿
                 if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
                     Map<String, String> map = new HashMap<>();
+                    if (routeRecords != null) {
+                        map.put("flutter_route_records", routeRecords);
+                    }
                     JdCrashReport.postFlutterException(throwable,
                             "individual_driver_module", CommonUtil.getAppVersionName(), map);
                 }
                 // 京管家
                 else {
                     Map<String, String> map = new HashMap<>();
+                    if (routeRecords != null) {
+                        map.put("flutter_route_records", routeRecords);
+                    }
                     JdCrashReport.postFlutterException(throwable,
                             "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
                 }
