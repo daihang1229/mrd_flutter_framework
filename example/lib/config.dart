@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
+import 'package:mrd_flutter_framworks_example/page/empty_widget.dart';
 import 'page/getx_demo.dart';
 
 ///
@@ -17,6 +18,11 @@ final List<DemoEntry> demoEntries = [
     title: 'GetX延迟释放测试',
     icon: Icons.ac_unit_outlined,
     builder: (context) => const GetXDemoPage(),
+  ),
+  DemoEntry(
+    title: '空页面',
+    icon: Icons.access_alarm_rounded,
+    builder: (context) => const EmptyWidgetPage(),
   ),
 
 ];

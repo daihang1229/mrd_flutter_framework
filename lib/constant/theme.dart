@@ -7,6 +7,15 @@ class AppThemes {
     double scaleFactor = 1.0,
   }) {
     return JDLUIKitThemeData(
+      pageStatusTheme: const JDLPageStatusThemeData(
+        refreshButtonWidth: 88,
+        configs: JDLPageStatusConfigs(
+          emptyConfig: JDLPageStatusEmptyConfig(
+            imageWidth: 80,
+            imagePath: 'packages/jdl_design_flutter/assets/images/icon_status_empty_no_task.png',
+          ),
+        ),
+      ),
       colorTheme: JDLColorThemeData(
         primary: primaryColor,
         placeholder: const Color(0xFFBABEC7),
