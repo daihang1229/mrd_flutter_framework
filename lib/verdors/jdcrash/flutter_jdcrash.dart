@@ -181,10 +181,15 @@ class FlutterJDCrash {
   /// ```
   static Future<Null> uploadException({required String message, required String detail, required String flutterRouteRecordStr}) async {
     var map = {};
+    // 异常信息
     map.putIfAbsent("crash_message", () => message);
+    // 异常堆栈信息
     map.putIfAbsent("crash_detail", () => detail);
-    map.putIfAbsent("flutter_route_records", () => flutterRouteRecordStr);
-
+    // 自定义 扩展字段
+    Map<String, String> exInfo = {};
+    exInfo.putIfAbsent("flutter_route_records", () => flutterRouteRecordStr);
+    map.putIfAbsent("exInfo", () => exInfo);
+    // 上报异常信息
     await _channel.invokeMethod('postCatchedException', map); //jdflutter
   }
 }
