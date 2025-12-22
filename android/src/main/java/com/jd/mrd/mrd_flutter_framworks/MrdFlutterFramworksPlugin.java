@@ -514,25 +514,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String packageName = mActivity.getPackageName();
                 String crashMessage = call.argument("crash_message");
                 String crashDetail = call.argument("crash_detail");
-                String routeRecords = call.argument("flutter_route_records");
+                Map<String, String> extraInfo = getMapStringString(call, "exInfo");
                 Throwable throwable = createThrowable(crashMessage, crashDetail);
                 // 京驿
                 if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
-                    Map<String, String> map = new HashMap<>();
-                    if (routeRecords != null) {
-                        map.put("flutter_route_records", routeRecords);
-                    }
                     JdCrashReport.postFlutterException(throwable,
-                            "individual_driver_module", CommonUtil.getAppVersionName(), map);
+                            "individual_driver_module", CommonUtil.getAppVersionName(), extraInfo);
                 }
                 // 京管家
                 else {
-                    Map<String, String> map = new HashMap<>();
-                    if (routeRecords != null) {
-                        map.put("flutter_route_records", routeRecords);
-                    }
                     JdCrashReport.postFlutterException(throwable,
-                            "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
+                            "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), extraInfo);
                 }
                 return;
             case "ongoingPage":
@@ -1843,6 +1835,29 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         public void onLocationChanged(@NonNull Location location) {
             // 如果有定位数据发生改变的话, 则停止线程
             quitSafely();
+        }
+    }
+
+    /**
+     * 获取 call 中 Map<String,String> 类型的参数
+     *
+     * @param call Flutter携带数据源
+     * @param key  参数名
+     * @return 返回 Map<String,String> 类型的参数
+     */
+    private Map<String, String> getMapStringString(@NonNull MethodCall call, String key) {
+        try {
+            Map<String, String> result = call.argument(key);
+            if (result == null) {
+                return new HashMap<>();
+            }
+            return result;
+        } catch (ClassCastException e) {
+            Log.e("MrdFlutterFramworks", "参数 " + key + " 类型转换失败: " + e.getMessage());
+            return new HashMap<>();
+        } catch (Exception e) {
+            Log.e("MrdFlutterFramworks", "获取参数 " + key + " 时发生异常: " + e.getMessage());
+            return new HashMap<>();
         }
     }
 }
