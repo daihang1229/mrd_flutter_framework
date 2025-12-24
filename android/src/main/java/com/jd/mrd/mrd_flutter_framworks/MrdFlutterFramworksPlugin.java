@@ -1784,6 +1784,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .showClip(false)
                 .showCut(false)
                 .showDecals(false)
+                .guideMessage("")
                 .showCover(false)
                 .isUseSystemAlbum(false)
                 .canSelectMediaCount(9)
