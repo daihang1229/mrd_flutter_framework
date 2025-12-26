@@ -216,7 +216,8 @@ mixin CommonChannel {
         // callback: LogCallback(),
       );
       final loginName = await getLoginName();
-      initWebView(pin, a2, loginName, clientVersion);
+      final appId = await getLoginName();
+      initWebView(pin, a2, loginName, clientVersion, appId);
     } on PlatformException catch (e) {
       logE(e.message);
     }

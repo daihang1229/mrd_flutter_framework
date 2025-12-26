@@ -15,9 +15,9 @@ import 'package:jpat_webview_page/src/yl_webview/cookie/yl_cookie_helper.dart';
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
 ///初始化weiview cookie公共参数
-void initWebView(String? pin, String? a2, String? loginName, String? appVersion) {
+void initWebView(String? pin, String? a2, String? loginName, String? appVersion, String? appId,) {
   YLCookieHelper.initializeCookieParams(
-      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '');
+      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '', passportAppid: appId ?? '');
 }
 
 /// 获取用户名称
@@ -30,6 +30,16 @@ Future<String?> getLoginName() {
   return _COMMON_CHANNEL.invokeMethod("getLoginName");
 }
 
+
+/// 获取appid
+///
+/// 从原生平台获取app id
+///
+/// 返回值:
+/// - Future<String?> 获取appId
+Future<String?> getAppId() {
+  return _COMMON_CHANNEL.invokeMethod("getPassportAppId");
+}
 
 /// 获取开发模式类型
 ///

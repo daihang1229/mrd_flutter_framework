@@ -761,6 +761,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "compressPhoto":
                 compressPhoto(call, result);
                 break;
+
+            case "getPassportAppId":
+                result.success(com.jd.mrd.jdhelp.base.login.util.CommonUtil.getPassportAppId(mActivity));
+
+                break;
             default:
                 result.notImplemented();
         }
