@@ -216,8 +216,9 @@ mixin CommonChannel {
         // callback: LogCallback(),
       );
       final loginName = await getLoginName();
-      final stringAppId = appId?.toString() ?? '';
-      initWebView(pin, a2, loginName, clientVersion, stringAppId);
+      final stringAppId = BaseConfigArgs.Driver_APP_ID;
+      final keyPin = await getKeyPin();
+      initWebView(keyPin, a2, loginName, clientVersion, stringAppId.toString());
     } on PlatformException catch (e) {
       logE(e.message);
     }
