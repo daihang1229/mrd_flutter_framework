@@ -31,15 +31,6 @@ Future<String?> getLoginName() {
 }
 
 
-/// 获取appid
-///
-/// 从原生平台获取app id
-///
-/// 返回值:
-/// - Future<String?> 获取appId
-Future<String?> getAppId() {
-  return _COMMON_CHANNEL.invokeMethod("getPassportAppId");
-}
 
 /// 获取开发模式类型
 ///
