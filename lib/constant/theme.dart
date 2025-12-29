@@ -82,7 +82,7 @@ class AppThemes {
       buttonTheme: JDLButtonThemeData(
         sizeConfig: JDLButtonSizeConfig(
           largeExtra: JDLLargeExtraButtonStyle(
-            fontSize: 14,
+            fontSize: 16,
             height: 48,
             hPadding: 24 / scaleFactor,
             cornerRadius: 8 / scaleFactor,
@@ -92,7 +92,7 @@ class AppThemes {
             fontWeight: FontWeight.w600,
           ),
           large: JDLLargeButtonStyle(
-            fontSize: 14,
+            fontSize: 16,
             height: 40,
             hPadding: 24 / scaleFactor,
             cornerRadius: 8 / scaleFactor,
@@ -103,7 +103,7 @@ class AppThemes {
           ),
           normal: JDLNormalButtonStyle(
             hPadding: 16 / scaleFactor,
-            fontSize: 14,
+            fontSize: 16,
             height: 36,
             cornerRadius: 8 / scaleFactor,
             iconSize: 18,
@@ -123,7 +123,7 @@ class AppThemes {
           ),
           mini: JDLMiniButtonStyle(
             fontSize: 14,
-            height: 28,
+            height: 24,
             hPadding: 12 / scaleFactor,
             cornerRadius: 8 / scaleFactor,
             iconSize: 16,
