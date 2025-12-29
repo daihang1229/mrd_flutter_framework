@@ -791,14 +791,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
         JSONObject jsonObj = new JSONObject();
-        try {
-            jsonObj.put("action", "to");
-            jsonObj.put("to", url);
-        } catch (JSONException e) {
-            e.printStackTrace();
-            result.success(null);
-            return;
-        }
+        jsonObj.put("action", "to");
+        jsonObj.put("to", url);
 
         LoginUtils.getHelper(MrdApplication.getInstance(), UUIDUtil.getUUID()).reqJumpToken(
                 jsonObj.toString(),
