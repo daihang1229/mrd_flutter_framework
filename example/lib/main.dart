@@ -11,6 +11,7 @@ import 'package:oktoast/oktoast.dart';
 import 'package:base_network/constants/env_constants.dart';
 import 'package:base_network/network_base_info.dart';
 import 'package:sp_util/sp_util.dart';
+import 'package:mrd_flutter_framworks/verdors/engine/route/flutter_route_recorder_engine.dart';
 
 import 'config.dart';
 
@@ -43,7 +44,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final viewModel = Get.put(MainViewModel());
 
     return MultiProvider(
       providers: [ChangeNotifierProvider.value(value: TextScaleProvider())],
@@ -90,6 +90,14 @@ class DemoGridPage extends StatelessWidget {
             }
           },
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.query_stats),
+            onPressed: () {
+              FlutterRouteRecorderEngine.instance.printHistory();
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),

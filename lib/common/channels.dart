@@ -594,6 +594,8 @@ mixin CommonChannel {
   /// - arguments: Map<String, dynamic>? 附加参数
   static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackBeginPage', arguments: arguments);
+    // 页面记录
+    FlutterRouteRecorderEngine.instance.recordRouteEnter(pageName, parameters: arguments);
   }
 
   /// 页面结束埋点
@@ -605,6 +607,8 @@ mixin CommonChannel {
   /// - arguments: Map<String, dynamic>? 附加参数
   static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
+    // 页面记录
+    FlutterRouteRecorderEngine.instance.recordRouteExit(pageName, parameters: arguments);
   }
 
   /// 登录
