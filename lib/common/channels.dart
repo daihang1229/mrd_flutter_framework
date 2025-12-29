@@ -251,8 +251,8 @@ mixin CommonChannel {
 
 
   /// 获取webview 登录url
-  static Future<String?> reqJumpToken() async {
-    return await reqNativeJumpToken();
+  static Future<String?> reqJumpToken(String url) async {
+    return await reqNativeJumpToken(url);
   }
 
 

@@ -93,8 +93,10 @@ Future<int?> getNativeDriverType() {
 }
 
 
-Future<String?> reqNativeJumpToken() {
-  return _COMMON_CHANNEL.invokeMethod("reqJumpToken");
+Future<String?> reqNativeJumpToken(String url) {
+  Map<String, dynamic> args = {};
+  args["url"] = url;
+  return _COMMON_CHANNEL.invokeMethod("reqJumpToken", args);
 }
 
 Future<bool> updateNativeDriverType(int driverType) async {
