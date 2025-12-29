@@ -92,6 +92,11 @@ Future<int?> getNativeDriverType() {
   return _COMMON_CHANNEL.invokeMethod("getDriverType");
 }
 
+
+Future<String?> reqNativeJumpToken() {
+  return _COMMON_CHANNEL.invokeMethod("reqJumpToken");
+}
+
 Future<bool> updateNativeDriverType(int driverType) async {
   final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
   // 兼容 int 和 bool 的返回

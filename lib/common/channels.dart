@@ -249,6 +249,13 @@ mixin CommonChannel {
     return driverType;
   }
 
+
+  /// 获取webview 登录url
+  static Future<String?> reqJumpToken() async {
+    return await reqNativeJumpToken();
+  }
+
+
   /// 更新司机类型
   static Future<bool> updateDriverType(int type) async {
     final dynamic result = await updateNativeDriverType(type);
