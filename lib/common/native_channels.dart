@@ -93,10 +93,19 @@ Future<int?> getNativeDriverType() {
 }
 
 
-Future<String?> reqNativeJumpToken(String url) {
-  Map<String, dynamic> args = {};
-  args["url"] = url;
-  return _COMMON_CHANNEL.invokeMethod("reqJumpToken", args);
+///
+///  同步h5登录状态，获取带token的url
+/// 参数:
+/// - url: h5 url
+Future<String?> reqNativeJumpToken(String url) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["url"] = url;
+    return _COMMON_CHANNEL.invokeMethod("reqJumpToken", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+    return null;
+  }
 }
 
 Future<bool> updateNativeDriverType(int driverType) async {
