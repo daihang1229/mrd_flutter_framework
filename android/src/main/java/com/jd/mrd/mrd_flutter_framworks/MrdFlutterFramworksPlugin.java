@@ -800,7 +800,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             return;
         }
 
-        LoginUtils.getHelper(application, UUIDUtil.getUUID()).reqJumpToken(
+        LoginUtils.getHelper(MrdApplication.getInstance(), UUIDUtil.getUUID()).reqJumpToken(
                 jsonObj.toString(),
                 new OnDataCallback<ReqJumpTokenResp>() {
                     @Override
