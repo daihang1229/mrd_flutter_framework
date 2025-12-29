@@ -100,6 +100,8 @@ import com.yanzhenjie.permission.runtime.Permission;
 import org.greenrobot.eventbus.EventBus;
 
 import java.io.File;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -120,7 +122,10 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
-
+import jd.wjlogin_sdk.common.listener.OnDataCallback;
+import jd.wjlogin_sdk.model.ErrorResult;
+import jd.wjlogin_sdk.model.FailResult;
+import jd.wjlogin_sdk.model.ReqJumpTokenResp;
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
 import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
 
@@ -761,11 +766,84 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "compressPhoto":
                 compressPhoto(call, result);
                 break;
-
+            case "reqJumpToken":
+                reqJumpToken(call, result);
+                break;
             default:
                 result.notImplemented();
         }
     }
+
+    /**
+     * 同步h5登录态
+     * @param call
+     * @param result
+     */
+    private void reqJumpToken(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(null);
+            return;
+        }
+        String url = (String) arguments.get("url");
+        if (TextUtils.isEmpty(url)) {
+            result.success(null);
+            return;
+        }
+        JSONObject jsonObj = new JSONObject();
+        try {
+            jsonObj.put("action", "to");
+            jsonObj.put("to", url);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            result.success(null);
+            return;
+        }
+
+        LoginUtils.getHelper(application, UUIDUtil.getUUID()).reqJumpToken(
+                jsonObj.toString(),
+                new OnDataCallback<ReqJumpTokenResp>() {
+                    @Override
+                    public void onSuccess(ReqJumpTokenResp reqJumpTokenResp) {
+                        if (reqJumpTokenResp != null && !TextUtils.isEmpty(reqJumpTokenResp.getUrl()) && !TextUtils.isEmpty(reqJumpTokenResp.getToken())) {
+                            String tempUrl = "";
+                            try {
+                                tempUrl = URLEncoder.encode(url, "utf-8");
+                            } catch (UnsupportedEncodingException e) {
+                                e.printStackTrace();
+                                result.success(null);
+                                return;
+                            }
+
+                            StringBuilder sb = new StringBuilder();
+                            sb.append(reqJumpTokenResp.getUrl())
+                                    .append("?")
+                                    .append("wjmpkey=")
+                                    .append(reqJumpTokenResp.getToken())
+                                    .append("&to=")
+                                    .append(tempUrl);
+                            String newUrl = sb.toString();
+                            LogUtils.iWithTag("WebviewLoginUtils", "webViewUrl: " + newUrl);
+                            result.success(newUrl);
+                        } else {
+                            result.success(null);
+                        }
+                    }
+
+                    @Override
+                    public void onError(ErrorResult errorResult) {
+                        LogUtils.eWithTag("WebviewLoginUtils", "onError: " + (errorResult != null ? errorResult : "null"));
+                        result.success(null);
+                    }
+
+                    @Override
+                    public void onFail(FailResult failResult) {
+                        LogUtils.eWithTag("WebviewLoginUtils", "onFail: " + (failResult != null ? failResult.getMessage() : "null"));
+                        result.success(null);
+                    }
+                });
+    }
+
 
 
     /**
