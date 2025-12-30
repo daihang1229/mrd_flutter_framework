@@ -132,7 +132,6 @@ import com.jdjr.risk.identity.verify.IdentityVerityCallback;
 import com.jdjr.risk.identity.verify.IdentityVerityEngine;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -802,9 +801,9 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             public void onVerifyResult(int i, String s, String s1, Bundle bundle, String s2) {
 
                 try {
-                    String jsonData = new JSONObject(s2).toString();
+                    String jsonData = JSON.parseObject(s2).toJSONString();
                     result.success(jsonData);
-                } catch (JSONException e) {
+                } catch (Exception e) {
                     result.success(null);
                 }
             }
