@@ -108,6 +108,22 @@ Future<String?> reqNativeJumpToken(String url) async {
   }
 }
 
+
+///
+///  同步h5登录状态，获取带token的url
+/// 参数:
+/// - url: h5 url
+Future<String?> nativeFaceCheckByWebPage(String data) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["data"] = data;
+    return _COMMON_CHANNEL.invokeMethod("faceCheckByWebPage", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+    return null;
+  }
+}
+
 Future<bool> updateNativeDriverType(int driverType) async {
   final result = await _COMMON_CHANNEL.invokeMethod("updateDriverType", driverType);
   // 兼容 int 和 bool 的返回
