@@ -128,11 +128,6 @@ import jd.wjlogin_sdk.model.FailResult;
 import jd.wjlogin_sdk.model.ReqJumpTokenResp;
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
 import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
-import com.jdjr.risk.identity.verify.IdentityVerityCallback;
-import com.jdjr.risk.identity.verify.IdentityVerityEngine;
-
-import org.json.JSONException;
-import org.json.JSONObject;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -773,44 +768,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "reqJumpToken":
                 reqJumpToken(call, result);
                 break;
-            case "faceCheckByWebPage":
-                faceCheckByWebPage(call, result);
-                break;
             default:
                 result.notImplemented();
         }
     }
-
-    /**
-     * webview人脸核验
-     * @param call
-     * @param result
-     */
-    private void faceCheckByWebPage(MethodCall call, Result result) {
-        Map<String, Object> arguments = call.arguments();
-        if (arguments == null) {
-            result.success(null);
-            return;
-        }
-        String data = (String) arguments.get("data");
-        if (TextUtils.isEmpty(data)) {
-            result.success(null);
-            return;
-        }
-        IdentityVerityEngine.getInstance().checkIdentityVerity(mActivity, null, data, new IdentityVerityCallback() {
-            @Override
-            public void onVerifyResult(int i, String s, String s1, Bundle bundle, String s2) {
-
-                try {
-                    String jsonData = new JSONObject(s2).toString();
-                    result.success(jsonData);
-                } catch (JSONException e) {
-                    result.success(null);
-                }
-            }
-        });
-    }
-
 
     /**
      * 同步h5登录态

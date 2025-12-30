@@ -256,12 +256,6 @@ mixin CommonChannel {
   }
 
 
-  /// 获取webview 人脸识别url
-  static Future<String?> faceCheckByWebPage(String data) async {
-    return await nativeFaceCheckByWebPage(data);
-  }
-
-
   /// 更新司机类型
   static Future<bool> updateDriverType(int type) async {
     final dynamic result = await updateNativeDriverType(type);
