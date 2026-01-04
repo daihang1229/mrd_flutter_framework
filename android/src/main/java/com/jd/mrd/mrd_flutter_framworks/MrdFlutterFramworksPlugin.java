@@ -72,6 +72,7 @@ import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jd.push.JDPushManager;
 import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
@@ -1308,9 +1309,22 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         // 京管家
         else {
-            LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
-            mActivity.finish();
+            if (CommonBase.isOnline()) {
+                LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
+                mActivity.finish();
+            } else {
+                jgjLogout();
+            }
         }
+    }
+
+    private void jgjLogout() {
+        LoginUtils.getHelper(mActivity.getApplication()).exitLogin();
+        com.jd.mrd.location.LocationManager.setupUserId("");
+        CommonBase.setDriverName("");
+        CommonBase.setDriverCode("");
+        CommonBase.setAccountName("");
+        JDPushManager.unbindPin(mActivity, CommonBase.getKeyPin());
     }
 
     private void router(MethodCall call, Result result) {
