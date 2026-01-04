@@ -1324,6 +1324,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         CommonBase.setDriverName("");
         CommonBase.setDriverCode("");
         CommonBase.setAccountName("");
+        CommonBase.setLoginName("");
         JDPushManager.unbindPin(mActivity, CommonBase.getKeyPin());
     }
 
