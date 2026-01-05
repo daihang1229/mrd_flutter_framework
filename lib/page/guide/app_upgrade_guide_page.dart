@@ -90,7 +90,7 @@ class _AppUpgradeGuidePageState extends State<AppUpgradeGuidePage> {
       width: double.infinity,
       child: JPatImage.loadImageFromFileOrResource(
         'resources/bg_app_upgrade_top.png',
-        package: 'map_task_mode',
+        package: 'mrd_flutter_framworks',
         fit: BoxFit.cover,
       ),
     );
@@ -153,7 +153,7 @@ class _AppUpgradeGuidePageState extends State<AppUpgradeGuidePage> {
     // 加载应用图标资源
     return JPatImage.loadImageFromFileOrResource(
       vm.getAppIcon(),
-      package: 'map_task_mode',
+      package: 'mrd_flutter_framworks',
       width: 72,
       height: 72,
     );
@@ -177,7 +177,7 @@ class _AppUpgradeGuidePageState extends State<AppUpgradeGuidePage> {
     // 加载应用下载二维码
     return JPatImage.loadImageFromFileOrResource(
       vm.getQrImagePath(),
-      package: 'map_task_mode',
+      package: 'mrd_flutter_framworks',
       width: 246,
       height: 246,
     );
