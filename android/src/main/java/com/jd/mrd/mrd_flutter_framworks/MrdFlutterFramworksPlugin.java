@@ -70,6 +70,7 @@ import com.jd.mrd.jdhelp.base.util.feedback.FeedbackUtils;
 import com.jd.mrd.location.JDLocation;
 import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
+import com.jd.mrd.mrd_flutter_framworks.utils.AppStoreUtils;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
 import com.jd.push.JDPushManager;
@@ -496,10 +497,16 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 if (isTest) return;
                 logout(call, result);
                 return;
+            // 检查更新-通过mPass检测是否有新版本并提示升级
             case "checkAppVersions":
                 JDUpgradeUtil.checkUpdate();
                 result.success(true);
                 return;
+            // 升级APP版本-进入升级提示页面，展示最新二维码和升级按钮
+            case "upgradeAppVersion":
+                upgradeAppVersion(call, result);
+                result.success(true);
+                break;
             case "speak":
                 speak(call, result);
                 return;
@@ -1983,6 +1990,28 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         } catch (Exception e) {
             Log.e("MrdFlutterFramworks", "获取参数 " + key + " 时发生异常: " + e.getMessage());
             return new HashMap<>();
+        }
+    }
+
+    /**
+     * 更新APP版本
+     */
+    private void upgradeAppVersion(MethodCall call, Result result) {
+        String remindText = "请更新最新版本";
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null || mActivity == null) {
+            JDLToastUtils.show(remindText);
+            return;
+        }
+        Integer appId = (Integer) arguments.get("appId");
+        if (appId == null) {
+            JDLToastUtils.show(remindText);
+            return;
+        }
+        if (appId == CommonBase.DRIVER_APP_ID) {
+            AppStoreUtils.openMarket(mActivity, BaseConstants.PACKAGE_NAME);
+        } else {
+            JDLToastUtils.show(remindText);
         }
     }
 }

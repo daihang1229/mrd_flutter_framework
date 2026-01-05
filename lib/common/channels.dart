@@ -998,6 +998,26 @@ mixin CommonChannel {
     updateNativeServerHttpDnsConfig(key, value);
   }
 
+  /// 更新APP版本
+  static void checkAppVersions() {
+    try {
+      COMMON_CHANNEL.invokeMethod("checkAppVersions");
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+
+  /// 更新APP版本
+  static void upgradeAppVersion(int? appId) {
+    try {
+      Map<String, dynamic> args = {};
+      args["appId"] = appId;
+      COMMON_CHANNEL.invokeMethod("upgradeAppVersion", args);
+    } on PlatformException catch (e) {
+      print(e.message);
+    }
+  }
+
 }
 
 /// LocationInfoProxy - 定位信息代理类
