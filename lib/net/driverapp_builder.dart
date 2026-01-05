@@ -93,6 +93,7 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         response?.setResponseMessage(NetWorkString.fixOverflowChar(response.getResponseMessage() ?? ''));
       }
       failure(response);
+      _handleFailureExtra(response);
     };
   }
 
@@ -136,6 +137,17 @@ class DriverAppWLWgHttpBuilder extends WLWgHttpBuilder {
         wlwgError(wlWgErrorReponse);
       }
     };
+  }
+
+  /// 请求失败额外处理
+  static void _handleFailureExtra(BaseResponse? res) {
+    // 低版本卡控
+    if (res?.getResponseCode() == 999) {
+      // 获取错误信息
+      String errorMessage = StringUtils.checkStringEmpty(res?.getResponseMessage());
+      // 展示低版本卡控弹窗
+      UpgradeUtils.showLowVersionCheckDialog(content: errorMessage);
+    }
   }
 
   /// 设置回调
