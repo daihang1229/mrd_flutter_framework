@@ -1,4 +1,4 @@
-package android.src.main.java.com.jd.mrd.mrd_flutter_framworks.utils;
+package com.jd.mrd.mrd_flutter_framworks.utils;
 
 import android.app.Activity;
 import android.content.Intent;
