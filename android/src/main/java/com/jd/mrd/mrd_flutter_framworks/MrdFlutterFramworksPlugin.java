@@ -72,6 +72,7 @@ import com.jd.mrd.location.JdLocationListener;
 import com.jd.mrd.mrd_flutter_framworks.bean.EventSinkBean;
 import com.jd.mrd.mrd_flutter_framworks.utils.MapUtils;
 import com.jd.mrd.mrdframework.core.MrdApplication;
+import com.jd.push.JDPushManager;
 import com.jd.sentry.Sentry;
 import com.jingdong.jdma.JDMA;
 import com.jingdong.jdma.minterface.ClickInterfaceParam;
@@ -100,6 +101,8 @@ import com.yanzhenjie.permission.runtime.Permission;
 import org.greenrobot.eventbus.EventBus;
 
 import java.io.File;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -120,9 +123,16 @@ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
 import jd.wjlogin_sdk.common.WJLoginHelper;
-
+import jd.wjlogin_sdk.common.listener.OnDataCallback;
+import jd.wjlogin_sdk.model.ErrorResult;
+import jd.wjlogin_sdk.model.FailResult;
+import jd.wjlogin_sdk.model.ReqJumpTokenResp;
 import com.jd.mrd.jdhelp.base.util.ImageUtils;
 import com.jd.mrd.jdhelp.base.starter.DispatcherExecutor;
+import com.jdjr.risk.identity.verify.IdentityVerityCallback;
+import com.jdjr.risk.identity.verify.IdentityVerityEngine;
+
+import org.json.JSONException;
 
 /**
  * MrdFlutterFramworksPlugin
@@ -514,18 +524,17 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 String packageName = mActivity.getPackageName();
                 String crashMessage = call.argument("crash_message");
                 String crashDetail = call.argument("crash_detail");
+                Map<String, String> extraInfo = getMapStringString(call, "exInfo");
                 Throwable throwable = createThrowable(crashMessage, crashDetail);
                 // 京驿
                 if ("com.jd.mrd.driver".equals(packageName) || "com.jd.mrd.individual_driver_example".equals(packageName)) {
-                    Map<String, String> map = new HashMap<>();
                     JdCrashReport.postFlutterException(throwable,
-                            "individual_driver_module", CommonUtil.getAppVersionName(), map);
+                            "individual_driver_module", CommonUtil.getAppVersionName(), extraInfo);
                 }
                 // 京管家
                 else {
-                    Map<String, String> map = new HashMap<>();
                     JdCrashReport.postFlutterException(throwable,
-                            "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), map);
+                            "jdhelp_flutter_module", CommonUtil.getAppVersion(mActivity), extraInfo);
                 }
                 return;
             case "ongoingPage":
@@ -761,10 +770,112 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "compressPhoto":
                 compressPhoto(call, result);
                 break;
+            case "reqJumpToken":
+                reqJumpToken(call, result);
+                break;
+            case "faceCheckByWebPage":
+                faceCheckByWebPage(call, result);
+                break;
             default:
                 result.notImplemented();
         }
     }
+
+    /**
+     * webview人脸核验
+     * @param call
+     * @param result
+     */
+    private void faceCheckByWebPage(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(null);
+            return;
+        }
+        String data = (String) arguments.get("data");
+        if (TextUtils.isEmpty(data)) {
+            result.success(null);
+            return;
+        }
+        IdentityVerityEngine.getInstance().checkIdentityVerity(mActivity, null, data, new IdentityVerityCallback() {
+            @Override
+            public void onVerifyResult(int i, String s, String s1, Bundle bundle, String s2) {
+
+                try {
+                    String jsonData = JSON.parseObject(s2).toJSONString();
+                    result.success(jsonData);
+                } catch (Exception e) {
+                    result.success(null);
+                }
+            }
+        });
+    }
+
+
+    /**
+     * 同步h5登录态
+     * @param call
+     * @param result
+     */
+    private void reqJumpToken(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(null);
+            return;
+        }
+        String url = (String) arguments.get("url");
+        if (TextUtils.isEmpty(url)) {
+            result.success(null);
+            return;
+        }
+        JSONObject jsonObj = new JSONObject();
+        jsonObj.put("action", "to");
+        jsonObj.put("to", url);
+
+        LoginUtils.getHelper(MrdApplication.getInstance(), UUIDUtil.getUUID()).reqJumpToken(
+                jsonObj.toString(),
+                new OnDataCallback<ReqJumpTokenResp>() {
+                    @Override
+                    public void onSuccess(ReqJumpTokenResp reqJumpTokenResp) {
+                        if (reqJumpTokenResp != null && !TextUtils.isEmpty(reqJumpTokenResp.getUrl()) && !TextUtils.isEmpty(reqJumpTokenResp.getToken())) {
+                            String tempUrl = "";
+                            try {
+                                tempUrl = URLEncoder.encode(url, "utf-8");
+                            } catch (UnsupportedEncodingException e) {
+                                e.printStackTrace();
+                                result.success(null);
+                                return;
+                            }
+
+                            StringBuilder sb = new StringBuilder();
+                            sb.append(reqJumpTokenResp.getUrl())
+                                    .append("?")
+                                    .append("wjmpkey=")
+                                    .append(reqJumpTokenResp.getToken())
+                                    .append("&to=")
+                                    .append(tempUrl);
+                            String newUrl = sb.toString();
+                            LogUtils.iWithTag("WebviewLoginUtils", "webViewUrl: " + newUrl);
+                            result.success(newUrl);
+                        } else {
+                            result.success(null);
+                        }
+                    }
+
+                    @Override
+                    public void onError(ErrorResult errorResult) {
+                        LogUtils.eWithTag("WebviewLoginUtils", "onError: " + (errorResult != null ? errorResult : "null"));
+                        result.success(null);
+                    }
+
+                    @Override
+                    public void onFail(FailResult failResult) {
+                        LogUtils.eWithTag("WebviewLoginUtils", "onFail: " + (failResult != null ? failResult.getMessage() : "null"));
+                        result.success(null);
+                    }
+                });
+    }
+
 
 
     /**
@@ -1198,9 +1309,23 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         // 京管家
         else {
-            LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
-            mActivity.finish();
+            if (CommonBase.isOnline()) {
+                LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
+                mActivity.finish();
+            } else {
+                jgjLogout();
+            }
         }
+    }
+
+    private void jgjLogout() {
+        LoginUtils.getHelper(mActivity.getApplication()).exitLogin();
+        com.jd.mrd.location.LocationManager.setupUserId("");
+        CommonBase.setDriverName("");
+        CommonBase.setDriverCode("");
+        CommonBase.setAccountName("");
+        CommonBase.setLoginName("");
+        JDPushManager.unbindPin(mActivity, CommonBase.getKeyPin());
     }
 
     private void router(MethodCall call, Result result) {
@@ -1835,6 +1960,29 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         public void onLocationChanged(@NonNull Location location) {
             // 如果有定位数据发生改变的话, 则停止线程
             quitSafely();
+        }
+    }
+
+    /**
+     * 获取 call 中 Map<String,String> 类型的参数
+     *
+     * @param call Flutter携带数据源
+     * @param key  参数名
+     * @return 返回 Map<String,String> 类型的参数
+     */
+    private Map<String, String> getMapStringString(@NonNull MethodCall call, String key) {
+        try {
+            Map<String, String> result = call.argument(key);
+            if (result == null) {
+                return new HashMap<>();
+            }
+            return result;
+        } catch (ClassCastException e) {
+            Log.e("MrdFlutterFramworks", "参数 " + key + " 类型转换失败: " + e.getMessage());
+            return new HashMap<>();
+        } catch (Exception e) {
+            Log.e("MrdFlutterFramworks", "获取参数 " + key + " 时发生异常: " + e.getMessage());
+            return new HashMap<>();
         }
     }
 }

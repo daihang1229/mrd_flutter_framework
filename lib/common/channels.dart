@@ -216,7 +216,9 @@ mixin CommonChannel {
         // callback: LogCallback(),
       );
       final loginName = await getLoginName();
-      initWebView(pin, a2, loginName, clientVersion);
+      final stringAppId = BaseConfigArgs.Driver_APP_ID;
+      final keyPin = await getKeyPin();
+      initWebView(keyPin, a2, loginName, clientVersion, stringAppId.toString());
     } on PlatformException catch (e) {
       logE(e.message);
     }
@@ -246,6 +248,19 @@ mixin CommonChannel {
     driverType = await getNativeDriverType();
     return driverType;
   }
+
+
+  /// 获取webview 登录url
+  static Future<String?> reqJumpToken(String url) async {
+    return await reqNativeJumpToken(url);
+  }
+
+
+  /// 获取webview 人脸识别url
+  static Future<String?> faceCheckByWebPage(String data) async {
+    return await nativeFaceCheckByWebPage(data);
+  }
+
 
   /// 更新司机类型
   static Future<bool> updateDriverType(int type) async {
@@ -585,6 +600,8 @@ mixin CommonChannel {
   /// - arguments: Map<String, dynamic>? 附加参数
   static trackBeginPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackBeginPage', arguments: arguments);
+    // 页面记录
+    FlutterRouteRecorderEngine.instance.recordRouteEnter(pageName, parameters: arguments);
   }
 
   /// 页面结束埋点
@@ -596,6 +613,8 @@ mixin CommonChannel {
   /// - arguments: Map<String, dynamic>? 附加参数
   static trackEndPage(String pageName, {Map<String, dynamic>? arguments}) async {
     trackPage(pageName, 'trackEndPage', arguments: arguments);
+    // 页面记录
+    FlutterRouteRecorderEngine.instance.recordRouteExit(pageName, parameters: arguments);
   }
 
   /// 登录

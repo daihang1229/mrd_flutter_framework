@@ -15,9 +15,9 @@ import 'package:jpat_webview_page/src/yl_webview/cookie/yl_cookie_helper.dart';
 const MethodChannel _COMMON_CHANNEL = MethodChannel('mrd_flutter_framworks');
 
 ///初始化weiview cookie公共参数
-void initWebView(String? pin, String? a2, String? loginName, String? appVersion) {
+void initWebView(String? pin, String? a2, String? loginName, String? appVersion, String? appId,) {
   YLCookieHelper.initializeCookieParams(
-      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '');
+      pin: pin ?? '', a2: a2 ?? '', loginName: loginName ?? '', appVersion: appVersion ?? '', passportAppid: appId ?? '');
 }
 
 /// 获取用户名称
@@ -29,6 +29,7 @@ void initWebView(String? pin, String? a2, String? loginName, String? appVersion)
 Future<String?> getLoginName() {
   return _COMMON_CHANNEL.invokeMethod("getLoginName");
 }
+
 
 
 /// 获取开发模式类型
@@ -89,6 +90,38 @@ Future<bool> cacheNativeOperatorVehicleNumber(String vehicleNum) async {
 
 Future<int?> getNativeDriverType() {
   return _COMMON_CHANNEL.invokeMethod("getDriverType");
+}
+
+
+///
+///  同步h5登录状态，获取带token的url
+/// 参数:
+/// - url: h5 url
+Future<String?> reqNativeJumpToken(String url) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["url"] = url;
+    return _COMMON_CHANNEL.invokeMethod("reqJumpToken", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+    return null;
+  }
+}
+
+
+///
+///  同步h5登录状态，获取带token的url
+/// 参数:
+/// - url: h5 url
+Future<String?> nativeFaceCheckByWebPage(String data) async {
+  try {
+    Map<String, dynamic> args = {};
+    args["data"] = data;
+    return _COMMON_CHANNEL.invokeMethod("faceCheckByWebPage", args);
+  } on PlatformException catch (e) {
+    print(e.message);
+    return null;
+  }
 }
 
 Future<bool> updateNativeDriverType(int driverType) async {

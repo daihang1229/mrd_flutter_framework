@@ -12,4 +12,7 @@ enum EventBusPublicKey {
 enum IndividualDriverPageKey {
   /// [我的报价] 详情页面
   myLongTenderOfferPage,
+
+  /// 计提调整申请列表页
+  salaryApplyListPage,
 }
