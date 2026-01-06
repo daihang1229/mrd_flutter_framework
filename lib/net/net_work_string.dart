@@ -44,9 +44,9 @@ class NetWorkString {
   static String fixOverflowChar(String origin) {
     if (origin.length >= NetWorkString.OVERFLOW_CHAR_LIMIT) {
       /// 截取origin字符串头部150字符，再截取尾部150字符，并拼接两个字符串
-      String prefixStr = origin.substring(0, (NetWorkString.OVERFLOW_CHAR_LIMIT / 2) as int);
-      String suffixStr = origin.substring((origin.length - NetWorkString.OVERFLOW_CHAR_LIMIT / 2) as int, origin.length);
-      return prefixStr + '...' + suffixStr;
+      String prefixStr = origin.substring(0, NetWorkString.OVERFLOW_CHAR_LIMIT ~/ 2);
+      String suffixStr = origin.substring(origin.length - NetWorkString.OVERFLOW_CHAR_LIMIT ~/ 2, origin.length);
+      return prefixStr + ' ... ' + suffixStr;
     } else {
       return origin;
     }
