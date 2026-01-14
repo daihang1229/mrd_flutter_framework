@@ -23,13 +23,13 @@ class AppThemes {
       appBarTheme: JDLAppBarThemeData(
         height: 44,
         titleTextStyle: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontSize: 18,
+          fontWeight: FontWeight.w500,
           color: Colors.white,
         ),
       ),
       appBarActionTheme: JDLAppBarActionThemeData(
-        iconSize: 24,
+        iconSize: 20,
         fontSize: 16,
       ),
       sizeTheme: JDLSizeThemeData(
@@ -56,8 +56,11 @@ class AppThemes {
           sizeStyle: JDLDialogHeaderSizeStyle(hPadding: 12 / scaleFactor, height: 40),
         ),
       ),
+      dialogFooterTheme: JDLDialogFooterThemeData(
+        resetButtonStyle: JDLButtonStyles.grayLightBase(size: JDLButtonSize.large),
+      ),
       textFieldTheme: JDLTextFieldThemeData(
-        // scanCode: JdeScanCode.scanQrCode, // 外部自己用么？
+        // scanCode: JdeScanCode.scanQrCode,
         discardSoftKeyboard: false,
         onFocusSelectAll: false,
         showScanButton: false,
@@ -77,9 +80,11 @@ class AppThemes {
         maxButtonCount: 3,
         sizeConfig: JDLBottomBarSizeConfigure(
           padding: JDLEdgeInsetsDirectional.all(12 / scaleFactor),
+          buttonSpacing: 8,
         ),
       ),
       buttonTheme: JDLButtonThemeData(
+        debounceMilliseconds: 1000,
         sizeConfig: JDLButtonSizeConfig(
           largeExtra: JDLLargeExtraButtonStyle(
             fontSize: 16,
