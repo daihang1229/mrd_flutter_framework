@@ -73,3 +73,8 @@ flutter:
     - resources/redArrow.png
     - resources/orangeClose.png
     - resources/redClose.png
+    - resources/bg_app_upgrade_top.png
+    - resources/base_icon_driver_app.png
+    - resources/base_icon_jgj_app.png
+    - resources/base_driver_download_qr_code.png
+    - resources/base_jgj_download_qr_code.png
