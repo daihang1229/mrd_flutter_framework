@@ -36,7 +36,7 @@ dependencies:
   jdl_design_flutter:
     git:
       url: git@coding.jd.com:jdl_front-end_channel/jdl_design_flutter.git
-      ref: release/v2.0.0-031309
+      ref: release/v2.0.3-031309
 
 dependency_overrides:
   meta: 1.9.1
