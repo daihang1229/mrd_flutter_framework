@@ -558,9 +558,19 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 try {
                     String phoneNumber = call.argument("phoneNo");
                     String resultNumber = call.argument("result");
-                    CallPermissionXUtils.call(mActivity, (TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber));
+                    String finalPhone = TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber;
+
+                    if (TextUtils.isEmpty(finalPhone)) {
+                        JDLToastUtils.show("电话号码为空");
+                        return;
+                    }
+
+                    // 使用 ACTION_DIAL 替代直接拨打电话，避免触发 TelephonyManager 的系统 Bug
+                    // ACTION_DIAL 不需要 CALL_PHONE 权限，更加安全
+                    safeCallPhone(finalPhone);
                 } catch (Throwable e) {
-                    e.printStackTrace();
+                    Log.e(TAG, "callPhone error: " + e.getMessage(), e);
+                    JDLToastUtils.show("拨打电话失败");
                 }
                 return;
             case "requestLocationPermission":
@@ -785,6 +795,41 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 break;
             default:
                 result.notImplemented();
+        }
+    }
+
+    /**
+     * 安全拨打电话
+     *
+     * 使用 ACTION_DIAL 打开系统拨号界面，避免直接拨打电话导致的系统 Bug
+     * ACTION_DIAL 优点：
+     * 1. 不需要 CALL_PHONE 权限
+     * 2. 不会触发 TelephonyManager 的系统 Bug
+     * 3. 用户可以看到号码并确认拨出
+     * 4. 适用于所有 Android 版本
+     *
+     * @param phoneNumber 电话号码
+     */
+    private void safeCallPhone(String phoneNumber) {
+        if (mActivity == null) {
+            Log.e(TAG, "safeCallPhone: activity is null");
+            return;
+        }
+
+        try {
+            Intent intent = new Intent(Intent.ACTION_DIAL);
+            intent.setData(Uri.parse("tel:" + phoneNumber));
+
+            // 检查设备是否支持拨打电话
+            if (intent.resolveActivity(mActivity.getPackageManager()) != null) {
+                mActivity.startActivity(intent);
+            } else {
+                Log.w(TAG, "safeCallPhone: No activity found to handle dial intent");
+                JDLToastUtils.show("设备不支持拨打电话功能");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "safeCallPhone error: " + e.getMessage(), e);
+            JDLToastUtils.show("拨打电话失败");
         }
     }
 
