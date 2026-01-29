@@ -59,9 +59,9 @@ extension NullSafe on Object {
   /// ```
   void handleRequestException() {
     if (this is ResponseError) {
-      Toast.showToast((this as ResponseError).message);
+      JDLToast.showText((this as ResponseError).message);
     } else {
-      Toast.showToast('网络请求失败，请检查网络后重试');
+      JDLToast.showText('网络请求失败，请检查网络后重试');
     }
   }
 }

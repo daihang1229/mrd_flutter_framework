@@ -50,7 +50,7 @@ class URlLaunchUtils {
   /// - 自动过滤电话号码中的非数字字符
   static Future<bool> launchPhone(String? phone) async {
     if (phone == null || phone.trim().isEmpty) {
-      ToastUtils.openToast("电话号码为空");
+      JDLToast.showText("电话号码为空");
       return false;
     }
 
@@ -59,7 +59,7 @@ class URlLaunchUtils {
       final cleanPhone = phone.replaceAll(RegExp(r'[^\d+]'), '');
 
       if (cleanPhone.isEmpty) {
-        ToastUtils.openToast("电话号码格式不正确");
+        JDLToast.showText("电话号码格式不正确");
         return false;
       }
 
@@ -69,12 +69,12 @@ class URlLaunchUtils {
         CommonChannel.callPhoneChannel(cleanPhone);
         return true;
       } else {
-        ToastUtils.openToast("设备不支持拨号功能");
+        JDLToast.showText("设备不支持拨号功能");
         return false;
       }
     } catch (e) {
       logE('launchPhone error: $e, phone: $phone');
-      ToastUtils.openToast("拨号失败");
+      JDLToast.showText("拨号失败");
       return false;
     }
   }
@@ -113,7 +113,7 @@ class URlLaunchUtils {
   /// - 会自动验证URL格式的有效性
   static Future<bool> launchURL(String? url) async {
     if (url == null || url.trim().isEmpty) {
-      ToastUtils.openToast("链接地址为空");
+      JDLToast.showText("链接地址为空");
       return false;
     }
 
@@ -123,12 +123,12 @@ class URlLaunchUtils {
       if (await canLaunchUrl(uri)) {
         return await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
-        ToastUtils.openToast("无法打开链接");
+        JDLToast.showText("无法打开链接");
         return false;
       }
     } catch (e) {
       logE('launchURL error: $e, url: $url');
-      ToastUtils.openToast("打开链接失败");
+      JDLToast.showText("打开链接失败");
       return false;
     }
   }
