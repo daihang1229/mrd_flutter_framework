@@ -1018,6 +1018,30 @@ mixin CommonChannel {
     }
   }
 
+  /// 发送扫描结果到原生平台
+  ///
+  /// 将扫描到的码值通过Channel传递给原生代码处理
+  ///
+  /// 参数:
+  /// - code: String 扫描到的码值
+  ///
+  /// 返回值:
+  /// - Future<bool> 是否发送成功
+  static Future<bool> sendScanResult(String code) async {
+    try {
+      Map<String, dynamic> args = {};
+      args["code"] = code;
+      logI('sendScanResult 发送扫描结果: $args', isCallSuper: true);
+      await COMMON_CHANNEL.invokeMethod("sendScanResult", args);
+      // 兼容 bool、int
+      logI('sendScanResult 发送结果成功');
+      return true;
+    } on PlatformException catch (e) {
+      logE('sendScanResult 发送失败: ${e.message}');
+      return false;
+    }
+  }
+
 }
 
 /// LocationInfoProxy - 定位信息代理类
