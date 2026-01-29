@@ -8,7 +8,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.text.TextUtils;
 
-import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
+import com.jd.mrd.jdhelp.base.util.ToastUtilKt;
 
 import java.util.List;
 
@@ -142,7 +142,7 @@ public class MapUtils {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 activity.startActivity(intent);
             } else {
-                JDLToastUtils.show("经纬度为空");
+                ToastUtilKt.showMessage("经纬度为空");
             }
         }
     }
@@ -198,7 +198,7 @@ public class MapUtils {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 activity.startActivity(intent);
             } else {
-                JDLToastUtils.show("经纬度为空");
+                ToastUtilKt.showMessage("经纬度为空");
             }
         }
     }
@@ -224,7 +224,7 @@ public class MapUtils {
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 activity.startActivity(intent);
             } else {
-                JDLToastUtils.show("经纬度为空");
+                ToastUtilKt.showMessage("经纬度为空");
             }
         }
     }

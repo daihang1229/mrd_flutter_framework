@@ -58,7 +58,7 @@ import com.jd.lib.mediamaker.pub.Size;
 import com.jd.mrd.jdhelp.base.util.CommonBase;
 import com.jd.mrd.jdhelp.base.util.CommonUtil;
 import com.jd.mrd.jdhelp.base.util.GsonKtKt;
-import com.jd.mrd.jdhelp.base.util.JDLToastUtils;
+import com.jd.mrd.jdhelp.base.util.ToastUtilKt;
 import com.jd.mrd.jdhelp.base.util.JDMaUtils;
 import com.jd.mrd.jdhelp.base.util.JDUpgradeUtil;
 import com.jd.mrd.jdhelp.base.util.LogUtils;
@@ -642,7 +642,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "showToast":
                 String toastContent = call.argument("toastContent");
                 if (MrdApplication.getInstance() != null) {
-                    JDLToastUtils.show(toastContent);
+                    ToastUtilKt.showMessage(toastContent);
                 }
                 result.success(true);
                 return;
@@ -1199,7 +1199,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         IWXAPI wxApi = WXAPIFactory.createWXAPI(MrdApplication.getInstance(), BaseConstants.WEI_XIN_APP_ID);
         // 检查手机或者模拟器是否安装了微信
         if (!wxApi.isWXAppInstalled()) {
-            JDLToastUtils.show("您还没有安装微信");
+            ToastUtilKt.showMessage("您还没有安装微信");
             result.success(false);
             return;
         }
@@ -1461,7 +1461,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            JDLToastUtils.show("手机系统暂无不支持打开此文件");
+            ToastUtilKt.showMessage("手机系统暂无不支持打开此文件");
         } finally {
             result.success(true);
         }
@@ -1472,7 +1472,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
             mActivity.startActivity(intent);
         } catch (Exception e) {
-            JDLToastUtils.show("打开系统界面失败");
+            ToastUtilKt.showMessage("打开系统界面失败");
         } finally {
             result.success(true);
         }
@@ -1658,7 +1658,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                     Intent intent = new Intent().setAction("android.settings.APPLICATION_DETAILS_SETTINGS").setData(Uri.fromParts("package", mActivity.getPackageName(), null));
                                     mActivity.startActivity(intent);
                                 } catch (Exception e) {
-                                    JDLToastUtils.show("打开系统界面失败");
+                                    ToastUtilKt.showMessage("打开系统界面失败");
                                 }
                             });
                             //解决 Unable to add window -- token android.os.BinderProxy@a879c03 is not valid; is your activity running?
@@ -1905,7 +1905,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                                         .setData(Uri.fromParts("package", mActivity.getPackageName(), null));
                                 mActivity.startActivity(intent);
                             } catch (Exception e) {
-                                JDLToastUtils.show("打开系统界面失败");
+                                ToastUtilKt.showMessage("打开系统界面失败");
                             }
                         });
                         if (!mActivity.isFinishing()) {
@@ -2064,18 +2064,18 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         String remindText = "请更新最新版本";
         Map<String, Object> arguments = call.arguments();
         if (arguments == null || mActivity == null) {
-            JDLToastUtils.show(remindText);
+            ToastUtilKt.showMessage(remindText);
             return;
         }
         Integer appId = (Integer) arguments.get("appId");
         if (appId == null) {
-            JDLToastUtils.show(remindText);
+            ToastUtilKt.showMessage(remindText);
             return;
         }
         if (appId == CommonBase.DRIVER_APP_ID) {
             AppStoreUtils.openMarket(mActivity, BaseConstants.PACKAGE_NAME);
         } else {
-            JDLToastUtils.show(remindText);
+            ToastUtilKt.showMessage(remindText);
         }
     }
 }
