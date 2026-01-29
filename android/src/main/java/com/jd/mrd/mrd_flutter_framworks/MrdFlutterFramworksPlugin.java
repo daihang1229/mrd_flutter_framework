@@ -113,6 +113,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.Objects;
+import com.jd.mrd.jdhelp.base.bean.EventResponseBean;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
@@ -793,9 +794,27 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             case "faceCheckByWebPage":
                 faceCheckByWebPage(call, result);
                 break;
+            case "sendScanResult":
+                onReceiveScanResult(call, result);
+                break;
             default:
                 result.notImplemented();
         }
+    }
+    private void onReceiveScanResult(MethodCall call, Result result) {
+        Map<String, Object> arguments = call.arguments();
+        if (arguments == null) {
+            result.success(false);
+            return;
+        }
+        String scanResult = (String) arguments.get("code");
+
+        EventResponseBean eventResponseBean = new EventResponseBean();
+        eventResponseBean.setMsgCode("101");
+        eventResponseBean.setData(scanResult);
+        EventBus.getDefault().post(eventResponseBean);
+
+        result.success(true);
     }
 
     /**
