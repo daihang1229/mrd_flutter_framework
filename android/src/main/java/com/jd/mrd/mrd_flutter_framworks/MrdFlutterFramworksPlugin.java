@@ -98,6 +98,8 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.tencent.tencentmap.mapsdk.maps.model.LatLng;
 import com.yanzhenjie.permission.AndPermission;
 import com.yanzhenjie.permission.runtime.Permission;
+import com.jd.mrd.jdhelp.base.bean.EventResponseBean;
+
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -562,7 +564,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     String finalPhone = TextUtils.isEmpty(phoneNumber) ? resultNumber : phoneNumber;
 
                     if (TextUtils.isEmpty(finalPhone)) {
-                        JDLToastUtils.show("电话号码为空");
+                        ToastUtilKt.showMessage("电话号码为空");
                         return;
                     }
 
@@ -571,7 +573,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     safeCallPhone(finalPhone);
                 } catch (Throwable e) {
                     Log.e(TAG, "callPhone error: " + e.getMessage(), e);
-                    JDLToastUtils.show("拨打电话失败");
+                    ToastUtilKt.showMessage("拨打电话失败");
                 }
                 return;
             case "requestLocationPermission":
@@ -844,11 +846,11 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 mActivity.startActivity(intent);
             } else {
                 Log.w(TAG, "safeCallPhone: No activity found to handle dial intent");
-                JDLToastUtils.show("设备不支持拨打电话功能");
+                ToastUtilKt.showMessage("设备不支持拨打电话功能");
             }
         } catch (Exception e) {
             Log.e(TAG, "safeCallPhone error: " + e.getMessage(), e);
-            JDLToastUtils.show("拨打电话失败");
+            ToastUtilKt.showMessage("拨打电话失败");
         }
     }
 
