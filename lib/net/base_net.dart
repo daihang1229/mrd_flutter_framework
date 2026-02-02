@@ -434,15 +434,15 @@ MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDNyQgKhSvYaVe9Z6zNzwyXVzMuHhW7/R91jXIvZ6dg
     String prefix = apiKeyDes.isEmpty ? '' : '$apiKeyDes: ';
     if (e is ResponseError) {
       String msg = '$prefix${e.message}';
-      ToastUtils.openToast(msg);
+      JDLToast.showText(msg);
     } else if (e is BaseLoadingException) {
       String msg = '$prefix${e.message}';
-      ToastUtils.openToast(msg);
+      JDLToast.showText(msg);
     } else if (e is BaseResponse) {
       String msg = '$prefix${e.getResponseMessage()}';
-      ToastUtils.openToast(msg);
+      JDLToast.showText(msg);
     } else {
-      ToastUtils.openToast('$prefix网络连接失败');
+      JDLToast.showText('$prefix网络连接失败');
     }
   }
 

@@ -135,7 +135,7 @@ class NameCarWidget extends StatelessWidget {
   /// - phone: String? 要拨打的电话号码
   void launchURL({String? phone}) async {
     if (phone == null || phone.isEmpty) {
-      ToastUtils.openToast("电话号码为空");
+      JDLToast.showText("电话号码为空");
       return;
     }
     String url = 'tel:$phone';

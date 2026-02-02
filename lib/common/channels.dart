@@ -752,7 +752,7 @@ mixin CommonChannel {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     } else {
-      ToastUtils.openToast('您的设备不支持拨打电话');
+      JDLToast.showText('您的设备不支持拨打电话');
     }
   }
 
@@ -768,7 +768,7 @@ mixin CommonChannel {
       args["phoneNo"] = phoneNo;
       await COMMON_CHANNEL.invokeMethod("callPhone", args);
     } on PlatformException catch (_) {
-      ToastUtils.openToast('您的设备不支持拨打电话');
+      JDLToast.showText('您的设备不支持拨打电话');
     }
   }
 

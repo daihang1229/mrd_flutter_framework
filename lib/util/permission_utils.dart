@@ -251,7 +251,7 @@ class PermissionUtils {
   /// 参数:
   /// - content: String 提示内容
   static void showPermissionSettingDialog(String content) {
-    ToastUtils.openToast("$content，即将跳转权限设置页面~");
+    JDLToast.showText("$content，即将跳转权限设置页面~");
     Future.delayed(const Duration(milliseconds: 1000), () {
       openAppSettings();
     });

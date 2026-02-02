@@ -33,7 +33,7 @@ class NativeUtils {
   /// ```
   static void callNum(String phone) async {
     if (ObjectUtil.isEmpty(phone)) {
-      ToastUtils.openToast("电话号码为空");
+      JDLToast.showText("电话号码为空");
       return;
     }
 
