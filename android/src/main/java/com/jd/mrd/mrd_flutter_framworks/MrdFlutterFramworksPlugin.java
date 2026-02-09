@@ -1438,12 +1438,7 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
         }
         // 京管家
         else {
-            if (CommonBase.isOnline()) {
-                LocalBroadcastManager.getInstance(mActivity).sendBroadcast(new Intent(CommonBase.FLUTTER_EXIT_APP));
-                mActivity.finish();
-            } else {
-                jgjLogout();
-            }
+            jgjLogout();
         }
     }
 
