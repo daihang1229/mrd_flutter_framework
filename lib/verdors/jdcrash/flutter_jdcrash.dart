@@ -64,7 +64,10 @@ class FlutterJDCrash {
     assert(isDebug = true); //只在debug模式下有效，debug模式下降_isDebug赋值成true啦
     // This captures errors reported by the Flutter framework.
     FlutterError.onError = (details) {
-      Zone.current.handleUncaughtError(details.exception, details.stack!);
+      Zone.current.handleUncaughtError(
+        details.exception,
+        details.stack ?? StackTrace.empty,
+      );
     };
     Isolate.current.addErrorListener(RawReceivePort((dynamic pair) {
       var isolateError = pair as List<dynamic>;
