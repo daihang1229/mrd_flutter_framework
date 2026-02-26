@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:jdl_design_flutter/jdl_design_flutter.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 class AppThemes {
   static JDLUIKitThemeData getM2ThemeData({
@@ -27,6 +27,10 @@ class AppThemes {
           fontWeight: FontWeight.w500,
           color: Colors.white,
         ),
+        onNativePop:() {
+          // 使用我们自定义的原生退出
+          CommonChannel.onBackPress();
+        },
       ),
       appBarActionTheme: JDLAppBarActionThemeData(
         iconSize: 20,
