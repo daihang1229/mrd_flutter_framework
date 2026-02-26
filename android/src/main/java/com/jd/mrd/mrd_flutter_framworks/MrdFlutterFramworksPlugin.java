@@ -1432,6 +1432,8 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
             boolean promptLoginStateInvalid = (Boolean) arguments.get("promptLoginStateInvalid");
             UserInfoUtils.clearLoginInfoAndJumpToLogin(promptLoginStateInvalid);
             JdCrashReport.updateUserId("");
+            // 京驿退出登录，没调登录 SDK 的接口
+            LoginUtils.getHelper(mActivity.getApplication()).exitLogin();
             com.jd.mrd.location.LocationManager.setupUserId("");
             Sentry.updateAccountId("");
             result.success(true);
