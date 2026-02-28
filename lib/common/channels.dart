@@ -1140,4 +1140,42 @@ class LocationInfoProxy {
   Map<String, dynamic> getSourceLocationInfo() {
     return _resultMap ?? {};
   }
+
+  ///允许外部修改定位信息
+  void modifyLocationInfo(Map<String, dynamic> locationInfo) {
+    _resultMap = locationInfo;
+  }
+
+  /// 检查定位信息是否有效，并二次确认
+  static Future<bool> checkLocationValid({
+    double? lat = 0,
+    double? lng = 0,
+    bool? locFailRetryAlert = false,
+    String? locFailRetryAlertTitle,
+  }) async {
+    try {
+      bool res = true;
+      //经纬度获取失败，且需要二次确认
+      if (((lat ?? 0) == 0 || (lng ?? 0) == 0) && locFailRetryAlert == true) {
+        res =  await showJDLAlert(title: '提示',
+          content: locFailRetryAlertTitle ?? '经纬度获取失败，可能会被判定定位异常，是否继续',
+          autoActionPop: false,
+          actions: [
+            JDLAlertAction(
+              title: '重试',
+              onPressed: () => gt.Get.back(result: false),
+            ),
+            JDLAlertAction(
+              title: '继续',
+              isPrimary: true,
+              onPressed: () => gt.Get.back(result: true),
+            ),
+          ],) ?? true;
+      }
+      return res;
+    } catch (e) {
+      return true;
+    }
+
+  }
 }
