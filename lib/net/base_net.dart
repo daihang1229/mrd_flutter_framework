@@ -114,6 +114,13 @@ class BaseNet<T> {
     _lopDn = 'railway.mrd.jd.com';
   }
 
+  /// 创建运输服务域的网络请求
+  ///
+  /// 设置服务域为运输服务域
+  BaseNet.trackIndividualDriver() {
+    _lopDn = 'track.individualdriver.mrd.jd.com';
+  }
+
   /// 设置请求方法路径
   ///
   /// 参数:
