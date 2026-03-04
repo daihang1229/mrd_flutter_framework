@@ -36,7 +36,7 @@ dependencies:
   jdl_design_flutter:
     git:
       url: git@coding.jd.com:jdl_front-end_channel/jdl_design_flutter.git
-      ref: release/v2.0.3-031309
+      ref: v2.0.3-031309
   # Flutter Care
   flutter_care:
     git:
