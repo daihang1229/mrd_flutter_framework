@@ -1925,6 +1925,10 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                 .runtime()
                 .permission(permissions)
                 .onGranted(p1 -> {
+                    if (mActivity == null) {
+                        return;
+                    }
+
                     PermissionRemindUtil.removeTopPopup(mActivity);
                     if (p1.contains(Permission.ACCESS_FINE_LOCATION) && p1.contains(Permission.ACCESS_COARSE_LOCATION)) {
                         if (mActivity == null) {
@@ -1943,8 +1947,12 @@ public class MrdFlutterFramworksPlugin implements FlutterPlugin, MethodCallHandl
                     }
                 })
                 .onDenied(p1 -> {
+                    if (mActivity == null) {
+                        return;
+                    }
+
                     PermissionRemindUtil.removeTopPopup(mActivity);
-                    if (AndPermission.hasAlwaysDeniedPermission(mActivity, permissions)) {
+                    if (mActivity != null && AndPermission.hasAlwaysDeniedPermission(mActivity, permissions)) {
                         // 打开权限设置页
                         MRDDialog grantDialog = MRDDialogFactory.getInstance().createJdDialogWithStyle1(
                                 mActivity, "",
