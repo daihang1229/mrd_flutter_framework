@@ -9,35 +9,31 @@ environment:
 
 
 dependencies:
+  # ============================================================
+  # Flutter SDK
+  # ============================================================
   flutter:
     sdk: flutter
-  json_annotation: ^4.9.0
-  #所有base库
+
+  # 基础工具库（网络、通用工具等）三方库总包
   jdl_flutter_base:
     git:
       url: git@coding.jd.com:driverapp_project/jdl_flutter_base.git
       ref: main
-  #选择图片并上传的库 cella_driver里面有安全图片的上传
-  package_info_plus: ^4.2.0
+
+  # M2 UI 设计组件库
+  jdl_design_flutter:
+    git:
+      url: git@coding.jd.com:jdl_front-end_channel/jdl_design_flutter.git
+      ref: v2.0.3-031309
+
+  # 图片选择与上传
   image_picker:
     git:
       url: git@coding.jd.com:flutter_mrd/flutter_image_pick.git
       ref: main
 
-  # 扫码
-  scan:
-    git:
-      url: git@coding.jd.com:jdhelp_app/flutter_scan.git
-      ref: main
-
-  # GetX 框架用于状态管理、路由管理和依赖注入
-  get: ^4.6.6
-
-  jdl_design_flutter:
-    git:
-      url: git@coding.jd.com:jdl_front-end_channel/jdl_design_flutter.git
-      ref: v2.0.3-031309
-  # Flutter Care
+  # Flutter Care AOT
   flutter_care:
     git:
       url: git@coding.jd.com:jdhelp_app/FlutterAotProject.git
@@ -47,12 +43,15 @@ dependency_overrides:
   meta: 1.9.1
 #  analyzer: 6.2.0
 #  dart_style: 2.3.6
-
-#解决 Publishable packages can't have git dependencies 警告
 dev_dependencies:
+  # Flutter 测试框架
   flutter_test:
     sdk: flutter
+
+  # 代码规范检查
   flutter_lints: ^4.0.0
+
+  # JSON 序列化代码生成
   json_serializable: ^6.8.0
   build_runner: ^2.1.5
 
