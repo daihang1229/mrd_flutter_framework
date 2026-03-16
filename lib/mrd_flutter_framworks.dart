@@ -95,6 +95,9 @@ export 'package:scan/scan.dart';
 
 export 'package:mrd_flutter_framworks/net/http_dns_setting_page.dart';
 
+// ApiNet 开放网络层封装
+export 'package:mrd_flutter_framworks/net/open/api_net.dart';
+
 // 共用的枚举值
 export 'package:mrd_flutter_framworks/constant/enum.dart';
 import 'package:flutter_network/src/factory/net_global_variables.dart';
