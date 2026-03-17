@@ -27,7 +27,7 @@ const String transmitLopDn = 'transmit.mrd.jd.com';
 /// 使用示例:
 /// ```dart
 /// final builder = TransmitHttpBuilder(
-///   httpNetType: HTTPNETTYPE.NORMAL,
+///   httpNetType: ApiNetType.NORMAL,
 ///   success: (resp) {
 ///     final response = resp as ApiNetCommonResponse?;
 ///     // 处理成功
@@ -46,7 +46,7 @@ const String transmitLopDn = 'transmit.mrd.jd.com';
 /// ```
 class TransmitHttpBuilder extends DriverAppWLWgHttpBuilder {
   /// 网络请求类型
-  late HTTPNETTYPE httpNetType;
+  late ApiNetType httpNetType;
 
   /// 登录态失效标志
   static bool IS_LOGIN_STATUS_LOSE_EFFICACY = false;
@@ -54,7 +54,7 @@ class TransmitHttpBuilder extends DriverAppWLWgHttpBuilder {
   /// 构造函数 - 参考 RailwayTransportHttpBuilder 模式
   TransmitHttpBuilder({
     super.start,
-    HTTPNETTYPE httpNetType = HTTPNETTYPE.NORMAL,
+    ApiNetType httpNetType = ApiNetType.NORMAL,
     Error? error,
     Success? success,
     Failure? failure,
@@ -109,12 +109,12 @@ class TransmitHttpBuilder extends DriverAppWLWgHttpBuilder {
     // 4. 在构造函数体中赋值并配置
     this.httpNetType = httpNetType;
     switch (httpNetType) {
-      case HTTPNETTYPE.NORMAL:
+      case ApiNetType.NORMAL:
         setLopDn(lopDn ?? transmitLopDn)
             .setShowLog(BaseConfigArgs.isTest() || BaseConfigArgs.isPre())
             .setResponseTrans(ApiNetCommonResponse.fromJson);
         break;
-      case HTTPNETTYPE.RESPONSEENCRYPT:
+      case ApiNetType.RESPONSEENCRYPT:
         setLopDn(lopDn ?? transmitLopDn)
             .setResponseEncryption(true)
             .setPublicKey(_publicKey)
@@ -122,7 +122,7 @@ class TransmitHttpBuilder extends DriverAppWLWgHttpBuilder {
             .setShowLog(BaseConfigArgs.isTest())
             .setResponseTrans(ApiNetCommonResponse.fromJson);
         break;
-      case HTTPNETTYPE.REQUESTENCRYPT:
+      case ApiNetType.REQUESTENCRYPT:
         setLopDn(lopDn ?? transmitLopDn)
             .setRequestEncryption(true)
             .setPublicKey(_publicKey)

@@ -27,7 +27,7 @@ import 'gateways/railway.dart';
 /// [success/failure/error] 回调函数
 typedef WLWgHttpBuilder _GatewayBuilderFunc(
   String path, {
-  required HTTPNETTYPE httpNetType,
+  required ApiNetType httpNetType,
   required void Function(dynamic) success,
   required void Function(dynamic) failure,
   required void Function(dynamic, String) error,
@@ -70,7 +70,7 @@ typedef WLWgHttpBuilder _GatewayBuilderFunc(
 /// ```
 class ApiNetRequest<T> {
   final String _path;
-  final HTTPNETTYPE _httpNetType;
+  final ApiNetType _httpNetType;
   final dynamic _accountDto;
   final List<dynamic>? _params;
   final T Function(Map<String, dynamic>)? _respFormat; // 简化：直接接收 fromJson
@@ -83,7 +83,7 @@ class ApiNetRequest<T> {
 
   ApiNetRequest._({
     required String path,
-    required HTTPNETTYPE httpNetType,
+    required ApiNetType httpNetType,
     dynamic accountDto,
     List<dynamic>? params,
     T Function(Map<String, dynamic>)? respFormat,
@@ -183,7 +183,7 @@ class ApiNet {
   /// [isResponseList] 是否为列表响应，默认 false
   static ApiNetRequest<T> transmit<T>(
     String path, {
-    HTTPNETTYPE httpNetType = HTTPNETTYPE.NORMAL,
+    ApiNetType httpNetType = ApiNetType.NORMAL,
     dynamic accountDto,
     List<dynamic>? params,
     T Function(Map<String, dynamic>)? respFormat,
@@ -228,7 +228,7 @@ class ApiNet {
   /// [isResponseList] 是否为列表响应，默认 false
   static ApiNetRequest<T> railway<T>(
     String path, {
-    HTTPNETTYPE httpNetType = HTTPNETTYPE.NORMAL,
+    ApiNetType httpNetType = ApiNetType.NORMAL,
     dynamic accountDto,
     List<dynamic>? params,
     T Function(Map<String, dynamic>)? respFormat,
@@ -253,7 +253,7 @@ class ApiNet {
     required void Function(dynamic) success,
     required void Function(dynamic) failure,
     required void Function(dynamic, String) error,
-    required HTTPNETTYPE httpNetType,
+    required ApiNetType httpNetType,
   }) {
     return TransmitHttpBuilder(
       httpNetType: httpNetType,
@@ -269,7 +269,7 @@ class ApiNet {
     required void Function(dynamic) success,
     required void Function(dynamic) failure,
     required void Function(dynamic, String) error,
-    required HTTPNETTYPE httpNetType,
+    required ApiNetType httpNetType,
   }) {
     return RailwayHttpBuilder(
       httpNetType: httpNetType,
@@ -283,7 +283,7 @@ class ApiNet {
   static Future<ApiNetResponse<T>> _doExecute<T>(
     _GatewayBuilderFunc gatewayBuilder,
     String path, {
-    required HTTPNETTYPE httpNetType,
+    required ApiNetType httpNetType,
     dynamic accountDto,
     List<dynamic>? params,
     T Function(Map<String, dynamic>)? respFormat,

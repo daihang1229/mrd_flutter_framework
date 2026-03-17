@@ -12,7 +12,7 @@ import 'package:flutter_network/src/wlwg/base/WLWgErrorResponse.dart';
 /// 网络请求类型枚举
 ///
 /// 用于指定请求的加解密模式
-enum HTTPNETTYPE {
+enum ApiNetType {
   /// 普通请求（无加解密）
   NORMAL,
 
