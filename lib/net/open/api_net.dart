@@ -13,6 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_network/flutter_network.dart';
 import 'package:jpat_flutter_state_manage/src/uitls/first_screen_stat_helper.dart';
 
+import 'api_net_cancel_token.dart';
 import 'api_net_response.dart';
 import 'api_net_types.dart';
 import 'bean/api_net_common_response.dart';
@@ -56,6 +57,16 @@ typedef WLWgHttpBuilder _GatewayBuilderFunc(
 ///   '/api/user',
 ///   respFormat: UserDto.fromJson,
 /// ).withStat(statHelper).execute();
+///
+/// // 带取消令牌的请求
+/// final cancelToken = ApiNetCancelToken();
+/// final resp = await ApiNet.transmit<UserDto>(
+///   '/api/user',
+///   respFormat: UserDto.fromJson,
+/// ).withCancelToken(cancelToken).execute();
+///
+/// // 取消请求
+/// cancelToken.cancel('用户离开页面');
 /// ```
 class ApiNetRequest<T> {
   final String _path;
@@ -68,6 +79,7 @@ class ApiNetRequest<T> {
 
   // 扩展功能（通过链式调用配置）
   FirstScreenStatHelper? _statHelper;
+  ApiNetCancelToken? _cancelToken;
 
   ApiNetRequest._({
     required String path,
@@ -93,6 +105,28 @@ class ApiNetRequest<T> {
     return this;
   }
 
+  /// 配置取消令牌
+  ///
+  /// [token] 取消令牌，当 token.cancel() 被调用时，请求会被取消。
+  /// 多个请求可以共享同一个 Token，实现批量取消。
+  ///
+  /// **使用示例：**
+  /// ```dart
+  /// final cancelToken = ApiNetCancelToken();
+  ///
+  /// final resp = await ApiNet.transmit<UserDto>(
+  ///   '/api/user',
+  ///   respFormat: UserDto.fromJson,
+  /// ).withCancelToken(cancelToken).execute();
+  ///
+  /// // 取消请求
+  /// cancelToken.cancel('用户离开页面');
+  /// ```
+  ApiNetRequest<T> withCancelToken(ApiNetCancelToken token) {
+    _cancelToken = token;
+    return this;
+  }
+
   /// 执行请求
   Future<ApiNetResponse<T>> execute() {
     return ApiNet._doExecute<T>(
@@ -103,8 +137,8 @@ class ApiNetRequest<T> {
       params: _params,
       respFormat: _respFormat,
       isResponseList: _isResponseList,
-      // 传递 isResponseList
       statHelper: _statHelper,
+      cancelToken: _cancelToken,
     );
   }
 }
@@ -253,29 +287,72 @@ class ApiNet {
     dynamic accountDto,
     List<dynamic>? params,
     T Function(Map<String, dynamic>)? respFormat,
-    bool isResponseList = false, // 新增
+    bool isResponseList = false,
     FirstScreenStatHelper? statHelper,
+    ApiNetCancelToken? cancelToken,
   }) {
     final completer = Completer<ApiNetResponse<T>>();
     final response = ApiNetResponse<T>();
+
+    // 检查是否已经取消
+    if (cancelToken?.isCancelled == true) {
+      response.error = ApiNetError(
+        type: ApiNetErrorType.cancelled,
+        message: cancelToken!.reason ?? '请求已取消',
+      );
+      completer.complete(response);
+      return completer.future;
+    }
+
     final int startTime = DateTime.now().millisecondsSinceEpoch;
+
+    // 取消回调
+    void cancelCallback(String? reason) {
+      if (!completer.isCompleted) {
+        response.error = ApiNetError(
+          type: ApiNetErrorType.cancelled,
+          message: reason ?? '请求已取消',
+        );
+        completer.complete(response);
+      }
+    }
+
+    // 注册取消回调
+    if (cancelToken != null) {
+      cancelToken.registerCallback(cancelCallback);
+    }
 
     final builder = gatewayBuilder(
       path,
       httpNetType: httpNetType,
-      success: (resp) => _handleSuccess(
-        resp,
-        response,
-        completer,
-        respFormat,
-        isResponseList,
-        // 传递给处理方法
-        statHelper,
-        startTime,
-        path,
-      ),
-      failure: (res) => _handleFailure(res, response, completer),
-      error: (resp, msg) => _handleError(resp, msg, response, completer),
+      success: (resp) {
+        // 取消回调注册
+        cancelToken?.unregisterCallback(cancelCallback);
+
+        // 已取消或已完成，不处理
+        if (completer.isCompleted) return;
+
+        _handleSuccess(
+          resp,
+          response,
+          completer,
+          respFormat,
+          isResponseList,
+          statHelper,
+          startTime,
+          path,
+        );
+      },
+      failure: (res) {
+        cancelToken?.unregisterCallback(cancelCallback);
+        if (completer.isCompleted) return;
+        _handleFailure(res, response, completer);
+      },
+      error: (resp, msg) {
+        cancelToken?.unregisterCallback(cancelCallback);
+        if (completer.isCompleted) return;
+        _handleError(resp, msg, response, completer);
+      },
     );
 
     // 添加账户参数

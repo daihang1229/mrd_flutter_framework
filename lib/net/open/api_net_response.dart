@@ -89,6 +89,11 @@ class ApiNetResponse<T> {
   /// 当有错误时返回 true
   bool get isFailure => error != null;
 
+  /// 是否已取消
+  ///
+  /// 当错误类型为 cancelled 时返回 true
+  bool get isCancelled => error?.type == ApiNetErrorType.cancelled;
+
   /// 获取错误消息
   ///
   /// 优先返回错误对象的消息，否则返回响应消息

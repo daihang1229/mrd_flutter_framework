@@ -74,6 +74,9 @@ enum ApiNetErrorType {
   /// 登录过期
   loginExpired,
 
+  /// 请求被取消
+  cancelled,
+
   /// 未知错误
   unknown,
 }
@@ -123,6 +126,8 @@ class ApiNetError {
         return '请求失败';
       case ApiNetErrorType.loginExpired:
         return '登录已过期';
+      case ApiNetErrorType.cancelled:
+        return '请求已取消';
       case ApiNetErrorType.unknown:
       default:
         return '未知错误';
