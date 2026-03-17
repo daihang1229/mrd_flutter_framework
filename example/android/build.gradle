@@ -1,7 +1,27 @@
 buildscript {
     ext.kotlin_version = '1.7.10'
     repositories {
+        maven { url "https://jitpack.io" }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
+        maven { url "https://maven.aliyun.com/repository/google" }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url "https://artifactory.jd.com/libs-releases-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
+        maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-snapshots" }
+        maven { url 'https://artifactory.jd.com/libs-releases-tech' }
+        maven { url 'https://developer.huawei.com/repo/' }
+        //解决http://download.flutter.io   不能https的问题
+        maven { url "https://storage.flutter-io.cn/download.flutter.io" }
+        // snapshots
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+
         google()
+        jcenter()
         mavenCentral()
     }
 
@@ -13,13 +33,33 @@ buildscript {
 
 allprojects {
     configurations.configureEach {
-        resolutionStrategy {
-            cacheChangingModulesFor 0, 'minutes'
-            cacheDynamicVersionsFor 0, 'minutes'
-        }
+//        resolutionStrategy {
+//            cacheChangingModulesFor 0, 'minutes'
+//            cacheDynamicVersionsFor 0, 'minutes'
+//        }
     }
     repositories {
+        maven { url "https://jitpack.io" }
+        maven { url 'https://oss.sonatype.org/content/groups/public' }
+        maven { url "https://maven.aliyun.com/repository/google" }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url 'https://maven.aliyun.com/repository/jcenter' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url "https://artifactory.jd.com/libs-releases-local/" }
+        maven { url "https://artifactory.jd.com/libs-releases" }
+        maven { url "https://artifactory.jd.com/libs-snapshots-local/" }
+        maven { url "https://artifactory.jd.com/libs-snapshots" }
+        maven { url 'https://artifactory.jd.com/libs-releases-tech' }
+        maven { url 'https://developer.huawei.com/repo/' }
+        //解决http://download.flutter.io   不能https的问题
+        maven { url "https://storage.flutter-io.cn/download.flutter.io" }
+        // snapshots
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+
         google()
+        jcenter()
         mavenCentral()
     }
 }
