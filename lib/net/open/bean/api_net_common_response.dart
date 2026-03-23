@@ -8,8 +8,9 @@
 
 import 'package:json_annotation/json_annotation.dart';
 import 'package:flutter_network/src/wlwg/base/WLWgResponseAndBusinessBean.dart';
+import 'package:flutter_network/src/wlwg/base/WLWgErrorResponse.dart';
 
-part './api_net_common_response.g.dart';
+part 'api_net_common_response.g.dart';
 
 /// 通用业务响应类
 ///
