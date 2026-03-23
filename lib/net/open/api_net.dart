@@ -429,7 +429,7 @@ class ApiNet {
         message: '数据解析失败: $e',
         originalError: e,
       );
-      completer.complete(response);
+      completer.completeError(response);
     }
   }
 
@@ -447,7 +447,7 @@ class ApiNet {
       code: commonResp?.getResponseCode(),
       response: commonResp,
     );
-    completer.complete(response);
+    completer.completeError(response);
   }
 
   /// 处理错误
@@ -462,7 +462,7 @@ class ApiNet {
       message: msg,
       originalError: resp,
     );
-    completer.complete(response);
+    completer.completeError(response);
   }
 
   // ========== 错误处理工具 ==========
