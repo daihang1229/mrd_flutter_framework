@@ -22,6 +22,7 @@ class AppThemes {
       ),
       appBarTheme: JDLAppBarThemeData(
         height: 44,
+        showTitleDivider: false,
         titleTextStyle: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w500,
