@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:mrd_flutter_framworks/base/config.dart'; // 自定义基础配置
 import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
-import 'package:oktoast/oktoast.dart';
 import 'package:base_network/constants/env_constants.dart';
 import 'package:base_network/network_base_info.dart';
 import 'package:sp_util/sp_util.dart';
@@ -47,8 +46,7 @@ class MyApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [ChangeNotifierProvider.value(value: TextScaleProvider())],
-      child: OKToast(
-        child: JDLUIKit(
+      child: JDLUIKit(
           navigatorKey: comNavigatorKey,
           theme: AppThemes.getM2ThemeData(),
           child: GetMaterialApp(
@@ -57,7 +55,6 @@ class MyApp extends StatelessWidget {
             navigatorObservers: [routeObserver, BotToastNavigatorObserver()],
             home: DemoGridPage(),
           ),
-        ),
       ),
     );
   }
