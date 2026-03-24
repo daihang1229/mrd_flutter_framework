@@ -9,9 +9,10 @@ part of 'com_account_dto.dart';
 CommonAccountDto _$CommonAccountDtoFromJson(Map<String, dynamic> json) => CommonAccountDto(
       accountType: (json['accountType'] as num?)?.toInt(),
       accountCode: json['accountCode'] as String?,
-      carrierCode: json['carrierCode'] as String?,
       clientOsName: json['clientOsName'] as String?,
       clientVersion: json['clientVersion'] as String?,
+      carrierCode: json['carrierCode'] as String?,
+      carrierType: (json['carrierType'] as num?)?.toInt(),
       source: json['source'] as String?,
     );
 
@@ -29,6 +30,7 @@ Map<String, dynamic> _$CommonAccountDtoToJson(CommonAccountDto instance) {
   writeNotNull('clientOsName', instance.clientOsName);
   writeNotNull('clientVersion', instance.clientVersion);
   writeNotNull('carrierCode', instance.carrierCode);
+  writeNotNull('carrierType', instance.carrierType);
   writeNotNull('source', instance.source);
   return val;
 }
