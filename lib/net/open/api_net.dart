@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_network/flutter_network.dart';
+import 'package:jdl_design_flutter/components/index.dart';
 import 'package:jpat_flutter_state_manage/src/uitls/first_screen_stat_helper.dart';
 
 import 'api_net_cancel_token.dart';
@@ -478,9 +479,9 @@ class ApiNet {
     final prefix = apiKeyDes.isEmpty ? '' : '$apiKeyDes: ';
     final msg = getExceptionMsg(e, apiKeyDes: apiKeyDes);
 
-    // 这里可以集成 Toast 或其他提示组件
-    // ignore: avoid_print
-    print('$prefix$msg');
+    if (msg.isNotEmpty) {
+      JDLToast.showText('$prefix$msg');
+    }
   }
 
   /// 获取异常消息
