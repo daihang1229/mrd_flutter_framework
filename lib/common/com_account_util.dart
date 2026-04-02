@@ -1,5 +1,5 @@
 import 'package:mrd_flutter_framworks/common/com_account_dto.dart';
-import 'package:mrd_flutter_framworks/common/common_channel.dart';
+import 'package:mrd_flutter_framworks/mrd_flutter_framworks.dart';
 
 /// 账户工具类
 ///
