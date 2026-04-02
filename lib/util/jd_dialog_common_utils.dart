@@ -245,7 +245,7 @@ class JDDialogCommonUtils {
   /// 显示一个包含三个按钮的对话框，常用于需要多选项的场景，如批量操作确认
   ///
   /// 参数:
-  /// - context: BuildContext 上下文对象
+  /// - context: BuildContext? 上下文对象，可为空（使用全局导航键）
   /// - title: String 对话框标题
   /// - content: String 对话框内容文本
   /// - firstBtnCallBack: Function()? 第一个按钮（通常是"批量"）的回调函数
@@ -267,8 +267,9 @@ class JDDialogCommonUtils {
       Color secondBtnColor = Colours.textRed1,
       Color thirdBtnColor = Colours.textBlack3,
       bool clickBackGroundDismiss = true}) {
+    if (!context.mounted) return;
     showDialog<void>(
-        context: context, //BuildContext对象
+        context: context,
         barrierDismissible: false,
         builder: (BuildContext context) {
           return JDCommonThreeBtnDialog(
