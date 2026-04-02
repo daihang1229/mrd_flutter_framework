@@ -101,6 +101,9 @@ export 'package:mrd_flutter_framworks/net/open/api_net_cancel_token.dart';
 export 'package:mrd_flutter_framworks/net/open/api_net_types.dart';
 export 'package:mrd_flutter_framworks/net/open/api_net_response.dart';
 
+// 账户 DTO（独立导出）
+export 'package:mrd_flutter_framworks/common/com_account_util.dart';
+
 // 共用的枚举值
 export 'package:mrd_flutter_framworks/constant/enum.dart';
 import 'package:flutter_network/src/factory/net_global_variables.dart';
