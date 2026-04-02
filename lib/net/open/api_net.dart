@@ -491,12 +491,12 @@ class ApiNet {
   }) {
     final prefix = apiKeyDes.isEmpty ? '' : '$apiKeyDes: ';
 
-    if (e is ApiNetError) {
-      return '$prefix${e.displayMessage}';
-    }
-
-    if (e is WLWgErrorResponse) {
-      return '$prefix${e.zhDesc ?? e.enDesc ?? '请求失败'}';
+    if (e is ApiNetResponse && e.error != null) {
+      debugPrint(e.toString());
+      final errorMsg = e.error!.message?.isNotEmpty == true
+          ? e.error!.message!
+          : e.error!.displayMessage;
+      return '$prefix$errorMsg';
     }
 
     return '$prefix网络连接失败';
