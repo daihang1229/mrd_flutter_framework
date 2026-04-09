@@ -49,4 +49,13 @@ class EventBusUtil {
     _instance ??= EventBus(sync: true);
     return _instance!;
   }
+
+  /// 重置EventBus实例（用于软重启时清理所有监听器）
+  ///
+  /// 销毁当前EventBus实例并置空，下次调用getInstance()时会自动创建新实例
+  /// 调用后所有已注册的监听器将不再收到事件
+  static void reset() {
+    _instance?.destroy();
+    _instance = null;
+  }
 }
